@@ -15,6 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#e9e7e2,#151518);--panel:light-dark(#fbfaf7,#212126);--ink:light-dark(#1b1b20,#ecebe6);--mut:light-dark(#5f5e66,#a5a4ad);--line:light-dark(#d3d0c9,#34343b);--red:light-dark(#c8102e,#ff5263);--dark:light-dark(#2a2a30,#0c0c0e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Pixelify Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
 button,select,input{font:inherit;font-size:16px;color:inherit}
@@ -36,10 +37,11 @@ select,input[type=text],input[type=number]{min-height:44px;padding:8px 10px;bord
 </style>
 <header class="top">
   <h1>SNES → NES Sprite Bench</h1>
-  <p>Turn SNES sprites into 4-color NES tiles, then put them into a ROM or .chr file. Tile sheets can also go out as PNG for Aseprite and come back in.</p>
+  <p>Convert sprites between SNES and NES in either direction, put them into a ROM or tile file, and round-trip tile sheets through Aseprite as PNG.</p>
   <div class="tabs" role="tablist">
-    <button role="tab" id="t1" aria-selected="true" data-p="p1">Convert a SNES sprite</button>
+    <button role="tab" id="t1" aria-selected="true" data-p="p1">SNES → NES</button>
     <button role="tab" id="t2" aria-selected="false" data-p="p2">NES tile sheet</button>
+    <button role="tab" id="t3" aria-selected="false" data-p="p3">NES → SNES</button>
   </div>
 </header>
 
@@ -73,6 +75,9 @@ details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer
 .picker.open{display:grid}
 .picker button{min-height:24px;padding:0;border-radius:3px;border:1px solid #0003}
 .scroller{overflow:auto;max-height:78vh}
+.cws{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.cw{display:grid;gap:2px;justify-items:center;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cw input{width:100%;height:44px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
 </style>
 <main>
 <section id="p1" role="tabpanel" class="wrap">
@@ -193,8 +198,55 @@ details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer
       <label style="flex:0 0 120px">Zoom<select id="zoom"><option>2</option><option>3</option><option selected>4</option><option>6</option></select></label>
     </div>
     <div class="scroller"><div class="stage"><canvas id="sh" width="128" height="128"></canvas><div class="box" id="tgtBox"></div></div></div>
-    <p class="cap" id="hov">Tap a tile to choose where to paste.</p>
+    <p class="cap" id="hov">Tap a tile to choose where to paste. Drag across tiles to select a sprite for NES → SNES.</p>
+    <div class="row" style="margin-top:10px"><button id="selToSnes">Send selection to NES → SNES</button></div>
     <p class="msg" id="smsg"></p>
+  </div>
+</section>
+
+<section id="p3" role="tabpanel" class="wrap" hidden>
+  <div class="ctl">
+    <div>
+      <h2>Source</h2>
+      <p class="hint">On the NES tile sheet tab, drag across the tiles of a sprite, then bring them here. You can also open any small PNG.</p>
+    </div>
+    <div class="row"><button class="pri" id="fromSheet">Use NES sheet selection</button><button id="openN">Open PNG</button></div>
+    <input type="file" id="nFile" accept="image/*" hidden>
+    <div><h2>SNES output</h2></div>
+    <div class="g2">
+      <label>Format<select id="sbpp"><option value="4">4bpp (15 colours)</option><option value="2">2bpp (3 colours)</option></select></label>
+      <label>Tile order<select id="slay"><option value="grid">16 tiles wide (SNES 16×16 sprites)</option><option value="seq">One after another</option></select></label>
+    </div>
+    <div>
+      <h2>SNES palette</h2>
+      <p class="hint">Colour 0 is transparent. Tap any colour to change it: the SNES can show 32,768, so you can add shading the NES couldn’t.</p>
+    </div>
+    <div class="cws" id="cws"></div>
+    <div class="row"><button id="addCol">Add a colour</button></div>
+    <details>
+      <summary>Insert into a SNES file</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <p class="hint">Writes the tiles at an offset in an .sfc/.smc file or a VRAM dump. Only works where the game stores graphics uncompressed; most retail SNES games compress them.</p>
+        <button id="openSfc">Open SNES file</button><input type="file" id="sfcFile" hidden>
+        <p class="msg" id="sfcInfo">No SNES file loaded.</p>
+        <label>Offset (hex, not counting a copier header)<input type="text" id="sOff" value="0"></label>
+        <div class="row"><button class="pri" id="insSfc">Insert tiles</button><button id="undoSfc">Undo</button></div>
+        <button id="saveSfc">Save edited SNES file</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="view">
+    <div class="stage"><canvas id="ov3" width="16" height="16"></canvas></div>
+    <p class="cap" id="cap3">Nothing selected yet: showing the converted sample sprite.</p>
+    <p class="stats" id="st3"></p>
+    <div class="row">
+      <button class="pri" id="saveBin">Save tiles (.bin)</button>
+      <button id="savePal">Save palette (.pal)</button>
+      <button id="copyPal">Copy palette as hex</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button id="copy3">Copy PNG</button><button id="save3">Save PNG</button></div>
+    <p class="msg" id="nmsg"></p>
   </div>
 </section>
 </main>
@@ -261,11 +313,11 @@ sc.addEventListener('pointerup',()=>{if(!drag)return;drag=null;if(sel&&(sel.w<3|
 $('pick').onclick=()=>{picking=!picking;$('pick').textContent=picking?'Now tap the image…':'Pick transparent color'};
 $('useAlpha').onclick=()=>{key=null;keyText();convert()};
 
-function pick3(px){
+function pickK(px,K){
   const m=new Map();for(const p of px)if(p){const k=p[0]<<16|p[1]<<8|p[2];m.set(k,(m.get(k)||0)+1)}
   const pts=[...m].map(([k,n])=>[k>>16,k>>8&255,k&255,n]);if(!pts.length)return[[0,0,0],[128,128,128],[255,255,255]];
   pts.sort((a,b)=>b[3]-a[3]);let C=[pts[0].slice(0,3)];
-  while(C.length<3&&C.length<pts.length){let bp=null,bs=-1;for(const p of pts){const s=Math.min(...C.map(c=>d2(c,p[0],p[1],p[2])))*Math.sqrt(p[3]);if(s>bs){bs=s;bp=p}}if(bs<=0)break;C.push(bp.slice(0,3))}
+  while(C.length<K&&C.length<pts.length){let bp=null,bs=-1;for(const p of pts){const s=Math.min(...C.map(c=>d2(c,p[0],p[1],p[2])))*Math.sqrt(p[3]);if(s>bs){bs=s;bp=p}}if(bs<=0)break;C.push(bp.slice(0,3))}
   for(let it=0;it<10;it++){const acc=C.map(()=>[0,0,0,0]);for(const p of pts){let bi=0,bd=1e12;C.forEach((c,i)=>{const d=d2(c,p[0],p[1],p[2]);if(d<bd){bd=d;bi=i}});const a=acc[bi];a[0]+=p[0]*p[3];a[1]+=p[1]*p[3];a[2]+=p[2]*p[3];a[3]+=p[3]}C=acc.map((a,i)=>a[3]?[a[0]/a[3],a[1]/a[3],a[2]/a[3]]:C[i])}
   return C}
 function convert(){
@@ -278,7 +330,7 @@ function convert(){
   const ox=Math.floor((W-w)/2),oy=Math.floor((H-h)/2);
   let cen,nes;
   if($('pmode').value==='sheet'){nes=[pal[1],pal[2],pal[3]];cen=nes.map(i=>NP[i])}
-  else{cen=pick3(px);const pr=cen.map(c=>[c,nearNES(...c)]).sort((a,b)=>lum(NP[a[1]])-lum(NP[b[1]]));cen=pr.map(p=>p[0]);nes=pr.map(p=>p[1]);while(nes.length<3){nes.push(0x30);cen.push([999,999,999])}}
+  else{cen=pickK(px,3);const pr=cen.map(c=>[c,nearNES(...c)]).sort((a,b)=>lum(NP[a[1]])-lum(NP[b[1]]));cen=pr.map(p=>p[0]);nes=pr.map(p=>p[1]);while(nes.length<3){nes.push(0x30);cen.push([999,999,999])}}
   const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dith=$('dither').checked,idx=new Uint8Array(W*H);
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=px[y*w+x],X=x+ox,Y=y+oy;if(!p||X<0||Y<0||X>=W||Y>=H)continue;
     const o=dith?(B[(Y&3)*4+(X&3)]-7.5)*5:0;let bi=0,bd=1e12;cen.forEach((c,i)=>{const d=d2(c,p[0]+o,p[1]+o,p[2]+o);if(d<bd){bd=d;bi=i}});idx[Y*W+X]=bi+1}
@@ -335,11 +387,16 @@ function render(){
   for(let t=0;t<rows*16;t++){const a=off+t*16,tx=t%16,ty=t>>4;if(a+16>rom.length)continue;
     for(let y=0;y<8;y++){const p0=rom[a+y],p1=rom[a+y+8];for(let x=0;x<8;x++){const v=(p0>>(7-x)&1)|((p1>>(7-x)&1)<<1),i=((ty*8+y)*128+tx*8+x)*4;im.data.set(col[v],i);im.data[i+3]=255}}}
   shx.putImageData(im,0,0);sh.style.width=128*+$('zoom').value+'px';box()}
-function box(){const b=$('tgtBox'),tx=target%16,ty=target>>4;b.style.display=ty<rows?'block':'none';b.style.left=tx/16*100+'%';b.style.top=ty/rows*100+'%';b.style.width=100/16+'%';b.style.height=100/rows+'%'}
-function tileAt(e){const r=sh.getBoundingClientRect();return Math.min(15,Math.floor((e.clientX-r.left)/r.width*16))+Math.min(rows-1,Math.floor((e.clientY-r.top)/r.height*rows))*16}
-sh.addEventListener('pointermove',e=>{const t=tileAt(e);$('hov').textContent=`Tile $${hex(t)} · file offset $${hex(off+t*16,5)}`});
-sh.addEventListener('pointerdown',e=>{target=tileAt(e);$('tgt').value=hex(target);box();$('hov').textContent=`Paste target: tile $${hex(target)} · file offset $${hex(off+target*16,5)}`});
-$('tgt').onchange=()=>{target=Math.max(0,Math.min(rows*16-1,phex($('tgt').value)));box()};
+let shSel=null,shDrag=null;
+function box(){const b=$('tgtBox'),s=shSel||{x:target%16,y:target>>4,w:1,h:1};b.style.display=s.y<rows?'block':'none';b.style.left=s.x/16*100+'%';b.style.top=s.y/rows*100+'%';b.style.width=s.w/16*100+'%';b.style.height=Math.min(s.h,rows-s.y)/rows*100+'%'}
+function tileAt(e){const r=sh.getBoundingClientRect();return Math.max(0,Math.min(15,Math.floor((e.clientX-r.left)/r.width*16)))+Math.max(0,Math.min(rows-1,Math.floor((e.clientY-r.top)/r.height*rows)))*16}
+function selFrom(a,b){const x=Math.min(a%16,b%16),y=Math.min(a>>4,b>>4);return{x,y,w:Math.abs(a%16-b%16)+1,h:Math.abs((a>>4)-(b>>4))+1}}
+sh.addEventListener('pointerdown',e=>{target=tileAt(e);shDrag=target;shSel={x:target%16,y:target>>4,w:1,h:1};sh.setPointerCapture(e.pointerId);$('tgt').value=hex(target);box();
+  $('hov').textContent=`Paste target: tile $${hex(target)} · file offset $${hex(off+target*16,5)}`});
+sh.addEventListener('pointermove',e=>{const t=tileAt(e);if(shDrag==null){$('hov').textContent=`Tile $${hex(t)} · file offset $${hex(off+t*16,5)}`;return}
+  shSel=selFrom(shDrag,t);box();$('hov').textContent=`Selected ${shSel.w}×${shSel.h} tiles from tile $${hex(shSel.y*16+shSel.x)} (paste target $${hex(target)})`});
+sh.addEventListener('pointerup',()=>{shDrag=null});
+$('tgt').onchange=()=>{target=Math.max(0,Math.min(rows*16-1,phex($('tgt').value)));shSel=null;box()};
 
 /* palette */
 let edit=1;
@@ -383,12 +440,77 @@ $('undo').onclick=()=>{if(!undo.length){say('smsg','Nothing to undo.');return}ro
 $('saveRom').onclick=async()=>{const n=romName.replace(/(\.[^.]+)?$/,m=>'-edited'+(m||'.chr'));const r=await save(n,rom.slice());say('smsg',...r)};
 $('savePage').onclick=async()=>{const r=await save(`${base()}_${hex(off,5)}.chr`,rom.slice(off,Math.min(rom.length,off+rows*256)));say('smsg',...r)};
 
+/* ---------- NES → SNES ---------- */
+const ov3=$('ov3'),o3=document.createElement('canvas');
+let rs=null,sfc=null,sfcName='',sfcHdr=0,sfcUndo=[];
+const to15=c=>(c[0]>>3)|(c[1]>>3)<<5|(c[2]>>3)<<10;
+const from15=v=>[v&31,v>>5&31,v>>10&31].map(x=>x<<3|x>>2);
+const snap=c=>from15(to15(c));
+const chex=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+function fromSheet(){
+  const s=shSel||{x:target%16,y:target>>4,w:1,h:1},W=s.w*8,H=s.h*8,idx=new Uint8Array(W*H);
+  for(let ty=0;ty<s.h;ty++)for(let tx=0;tx<s.w;tx++){const a=off+((s.y+ty)*16+s.x+tx)*16;if(a+16>rom.length)continue;
+    for(let y=0;y<8;y++)for(let x=0;x<8;x++)idx[(ty*8+y)*W+tx*8+x]=(rom[a+y]>>(7-x)&1)|((rom[a+y+8]>>(7-x)&1)<<1)}
+  rs={W,H,idx,cols:pal.map(p=>snap(NP[p])),src:`${s.w}×${s.h} NES tiles from tile $${hex(s.y*16+s.x)} at offset $${hex(off+(s.y*16+s.x)*16,5)}`};
+  render3();tab('p3');say('nmsg','')}
+$('fromSheet').onclick=fromSheet;$('selToSnes').onclick=fromSheet;
+$('openN').onclick=()=>$('nFile').click();
+$('nFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);fromPNG(x.getImageData(0,0,c.width,c.height),f.name);URL.revokeObjectURL(u)};im.src=u};
+function fromPNG(img,name){
+  const {width:w,height:h,data:d}=img;if(w>256||h>256){say('nmsg','That image is bigger than 256×256. Crop it to the sprite first.',1);return}
+  let alpha=false;for(let i=3;i<d.length;i+=4)if(d[i]<250){alpha=true;break}
+  const key=alpha?null:[d[0],d[1],d[2]],px=[];
+  for(let i=0;i<d.length;i+=4)px.push(d[i+3]<128||(key&&d[i]===key[0]&&d[i+1]===key[1]&&d[i+2]===key[2])?null:[d[i],d[i+1],d[i+2]]);
+  const u=new Map();for(const p of px)if(p)u.set(p.join(),p);
+  let C=u.size<=15?[...u.values()]:pickK(px,15);C=C.map(c=>c.map(Math.round)).sort((a,b)=>lum(a)-lum(b));
+  const W=Math.ceil(w/8)*8,H=Math.ceil(h/8)*8,idx=new Uint8Array(W*H);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const p=px[y*w+x];if(!p)continue;let bi=0,bd=1e12;C.forEach((c,i)=>{const v=d2(c,...p);if(v<bd){bd=v;bi=i}});idx[y*W+x]=bi+1}
+  rs={W,H,idx,cols:[key||[0,0,0],...C].map(snap),src:name+(u.size>15?` (reduced from ${u.size} colours to 15)`:'')};render3();say('nmsg','')}
+function usedMax(){let m=0;for(const v of rs.idx)if(v>m)m=v;return m}
+function render3(){
+  if(!rs)return;const {W,H,idx,cols}=rs,bpp=+$('sbpp').value;
+  o3.width=W;o3.height=H;const c1=o3.getContext('2d'),im=c1.createImageData(W,H);
+  for(let i=0;i<W*H;i++){const v=val(idx[i]);if(!v)continue;im.data.set(cols[v],i*4);im.data[i*4+3]=255}c1.putImageData(im,0,0);
+  const z=Math.max(4,Math.floor(320/Math.max(W,H)));ov3.width=W*z;ov3.height=H*z;const c=ov3.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(o3,0,0,W*z,H*z);
+  c.strokeStyle='rgba(200,16,46,.55)';c.beginPath();for(let x=8;x<W;x+=8){c.moveTo(x*z+.5,0);c.lineTo(x*z+.5,H*z)}for(let y=8;y<H;y+=8){c.moveTo(0,y*z+.5);c.lineTo(W*z,y*z+.5)}c.stroke();ov3.style.width=W*z+'px';
+  $('cap3').textContent=rs.src;
+  $('cws').innerHTML=cols.map((col,i)=>`<label class="cw"><input type="color" data-i="${i}" value="${chex(col)}" aria-label="Palette colour ${i}"><span>${i?'$'+hex(to15(col),4):'clear'}</span></label>`).join('');
+  const tiles=(W/8)*(H/8),bpt=bpp*8,n=usedMax(),warn=bpp===2&&n>3?' · More than 3 colours: extra colours are merged in 2bpp. Switch to 4bpp to keep them.':'';
+  $('st3').textContent=`${W}×${H} px · ${tiles} tiles · ${binBytes().length} bytes of ${bpp}bpp data · ${cols.length-1} colours${warn}`}
+function val(v){if(+$('sbpp').value===4||v<=3)return v;const c=rs.cols[v];let bi=1,bd=1e12;for(let i=1;i<=3&&i<rs.cols.length;i++){const d=d2(rs.cols[i],...c);if(d<bd){bd=d;bi=i}}return bi}
+$('cws').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const h=e.target.value;rs.cols[+i]=snap([1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));render3()});
+$('addCol').onclick=()=>{if(!rs)return;if(rs.cols.length>=16){say('nmsg','A SNES 4bpp palette holds 16 colours (15 plus transparent).',1);return}
+  rs.cols.push([248,248,248]);render3();say('nmsg',`Added colour ${rs.cols.length-1}. Paint it into the sprite in Aseprite, then open the PNG here to use it.`)};
+['sbpp','slay'].forEach(i=>$(i).onchange=render3);
+function encSnes(tx,ty,bpp){const o=new Uint8Array(bpp*8),{W,idx}=rs;for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=val(idx[(ty*8+y)*W+tx*8+x]);for(let p=0;p<bpp;p++)if(v>>p&1)o[(p>>1)*16+y*2+(p&1)]|=0x80>>x}return o}
+function tiles3(){const bpp=+$('sbpp').value,tw=rs.W/8,th=rs.H/8,grid=$('slay').value==='grid',out=[];
+  for(let ty=0;ty<th;ty++)for(let tx=0;tx<tw;tx++)out.push({pos:grid?ty*16+tx:ty*tw+tx,bytes:encSnes(tx,ty,bpp)});return out}
+function binBytes(){const bpt=+$('sbpp').value*8,t=tiles3(),n=Math.max(...t.map(x=>x.pos))+1,o=new Uint8Array(n*bpt);t.forEach(x=>o.set(x.bytes,x.pos*bpt));return o}
+function palBytes(){const n=+$('sbpp').value===4?16:4,o=new Uint8Array(n*2);for(let i=1;i<n&&i<rs.cols.length;i++){const v=to15(rs.cols[i]);o[i*2]=v&255;o[i*2+1]=v>>8}return o}
+$('saveBin').onclick=async()=>{if(!rs)return;const r=await save(`sprite-${$('sbpp').value}bpp.bin`,binBytes());say('nmsg',...r)};
+$('savePal').onclick=async()=>{if(!rs)return;const r=await save('sprite.pal',palBytes());say('nmsg',...r)};
+$('copyPal').onclick=async()=>{if(!rs)return;const p=palBytes(),w=[];for(let i=0;i<p.length;i+=2)w.push('$'+hex(p[i]|p[i+1]<<8,4));
+  try{await navigator.clipboard.writeText('dw '+w.join(', '));say('nmsg','Copied: dw '+w.join(', '))}catch(e){say('nmsg','dw '+w.join(', '))}};
+$('copy3').onclick=()=>rs&&copyImg(o3,'nmsg');
+$('save3').onclick=async()=>{if(!rs)return;const r=await save('sprite-snes.png',await pngBytes(o3));say('nmsg',...r)};
+$('openSfc').onclick=()=>$('sfcFile').click();
+$('sfcFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;sfc=new Uint8Array(await f.arrayBuffer());sfcName=f.name;sfcUndo=[];sfcHdr=sfc.length%1024===512?512:0;
+  say('sfcInfo',`${f.name} · ${(sfc.length/1024).toFixed(0)} KB${sfcHdr?' · has a 512-byte copier header (offsets skip it)':''}`)};
+$('insSfc').onclick=()=>{if(!rs)return;if(!sfc){say('nmsg','Open a SNES file first.',1);return}
+  const bpt=+$('sbpp').value*8,a0=phex($('sOff').value)+sfcHdr;let n=0,cut=0;sfcUndo.push(sfc.slice());if(sfcUndo.length>10)sfcUndo.shift();
+  for(const t of tiles3()){const a=a0+t.pos*bpt;if(a+bpt>sfc.length){cut++;continue}sfc.set(t.bytes,a);n++}
+  say('nmsg',`Wrote ${n} tiles at $${hex(a0-sfcHdr,6)}${cut?`; ${cut} went past the end of the file and were skipped`:''}. Colours go in the game’s palette (CGRAM) separately: use the .pal file or the copied hex.`,cut>0)};
+$('undoSfc').onclick=()=>{if(!sfcUndo.length){say('nmsg','Nothing to undo.');return}sfc=sfcUndo.pop();say('nmsg','Undone.')};
+$('saveSfc').onclick=async()=>{if(!sfc){say('nmsg','Open a SNES file first.',1);return}const r=await save(sfcName.replace(/(\.[^.]+)?$/,m=>'-edited'+(m||'.sfc')),sfc.slice());say('nmsg',...r)};
+
 /* sample sprite (made up) */
 const S=["......kkkk......",".....kggggk.....","......kggk......","......kbbk......",".....kbBBbk.....","....kbBwwBbk....","...kbBwBBBBbk...","..kbBBBrrBBBbk..","..kbBBrRRrBBbk..","..kbBBrRwrBBbk..","..kbBBBrrBBBbk..","..kbbBBBBBBbbk..","...kbbbBBbbbk...","....kkbbbbkk....","......kkkk......","................"];
 const SC={k:'#201828',g:'#a0a0b0',b:'#3858a8',B:'#78a8f8',w:'#f8f8f8',r:'#d83838',R:'#f87858'};
 const dc=document.createElement('canvas');dc.width=dc.height=16;const dx=dc.getContext('2d');
 S.forEach((r,y)=>[...r].forEach((ch,x)=>{if(SC[ch]){dx.fillStyle=SC[ch];dx.fillRect(x,y,1,1)}}));
 drawPal();info();render();setSrc(dc,16,16,'Sample sprite (made up for this demo)');
+rs={W:conv.W,H:conv.H,idx:conv.idx.slice(),cols:[NP[pal[0]],...conv.nes.map(n=>NP[n])].map(snap),src:'Sample: the converted NES sprite from the first tab'};render3();
 }
 </script>
 </body>
