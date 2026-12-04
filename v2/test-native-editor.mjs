@@ -1,13 +1,13 @@
 import fs from "node:fs";
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),"utf8");
-async function regression(core,cross,selection,app,native,html){
+async function regression(core,cross,selection,app,native,html,workspace){
   let n=0,active=null,scroll=null,exported=[],encoded=null;
   const ok=(v,m)=>{if(!v)throw Error(m);n++};
   class El{
     constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.style={};this.events={};this.classes=new Set();this.classList={toggle:(k,v)=>v===undefined?(this.classes.has(k)?this.classes.delete(k):this.classes.add(k)):v?this.classes.add(k):this.classes.delete(k),add:k=>this.classes.add(k),remove:k=>this.classes.delete(k)};this.value="";this.textContent="";this.checked=false;this.disabled=false;this.files=[];}
     append(...children){this.children.push(...children);if(this.tagName==="SELECT"&&this.children.length&&this.value==="")this.value=this.children[0].value}
     replaceChildren(...children){this.children=[];if(this.tagName==="SELECT")this.value="";this.append(...children)}
-    setAttribute(){}
+    setAttribute(k,v){(this.attrs??={})[k]=v}
     querySelectorAll(sel){return sel==="button"?this.children:[]}
     addEventListener(k,fn){(this.events[k]??=[]).push(fn)}
     async fire(k,more={}){for(const fn of this.events[k]||[])await fn({target:this,preventDefault(){},...more});}
@@ -32,7 +32,7 @@ async function regression(core,cross,selection,app,native,html){
     }}
     toBlob(fn){encoded={width:this.width,height:this.height,rgba:this.data.slice()};fn({type:"image/png",size:this.data.length})}
   }
-  const elements={};for(const m of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*\bid="([^"]+)"[^>]*)>/g)){const [full,tag,attrs,id]=m,e=tag==="canvas"?new Canvas():new El(tag);const value=attrs.match(/\bvalue="([^"]*)"/);e.value=value?.[1]||"";e.checked=/\bchecked\b/.test(attrs);e.disabled=/\bdisabled\b/.test(attrs);if(tag==="canvas"){e.width=+(attrs.match(/\bwidth="(\d+)"/)?.[1]||16);e.height=+(attrs.match(/\bheight="(\d+)"/)?.[1]||16)}if(tag==="select"){const tail=html.slice(m.index+full.length).split("</select>")[0],opts=[...tail.matchAll(/<option([^>]*)>([^<]*)<\/option>/g)];const o=opts.find(x=>/\bselected\b/.test(x[1]))||opts[0];if(o)e.value=o[1].match(/\bvalue="([^"]*)"/)?.[1]??o[2];}elements[id]=e}
+  const elements={};for(const m of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*\bid="([^"]+)"[^>]*)>/g)){const [full,tag,attrs,id]=m,e=tag==="canvas"?new Canvas():new El(tag);const value=attrs.match(/\bvalue="([^"]*)"/);e.value=value?.[1]||"";e.hidden=/\bhidden\b/.test(attrs);e.open=/\bopen\b/.test(attrs);e.checked=/\bchecked\b/.test(attrs);e.disabled=/\bdisabled\b/.test(attrs);if(tag==="canvas"){e.width=+(attrs.match(/\bwidth="(\d+)"/)?.[1]||16);e.height=+(attrs.match(/\bheight="(\d+)"/)?.[1]||16)}if(tag==="select"){const tail=html.slice(m.index+full.length).split("</select>")[0],opts=[...tail.matchAll(/<option([^>]*)>([^<]*)<\/option>/g)];const o=opts.find(x=>/\bselected\b/.test(x[1]))||opts[0];if(o)e.value=o[1].match(/\bvalue="([^"]*)"/)?.[1]??o[2];}elements[id]=e}
   const $=id=>{if(!elements[id])throw Error("Missing element "+id);return elements[id]};
   const document={getElementById:$,createElement:tag=>tag==="canvas"?new Canvas():new El(tag),body:new El("body"),addEventListener(){},get activeElement(){return active}};
   const window={document,confirm:()=>true};
@@ -44,9 +44,21 @@ async function regression(core,cross,selection,app,native,html){
   const rgba=new Uint8ClampedArray(1024);for(let y=1;y<15;y++)for(let x=3;x<13;x++)rgba.set([x%2?248:0,y%2?248:0,248,255],(y*16+x)*4);
   const records=["bombs-3","speed-booster","missile","super-missile"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
   const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":"ALttP Japan",hash:"a".repeat(64),named:records.filter(x=>game==="sm"?x.id!=="bombs-3":x.id==="bombs-3")}),render:()=>rgba,aliases:()=>[]};
-  const run=new Function("document","window","localStorage","ForgeROM","URL","Blob","Event","setTimeout",core+"\n"+cross+"\n"+selection+"\n"+app+"\n"+native+"\nreturn window.ForgeEditor;");
+  const run=new Function("document","window","localStorage","ForgeROM","URL","Blob","Event","setTimeout",core+"\n"+cross+"\n"+selection+"\n"+workspace+"\n"+app+"\n"+native+"\nreturn window.ForgeEditor;");
   const E=run(document,window,localStorage,N,fakeUrl,fakeBlob,event,()=>{});
   ok(typeof E.importNative==="function","editor boot");
+  const W=window.ForgeWorkspace;
+  ok(W.current==="artist"&&!$("workspace-artist").hidden&&$("workspace-extract").hidden&&$("workspace-editor").hidden,"artist is default");
+  ok($("project-settings").hidden,"project settings hidden in artist");
+  await $("mode-extract").fire("click");
+  ok(W.current==="extract"&&!$("workspace-extract").hidden&&$("workspace-artist").hidden,"extract navigation");
+  ok(!$("project-settings").hidden&&!$("project-settings").open,"basic extraction hides advanced settings");
+  $("raw-import-section").open=true;await $("raw-import-section").fire("toggle");
+  ok($("project-settings").open,"advanced raw tile tools open shared settings");
+  $("artist-import-section").open=false;await $("mode-artist").fire("click");
+  ok(!$("artist-import-section").open,"collapse state retained");
+  ok($("mode-artist").attrs["aria-pressed"]==="true"&&$("mode-extract").attrs["aria-pressed"]==="false","active mode announced");
+  await $("mode-extract").fire("click");
   const file={name:"fixture.sfc",size:1,arrayBuffer:async()=>new ArrayBuffer(1)};
   $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
   ok(!$("native-open").disabled,"source ROM opens");
@@ -54,7 +66,8 @@ async function regression(core,cross,selection,app,native,html){
     if(id==="bombs-3"){game="alttp";await $("native-src-rom").fire("change")}
     $("native-src-item").value=id;await $("native-src-item").fire("change");
     $("target").value="z1";$("frame").value="8x8";$("fit").value="fit";$("alpha").value=0;$("multi").checked=true;
-    scroll=null;active=null;await $("native-open").fire("click");
+    await $("mode-extract").fire("click");scroll=null;active=null;await $("native-open").fire("click");
+    ok(W.current==="editor"&&!$("workspace-editor").hidden&&$("workspace-extract").hidden&&$("project-settings").open,id+" auto switches to editor");
     ok($("native-open-status").textContent.startsWith("Opened "),id+" success");
     ok($("item").value===id&&$("source-game").value===game&&$("target").value===game,id+" native destination");
     ok($("frame").value==="16x16"&&$("fit").value==="native"&&+$("alpha").value===128&&!$("multi").checked,id+" resets incompatible settings");
@@ -67,11 +80,24 @@ async function regression(core,cross,selection,app,native,html){
     ok(exported.at(-1)===game+"-"+id+"-8x.png"&&encoded.width===128&&encoded.height===128,id+" scaled PNG");
     ok(encoded.rgba.every((v,i)=>v===rgba[(Math.floor(Math.floor(i/4)/128/8)*16+Math.floor((Math.floor(i/4)%128)/8))*4+i%4]),id+" exact nearest neighbor");
   }
+  const edited=Array.from(E.artwork().rgba);
+  $("artist-search").value="hookshot";$("artist-pending").hidden=false;
+  await $("editor-back-artist").fire("click");
+  ok(W.current==="artist"&&$("artist-search").value==="hookshot"&&!$("artist-pending").hidden,"artist view and pending mappings preserved");
+  await $("mode-editor").fire("click");
+  ok(JSON.stringify(Array.from(E.artwork().rgba))===JSON.stringify(edited),"switches preserve editor pixels");
+  ok(storage.get("sprite-forge-v2-workspace")==="editor","last workspace preference saved");
+  await $("editor-back-extract").fire("click");
+  ok(W.current==="extract"&&$("native-src-item").value==="bombs-3"&&!$("native-png").disabled,"ROM source and selection survive navigation");
+  const art={game:"sm",item:"hyper-beam",display:"pickup",w:16,h:16,rgba,scale:1,name:"Hyper Beam master"};
+  E.importArtist(art);
+  ok(W.current==="editor"&&!$("workspace-editor").hidden&&$("item").value==="hyper-beam","artist opens shared editor");
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
-  window.ForgeEditor=null;await $("native-open").fire("click");
+  await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");
   ok($("native-open-status").classes.has("error")&&$("native-open-status").textContent.includes("did not initialize"),"local visible bridge failure");
   ok(!$("native-png").disabled,"fallback export remains available");
   return n;
 }
-console.log("Passed "+await regression(...["core.js","cross.js","selection.js","app.js","native-workbench.js","index.html"].map(read))+" editor import and PNG assertions.");
+
+console.log("Passed "+await regression(...["core.js","cross.js","selection.js","app.js","native-workbench.js","index.html","workspace.js"].map(read))+" workspace, editor import and PNG assertions.");
