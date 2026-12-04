@@ -9,4 +9,4 @@ A browser tool for NES ROM hacking:
 
 Everything runs in your browser. Files never leave your computer.
 
-**Use it:** https://hugecrankhank.github.io/snes-to-nes-sprite-bench/
+**Use it:** https://snes-to-nes-sprite-bench.pages.dev/
