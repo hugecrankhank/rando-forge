@@ -47,9 +47,9 @@ else if(game==="alttp"){
  const jp=revision.includes("Japan"),delta=jp?0x40:0,table=jp?0x483fe:0x48404,ofs=0x5469+delta;const pointers=[0x4ff3+delta,0x50d2+delta,0x51b1+delta];
  if(!equal(range(r,table,8),Uint8Array.of(6,24,24,24,45,32,46,9))||u16(r,ofs)!==0x09c0)throw Error("ALttP native item table mismatch");
  for(let p=0x5a;p<=0x5d;p++){const [b,h,l]=pointers.map(a=>r[a+p]),at=lo(b<<16|h<<8|l),d=decompress(r,at,false,1536),key="sheet"+p;if(d.data.length!==1536)throw Error("ALttP graphics sheet size mismatch");stores[key]=d.data;packs[key]={at,length:d.length}}
- for(let i=0;i<76;i++){const g=r[table+i],wide=r[table+76+i],prop=r[table+152+i];if(g>0x37||![0,2].includes(wide)||prop>7||prop<1)continue;const ptr=u16(r,ofs+g*2),high=g===0x23||g>=0x37?0x5d:g===0x0c||g>=0x24?0x5c:0x5b,p=[0,...Array.from({length:7},(_,j)=>rgb15(u16(r,0xdd218+(prop-1)*30+16+j*2)))],parts=[];
- for(let y=0;y<2;y++)for(let x=0;x<(wide===2?2:1);x++){const a=ptr+y*0x180+x*24,k="sheet"+(a<1536?0x5a:high),at=a%1536;if(at+24>1536)throw Error("ALttP pickup tile outside sheet");parts.push(part(at,wide===2?x*8:4,y*8,p,"Snes3",false,false,k))}
- add(i,item(i,[parts],"Native pickup graphics, 3bpp high palette. Shared sheets must recompress within their original span."))}
+ for(let i=0;i<76;i++){const g=r[table+i],wide=r[table+76+i],prop=r[table+152+i];if(g>0x38||![0,2].includes(wide)||prop!==255&&(prop>7||prop<1))continue;const row=prop===255?5:prop;const ptr=u16(r,ofs+g*2),high=g===0x23||g>=0x37?0x5d:g===0x0c||g>=0x24?0x5c:0x5b,p=[0,...Array.from({length:7},(_,j)=>rgb15(u16(r,0xdd218+(row-1)*30+16+j*2)))],parts=[];
+ for(let y=0;y<2;y++)for(let x=0;x<(wide===2?2:1);x++){const a=ptr+y*0x180+x*24,k="sheet"+(a<1536?0x5a:high),at=a%1536;if(a>=3072||at+24>1536)throw Error("ALttP pickup tile outside sheet");parts.push(part(at,wide===2?x*8:4,y*8,p,"Snes3",false,false,k))}
+ add(i,item(i,[parts],[1,2,4].includes(prop)?"Native pickup graphics, 3bpp high palette. Shared sheets must recompress within their original span.":"Representative palette; animated/equipment palette not fully mapped. Extraction only.",[1,2,4].includes(prop)))}
 }
 else throw Error("Unsupported game");
 const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);return {game,revision,stores,packs,entries,named}}
