@@ -21,7 +21,7 @@ function show(mode,{scroll=true,remember=true}={}){
  else if(mode==="extract"&&current!==mode)settings.open=false;
  current=mode;$("workspace-tip").textContent=tips[mode];
  if(remember)try{localStorage.setItem(key,mode)}catch(e){}
- if(scroll)$("workspace-navigation").scrollIntoView({behavior:"auto",block:"start"});
+ if(scroll)$("workspace-top").scrollIntoView({behavior:"auto",block:"start"});
  return true;
 }
 function open(sectionId,mode,scroll=true){
