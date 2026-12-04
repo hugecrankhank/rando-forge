@@ -1,0 +1,23 @@
+# Sprite Forge 2.0 — commissioned artwork
+
+## Import and preserve masters
+
+Use the Artist sprite library & sheets section. Choose individual image files, an artwork folder, a ZIP archive, or a grid sprite sheet. PNG is recommended for pixel artwork and transparency. Other supported formats are WebP, GIF (first decoded frame for conversion), JPEG and BMP. Each original file is retained unchanged in local IndexedDB; grid-sheet imports are lossless PNG crops rather than copies of the entire source sheet.
+
+Suggested paths: `sm/pickup/1x/hyper-beam.png` and `sm/pickup/8x/hyper-beam.png`. Standard and high-resolution masters are keyed by game, item ID, display type, and scale. Filename inference is a convenience: confirm the mapping before saving. Existing masters require explicit overwrite approval. Native-equivalent canvas sizes normally match; different dimensions require an explicit override. Limits: 64 native pixels per axis, 600 masters, 16 MiB per image, and 96 MiB per library. Backup ZIP restores the original bytes, names and mapping metadata. Browser storage is not a remote backup.
+
+## Sprite sheets
+
+The five-game catalog has 66 starter items, including the independent Hyper Beam row. Choose 8, 16, 24, 32 or 64 native-pixel cells. Export the 1x sheet, 8x sheet and layout JSON. Missing artwork stays transparent, and coordinates at 8x are eight times the native coordinates. Master images are centered without rescaling. Custom items are included in their source game's section. A sheet import may be sliced in row-major order with explicit cell dimensions, spacing and margins; '-' skips a cell.
+
+## Conversion and ROM workflow
+
+Open a standard master in the editor (preferred for console artwork). The 8x master can generate a native-sized nearest-neighbor draft, preserving the original. Five-game batch generation prefers 1x when both are available and preserves previously saved variants. Review and approve drafts before exporting sprite packs. Use the current edited sprite as artwork for the existing graphics-only native ROM replacement preview. NES/SNES palette and size constraints still apply. High-resolution masters are not native ROM graphics.
+
+## Hyper Beam
+
+`sm / hyper-beam` is a dedicated custom item with separate standard and 8x master slots, not a vanilla Super Metroid pickup. The Rando Hub add-on identifies it using base item code `0xF710`; sprite-pack export records that identity. This build does not install or change the Hyper Beam PLM, grant logic, or generated Rando Cross runtime graphics allocation. A native clean-ROM replacement can replace an existing slot with its picture, but does not award the Hyper Beam.
+
+## Tests
+
+Run `node v2/test-artist.mjs` from the repository root. The 50-assertion suite checks filename mapping, resolution pairing, overwrite protection, sheet coordinates, image downsampling, ZIP integrity, exact metadata restoration and five-game Hyper Beam export. A simulated DOM/IndexedDB workflow also passed 15 assertions; real browser rendering, the commissioned files and gameplay remain to be tested.
