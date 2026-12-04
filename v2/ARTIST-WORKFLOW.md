@@ -1,5 +1,9 @@
 # Sprite Forge 2.0 — commissioned artwork
 
+## Choose a workspace
+
+Artist tools manages original 1x and 8x files, Dropbox, sheets and backups. Extraction / import reads clean ROM item graphics, standalone image files, raw tiles and emulator captures; ROM replacement and manual patching are separate optional collapsed tools. Sprite editor / export is the shared editing surface, destination preview, console conversion and saved variants. Opening artwork automatically opens the editor. Switching workspaces keeps the current loaded files, unsaved editor pixels and import mappings. Collapse any unused tool by clicking its heading; the one-line note stays visible. The last selected workspace is remembered locally.
+
 ## Import and preserve masters
 
 Use the Artist sprite library & sheets section. Choose individual image files, an artwork folder, a ZIP archive, or a grid sprite sheet. PNG is recommended for pixel artwork and transparency. Other supported formats are WebP, GIF (first decoded frame for conversion), JPEG and BMP. Each original file is retained unchanged in local IndexedDB; grid-sheet imports are lossless PNG crops rather than copies of the entire source sheet.
@@ -16,7 +20,7 @@ Open a standard master in the editor (preferred for console artwork). The 8x mas
 
 ## Hyper Beam
 
-`sm / hyper-beam` is a dedicated custom item with separate standard and 8x master slots, not a vanilla Super Metroid pickup. The Rando Hub add-on identifies it using base item code `0xF710`; sprite-pack export records that identity. This build does not install or change the Hyper Beam PLM, grant logic, or generated Rando Cross runtime graphics allocation. A native clean-ROM replacement can replace an existing slot with its picture, but does not award the Hyper Beam.
+`sm / hyper-beam` is a dedicated custom item with separate standard and 8x master slots, not a vanilla Super Metroid pickup. The Rando Hub add-on identifies it using base item code `0xF710`; sprite-pack export records that identity. Sprite Forge manages the artwork and does not install the custom PLM or grant logic itself. Rando Hub standalone Super Metroid generators install the commissioned Hyper Beam artwork during seed creation. Rando Cross runtime grant support is separate. A native clean-ROM replacement can replace an existing slot with its picture, but does not award the Hyper Beam.
 
 ## Tests
 
