@@ -106,7 +106,7 @@
 </div></details>
 </section>
 <section id="workspace-editor" data-workspace="editor" aria-labelledby="mode-editor" hidden>
-<div class="workspace-heading"><h2>Sprite editor / export</h2><p>Edit one item at a time. Choose the source and destination game in Project settings, convert, refine, and save the result as a draft. Approve drafts before exporting a sprite pack.</p></div>
+<div class="workspace-heading"><div class="row"><button type="button" id="editor-back-artist">← Artist tools</button><button type="button" id="editor-back-extract">← Extraction / import</button></div><h2>Sprite editor / export</h2><p>Edit one item at a time. Choose the source and destination game in Project settings, convert, refine, and save the result as a draft. Approve drafts before exporting a sprite pack.</p></div>
 <div class="work">
 <section class="panel stack"><div><div class="eyebrow">01 / Import</div><h2>Source artwork</h2><p class="sub">The source image or extracted sprite. Crop, choose transparency and convert to the destination console. Import a PNG, paste or drag and drop.</p></div><label>Open image<input id="image" type="file" accept="image/*"></label><div class="stage" id="drop"><canvas id="source" aria-label="Source image and crop boundary"></canvas></div><div id="source-info" class="sub"></div>
 <div class="grid4"><label>X<input id="cx" type="number" value="0" min="0"></label><label>Y<input id="cy" type="number" value="0" min="0"></label><label>Width<input id="cw" type="number" value="16" min="1"></label><label>Height<input id="ch" type="number" value="16" min="1"></label></div>
