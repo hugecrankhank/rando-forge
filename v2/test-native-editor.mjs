@@ -44,8 +44,13 @@ async function regression(core,cross,selection,app,native,html,workspace){
   const rgba=new Uint8ClampedArray(1024);for(let y=1;y<15;y++)for(let x=3;x<13;x++)rgba.set([x%2?248:0,y%2?248:0,248,255],(y*16+x)*4);
   const records=["bombs-3","speed-booster","missile","super-missile"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
   const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":"ALttP Japan",hash:"a".repeat(64),named:records.filter(x=>game==="sm"?x.id!=="bombs-3":x.id==="bombs-3")}),render:()=>rgba,aliases:()=>[]};
-  const run=new Function("document","window","localStorage","ForgeROM","URL","Blob","Event","setTimeout",core+"\n"+cross+"\n"+selection+"\n"+workspace+"\n"+app+"\n"+native+"\nreturn window.ForgeEditor;");
-  const E=run(document,window,localStorage,N,fakeUrl,fakeBlob,event,()=>{});
+  // Image files use the browser decoder in production. Exercise its exact
+  // import callback using a synthetic RGBA raster with transparent margins.
+  const big=new Uint8ClampedArray(1254*1254*4);
+  for(let y=130;y<1060;y++)for(let x=217;x<1037;x++){const insideX=x-217,insideY=y-130;const c=insideX<180||insideX>=640?[112,64,144,255]:insideY>330&&insideY<600&&insideX>320&&insideX<490?[240,248,32,255]:[32,96,0,255];big.set(c,(y*1254+x)*4)}
+  const FakeImage=class{constructor(){this.naturalWidth=this.naturalHeight=this.width=this.height=1254;this.data=big}async decode(){}};
+  const run=new Function("document","window","localStorage","ForgeROM","URL","Blob","Event","setTimeout","Image",core+"\n"+cross+"\n"+selection+"\n"+workspace+"\n"+app+"\n"+native+"\nreturn window.ForgeEditor;");
+  const E=run(document,window,localStorage,N,fakeUrl,fakeBlob,event,()=>{},FakeImage);
   ok(typeof E.importNative==="function","editor boot");
   const W=window.ForgeWorkspace;
   ok(W.current==="artist"&&!$("workspace-artist").hidden&&$("workspace-extract").hidden&&$("workspace-editor").hidden,"artist is default");
@@ -92,6 +97,32 @@ async function regression(core,cross,selection,app,native,html,workspace){
   const art={game:"sm",item:"hyper-beam",display:"pickup",w:16,h:16,rgba,scale:1,name:"Hyper Beam master"};
   E.importArtist(art);
   ok(W.current==="editor"&&!$("workspace-editor").hidden&&$("item").value==="hyper-beam","artist opens shared editor");
+  // Regression: native mode previously cropped the center of a large PNG.
+  // The newly loaded image must reset that mode and retain all colors.
+  $("target").value="sm";$("source-game").value="sm";$("frame").value="16x16";$("fit").value="native";$("alpha").value=255;
+  $("auto-trim").checked=true;
+  $("image").files=[{name:"16x16 Hyper Beam Pickup Sprite.png",size:65536}];
+  await $("image").fire("change");
+  ok($("fit").value==="fit"&&+$("alpha").value===128,"oversized import resets inherited native scaling and alpha cutoff");
+  ok(+$("cx").value===217&&+$("cy").value===130&&+$("cw").value===820&&+$("ch").value===930,"trimmed transparent margins");
+  ok($("source-info").textContent.includes("1254 × 1254"),"true source dimensions retained");
+  const artPixels=E.artwork().rgba;
+  const visibleColors=new Set(Array.from({length:artPixels.length/4},(_,i)=>i*4).filter(i=>artPixels[i+3]).map(i=>Array.from(artPixels.subarray(i,i+3)).join(",")));
+  ok(visibleColors.size===3,"all visible source color groups survive native conversion");
+  ok(artPixels.some((v,i)=>i%4===3&&v===0),"fitted aspect ratio preserves transparency");
+  const beforeCrop=Array.from(artPixels);
+  $("fit").value="native";await $("convert").fire("click");
+  ok($("status").classes.has("error")&&$("status").textContent.includes("does not rescale"),"oversized native crop rejected visibly");
+  ok(JSON.stringify(Array.from(E.artwork().rgba))===JSON.stringify(beforeCrop),"failed conversion leaves previous sprite intact");
+  await $("full-source").fire("click");
+  ok($("fit").value==="fit"&&+$("cw").value===1254&&+$("ch").value===1254,"full image button restores crop");
+  await $("trim-source").fire("click");
+  ok(+$("cw").value===820&&+$("ch").value===930,"manual trim restores visible bounds");
+  ok(JSON.stringify(Array.from(E.artwork().rgba))===JSON.stringify(beforeCrop),"manual trim produces identical output");
+  $("auto-trim").checked=false;$("fit").value="native";
+  $("image").files=[{name:"Keep transparent padding.png",size:65536}];await $("image").fire("change");
+  ok(+$("cx").value===0&&+$("cy").value===0&&+$("cw").value===1254&&$("fit").value==="fit","disabled trimming preserves full image and fits");
+  ok(W.current==="editor"&&scroll===$("sprite-editor"),"image import remains in editor");
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");
