@@ -8,6 +8,15 @@ async function regression(core,cross,selection,app,native,html,workspace){
     append(...children){this.children.push(...children);if(this.tagName==="SELECT"&&this.children.length&&this.value==="")this.value=this.children[0].value}
     replaceChildren(...children){this.children=[];if(this.tagName==="SELECT")this.value="";this.append(...children)}
     setAttribute(k,v){(this.attrs??={})[k]=v}
+    querySelector(sel){
+      for(const child of this.children){
+        if(typeof child!=="object")continue;
+        if(child.tagName===sel.toUpperCase()||(sel==='[aria-pressed="true"]'&&child.attrs?.["aria-pressed"]==="true"))return child;
+        const nested=child.querySelector(sel);
+        if(nested)return nested;
+      }
+      return null;
+    }
     querySelectorAll(sel){return sel==="button"?this.children:[]}
     addEventListener(k,fn){(this.events[k]??=[]).push(fn)}
     async fire(k,more={}){for(const fn of this.events[k]||[])await fn({target:this,preventDefault(){},...more});}
@@ -135,6 +144,19 @@ async function regression(core,cross,selection,app,native,html,workspace){
  await $("undo").fire("click");ok(eq(E.artwork().rgba,baseRot),"quarter turn is one undo step");
  for(let i=0;i<4;i++)await $("rotate-ccw-90").fire("click");
  ok(eq(E.artwork().rgba,baseRot)&&$("status").textContent.includes("counterclockwise 90°"),"four quarter turns restore exact pixels");
+  for(const game of ["z1","z2","m1"]){
+    $("target").value=game;await $("convert").fire("click");
+    const picker=$("color-edit").children[0],original=picker.children[0].attrs["aria-label"];
+    picker.open=true;await picker.fire("toggle");
+    const entries=picker.children[1].children;
+    const entry=entries.find(b=>b.children[0].children[1]==="$05 · #800024");
+    ok(entry?.children[0].children[0].style.backgroundColor==="#800024",game+" shows the matching swatch");
+    ok(entries.filter(b=>b.attrs["aria-pressed"]==="true").length===1,"one active NES color");
+    await entry.onclick();
+    ok($("color-edit").querySelector("summary").attrs["aria-label"].includes("$05 · #800024"),"swatch selection updates current color");
+    await $("undo").fire("click");
+    ok($("color-edit").querySelector("summary").attrs["aria-label"]===original,"swatch edit undo");
+  }
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");

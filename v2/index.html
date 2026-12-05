@@ -57,6 +57,19 @@
 .rotation-controls svg{width:1.25em;height:1.25em;flex:none}
 .rotation-controls .counterclockwise{transform:scaleX(-1)}
 .preview-games button[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.nes-color-picker{border:0;padding:0;margin-top:8px}
+.nes-color-picker summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:#111923;list-style:none}
+.nes-color-picker summary::-webkit-details-marker{display:none}
+.nes-color-picker summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.nes-color-picker[open] summary::after{transform:rotate(225deg)}
+.nes-color-picker summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nes-color-label{display:inline-flex;align-items:center;gap:8px;font:0.875rem ui-monospace,monospace}
+.nes-color-chip{width:22px;height:22px;flex:none;border-radius:4px;border:1px solid #ffffff70}
+.nes-color-list{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));gap:4px;max-height:min(18rem,45vh);overflow:auto;overscroll-behavior:contain;padding:4px;margin-top:4px}
+.nes-color-list button{display:flex;align-items:center;min-height:44px;padding:6px 8px;text-align:left}
+.nes-color-list button:hover{filter:none;border-color:var(--accent)}
+.nes-color-list button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.nes-color-list button[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--gold)}
 </style></head><body>
 <header><div><div class="eyebrow">Powered by Rando Hub · by Hank</div><h1>Sprite Forge 2.0</h1><p>Bidirectional NES / SNES item sprite workbench</p></div><nav class="version" aria-label="Version switch"><a href="/">1.0 Classic</a><span aria-current="page">2.0 Forge</span></nav></header>
 <main id="workspace-top">
@@ -208,4 +221,4 @@
 </div></details>
 </section>
 <p class="footer">Sprite Forge 2.0 · Local browser processing · Original Sprite Bench remains available in Classic mode.</p>
-</main><script src="./core.js?v=20261205-rotate1" defer></script><script src="./selection.js?v=20261205-quarter1" defer></script><script src="./cross.js" defer></script><script src="./artist-core.js" defer></script><script src="./native.js" defer></script><script src="./workspace.js?v=20261204-scales1" defer></script><script src="./preview-scenes.js?v=20261205-scenes1" defer></script><script src="./scene-core.js?v=20261205-scenes1" defer></script><script src="./scene-preview.js?v=20261205-quarter1" defer></script><script src="./app.js?v=20261205-quarter1" defer></script><script src="./artist-workbench.js?v=20261204-scales1" defer></script><script src="./native-workbench.js?v=20261204-scales1" defer></script><script src="./scale-core.js?v=20261205-rotate1" defer></script><script src="./scale-workbench.js?v=20261205-quarter1" defer></script></body></html>
+</main><script src="./core.js?v=20261205-rotate1" defer></script><script src="./selection.js?v=20261205-quarter1" defer></script><script src="./cross.js" defer></script><script src="./artist-core.js" defer></script><script src="./native.js" defer></script><script src="./workspace.js?v=20261204-scales1" defer></script><script src="./preview-scenes.js?v=20261205-scenes1" defer></script><script src="./scene-core.js?v=20261205-scenes1" defer></script><script src="./scene-preview.js?v=20261205-quarter1" defer></script><script src="./app.js?v=20261205-nesswatches1" defer></script><script src="./artist-workbench.js?v=20261204-scales1" defer></script><script src="./native-workbench.js?v=20261204-scales1" defer></script><script src="./scale-core.js?v=20261205-rotate1" defer></script><script src="./scale-workbench.js?v=20261205-quarter1" defer></script></body></html>
