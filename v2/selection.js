@@ -9,5 +9,22 @@ function validClip(c){return !!c&&[c.w,c.h].every(n=>Number.isInteger(n)&&n>=1&&
 function erase(s,r){if(!C.check(s)||!validRect(s,r))throw Error("Invalid selection");const out=clone(s);for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)out.pixels[y*s.w+x]=0;return out}
 function paste(s,c,x,y,{transparent=true}={}){if(!C.check(s)||!validClip(c)||![x,y].every(Number.isInteger))throw Error("Invalid clipboard or paste position");const out=clone(s);let written=0,remapped=0,clipped=0;for(let j=0;j<c.h;j++)for(let i=0;i<c.w;i++){const xx=x+i,yy=y+j,k=(j*c.w+i)*4;if(xx<0||xx>=s.w||yy<0||yy>=s.h){clipped++;continue}const alpha=c.rgba[k+3];if(alpha<128&&transparent)continue;let index=0;if(alpha>=128){const rgb=c.rgba[k]<<16|c.rgba[k+1]<<8|c.rgba[k+2],pal=out.palettes[out.banks[tile(out,xx,yy)]];index=C.near(rgb,pal,1);if(pal[index]!==rgb)remapped++}out.pixels[yy*out.w+xx]=index;written++}return {sprite:out,written,remapped,clipped}}
 function move(s,r,x,y){if(!validRect(s,r)||![x,y].every(Number.isInteger))throw Error("Invalid move");x=Math.max(0,Math.min(s.w-r.w,x));y=Math.max(0,Math.min(s.h-r.h,y));const c=read(s,r),p=paste(erase(s,r),c,x,y,{transparent:false});return {...p,rect:{x,y,w:r.w,h:r.h}}}
-function rotate(s,steps,region={x:0,y:0,w:s.w,h:s.h},fit=true){if(!C.check(s)||!validRect(s,region)||!Number.isInteger(steps))throw Error("Invalid rotation selection");if(steps%8===0)return {sprite:clone(s),factor:1,mayClip:false,remapped:0};const r=C.rotateRGBA(read(s,region),steps,fit),p=paste(s,r,region.x,region.y,{transparent:false});return {...p,factor:r.factor,mayClip:r.mayClip}}
+function rotate(s,steps,region={x:0,y:0,w:s.w,h:s.h},fit=true){
+ if(!C.check(s)||!validRect(s,region)||!Number.isInteger(steps))throw Error("Invalid rotation selection");
+ const angle=(steps%8+8)%8,{x,y,w,h}=region;
+ if(angle===0)return {sprite:clone(s),factor:1,mayClip:false,remapped:0};
+ // A whole tile carries its palette bank with it on an exact quarter turn.
+ if(angle%2===0&&(w===h||angle===4)&&[x,y,w,h].every(n=>n%8===0)){
+  const sprite=clone(s);
+  for(let row=0;row<h;row++)for(let col=0;col<w;col++){
+   const dx=x+(angle===2?h-1-row:angle===4?w-1-col:row);
+   const dy=y+(angle===2?col:angle===4?h-1-row:w-1-col);
+   sprite.pixels[dy*s.w+dx]=s.pixels[(y+row)*s.w+x+col];
+   if(row%8===0&&col%8===0)sprite.banks[tile(s,dx,dy)]=s.banks[tile(s,x+col,y+row)];
+  }
+  return {sprite,factor:1,mayClip:false,remapped:0};
+ }
+ const r=C.rotateRGBA(read(s,region),steps,fit),p=paste(s,r,x,y,{transparent:false});
+ return {...p,factor:r.factor,mayClip:r.mayClip};
+}
 return {rect,validRect,validClip,read,erase,paste,move,rotate}})(ForgeCore);
