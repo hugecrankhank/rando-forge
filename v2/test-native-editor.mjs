@@ -123,6 +123,13 @@ async function regression(core,cross,selection,app,native,html,workspace){
   $("image").files=[{name:"Keep transparent padding.png",size:65536}];await $("image").fire("change");
   ok(+$("cx").value===0&&+$("cy").value===0&&+$("cw").value===1254&&$("fit").value==="fit","disabled trimming preserves full image and fits");
   ok(W.current==="editor"&&scroll===$("sprite-editor"),"image import remains in editor");
+  const baseRot=E.artwork().rgba.slice(),eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+  $("rotate-fit").checked=true;await $("rotate-cw").fire("click");const angle45=E.artwork().rgba.slice();
+  ok(!eq(angle45,baseRot),"native rotation changed the pixels");ok($("status").textContent.includes("45°"),"native rotation status");
+  await $("rotate-ccw").fire("click");ok(eq(E.artwork().rgba,baseRot),"opposite turns recover starting art");
+  for(let i=0;i<8;i++)await $("rotate-cw").fire("click");
+  ok(eq(E.artwork().rgba,baseRot),"eight clicks recover exact native image");
+  await $("undo").fire("click");ok(!eq(E.artwork().rgba,baseRot),"rotation is undoable");await $("redo").fire("click");ok(eq(E.artwork().rgba,baseRot),"rotation is redoable");
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");
