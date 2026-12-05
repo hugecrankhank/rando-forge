@@ -130,6 +130,11 @@ async function regression(core,cross,selection,app,native,html,workspace){
   for(let i=0;i<8;i++)await $("rotate-cw").fire("click");
   ok(eq(E.artwork().rgba,baseRot),"eight clicks recover exact native image");
   await $("undo").fire("click");ok(!eq(E.artwork().rgba,baseRot),"rotation is undoable");await $("redo").fire("click");ok(eq(E.artwork().rgba,baseRot),"rotation is redoable");
+ await $("rotate-cw-90").fire("click");
+ ok(!eq(E.artwork().rgba,baseRot)&&$("status").textContent.includes("clockwise 90°"),"quarter turn from toolbar");
+ await $("undo").fire("click");ok(eq(E.artwork().rgba,baseRot),"quarter turn is one undo step");
+ for(let i=0;i<4;i++)await $("rotate-ccw-90").fire("click");
+ ok(eq(E.artwork().rgba,baseRot)&&$("status").textContent.includes("counterclockwise 90°"),"four quarter turns restore exact pixels");
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");

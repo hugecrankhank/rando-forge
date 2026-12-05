@@ -4,6 +4,20 @@ const $=id=>document.getElementById(id),key="sprite-forge-preview-settings-v1",D
 const select=$("preview-scene"),info=$("preview-scene-info"),sourceLink=$("preview-scene-source"),customGame=$("preview-custom-game");
 function option(value,label){const o=document.createElement("option");o.value=value;o.textContent=label;return o}
 for(const [game,label] of Object.entries(C.games)){const group=document.createElement("optgroup");group.label=label;for(const s of assets.filter(s=>s.game===game))group.append(option(s.id,s.label.split(" · ").slice(1).join(" · ")||s.label));group.append(option("local:"+game,"My "+label+" screenshot"));select.append(group);customGame.append(option(game,label))}
+const gameButtons={native:new Map(),scale:new Map()};
+for(const [kind,buttons] of Object.entries(gameButtons)){
+ const group=$(kind==="native"?"preview-games":"scale-preview-games");
+ for(const [game,label] of Object.entries(C.games)){
+  const button=document.createElement("button");
+  button.type="button";button.textContent=label;button.setAttribute("aria-pressed","false");
+  button.addEventListener("click",()=>{
+   const scene=C.choose(assets,select.value,game);
+   if(select.value==="auto"||scene?.game!==game)select.value=C.choose(assets,"auto",game).id;
+   change();
+  });
+  group.append(button);buttons.set(game,button);
+ }
+}
 try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&C.validChoice(assets,saved.scene)){select.value=saved.scene;$("preview-pos-x").value=String(Math.max(0,Math.min(100,Number(saved.x)||0)));$("preview-pos-y").value=String(Math.max(0,Math.min(100,Number(saved.y)||0)));if([1,2,4].includes(saved.zoom))$("preview-scale").value=String(saved.zoom)}}catch(e){}
 function saveSettings(){try{localStorage.setItem(key,JSON.stringify({scene:select.value,x:+$("preview-pos-x").value,y:+$("preview-pos-y").value,zoom:+$("preview-scale").value}))}catch(e){}}
 function note(m,error=false){$("preview-custom-status").textContent=m;$("preview-custom-status").classList.toggle("error",error)}
@@ -25,16 +39,18 @@ function render(kind){
  const p=sources[kind],canvas=$(kind==="native"?"preview":"scale-game-preview");if(!p||!canvas)return;
  if(kind==="scale"&&!$("scale-game-preview-section").open)return;
  const target=kind==="native"?$("target").value:p.game,scene=C.choose(assets,select.value,target),entry=ensure(scene),ready=entry?.status==="ready",density=kind==="native"?1:Math.min(4,p.variant),w=ready?entry.w:scene?.w||256,h=ready?entry.h:scene?.h||192,zoom=[1,2,4].includes(+$("preview-scale").value)?+$("preview-scale").value:1;
- const pos=C.place(w,h,p.canvas.width,p.canvas.height,p.variant,zoom,+$("preview-pos-x").value,+$("preview-pos-y").value,density);
+ for(const [game,button] of gameButtons[kind])button.setAttribute("aria-pressed",String(scene?.game===game));
+ const art=scene&&p.forGame?p.forGame(scene.game):p;
+ const pos=C.place(w,h,art.canvas.width,art.canvas.height,p.variant,zoom,+$("preview-pos-x").value,+$("preview-pos-y").value,density);
  if(canvas.width!==pos.W||canvas.height!==pos.H){canvas.width=pos.W;canvas.height=pos.H}
- const g=canvas.getContext("2d");g.imageSmoothingEnabled=false;checker(g,pos.W,pos.H,density,!!scene);if(ready)g.drawImage(entry.image,0,0,pos.W,pos.H);if(!$("preview-hide-sprite").checked)g.drawImage(p.canvas,pos.x,pos.y,pos.dw,pos.dh);
+ const g=canvas.getContext("2d");g.imageSmoothingEnabled=false;checker(g,pos.W,pos.H,density,!!scene);if(ready)g.drawImage(entry.image,0,0,pos.W,pos.H);if(!$("preview-hide-sprite").checked)g.drawImage(art.canvas,pos.x,pos.y,pos.dw,pos.dh);
  layouts.set(kind,pos);
- const message=describe(scene,entry)+" · item "+Math.round(p.canvas.width/p.variant*zoom)+"×"+Math.round(p.canvas.height/p.variant*zoom)+" game pixels";
+ const message=describe(scene,entry)+(art.label?" · "+art.label:"")+" · item "+Math.round(art.canvas.width/p.variant*zoom)+"×"+Math.round(art.canvas.height/p.variant*zoom)+" game pixels";
  if(kind==="native"){info.textContent=message;info.classList.toggle("error",entry?.status==="error");$("bg").disabled=!!scene;sourceLink.hidden=!scene?.source;if(scene?.source)sourceLink.href=scene.source}
  else $("scale-game-preview-info").textContent=message+" · "+p.variant+"× artwork rendered at its native-equivalent footprint.";
 }
 function renderAll(){render("native");render("scale")}
-function setNative(canvas){sources.native={canvas,variant:1};render("native")}
+function setNative(canvas,forGame){sources.native={canvas,variant:1,forGame};render("native")}
 function setScale(canvas,variant,game){sources.scale=canvas?{canvas,variant,game}:null;if(!canvas){layouts.delete("scale");return}render("scale")}
 function change(){saveSettings();renderAll()}
 for(const [id,ev] of [["preview-scene","change"],["preview-scale","change"],["preview-pos-x","input"],["preview-pos-y","input"],["preview-hide-sprite","change"],["bg","input"]])$(id).addEventListener(ev,change);

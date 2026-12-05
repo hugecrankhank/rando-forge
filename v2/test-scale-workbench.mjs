@@ -35,6 +35,11 @@ async function uiTest(core,ui,html,crossCore,cross,artist){
  for(let i=0;i<8;i++)await $("scale-rotate-cw").fire("click");
  ok(eq($("scale-canvas").data,rot0),"full circle exact at 20x");
  await $("scale-undo").fire("click");ok(!eq($("scale-canvas").data,rot0),"scale undo rotation");await $("scale-redo").fire("click");ok(eq($("scale-canvas").data,rot0),"scale redo rotation");
+ await $("scale-rotate-cw-90").fire("click");
+ ok(!eq($("scale-canvas").data,rot0)&&$("scale-status").textContent.includes("clockwise 90°"),"quarter turn from toolbar");
+ await $("scale-undo").fire("click");ok(eq($("scale-canvas").data,rot0),"quarter turn is one undo step");
+ for(let i=0;i<4;i++)await $("scale-rotate-ccw-90").fire("click");
+ ok(eq($("scale-canvas").data,rot0)&&$("scale-status").textContent.includes("counterclockwise 90°"),"four quarter turns restore exact pixels");
  await tab(1);ok(pixel().join(",")==="120,64,180,255","HD rotation doesn't change native");await tab(20);ok(eq($("scale-canvas").data,rot0),"return to rotated scale");
  await $("scale-png").fire("click");ok(lastDownload.name.endsWith("-20x.png"),"individual filename");ok(new DataView(lastDownload.blob.bytes.buffer).getUint32(8,true)===320,"actual export dimensions");
  await $("scale-save").fire("click");ok(saved.size===1&&$("scale-caption").textContent.includes("Saved"),"local project save");
