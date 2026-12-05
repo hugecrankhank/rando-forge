@@ -25,7 +25,8 @@ const ForgeScaleCore = (function(){
  function paste(p,c,x,y,skip=true){if(!validImage(c)||![x,y].every(Number.isInteger))throw Error("Invalid clipboard");let written=0;for(let j=0;j<c.h;j++)for(let i=0;i<c.w;i++){const xx=x+i,yy=y+j,k=(j*c.w+i)*4;if(xx<0||yy<0||xx>=p.w||yy>=p.h||skip&&!c.rgba[k+3])continue;pixel(p,xx,yy,c.rgba.subarray(k,k+4));written++}return written}
  function move(p,r,x,y){const c=read(p,r);x=clamp(x,0,p.w-r.w);y=clamp(y,0,p.h-r.h);erase(p,r);paste(p,c,x,y,false);return {x,y,w:r.w,h:r.h}}
  function flip(p,vertical){const old=copy(p);for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++)pixel(p,x,y,old.rgba.subarray(((vertical?p.h-1-y:y)*p.w+(vertical?x:p.w-1-x))*4,((vertical?p.h-1-y:y)*p.w+(vertical?x:p.w-1-x))*4+4))}
+ function rotate(p,steps,r={x:0,y:0,w:p.w,h:p.h},fit=true){if(!validImage(p)||!validRect(p,r)||!Number.isInteger(steps))throw Error("Invalid rotation region");const out=copy(p);if(steps%8===0)return {image:out,factor:1,mayClip:false};const q=ForgeCore.rotateRGBA(read(p,r),steps,fit);paste(out,q,r.x,r.y,false);return {image:out,factor:q.factor,mayClip:q.mayClip}}
  function historyPush(stack,p){stack.push(copy(p));let bytes=stack.reduce((n,v)=>n+v.rgba.byteLength,0);while(stack.length>1&&(bytes>MAX_HISTORY||stack.length>30))bytes-=stack.shift().rgba.byteLength}
  const filename=(p,scale)=>p.sourceGame+"-"+p.item+"-"+p.targetGame+"-"+p.display+"-"+scale+"x.png";
- return {SCALES,MAX_BASE,MAX_SIDE,validImage,copy,resize,identity,create,validate,rect,validRect,color,pixel,brush,line,fill,read,erase,paste,move,flip,historyPush,filename};
+ return {SCALES,MAX_BASE,MAX_SIDE,validImage,copy,resize,identity,create,validate,rect,validRect,color,pixel,brush,line,fill,read,erase,paste,move,flip,rotate,historyPush,filename};
 })();
