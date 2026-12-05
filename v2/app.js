@@ -37,7 +37,63 @@ function nativePreview(currentCanvas){
 }
 function draw(){if(!s)return;const c=spriteCanvas(),z=Math.floor(320/Math.max(s.w,s.h));ed.width=s.w*z;ed.height=s.h*z;const g=ctx(ed);g.imageSmoothingEnabled=false;g.drawImage(c,0,0,ed.width,ed.height);if($("grid").checked){g.strokeStyle="#ffffff30";for(let x=0;x<s.w;x++)for(let y=0;y<s.h;y++)g.strokeRect(x*z+.5,y*z+.5,z,z);g.strokeStyle="#ffca7099";for(let x=0;x<s.w;x+=8)for(let y=0;y<s.h;y+=8)g.strokeRect(x*z+.5,y*z+.5,8*z-1,8*z-1)}if(S.validRect(s,selection)){const q=selection;g.save();g.strokeStyle="#000";g.lineWidth=3;g.strokeRect(q.x*z+.5,q.y*z+.5,q.w*z-1,q.h*z-1);g.strokeStyle="#fff";g.setLineDash([5,4]);g.lineWidth=1.5;g.strokeRect(q.x*z+.5,q.y*z+.5,q.w*z-1,q.h*z-1);g.restore()}if(window.ForgeScenePreview)window.ForgeScenePreview.setNative(c,nativePreview(c));else{const p=ctx(pre);p.fillStyle=$("bg").value;p.fillRect(0,0,pre.width,pre.height);p.fillStyle="#0003";for(let x=0;x<pre.width;x+=32)for(let y=0;y<pre.height;y+=32)if((x+y)%64===0)p.fillRect(x,y,32,32);p.imageSmoothingEnabled=false;const scale=+$("preview-scale").value;p.drawImage(c,Math.floor((pre.width-s.w*scale)/2),Math.floor((pre.height-s.h*scale)/2),s.w*scale,s.h*scale);}$("target-info").textContent=(s.nes?"NES 2bpp":"SNES 4bpp")+" · "+s.w+" × "+s.h+" · "+s.banks.length+" tiles"}
 function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=guard(fn);return b}
-function palette(){const wrap=$("palette");wrap.replaceChildren();s.palettes.forEach((p,k)=>{const row=document.createElement("div");row.className="palrow";const b=button("P"+k,()=>{bank=k;palette()});b.className=bank===k?"selected":"";row.append(b);p.forEach((c,i)=>{const q=button(i.toString(16).toUpperCase(),()=>{bank=k;ink=i;palette()});q.className="swatch "+(bank===k&&ink===i?"selected":"");q.title=i===0?"Transparent":"Palette "+k+" index "+i+" "+hex(c);q.setAttribute("aria-label",q.title);q.style.background=i===0?"repeating-conic-gradient(#313844 0 25%,#535d6a 0 50%) 0/12px 12px":hex(c);row.append(q)});wrap.append(row)});const box=$("color-edit");box.replaceChildren();if(ink===0){box.textContent="Index 0 is transparent.";return}const c=s.palettes[bank][ink];if(s.nes){const select=document.createElement("select");select.setAttribute("aria-label","NES palette color");for(const i of C.valid){const o=document.createElement("option");o.value=i;o.textContent="$"+i.toString(16).padStart(2,"0").toUpperCase()+" · "+hex(C.NES[i]);select.append(o)}select.value=String(C.valid.find(i=>C.NES[i]===c)??15);select.onchange=()=>{checkpoint();s.palettes[bank][ink]=C.NES[+select.value];refresh()};box.append(select)}else{const input=document.createElement("input");input.type="color";input.setAttribute("aria-label","RGB555 color");input.value=hex(c);input.onchange=()=>{checkpoint();s.palettes[bank][ink]=C.fromWord(C.word(parseInt(input.value.slice(1),16)));refresh()};box.append(input)}}
+// NES projects store the displayed RGB color. White has two hardware codes.
+const nesColors=new Map();
+for(const code of C.valid){
+ const color=C.NES[code];
+ const label="$"+code.toString(16).toUpperCase().padStart(2,"0");
+ nesColors.set(color,nesColors.has(color)?nesColors.get(color)+" / "+label:label);
+}
+function nesColorLabel(color){
+ const label=document.createElement("span");
+ label.className="nes-color-label";
+ const chip=document.createElement("span");
+ chip.className="nes-color-chip";
+ chip.style.backgroundColor=hex(color);
+ chip.setAttribute("aria-hidden","true");
+ label.append(chip,nesColors.get(color)+" · "+hex(color).toUpperCase());
+ return label;
+}
+function nesColorPicker(current){
+ const picker=document.createElement("details");
+ picker.className="nes-color-picker";
+ const summary=document.createElement("summary");
+ summary.append(nesColorLabel(current));
+ summary.setAttribute("aria-label","NES palette color "+nesColors.get(current)+" · "+hex(current));
+ const list=document.createElement("div");
+ list.className="nes-color-list";
+ list.setAttribute("role","group");
+ list.setAttribute("aria-label","NES palette colors");
+ picker.append(summary,list);
+ picker.addEventListener("toggle",()=>{
+  if(!picker.open||list.children.length)return;
+  for(const color of nesColors.keys()){
+   const option=button("",()=>{
+    if(color!==current){
+     checkpoint();
+     s.palettes[bank][ink]=color;
+     refresh();
+    }else picker.open=false;
+    $("color-edit").querySelector("summary").focus({preventScroll:true});
+   });
+   option.type="button";
+   option.append(nesColorLabel(color));
+   option.setAttribute("aria-pressed",String(color===current));
+   list.append(option);
+  }
+  const selected=list.querySelector('[aria-pressed="true"]');
+  list.scrollTop=selected.offsetTop-(list.clientHeight-selected.offsetHeight)/2;
+ });
+ picker.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&picker.open){
+   picker.open=false;
+   summary.focus();
+   event.preventDefault();
+  }
+ });
+ return picker;
+}
+function palette(){const wrap=$("palette");wrap.replaceChildren();s.palettes.forEach((p,k)=>{const row=document.createElement("div");row.className="palrow";const b=button("P"+k,()=>{bank=k;palette()});b.className=bank===k?"selected":"";row.append(b);p.forEach((c,i)=>{const q=button(i.toString(16).toUpperCase(),()=>{bank=k;ink=i;palette()});q.className="swatch "+(bank===k&&ink===i?"selected":"");q.title=i===0?"Transparent":"Palette "+k+" index "+i+" "+hex(c);q.setAttribute("aria-label",q.title);q.style.background=i===0?"repeating-conic-gradient(#313844 0 25%,#535d6a 0 50%) 0/12px 12px":hex(c);row.append(q)});wrap.append(row)});const box=$("color-edit");box.replaceChildren();if(ink===0){box.textContent="Index 0 is transparent.";return}const c=s.palettes[bank][ink];if(s.nes){box.append(nesColorPicker(c))}else{const input=document.createElement("input");input.type="color";input.setAttribute("aria-label","RGB555 color");input.value=hex(c);input.onchange=()=>{checkpoint();s.palettes[bank][ink]=C.fromWord(C.word(parseInt(input.value.slice(1),16)));refresh()};box.append(input)}}
 const snapshot=()=>({schema:2,item:$("item").value,sourceGame:$("source-game").value,targetGame:$("target").value,display:$("display").value,sprite:clone(s),review:"draft",...(outputCapture&&outputCapture.sourceGame===$("source-game").value&&outputCapture.item===$("item").value?{capture:clone(outputCapture)}:{})});
 const matches=()=>games[$("target").value][1]===s.nes;
 function autosave(){if(!matches())return;try{localStorage.setItem(KEY,JSON.stringify(snapshot()));$("saved").textContent="Destination sprite saved locally. Source image is not autosaved."}catch(e){$("saved").textContent="Local save unavailable; export JSON."}}
