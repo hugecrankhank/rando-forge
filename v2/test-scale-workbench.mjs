@@ -28,6 +28,14 @@ async function uiTest(core,ui,html,crossCore,cross,artist){
  $("scale-color").value="#f0f820";$("scale-alpha").value="255";await $("scale-canvas").fire("pointerdown",{button:0,clientX:0,clientY:0,pointerId:1});await $("scale-canvas").fire("pointerup");await drain();
  ok(pixel().join(",")==="240,248,32,255","paint at full resolution");
  await tab(1);ok(pixel().join(",")==="120,64,180,255","native scale untouched");await tab(20);ok(pixel()[0]===240,"larger scale edit preserved");await $("scale-undo").fire("click");ok(pixel()[0]===120,"per-scale undo");await $("scale-redo").fire("click");ok(pixel()[0]===240,"per-scale redo");
+ const rot0=$("scale-canvas").data.slice(),eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+ $("scale-rotate-fit").checked=true;await $("scale-rotate-cw").fire("click");const rot45=$("scale-canvas").data.slice();
+ ok(!eq(rot0,rot45),"20x rotation changes pixels");ok($("scale-status").textContent.includes("45°"),"rotation status");
+ await $("scale-rotate-ccw").fire("click");ok(eq($("scale-canvas").data,rot0),"opposite turn restores exact pixels");
+ for(let i=0;i<8;i++)await $("scale-rotate-cw").fire("click");
+ ok(eq($("scale-canvas").data,rot0),"full circle exact at 20x");
+ await $("scale-undo").fire("click");ok(!eq($("scale-canvas").data,rot0),"scale undo rotation");await $("scale-redo").fire("click");ok(eq($("scale-canvas").data,rot0),"scale redo rotation");
+ await tab(1);ok(pixel().join(",")==="120,64,180,255","HD rotation doesn't change native");await tab(20);ok(eq($("scale-canvas").data,rot0),"return to rotated scale");
  await $("scale-png").fire("click");ok(lastDownload.name.endsWith("-20x.png"),"individual filename");ok(new DataView(lastDownload.blob.bytes.buffer).getUint32(8,true)===320,"actual export dimensions");
  await $("scale-save").fire("click");ok(saved.size===1&&$("scale-caption").textContent.includes("Saved"),"local project save");
  await $("scale-zip").fire("click");ok(lastDownload.name.endsWith("-all-resolutions.zip"),"six PNG ZIP");const zip=lastDownload.blob;
