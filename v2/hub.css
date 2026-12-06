@@ -45,6 +45,10 @@ button.primary:hover{filter:brightness(1.08)}
 .start-cards span{color:var(--muted);font-size:14px}
 .start-cards button.quick{border-color:#8f1d27;box-shadow:0 5px 0 #8f1d27}
 .start-cards button.quick .ic{color:var(--red)}
+.start-cards button[data-start=artist]{border-color:#8a6d1f;box-shadow:0 5px 0 #8a6d1f}
+.start-cards button[data-start=artist] .ic{color:var(--gold)}
+.start-cards button[data-start=extract]{border-color:#2f6b3a;box-shadow:0 5px 0 #2f6b3a}
+.start-cards button[data-start=extract] .ic{color:var(--accent)}
 .start-more{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;color:var(--muted);font-size:13px}
 #resume{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;max-width:980px;width:100%}
 #resume[hidden]{display:none}
