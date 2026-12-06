@@ -9,10 +9,10 @@ const revisions=[
 ["alttp","ALttP USA",1048576,"66871d66be19ad2c34c927d6b14cd8eb6fc3181965b6e517cb361f7316009cfb"],
 ["sm","Super Metroid Japan/USA",3145728,"12b77c4bc9c1832cee8881244659065ee1d84c70c3d29e6eaf92e6798cc2ca72"]];
 const ids={
-z1:{"bombs-4":0,"wooden-sword":1,"white-sword":2,"magical-sword":3,whistle:5,"blue-candle":6,"red-candle":7,bow:10,"magical-key":11,raft:12,ladder:13,"power-bracelet":20,"red-ring":19,"blue-ring":18,boomerang:29,"magical-boomerang":30,"silver-arrow":9,"magical-rod":16,"book-of-magic":17,letter:21},
+z1:{"bombs-4":0,"wooden-sword":1,"white-sword":2,"magical-sword":3,whistle:5,"blue-candle":6,"red-candle":7,bow:10,"magical-key":11,raft:12,ladder:13,"power-bracelet":20,"red-ring":19,"blue-ring":18,boomerang:29,"magical-boomerang":30,"magical-rod":16,"book-of-magic":17,letter:21,...X.nativePickups.z1},
 z2:Object.fromEntries(["candle","handy-glove","raft","boots","flute","cross","hammer","magical-key"].map((k,i)=>[k,i])),
 m1:Object.fromEntries(["bombs","high-jump-boots","long-beam","screw-attack","morph-ball","varia-suit","wave-beam","ice-beam","energy-tank","missile"].map((k,i)=>[k,i])),
-alttp:{"fighter-sword":0x49,"master-sword":1,"tempered-sword":2,"golden-sword":3,"fire-rod":7,"ice-rod":8,hammer:9,hookshot:10,lamp:18,mirror:26,book:29,flippers:30,boots:75,"bombs-3":40},
+alttp:{"fighter-sword":0x49,"master-sword":1,"tempered-sword":2,"golden-sword":3,"fire-rod":7,"ice-rod":8,hammer:9,hookshot:10,lamp:18,mirror:26,book:29,flippers:30,boots:75,"bombs-3":40,...X.nativePickups.alttp},
 sm:Object.fromEntries(["energy-tank","missile","super-missile","power-bomb","bombs","charge-beam","ice-beam","high-jump-boots","speed-booster","wave-beam","spazer","spring-ball","varia-suit","gravity-suit","x-ray-scope","plasma-beam","grappling-beam","space-jump","screw-attack","morph-ball","reserve-tank"].map((k,i)=>[k,i]))};
 const nesRGB=[0x545454,0x001e74,0x081090,0x300088,0x440064,0x5c0030,0x540400,0x3c1800,0x202a00,0x083a00,0x004000,0x003c00,0x00323c,0,0,0,0x989698,0x084cc4,0x3032ec,0x5c1ee4,0x8814b0,0xa01464,0x982220,0x783c00,0x545a00,0x287200,0x087c00,0x007628,0x006678,0,0,0,0xeceeec,0x4c9aec,0x787cec,0xb062ec,0xe454ec,0xec58b4,0xec6a64,0xd48820,0xa0aa00,0x74c400,0x4cd020,0x38cc6c,0x38b4cc,0x3c3c3c,0,0,0xeceeec,0xa8ccec,0xbcbcec,0xd4b2ec,0xecaed4,0xecaecc,0xecb4b0,0xe4c490,0xccd278,0xb4de78,0xa8e290,0x98e2b4,0xa0d6e4,0xa0a2a0,0,0];
 // Game addresses follow the Rando Hub ROM sprite readers and ALttP native pickup tables.
@@ -23,11 +23,33 @@ function decompress(b,start,sm=false,limit=65536){let p=start,out=[];const read=
 function compress(data){const n=data.length,best=new Int32Array(n+1),choices=Array(n);for(let i=n-1;i>=0;i--){let cost=Infinity,chosen;const max=Math.min(1024,n-i),test=(op,len,arg,extra)=>{for(let k=1;k<=len;k++){const v=(k<=32?1:2)+(op===0?k:extra)+best[i+k];if(v<cost){cost=v;chosen={op,k,arg}}}};test(0,max,0,0);let run=1;while(run<max&&data[i+run]===data[i])run++;test(1,run,data[i],1);if(max>=2){let k=2;while(k<max&&data[i+k]===data[i+(k&1)])k++;test(2,k,data[i]|data[i+1]<<8,2)}run=1;while(run<max&&data[i+run]===((data[i]+run)&255))run++;test(3,run,data[i],1);let len=0,at=0;for(let a=0;a<i;a++){if(data[a]!==data[i])continue;let k=1;while(k<max&&data[a+k]===data[i+k])k++;if(k>len){len=k;at=a;if(k===max)break}}if(len)test(4,len,at,2);best[i]=cost;choices[i]=chosen}const out=[];for(let i=0;i<n;){const {op,k,arg}=choices[i],len=k-1;if(k<=32)out.push(op<<5|len);else out.push(0xe0|op<<2|len>>8,len&255);if(op===0)for(let j=0;j<k;j++)out.push(data[i+j]);else{out.push(arg&255);if(op===2||op===4)out.push(arg>>8)}i+=k}out.push(255);return Uint8Array.from(out)}
 const part=(at,x,y,pal,format="Nes2",fx=false,fy=false,store="rom")=>({at,x,y,pal,format,fx,fy,store});
 const item=(number,frames,note="",writable=true)=>({number,frames,note,writable});
-function build(game,r,revision){const entries=new Map(),stores={rom:r},packs={},add=(id,record)=>entries.set(id,record);
+function build(game,r,revision){const entries=new Map(),enemies=[],stores={rom:r},packs={},add=(id,record)=>entries.set(id,record);
 const palNES=a=>[0,...Array.from(a.slice(1,4),v=>nesRGB[v&63])];
 if(game==="z1"){
  const slots=range(r,0x6b24,36),po=range(r,0x6b6c,36),desc=range(r,0x6b48,36),fo=range(r,0x7137,37),ft=range(r,0x715c,48),pals=range(r,16+0x19300+19,16);if(slots[0]!==1||slots[4]!==6||ft[0]!==0x20)throw Error("Zelda I item table mismatch");
- for(let t=0;t<36;t++){let s=slots[t];if(s>=po.length)continue;let v=po[s];if([0,2,4,7,11].includes(s))v=(v+(desc[t]&15))&255;if([0x16,0x19,0x1a,0x1b].includes(s))v=1;if(s===0&&v===2)s=0x20;const tl=ft[fo[s]];if(tl===undefined||tl&1)continue;const p=palNES(pals.subarray((v&3)*4,(v&3)*4+4)),parts=[];const pair=(tile,x,flip)=>{if(tile>254)throw Error("Bad Zelda I tile pair");for(let k=0;k<2;k++){const i=tile+k,at=i<0x70?16+32895+i*16:16+19892+(i-0x70)*16;range(r,at,16);parts.push(part(at,x,k*8,p,"Nes2",flip))}};if(tl>=0x20&&tl<0x62)pair(tl,4,false);else if(tl<0x7c){pair(tl,0,false);pair(tl,tl<0x6c?7:8,true)}else{pair(tl,0,false);pair(tl+2,8,false)}add(t,item(t,[parts],"Common/title graphics; shared graphics may appear elsewhere."))}
+ for(let t=0;t<36;t++){let s=slots[t];if(s>=po.length)continue;let v=po[s];if([0,2,4,7,11].includes(s))v=(v+(desc[t]&15))&255;if([0x19,0x1a,0x1b].includes(s))v=1;if(s===0x16)v=2;/* red phase of the flashing rupee */if(s===0&&v===2)s=0x20;const tl=ft[fo[s]];if(tl===undefined||tl&1)continue;const p=palNES(pals.subarray((v&3)*4,(v&3)*4+4)),parts=[];const pair=(tile,x,flip)=>{if(tile>254)throw Error("Bad Zelda I tile pair");for(let k=0;k<2;k++){const i=tile+k,at=i<0x70?16+32895+i*16:16+19892+(i-0x70)*16;range(r,at,16);parts.push(part(at,x,k*8,p,"Nes2",flip))}};if(tl>=0x20&&tl<0x62)pair(tl,4,false);else if(tl<0x7c){pair(tl,0,false);pair(tl,tl<0x6c?7:8,true)}else{pair(tl,0,false);pair(tl+2,8,false)}add(t,item(t,[parts],"Common/title graphics; shared graphics may appear elsewhere."))}
+ // Rev 1 object animation tables and the overworld CHR bank loaded at PPU $08E0.
+ for(const [id,type] of [["red-octorok",7],["blue-octorok",9]]){
+  const start=r[0x6e14+type+1],frames=[],poses=[];
+  for(const [facing,offset] of [["down",2],["left",0],["up",1],["right",0]]){
+   for(let step=0;step<2;step++){
+    const index=start+3*step+offset;
+    const tile=r[0x6e93+index],attr=r[0x6f5f+index];
+    const mirrored=facing==="up"||facing==="down",right=facing==="right";
+    const pal=palNES(pals.subarray((attr&3)*4)),fy=!!(attr&128),parts=[];
+    for(let side=0;side<2;side++)for(let row=0;row<2;row++){
+     const column=mirrored?0:right?1-side:side;
+     const chr=tile+2*column+(fy?1-row:row);
+     if(chr<0x8e||chr>0xff)continue;
+     const fx=!!(attr&64)!==(right||(mirrored&&side===1));
+     parts.push(part(16+53595+(chr-0x8e)*16,side*8,row*8,pal,"Nes2",fx,fy));
+    }
+    poses.push(facing+"-"+(step+1));frames.push(parts);
+   }
+  }
+  if(frames.every(parts=>parts.length===4))enemies.push({id,poses,frames,writable:false});
+ }
+
 }
 else if(game==="z2"){
  const base=16+0x20000;if(r.length!==base+0x20000||r[4]!==8||r[5]!==16)throw Error("Zelda II CHR layout mismatch");
@@ -52,7 +74,7 @@ else if(game==="alttp"){
  add(i,item(i,[parts],[1,2,4].includes(prop)?"Native pickup graphics, 3bpp high palette. Shared sheets must recompress within their original span.":"Representative palette; animated/equipment palette not fully mapped. Extraction only.",[1,2,4].includes(prop)))}
 }
 else throw Error("Unsupported game");
-const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);return {game,revision,stores,packs,entries,named}}
+const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);return {game,revision,stores,packs,entries,named,enemies}}
 function render(ctx,rec,frame=0){const rgba=new Uint8ClampedArray(1024);for(const t of rec.frames[frame]){const ix=decode(ctx.stores[t.store],t.at,t.format);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;if(v&&xx>=0&&xx<16&&yy>=0&&yy<16)rgba.set([...C.rgb(t.pal[v]),255],(yy*16+xx)*4)}}return rgba}
 function aliases(ctx,rec){const keys=new Set(rec.frames.flat().map(t=>t.store+":"+t.at));return [...ctx.entries].filter(([n,x])=>n!==rec.number&&x.frames.flat().some(t=>keys.has(t.store+":"+t.at))).map(([n])=>Object.keys(ids[ctx.game]).find(k=>ids[ctx.game][k]===n)||"native #"+n.toString(16))}
 function fit(rgba,w,h,parts){if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>64||h>64||rgba.length!==w*h*4)throw Error("Invalid replacement artwork");let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>=128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}if(r<l)throw Error("Replacement is transparent");const minX=Math.max(0,Math.min(...parts.map(p=>p.x))),maxX=Math.min(16,Math.max(...parts.map(p=>p.x+8))),minY=Math.max(0,Math.min(...parts.map(p=>p.y))),maxY=Math.min(16,Math.max(...parts.map(p=>p.y+8)));const sw=r-l+1,sh=b-t+1,z=Math.min(1,(maxX-minX)/sw,(maxY-minY)/sh),dw=Math.max(1,Math.floor(sw*z)),dh=Math.max(1,Math.floor(sh*z)),ox=minX+Math.floor((maxX-minX-dw)/2),oy=minY+Math.floor((maxY-minY-dh)/2),out=new Uint8ClampedArray(1024);for(let y=0;y<dh;y++)for(let x=0;x<dw;x++){const a=((t+Math.min(sh-1,Math.floor(y*sh/dh)))*w+l+Math.min(sw-1,Math.floor(x*sw/dw)))*4;out.set(rgba.subarray(a,a+4),((oy+y)*16+ox+x)*4)}return out}

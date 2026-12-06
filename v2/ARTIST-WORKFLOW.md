@@ -12,11 +12,17 @@ Suggested paths: `sm/pickup/1x/hyper-beam.png` and `sm/pickup/8x/hyper-beam.png`
 
 ## Sprite sheets
 
-The five-game catalog has 66 starter items, including the independent Hyper Beam row. Choose 8, 16, 24, 32 or 64 native-pixel cells. Export the 1x sheet, 8x sheet and layout JSON. Missing artwork stays transparent, and coordinates at 8x are eight times the native coordinates. Master images are centered without rescaling. Custom items are included in their source game's section. A sheet import may be sliced in row-major order with explicit cell dimensions, spacing and margins; '-' skips a cell.
+The five-game catalog has 80 starter items, including the independent Hyper Beam row. Choose 8, 16, 24, 32 or 64 native-pixel cells. Export the 1x sheet, 8x sheet and layout JSON. Missing artwork stays transparent, and coordinates at 8x are eight times the native coordinates. Master images are centered without rescaling. Custom items are included in their source game's section. A sheet import may be sliced in row-major order with explicit cell dimensions, spacing and margins; '-' skips a cell.
 
 ## Conversion and ROM workflow
 
 Open a standard master in the editor (preferred for console artwork). The 8x master can generate a native-sized nearest-neighbor draft, preserving the original. Five-game batch generation prefers 1x when both are available and preserves previously saved variants. Review and approve drafts before exporting sprite packs. Use the current edited sprite as artwork for the existing graphics-only native ROM replacement preview. NES/SNES palette and size constraints still apply. High-resolution masters are not native ROM graphics.
+
+## Zelda pickups and enemies
+
+In Extraction / import, load Zelda I USA Rev 1 or a supported ALttP ROM and choose a pickup under Native source sprite. Zelda I includes the single rupee (red phase), five rupees, regular and silver arrows, and four bombs. ALttP includes six rupee denominations, one or ten arrows, and one, three or ten bombs. The pixel editor and PNG downloads use the artwork from the selected ROM.
+
+With Zelda I loaded, choose a red or blue Octorok in the Enemies group, then pick a direction and walk frame. Open that pose in the editor or download its 1× or 8× PNG. Enemy poses are available for extraction only.
 
 ## Hyper Beam
 
