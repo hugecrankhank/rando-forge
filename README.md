@@ -11,4 +11,4 @@ Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.ch
 
 Everything runs in your browser. Files never leave your computer.
 
-**Use it:** https://snes-to-nes-sprite-bench.pages.dev/
+**Use it:** https://rando-forge.pages.dev/
