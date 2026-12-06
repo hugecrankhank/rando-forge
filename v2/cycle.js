@@ -36,15 +36,45 @@ $("cyc-reset").addEventListener("click",()=>{for(const id of sliders){$(id).valu
 const say=t=>{$("cyc-msg").textContent=t};
 
 /* ---------- the cycle ---------- */
-function frames(){const sp=E()?.sprite();if(!sp)throw Error("Convert or open a sprite first");const n=+$("cyc-steps").value,out=[];
-  for(let k=0;k<n;k++)out.push(shifted(sp.palettes,sp.nes,k*360/n,0,0));return {sp,pals:out}}
-function rgba(sp,pals){const px=new Uint8ClampedArray(sp.w*sp.h*4),tiles=sp.w/8;
-  for(let i=0;i<sp.w*sp.h;i++){const v=sp.pixels[i];if(!v)continue;const x=i%sp.w,y=(i/sp.w)|0,t=(y>>3)*tiles+(x>>3),c=pals[sp.banks[t]][v];px.set([c>>16&255,c>>8&255,c&255,255],i*4)}return px}
+/* Super Metroid's pickup colours: the item rows every area palette shares (as Rando Hub's Hyper Beam uses them).
+   The ROM patch cycles the picture through these: each step is hue-shifted and snapped to row 0, black and white kept. */
+const SM_ROWS=[[[1,0xf8b000],[2,0xb87000],[3,0x602800],[8,0x88e810],[9,0xd83890],[10,0xf8f8f8],[11,0x000000],[13,0x283888]],
+  [[1,0x88e810],[2,0x48a838],[3,0x285000],[11,0x000000],[12,0xf8f8f8],[13,0xf8b000]]];
+const rgb=c=>[c>>16&255,c>>8&255,c&255];
+function smNear(pool,c){const [R,G,B]=rgb(c);let best=pool[0],bd=1e18;for(const e of pool){const [r,g,b]=rgb(e[1]),d=2*(R-r)**2+4*(G-g)**2+3*(B-b)**2;if(d<bd){bd=d;best=e}}return [best,bd]}
+function smBase(px,w,h){// as Rando Hub fits a sprite: each 8×8 corner takes the item row that fits it best
+  const out=new Uint32Array(w*h),on=new Uint8Array(w*h);
+  for(let ty=0;ty<h;ty+=8)for(let tx=0;tx<w;tx+=8){let row=0,best=1e18;for(const r of [0,1]){let e=0;for(let y=0;y<8;y++)for(let x=0;x<8;x++){const i=(ty+y)*w+tx+x;if(px[i]!=null)e+=smNear(SM_ROWS[r],px[i])[1]}if(e<best){best=e;row=r}}
+    for(let y=0;y<8;y++)for(let x=0;x<8;x++){const i=(ty+y)*w+tx+x;if(px[i]==null)continue;out[i]=smNear(SM_ROWS[row],px[i])[0][1];on[i]=1}}
+  return {out,on}}
+const SM_CHROMA=SM_ROWS[0].filter(([n])=>n!==10&&n!==11);
+function smStep(c,dh){if(c===0||c===0xf8f8f8)return c;const [h,s,l]=toHSL(c);return smNear(SM_CHROMA,fromHSL(h+dh,s,l))[0][1]}
+function spritePixels(sp){const px=Array(sp.w*sp.h).fill(null),tiles=sp.w/8;for(let i=0;i<sp.w*sp.h;i++){const v=sp.pixels[i];if(!v)continue;const x=i%sp.w,y=(i/sp.w)|0;px[i]=sp.palettes[sp.banks[(y>>3)*tiles+(x>>3)]][v]}return px}
+const smLook=()=>$("cyc-look").value==="sm";
+function frames(){const sp=E()?.sprite();if(!sp)throw Error("Convert or open a sprite first");const n=+$("cyc-steps").value,w=sp.w,h=sp.h,out=[];
+  if(smLook()){if(w!==16||h!==16)throw Error("The Super Metroid pickup is 16×16. Set the sprite to 16 × 16 first.");
+    const {out:base,on}=smBase(spritePixels(sp),w,h);
+    for(let k=0;k<n;k++){const cols=[0],map=new Map(),idx=new Uint8Array(w*h);for(let i=0;i<w*h;i++){if(!on[i])continue;const c=smStep(base[i],k*360/n);let v=map.get(c);if(v===undefined){v=cols.length;map.set(c,v);cols.push(c)}idx[i]=v}out.push({idx,cols})}
+    return {sp,w,h,frames:out,pals:null}}
+  const pals=[];for(let k=0;k<n;k++)pals.push(shifted(sp.palettes,sp.nes,k*360/n,0,0));
+  const np=sp.nes?3:15,tiles=w/8;
+  for(const p of pals){const idx=new Uint8Array(w*h),cols=[0,...p.flatMap(r=>r.slice(1))];for(let i=0;i<w*h;i++){const v=sp.pixels[i];if(!v)continue;const x=i%w,y=(i/w)|0;idx[i]=sp.banks[(y>>3)*tiles+(x>>3)]*np+v}out.push({idx,cols})}
+  return {sp,w,h,frames:out,pals}}
+function rgbaOf(w,h,f){const px=new Uint8ClampedArray(w*h*4);for(let i=0;i<w*h;i++){const v=f.idx[i];if(!v)continue;const c=f.cols[v];px.set([c>>16&255,c>>8&255,c&255,255],i*4)}return px}
+const delayMs=()=>smLook()?Math.round(+$("cyc-smrate").value*1000/60):Math.round(1000/+$("cyc-fps").value);
+const scene=new Image();scene.src="./preview-scenes/sm-crateria.png";
 let timer=0,run=null;
 function preview(){clearInterval(timer);const cv=$("cyc-preview"),g=cv.getContext("2d");let f;try{f=frames()}catch(e){g.clearRect(0,0,cv.width,cv.height);say(e.message);return}
-  const {sp,pals}=f,z=Math.max(1,Math.floor(Math.min(cv.width/sp.w,cv.height/sp.h))),tmp=document.createElement("canvas");tmp.width=sp.w;tmp.height=sp.h;const tg=tmp.getContext("2d");let k=0;
-  const draw=()=>{tg.putImageData(new ImageData(rgba(sp,pals[k]),sp.w,sp.h),0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;g.drawImage(tmp,(cv.width-sp.w*z)>>1,(cv.height-sp.h*z)>>1,sp.w*z,sp.h*z);$("cyc-frame").textContent=(k+1)+" / "+pals.length;k=(k+1)%pals.length};
-  draw();timer=setInterval(draw,1000/+$("cyc-fps").value);run=f;say(sp.nes?"NES: the colours step around the console’s 12 hues.":"SNES: smooth hue steps, snapped to 15-bit colour.")}
+  const {w,h,frames:fr}=f,z=Math.max(1,Math.floor(Math.min(cv.width/w,cv.height/h)*(smLook()?.75:1))),tmp=document.createElement("canvas");tmp.width=w;tmp.height=h;const tg=tmp.getContext("2d");let k=0;
+  const draw=()=>{tg.putImageData(new ImageData(rgbaOf(w,h,fr[k]),w,h),0,0);g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=false;
+    if(smLook()&&scene.complete&&scene.naturalWidth){const sw=cv.width/z,sh=cv.height/z;g.drawImage(scene,96-sw/2,52-sh/2,sw,sh,0,0,cv.width,cv.height)}
+    g.drawImage(tmp,(cv.width-w*z)>>1,(cv.height-h*z)>>1,w*z,h*z);$("cyc-frame").textContent=(k+1)+" / "+fr.length;k=(k+1)%fr.length};
+  draw();timer=setInterval(draw,delayMs());run=f;
+  say(smLook()?"Super Metroid pickup: the colours the game’s item palette has, each step held "+$("cyc-smrate").value+" frames, as the Hyper Beam cycles in the ROM.":f.sp.nes?"NES: the colours step around the console’s 12 hues.":"SNES: smooth hue steps, snapped to 15-bit colour.")}
+const lookUI=()=>{const sm=smLook();$("cyc-smrate-wrap").hidden=!sm;$("cyc-fps-wrap").hidden=sm};
+$("cyc-look").addEventListener("change",()=>{lookUI();if($("cycle-panel").open)preview()});
+$("cyc-smrate").addEventListener("change",()=>{if($("cycle-panel").open)preview()});
+lookUI();
 for(const id of ["cyc-steps","cyc-fps"])$(id).addEventListener("change",()=>{if($("cycle-panel").open)preview()});
 $("cyc-play").addEventListener("click",preview);
 $("cyc-stop").addEventListener("click",()=>clearInterval(timer));
@@ -54,16 +84,13 @@ window.addEventListener("forge-workspace",e=>{if(e.detail!=="editor")clearInterv
 const name=()=>{const m=E().meta();return [m.source,m.item||"sprite",m.target].filter(Boolean).join("-").replace(/[^\w.-]+/g,"-")+"-cycle"};
 async function save(n,bytes,type){const P=window.ForgePNG;if(P?.save)return P.save(n,bytes);const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return ["Saved "+n]}
 /* animated GIF: each frame keeps its own small colour table, index 0 see-through */
-function gif(sp,pals,delay,scale){const W=sp.w*scale,H=sp.h*scale,out=[],b=(...v)=>out.push(...v),w16=v=>b(v&255,v>>8);
-  const depth=sp.nes?2:4,size=1<<depth;
-  b(...[..."GIF89a"].map(c=>c.charCodeAt(0)));w16(W);w16(H);b(0,0,0);// no global table
-  b(0x21,0xff,11,...[..."NETSCAPE2.0"].map(c=>c.charCodeAt(0)),3,1,0,0,0);// loop forever
-  for(const pal of pals){const flat=[0,...pal.flatMap(p=>p.slice(1))],idx=new Uint8Array(W*H),tiles=sp.w/8,np=sp.nes?3:15;
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){const sx=(x/scale)|0,sy=(y/scale)|0,i=sy*sp.w+sx,v=sp.pixels[i];if(v)idx[y*W+x]=sp.banks[(sy>>3)*tiles+(sx>>3)]*np+v}
-    const n=flat.length,d=Math.max(2,Math.ceil(Math.log2(n))),tbl=1<<d;
-    b(0x21,0xf9,4,0x09,delay&255,delay>>8,0,0);// dispose to background, see-through index 0
-    b(0x2c);w16(0);w16(0);w16(W);w16(H);b(0x80|(d-1));
-    for(let i=0;i<tbl;i++){const c=flat[i]||0;b(c>>16&255,c>>8&255,c&255)}
+function gif(w0,h0,fr,delay,scale){const W=w0*scale,H=h0*scale,out=[],b=(...v)=>out.push(...v),w16=v=>b(v&255,v>>8);
+  b(...[..."GIF89a"].map(c=>c.charCodeAt(0)));w16(W);w16(H);b(0,0,0);
+  b(0x21,0xff,11,...[..."NETSCAPE2.0"].map(c=>c.charCodeAt(0)),3,1,0,0,0);
+  for(const f of fr){const idx=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)idx[y*W+x]=f.idx[((y/scale)|0)*w0+((x/scale)|0)];
+    const d=Math.max(2,Math.ceil(Math.log2(f.cols.length))),tbl=1<<d;
+    b(0x21,0xf9,4,0x09,delay&255,delay>>8,0,0);b(0x2c);w16(0);w16(0);w16(W);w16(H);b(0x80|(d-1));
+    for(let i=0;i<tbl;i++){const c=f.cols[i]||0;b(c>>16&255,c>>8&255,c&255)}
     lzw(idx,d,b)}
   b(0x3b);return Uint8Array.from(out)}
 function lzw(idx,min,b){const clear=1<<min,eoi=clear+1;let size=min+1,next=eoi+1,dict=new Map(),bits=0,acc=0;const bytes=[];
@@ -73,17 +100,17 @@ function lzw(idx,min,b){const clear=1<<min,eoi=clear+1;let size=min+1,next=eoi+1
     if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++}else{put(clear);dict=new Map();size=min+1;next=eoi+1}w=k}
   put(w);put(eoi);if(bits)bytes.push(acc&255);
   b(min);for(let i=0;i<bytes.length;i+=255){const c=bytes.slice(i,i+255);b(c.length,...c)}b(0)}
-$("cyc-gif").addEventListener("click",async()=>{try{const {sp,pals}=frames(),r=await save(name()+".gif",gif(sp,pals,Math.round(100/+$("cyc-fps").value),Math.max(1,Math.min(16,+$("cyc-scale").value))),"image/gif");say(r[0]+" · animated, loops forever.")}catch(e){say(e.message)}});
-$("cyc-strip").addEventListener("click",async()=>{try{const {sp,pals}=frames(),W=sp.w*pals.length,rg=new Uint8ClampedArray(W*sp.h*4);
-  pals.forEach((p,k)=>{const f=rgba(sp,p);for(let y=0;y<sp.h;y++)rg.set(f.subarray(y*sp.w*4,(y+1)*sp.w*4),(y*W+k*sp.w)*4)});
-  const bytes=await window.ForgePNG.fromRGBA(W,sp.h,rg),r=await save(name()+"-strip.png",bytes,"image/png");say(r[0]+" · "+pals.length+" frames side by side, "+sp.w+"×"+sp.h+" each (Aseprite: File › Import Sprite Sheet).")}catch(e){say(e.message)}});
-$("cyc-pal").addEventListener("click",async()=>{try{const {sp,pals}=frames(),hex=v=>v.toString(16).toUpperCase().padStart(2,"0");
+$("cyc-gif").addEventListener("click",async()=>{try{const f=frames(),r=await save(name()+(smLook()?"-sm-pickup":"")+".gif",gif(f.w,f.h,f.frames,Math.max(2,Math.round(delayMs()/10)),Math.max(1,Math.min(16,+$("cyc-scale").value))),"image/gif");say(r[0]+" · animated, loops forever.")}catch(e){say(e.message)}});
+$("cyc-strip").addEventListener("click",async()=>{try{const f=frames(),sp={w:f.w,h:f.h},W=sp.w*f.frames.length,rg=new Uint8ClampedArray(W*sp.h*4);
+  f.frames.forEach((fr,k)=>{const px=rgbaOf(f.w,f.h,fr);for(let y=0;y<sp.h;y++)rg.set(px.subarray(y*sp.w*4,(y+1)*sp.w*4),(y*W+k*sp.w)*4)});
+  const bytes=await window.ForgePNG.fromRGBA(W,sp.h,rg),r=await save(name()+(smLook()?"-sm-pickup":"")+"-strip.png",bytes,"image/png");say(r[0]+" · "+f.frames.length+" frames side by side, "+sp.w+"×"+sp.h+" each (Aseprite: File › Import Sprite Sheet).")}catch(e){say(e.message)}});
+$("cyc-pal").addEventListener("click",async()=>{try{if(smLook())throw Error("The Super Metroid pickup keeps the game’s own item palette; its steps are pictures, not palettes. Use the GIF or the frame strip.");const {sp,pals}=frames(),hex=v=>v.toString(16).toUpperCase().padStart(2,"0");
   const lines=["Rando Forge colour cycle · "+name()+" · "+pals.length+" steps · "+(sp.nes?"NES palette bytes":"SNES 15-bit colours (BGR555, little-endian words)")];
   pals.forEach((p,k)=>lines.push("step "+(k+1)+": "+p.map((row,r)=>"P"+r+" "+(sp.nes?row.map(c=>hex(nesIndex.get(c)??0x0f)).join(" "):row.map(c=>{const w=C.word(c);return hex(w&255)+hex(w>>8)}).join(" "))).join(" | ")));
   const r=await save(name()+"-palettes.txt",new TextEncoder().encode(lines.join("\n")+"\n"),"text/plain");say(r[0]+" · one line per step.")}catch(e){say(e.message)}});
-$("cyc-apply").addEventListener("click",()=>{try{const v=+$("cyc-pick").value,{pals}=frames();if(!(v>=1&&v<=pals.length))throw Error("Pick a step");E().setPalettes(pals[v-1]);say("Step "+v+" is now the sprite’s palette. Undo puts it back.")}catch(e){say(e.message)}});
+$("cyc-apply").addEventListener("click",()=>{try{if(smLook())throw Error("Switch the look to Editor colours to use a step as the sprite’s palette.");const v=+$("cyc-pick").value,{pals}=frames();if(!(v>=1&&v<=pals.length))throw Error("Pick a step");E().setPalettes(pals[v-1]);say("Step "+v+" is now the sprite’s palette. Undo puts it back.")}catch(e){say(e.message)}});
 $("cyc-steps").addEventListener("change",()=>{const n=+$("cyc-steps").value,p=$("cyc-pick");p.replaceChildren(...Array.from({length:n},(_,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent="Step "+(i+1);return o}))});
 $("cyc-steps").dispatchEvent(new Event("change"));
 $("cycle-panel").addEventListener("toggle",e=>{if($("cycle-panel").open)preview();else clearInterval(timer)});
-window.ForgeCycle=Object.freeze({shift,shifted,gif});
+window.ForgeCycle=Object.freeze({shift,shifted,gif,smBase,smStep,frames});
 })(ForgeCore);
