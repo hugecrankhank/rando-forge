@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sprite Forge 2.0 — by Hank</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rando Forge · Rando Hub</title><meta name="theme-color" content="#0e1116"><meta name="description" content="Convert, edit and export NES and SNES item sprites. Part of Rando Hub."><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="preload" href="../fonts/PressStart2P-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-:root{color-scheme:dark;--bg:#11151d;--panel:#1b222e;--line:#354253;--muted:#a6b4c8;--ink:#eef3fa;--gold:#ffca70;--accent:#8bcbd4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}header{background:#151d28;border-bottom:1px solid var(--line);padding:20px clamp(14px,3vw,40px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}h1{font-size:clamp(23px,3vw,35px);letter-spacing:-1px;margin:0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}.version{display:flex;gap:4px;background:#0d1219;padding:4px;border:1px solid var(--line);border-radius:10px}.version a,.version span{padding:9px 14px;color:var(--ink);text-decoration:none;border-radius:6px}.version span{background:var(--gold);color:#222;font-weight:bold}main{max-width:1700px;margin:auto;padding:20px clamp(12px,2.5vw,34px) 40px}.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}.work{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.35fr) minmax(220px,1fr);gap:14px;align-items:start}.panel{min-width:0}.stack{display:grid;gap:12px}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}label{display:grid;gap:5px;font-size:13px;color:var(--muted)}input,select,button{font:inherit;color:inherit;min-width:0;border:1px solid var(--line);border-radius:7px;background:#111923;padding:9px 10px}input[type=file]{width:100%;font-size:12px}input[type=color]{width:100%;height:40px;padding:3px}input[type=checkbox]{accent-color:var(--gold)}button{cursor:pointer}button:hover,a:hover{filter:brightness(1.2)}button:disabled,fieldset:disabled{opacity:.55}button:disabled{cursor:not-allowed}button.primary{background:var(--gold);color:#1a2028;font-weight:bold;border-color:var(--gold)}button.selected{outline:2px solid var(--gold);outline-offset:1px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.row>button{flex:1}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.check{display:flex;align-items:center;gap:7px}canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}.stage{background:repeating-conic-gradient(#28313d 0 25%,#3a4655 0 50%) 0/20px 20px;border:1px solid var(--line);border-radius:8px;min-height:180px;display:grid;place-items:center;overflow:hidden;padding:10px}.stage #source{width:100%;max-width:360px;height:auto}.stage #editor{width:100%;max-width:400px;touch-action:none}.stage #preview{width:100%}.sub{font-size:12px;color:var(--muted)}.swatch{height:32px;width:32px;padding:0;flex:none;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000;font:12px monospace;border:1px solid #ffffff36}.palrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:7px}.palrow>button:first-child{padding:5px;font-size:12px}details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600;margin-bottom:8px}.validation{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:13px}.pass{color:#a7ddba}.warn{color:#f4cb81}.fail,.error{color:#ff9b9b!important}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.library-row{display:flex;gap:7px;margin-bottom:6px}.library-row button:first-child{flex:1;text-align:left}.status{padding:12px 0;min-height:45px;color:var(--accent);font-size:13px}fieldset{margin:0;border:none;padding:0;min-width:0}.footer{font-size:12px;margin-top:18px;color:var(--muted)}@media(max-width:1050px){.toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.work{grid-template-columns:1fr 1fr}.work>.panel:last-child{grid-column:1/-1}.work>.panel:last-child .stage{max-width:400px}}@media(max-width:650px){.toolbar,.work,.lower{grid-template-columns:1fr}.work>.panel:last-child{grid-column:auto}.grid4{grid-template-columns:repeat(2,1fr)}}
-.cross-panel{margin-bottom:16px}.cross-head{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.cross-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cross-actions{display:flex;gap:8px;flex-wrap:wrap}.cross-actions>*{flex:1}.cross-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cross-preview button{min-width:0;text-align:left;display:grid;gap:5px;padding:8px}.cross-preview canvas{width:64px;height:64px;object-fit:contain;max-width:100%;margin:auto;background:repeating-conic-gradient(#28313d 0 25%,#3a4655 0 50%) 0/12px 12px}.cross-table{overflow:auto;max-height:360px}.cross-table table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.cross-table th,.cross-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.cross-table th{position:sticky;top:0;background:var(--panel)}.cross-table td:not(:first-child){text-align:center}.cross-note{border-left:3px solid var(--accent);padding-left:10px}.review-label{font-size:12px;align-self:center}.library-row{align-items:center;flex-wrap:wrap}.library-row button:first-child{flex:2;min-width:140px}@media(max-width:750px){.cross-preview{grid-template-columns:repeat(2,minmax(0,1fr))}.cross-fields{grid-template-columns:1fr}}
-.artist-drop{border:1px dashed #8bcbd4;border-radius:9px;padding:18px;text-align:center;background:#101822}.artist-drop:focus,.artist-drop.drag{outline:2px solid #8bcbd4}.artist-stage{display:grid;gap:8px;max-height:420px;overflow:auto}.artist-map-row{display:grid;grid-template-columns:72px minmax(140px,1.5fr) repeat(3,minmax(95px,1fr)) auto;gap:8px;align-items:center;padding:8px;background:#121b25;border-radius:8px}.artist-map-row img,.artist-thumb{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(#28313d 0 25%,#3a4655 0 50%) 0/12px 12px}.artist-gallery{display:grid;gap:14px;max-height:640px;overflow:auto;padding:2px}.artist-group{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}.artist-card{padding:8px;border:1px solid var(--line);border-radius:8px;background:#151c25;min-width:0;display:grid;gap:5px}.artist-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px}.artist-master{display:grid;justify-items:center;gap:4px;text-align:center;min-width:0}.artist-master button{font-size:12px;width:100%;padding:5px}.artist-hyper{background:#192b30;border:1px solid #8bcbd4;border-radius:10px;padding:12px}.artist-hyper #artist-hyper-slot{max-width:300px;margin:8px 0}.artist-empty{width:64px;height:64px;display:grid;place-items:center;border:1px dashed #3a4655;border-radius:4px;font-size:11px;color:var(--muted)}.artist-filename{overflow-wrap:anywhere;font-size:12px}.artist-map-row label{min-width:0}.artist-map-row input,.artist-map-row select{width:100%}.artist-map-row img{max-width:100%}#artist-workbench textarea{width:100%;resize:vertical;background:#101822;color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}@media(max-width:760px){.artist-map-row{grid-template-columns:64px 1fr 1fr}.artist-map-row .artist-filename{grid-column:span 2}.artist-group{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+:root{color-scheme:dark;--bg:#0e1116;--panel:#161b22;--line:#2a313c;--muted:#8b95a3;--ink:#e6e9ee;--gold:#ffcf5a;--accent:#5fbf6f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}header{background:#161b22;border-bottom:1px solid var(--line);padding:20px clamp(14px,3vw,40px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}h1{font-size:clamp(23px,3vw,35px);letter-spacing:-1px;margin:0}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}.version{display:flex;gap:4px;background:#0b0e12;padding:4px;border:1px solid var(--line);border-radius:10px}.version a,.version span{padding:9px 14px;color:var(--ink);text-decoration:none;border-radius:6px}.version span{background:var(--gold);color:#222;font-weight:bold}main{max-width:1700px;margin:auto;padding:20px clamp(12px,2.5vw,34px) 40px}.toolbar,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.toolbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}.work{display:grid;grid-template-columns:minmax(220px,1fr) minmax(280px,1.35fr) minmax(220px,1fr);gap:14px;align-items:start}.panel{min-width:0}.stack{display:grid;gap:12px}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}label{display:grid;gap:5px;font-size:13px;color:var(--muted)}input,select,button{font:inherit;color:inherit;min-width:0;border:1px solid var(--line);border-radius:7px;background:#1b222c;padding:9px 10px}input[type=file]{width:100%;font-size:12px}input[type=color]{width:100%;height:40px;padding:3px}input[type=checkbox]{accent-color:var(--gold)}button{cursor:pointer}button:hover,a:hover{filter:brightness(1.2)}button:disabled,fieldset:disabled{opacity:.55}button:disabled{cursor:not-allowed}button.primary{background:var(--gold);color:#1a1405;font-weight:bold;border-color:var(--gold)}button.selected{outline:2px solid var(--gold);outline-offset:1px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.row>button{flex:1}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.check{display:flex;align-items:center;gap:7px}canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}.stage{background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/20px 20px;border:1px solid var(--line);border-radius:8px;min-height:180px;display:grid;place-items:center;overflow:hidden;padding:10px}.stage #source{width:100%;max-width:360px;height:auto}.stage #editor{width:100%;max-width:400px;touch-action:none}.stage #preview{width:100%}.sub{font-size:12px;color:var(--muted)}.swatch{height:32px;width:32px;padding:0;flex:none;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000;font:12px monospace;border:1px solid #ffffff36}.palrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:7px}.palrow>button:first-child{padding:5px;font-size:12px}details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:600;margin-bottom:8px}.validation{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:13px}.pass{color:#a7ddba}.warn{color:#f4cb81}.fail,.error{color:#ff9b9b!important}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.library-row{display:flex;gap:7px;margin-bottom:6px}.library-row button:first-child{flex:1;text-align:left}.status{padding:12px 0;min-height:45px;color:var(--accent);font-size:13px}fieldset{margin:0;border:none;padding:0;min-width:0}.footer{font-size:12px;margin-top:18px;color:var(--muted)}@media(max-width:1050px){.toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}.work{grid-template-columns:1fr 1fr}.work>.panel:last-child{grid-column:1/-1}.work>.panel:last-child .stage{max-width:400px}}@media(max-width:650px){.toolbar,.work,.lower{grid-template-columns:1fr}.work>.panel:last-child{grid-column:auto}.grid4{grid-template-columns:repeat(2,1fr)}}
+.cross-panel{margin-bottom:16px}.cross-head{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.cross-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cross-actions{display:flex;gap:8px;flex-wrap:wrap}.cross-actions>*{flex:1}.cross-preview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.cross-preview button{min-width:0;text-align:left;display:grid;gap:5px;padding:8px}.cross-preview canvas{width:64px;height:64px;object-fit:contain;max-width:100%;margin:auto;background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/12px 12px}.cross-table{overflow:auto;max-height:360px}.cross-table table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.cross-table th,.cross-table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.cross-table th{position:sticky;top:0;background:var(--panel)}.cross-table td:not(:first-child){text-align:center}.cross-note{border-left:3px solid var(--accent);padding-left:10px}.review-label{font-size:12px;align-self:center}.library-row{align-items:center;flex-wrap:wrap}.library-row button:first-child{flex:2;min-width:140px}@media(max-width:750px){.cross-preview{grid-template-columns:repeat(2,minmax(0,1fr))}.cross-fields{grid-template-columns:1fr}}
+.artist-drop{border:1px dashed #5fbf6f;border-radius:9px;padding:18px;text-align:center;background:#12171e}.artist-drop:focus,.artist-drop.drag{outline:2px solid #5fbf6f}.artist-stage{display:grid;gap:8px;max-height:420px;overflow:auto}.artist-map-row{display:grid;grid-template-columns:72px minmax(140px,1.5fr) repeat(3,minmax(95px,1fr)) auto;gap:8px;align-items:center;padding:8px;background:#12171e;border-radius:8px}.artist-map-row img,.artist-thumb{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/12px 12px}.artist-gallery{display:grid;gap:14px;max-height:640px;overflow:auto;padding:2px}.artist-group{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}.artist-card{padding:8px;border:1px solid var(--line);border-radius:8px;background:#12171e;min-width:0;display:grid;gap:5px}.artist-pair{display:grid;grid-template-columns:1fr 1fr;gap:5px}.artist-master{display:grid;justify-items:center;gap:4px;text-align:center;min-width:0}.artist-master button{font-size:12px;width:100%;padding:5px}.artist-hyper{background:#16261b;border:1px solid #5fbf6f;border-radius:10px;padding:12px}.artist-hyper #artist-hyper-slot{max-width:300px;margin:8px 0}.artist-empty{width:64px;height:64px;display:grid;place-items:center;border:1px dashed #2a313c;border-radius:4px;font-size:11px;color:var(--muted)}.artist-filename{overflow-wrap:anywhere;font-size:12px}.artist-map-row label{min-width:0}.artist-map-row input,.artist-map-row select{width:100%}.artist-map-row img{max-width:100%}#artist-workbench textarea{width:100%;resize:vertical;background:#12171e;color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}@media(max-width:760px){.artist-map-row{grid-template-columns:64px 1fr 1fr}.artist-map-row .artist-filename{grid-column:span 2}.artist-group{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 
 /* Hide inactive tools without unmounting their data or controls. */
 [hidden]{display:none!important}
 .workspace-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--bg);padding:8px 0;position:sticky;top:0;z-index:5}
-.workspace-nav button{display:grid;text-align:left;gap:4px;padding:14px;min-height:70px;background:#18212d}
+.workspace-nav button{display:grid;text-align:left;gap:4px;padding:14px;min-height:70px;background:#1b222c}
 .workspace-nav button strong{font-size:16px}
 .workspace-nav button span{font-size:12px;color:var(--muted)}
-.workspace-nav button[aria-pressed=true]{border:2px solid var(--gold);background:#2a2924;padding:13px}
+.workspace-nav button[aria-pressed=true]{border:2px solid var(--gold);background:#2d2716;padding:13px}
 .workspace-nav button[aria-pressed=true] strong{color:var(--gold)}
 .workspace-tip{margin:8px 0;color:var(--muted);font-size:13px}
 .workspace-status{min-height:0;padding:5px 0 10px;overflow-wrap:anywhere}
@@ -37,9 +37,9 @@
 /* Full-resolution image workspace: CSS zoom changes only the viewport. */
 .scale-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .scale-tabs button{font-size:13px;padding:10px 5px}
-.scale-tabs button[aria-pressed=true],#scale-tool-buttons button[aria-pressed=true]{outline:2px solid var(--gold);background:#312a1b;color:var(--gold)}
-.scale-viewport{overflow:auto;max-height:700px;min-height:220px;background:#10151e;border:1px solid var(--line);border-radius:8px;padding:8px}
-.scale-sheet{position:relative;max-width:none;margin:0 auto;flex:none;background:repeating-conic-gradient(#28313d 0 25%,#3a4655 0 50%) 0/20px 20px;overflow:hidden}
+.scale-tabs button[aria-pressed=true],#scale-tool-buttons button[aria-pressed=true]{outline:2px solid var(--gold);background:#2d2716;color:var(--gold)}
+.scale-viewport{overflow:auto;max-height:700px;min-height:220px;background:#0b0e12;border:1px solid var(--line);border-radius:8px;padding:8px}
+.scale-sheet{position:relative;max-width:none;margin:0 auto;flex:none;background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/20px 20px;overflow:hidden}
 #scale-canvas,#scale-selection{display:block;max-width:none!important;height:auto;image-rendering:pixelated}
 #scale-canvas{touch-action:none;cursor:crosshair;position:absolute;left:0;top:0}
 #scale-selection,#scale-grid-overlay{position:absolute;left:0;top:0;pointer-events:none}
@@ -58,7 +58,7 @@
 .rotation-controls .counterclockwise{transform:scaleX(-1)}
 .preview-games button[aria-pressed="true"]{color:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .nes-color-picker{border:0;padding:0;margin-top:8px}
-.nes-color-picker summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:#111923;list-style:none}
+.nes-color-picker summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:7px;background:#1b222c;list-style:none}
 .nes-color-picker summary::-webkit-details-marker{display:none}
 .nes-color-picker summary::after{content:"";width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .nes-color-picker[open] summary::after{transform:rotate(225deg)}
@@ -70,10 +70,22 @@
 .nes-color-list button:hover{filter:none;border-color:var(--accent)}
 .nes-color-list button[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .nes-color-list button[aria-pressed="true"]::after{content:"✓";margin-left:auto;color:var(--gold)}
-</style></head><body>
-<header><div><div class="eyebrow">Powered by Rando Hub · by Hank</div><h1>Sprite Forge 2.0</h1><p>Bidirectional NES / SNES item sprite workbench</p></div><nav class="version" aria-label="Version switch"><a href="/">1.0 Classic</a><span aria-current="page">2.0 Forge</span></nav></header>
+</style><link rel="stylesheet" href="./hub.css?v=forge21"></head><body>
+<header class="hub-head"><h1><a href="https://hugecrankhank.github.io/Rando-hub/" title="Back to Rando Hub"><svg class="app-die" viewBox="-130 -130 260 260" aria-hidden="true"><g transform="rotate(-12)"><rect x="-108" y="-108" width="216" height="216" rx="32" fill="#fff" stroke="#c8102e" stroke-width="16"/><circle cx="-56" cy="-56" r="23" fill="#c8102e"/><circle cx="56" cy="-56" r="23" fill="#14213d"/><circle r="23" fill="#c8102e"/><circle cx="-56" cy="56" r="23" fill="#14213d"/><circle cx="56" cy="56" r="23" fill="#c8102e"/></g></svg><span class="app-name">RANDO <span>HUB</span></span></a><span class="crumb" aria-hidden="true">›</span><a href="./" title="Rando Forge home"><span class="app-name forge">RANDO <span>FORGE</span></span></a><small class="app-ver">v2.1 · by Hank</small></h1><span class="spacer"></span><button type="button" class="btn" id="hub-start">⌂ Start</button><button type="button" class="btn" id="hub-guide">? Guide</button><button type="button" class="btn" id="hub-install" hidden>⤓ Install</button></header>
 <main id="workspace-top">
-<nav class="workspace-nav" aria-label="Sprite Forge workspaces" id="workspace-navigation">
+<section id="forge-start" aria-labelledby="start-title" hidden>
+<h2 class="big-name" id="start-title">RANDO <span>FORGE</span></h2>
+<p>Move item sprites between NES and SNES games, keep your artist's originals safe, and export files that open straight in YY-CHR and Aseprite. What are you doing today?</p>
+<div id="resume" hidden><p id="resume-text"></p><button type="button" class="primary" id="resume-go">Resume</button><button type="button" id="resume-fresh">Start fresh</button></div>
+<div class="start-cards">
+<button type="button" class="quick" data-start="quick"><span class="ic">⇄</span><strong>Quick convert</strong><span>One sprite, SNES ⇄ NES. Paste it into an .nes or .chr file, or round-trip a tile sheet through Aseprite.</span></button>
+<button type="button" data-start="artist"><span class="ic">✎</span><strong>Artist art</strong><span>Import commissioned PNGs, ZIPs or a Dropbox folder, keep the originals, and make drafts for all five games.</span></button>
+<button type="button" data-start="extract"><span class="ic">▣</span><strong>Pull from a ROM</strong><span>Grab item and enemy sprites from your own ROM, tile dump or emulator capture, then edit them.</span></button>
+</div>
+<div class="start-more"><button type="button" class="btn" data-start="editor">Go straight to the sprite editor</button><label class="check"><input type="checkbox" id="skip-start"> Skip this screen next time</label></div>
+</section>
+<nav class="workspace-nav" aria-label="Rando Forge workspaces" id="workspace-navigation">
+<button type="button" id="mode-quick" aria-controls="workspace-quick" aria-pressed="false" data-mode="quick"><strong>Quick convert</strong><span>SNES ⇄ NES · tile sheets · Aseprite</span></button>
 <button type="button" id="mode-artist" aria-controls="workspace-artist" aria-pressed="true" data-mode="artist"><strong>Artist tools</strong><span>Original images · sheets · Dropbox</span></button>
 <button type="button" id="mode-extract" aria-controls="workspace-extract" aria-pressed="false" data-mode="extract"><strong>Extraction / import</strong><span>ROMs · captures · tile dumps</span></button>
 <button type="button" id="mode-editor" aria-controls="workspace-editor" aria-pressed="false" data-mode="editor"><strong>Sprite editor / export</strong><span>Convert · edit · preview · save</span></button>
@@ -90,6 +102,188 @@
 </div>
 </div></details>
 
+<section id="workspace-quick" data-workspace="quick" aria-labelledby="mode-quick" hidden>
+<div class="workspace-heading"><h2>Quick convert</h2><p>Convert one sprite between SNES and NES in either direction, paste it into an .nes or .chr file, and round-trip tile sheets through Aseprite. Drop or paste an image anywhere on the page.</p></div>
+<div class="q-tabs" id="q-tabs" role="tablist" aria-label="Quick convert steps">
+  <button role="tab" id="q-t1" aria-selected="true" data-p="p1"><b>1</b> SNES → NES</button>
+  <button role="tab" id="q-t2" aria-selected="false" data-p="p2"><b>2</b> NES tile sheet</button>
+  <button role="tab" id="q-t3" aria-selected="false" data-p="p3"><b>3</b> NES → SNES</button>
+</div>
+<section id="q-p1" role="tabpanel" class="wrap">
+  <div class="ctl">
+    <div>
+      <h2>Source</h2>
+      <p class="sub">Open a PNG/GIF rip, drop one on the page, or paste an image (Ctrl+V). Drag over the image to pick one sprite.</p>
+    </div>
+    <div class="row">
+      <button class="primary" id="q-openImg">Open image</button><button id="q-pasteBtn" title="Paste an image you copied">Paste</button>
+      <input type="file" id="q-imgFile" accept="image/*" hidden>
+    </div>
+    <details id="q-rawBox">
+      <summary>Read raw SNES tiles from a file</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <p class="sub">Uncompressed tile data only, e.g. a VRAM dump from an emulator or a .bin from YY-CHR. Most SNES games compress their graphics inside the ROM, so a VRAM dump is usually easier.</p>
+        <div class="row"><button id="q-openRaw">Tile file…</button><button id="q-openPal">Palette file…</button></div>
+        <input type="file" id="q-rawFile" hidden><input type="file" id="q-palFile" hidden>
+        <p class="msg" id="q-rawInfo">No tile file loaded.</p>
+        <div class="g2">
+          <label>Start offset (hex)<input type="text" id="q-rawOff" value="0"></label>
+          <label>Bits per pixel<select id="q-rawBpp"><option>4</option><option>2</option><option>8</option></select></label>
+          <label>Tiles per row<input type="number" id="q-rawW" value="16" min="1" max="64"></label>
+          <label>Tile count<input type="number" id="q-rawN" value="256" min="1" max="4096"></label>
+          <label>Palette row (0–15)<input type="number" id="q-palRow" value="8" min="0" max="15"></label>
+        </div>
+        <button id="q-decode">Show tiles</button>
+      </div>
+    </details>
+    <div><h2>NES conversion</h2></div>
+    <label>Colors
+      <select id="q-pmode"><option value="best">Pick the best 3 NES colors</option><option value="sheet">Use my sheet palette (tab 2)</option></select></label>
+    <div class="g2">
+      <label>Size<select id="q-scale"><option value="1">100%</option><option value="0.75">75%</option><option value="0.5">50%</option></select></label>
+      <label>Frame<select id="q-fit"><option value="auto">Auto (pad to 8)</option><option>8x8</option><option>8x16</option><option selected>16x16</option><option>16x32</option><option>32x32</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="q-dither"> Ordered dither</label>
+    <label class="chk"><input type="checkbox" id="q-tbg"> Transparent background in PNG</label>
+    <div class="row"><button id="q-pick">Pick transparent color</button><button id="q-useAlpha">Reset transparency</button></div>
+    <p class="msg" id="q-keyInfo"></p>
+  </div>
+
+  <div class="view">
+    <div class="pair">
+      <div>
+        <div class="stage" id="q-srcStage"><canvas id="q-sc" width="16" height="16"></canvas><div class="box" id="q-selBox"></div></div>
+        <p class="cap" id="q-srcCap">Sample sprite (made up for this demo)</p>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>
+        <div class="stage"><canvas id="q-ov" width="16" height="16"></canvas></div>
+        <p class="cap">NES result, with 8×8 tile grid</p>
+      </div>
+    </div>
+    <p class="stats" id="q-stats"></p>
+    <div class="row">
+      <button class="primary" id="q-toSheet">Put on NES sheet</button>
+      <button id="q-copyOut">Copy PNG</button>
+      <button id="q-saveOut">Save PNG</button>
+      <button id="q-saveOutChr" title="Opens in YY-CHR">Save .chr (YY-CHR)</button>
+      <button id="q-saveOutIdx" title="4-colour indexed PNG that opens in Aseprite with its palette">Aseprite PNG</button>
+    </div>
+    <p class="msg" id="q-cmsg"></p>
+    <div class="row q-escalate"><button id="q-toEditor">Open in full editor →</button></div>
+  </div>
+</section>
+
+<section id="q-p2" role="tabpanel" class="wrap" hidden>
+  <div class="ctl">
+    <div>
+      <h2>Tile file</h2>
+      <p class="sub" id="q-romInfo">Blank 8 KB .chr: open an .nes, .chr or .bin file to edit a game's tiles.</p>
+    </div>
+    <div class="row"><button class="primary" id="q-openRom">Open .nes / .chr</button><button id="q-newChr">New blank .chr</button></div>
+    <input type="file" id="q-romFile" hidden>
+    <div class="g2">
+      <label>Offset (hex)<input type="text" id="q-off" value="0"></label>
+      <label>Rows shown<select id="q-rows"><option>8</option><option selected>16</option><option>32</option></select></label>
+    </div>
+    <input type="range" id="q-offR" min="0" max="8176" step="16" value="0" aria-label="Scroll through file">
+    <div class="row" id="q-steps">
+      <button data-s="-4096">−page</button><button data-s="-256">−row</button><button data-s="-16">−tile</button>
+      <button data-s="16">+tile</button><button data-s="256">+row</button><button data-s="4096">+page</button>
+    </div>
+    <button id="q-toChr" hidden>Jump to CHR-ROM</button>
+    <div>
+      <h2>Palette</h2>
+      <p class="sub">Colour 0 is transparent on sprites. Tap a swatch, then a colour.</p>
+    </div>
+    <div class="sws" id="q-sws"></div>
+    <div class="picker" id="q-picker"></div>
+    <label>NES palette bytes<input type="text" id="q-palTxt" value="0F 00 10 30"></label>
+    <label>Palette presets<select id="q-preset"></select></label>
+    <div class="row"><button id="q-savePreset">Save as preset</button><button id="q-delPreset">Delete preset</button></div>
+    <details open>
+      <summary>Aseprite round trip</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <p class="sub">Save the PNG, edit it in Aseprite with the same 4 colours, then import it at the same offset.</p>
+        <div class="row"><button id="q-saveSheet">Save sheet PNG</button><button id="q-saveSheetIdx" title="Indexed PNG: Aseprite opens it with the 4 sheet colours as its palette">Aseprite PNG</button><button id="q-copySheet">Copy PNG</button></div>
+        <label>Match imported colours by<select id="q-imode"><option value="color">Nearest palette colour</option><option value="bright">Brightness (dark → light)</option></select></label>
+        <button id="q-impBtn">Import edited PNG here</button>
+        <input type="file" id="q-impFile" accept="image/png,image/gif" hidden>
+      </div>
+    </details>
+    <details open>
+      <summary>Paste converted sprite</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <div class="g2">
+          <label>At tile (hex)<input type="text" id="q-tgt" value="00"></label>
+          <label>Tile order<select id="q-lay"><option value="grid">As on sheet</option><option value="816">8×16 sprite pairs</option></select></label>
+        </div>
+        <button class="primary" id="q-paste">Paste sprite here</button>
+      </div>
+    </details>
+    <div class="row"><button id="q-undo" title="Ctrl+Z">Undo</button><button id="q-redo" title="Ctrl+Y">Redo</button></div>
+    <button class="primary" id="q-saveRom">Save edited file</button>
+    <button id="q-savePage">Save shown tiles as .chr (YY-CHR)</button>
+  </div>
+
+  <div class="view">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <h2 style="flex:0 1 auto">Sheet</h2>
+      <label style="flex:0 0 120px">Zoom<select id="q-zoom"><option>2</option><option>3</option><option selected>4</option><option>6</option></select></label>
+    </div>
+    <div class="scroller"><div class="stage"><canvas id="q-sh" width="128" height="128"></canvas><div class="box" id="q-tgtBox"></div></div></div>
+    <p class="cap" id="q-hov">Tap a tile to choose where to paste. Drag across tiles to select a sprite for NES → SNES.</p>
+    <div class="row" style="margin-top:10px"><button id="q-selToSnes">Send selection to NES → SNES</button></div>
+    <p class="msg" id="q-smsg"></p>
+  </div>
+</section>
+
+<section id="q-p3" role="tabpanel" class="wrap" hidden>
+  <div class="ctl">
+    <div>
+      <h2>Source</h2>
+      <p class="sub">On the NES tile sheet tab, drag across the tiles of a sprite, then bring them here. You can also open any small PNG.</p>
+    </div>
+    <div class="row"><button class="primary" id="q-fromSheet">Use NES sheet selection</button><button id="q-openN">Open PNG</button></div>
+    <input type="file" id="q-nFile" accept="image/*" hidden>
+    <div><h2>SNES output</h2></div>
+    <div class="g2">
+      <label>Format<select id="q-sbpp"><option value="4">4bpp (15 colours)</option><option value="2">2bpp (3 colours)</option></select></label>
+      <label>Tile order<select id="q-slay"><option value="grid">16 tiles wide (SNES 16×16 sprites)</option><option value="seq">One after another</option></select></label>
+    </div>
+    <div>
+      <h2>SNES palette</h2>
+      <p class="sub">Colour 0 is transparent. Tap any colour to change it: the SNES can show 32,768, so you can add shading the NES couldn’t.</p>
+    </div>
+    <div class="cws" id="q-cws"></div>
+    <div class="row"><button id="q-addCol">Add a colour</button></div>
+    <details>
+      <summary>Insert into a SNES file</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <p class="sub">Writes the tiles at an offset in an .sfc/.smc file or a VRAM dump. Only works where the game stores graphics uncompressed; most retail SNES games compress them.</p>
+        <button id="q-openSfc">Open SNES file</button><input type="file" id="q-sfcFile" hidden>
+        <p class="msg" id="q-sfcInfo">No SNES file loaded.</p>
+        <label>Offset (hex, not counting a copier header)<input type="text" id="q-sOff" value="0"></label>
+        <div class="row"><button class="primary" id="q-insSfc">Insert tiles</button><button id="q-undoSfc">Undo</button></div>
+        <button id="q-saveSfc">Save edited SNES file</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="view">
+    <div class="stage"><canvas id="q-ov3" width="16" height="16"></canvas></div>
+    <p class="cap" id="q-cap3">Nothing selected yet: showing the converted sample sprite.</p>
+    <p class="stats" id="q-st3"></p>
+    <div class="row">
+      <button class="primary" id="q-saveBin">Save tiles (.bin)</button>
+      <button id="q-savePal">Save palette (.pal)</button>
+      <button id="q-copyPal">Copy palette as hex</button>
+    </div>
+    <div class="row" style="margin-top:8px"><button id="q-copy3">Copy PNG</button><button id="q-save3">Save PNG</button><button id="q-save3Idx" title="Indexed PNG with the SNES palette, for Aseprite">Aseprite PNG</button></div>
+    <p class="msg" id="q-nmsg"></p>
+  </div>
+</section>
+</section>
 <section id="workspace-artist" data-workspace="artist" aria-labelledby="mode-artist">
 <div class="workspace-heading"><h2>Artist tools</h2><p>Use this workspace for commissioned images, PNGs, ZIPs or a synced Dropbox folder. Import and save originals, then choose a sprite to open in the shared editor.</p></div>
 <div id="artist-workbench">
@@ -97,7 +291,7 @@
 <div class="artist-display-filter"><label>Artwork display type<select id="artist-display"><option value="pickup">Overhead pickup</option><option value="ground">Ground pickup</option><option value="inventory">Inventory</option><option value="tracker">Tracker</option></select></label><p class="sub">Applies to master imports, library browsing and sheet exports.</p></div>
 <details class="tool-section panel" id="artist-import-section" open><summary><strong>Import or sync original artwork</strong><span class="section-note">Add images, folders, ZIPs and sprite sheets. No ROM required.</span></summary><div class="tool-body stack">
 <div class="cross-fields"><label>Default source game<select id="artist-game"><option value="z1">Zelda I</option><option value="z2">Zelda II</option><option value="m1">Metroid (NES)</option><option value="alttp">A Link to the Past</option><option value="sm" selected>Super Metroid</option></select></label><label>Incoming resolution<select id="artist-scale"><option value="auto">Detect from filename / dimensions</option><option value="1">Standard 1×</option><option value="8">High resolution 8×</option></select></label><label>Choose image files or ZIP<input id="artist-files" type="file" accept=".png,.webp,.gif,.jpg,.jpeg,.bmp,.zip" multiple></label><label>Or import an artwork folder<input id="artist-folder" type="file" webkitdirectory multiple></label><label class="check"><input id="artist-overwrite" type="checkbox"> Explicitly replace matching saved masters</label><label class="check"><input id="artist-pair-mismatch" type="checkbox"> Allow intentionally different 1× and 8× canvas sizes</label></div>
-<div class="cross-actions"><button id="artist-connect-folder">Connect synced Dropbox / local folder</button><button id="artist-refresh-folder" disabled>Refresh connected folder</button><button id="artist-disconnect-folder" disabled>Disconnect</button></div><p class="sub" id="artist-folder-status">Optional Windows folder connection: choose your local Dropbox / Sprites / Sprite Forge 2.0 folder. Only the chosen folder is read, and any new or changed images are staged for review. Chrome / Edge support folder access; ordinary folder or ZIP imports remain available elsewhere.</p><div class="artist-drop" id="artist-drop" tabindex="0">Drop individual images or ZIP archives here<br><span class="sub">Use filenames such as sm/hyper-beam_8x.png or separate Standard / 8x folders. Review every detected mapping before saving.</span></div>
+<div class="cross-actions"><button id="artist-connect-folder">Connect synced Dropbox / local folder</button><button id="artist-refresh-folder" disabled>Refresh connected folder</button><button id="artist-disconnect-folder" disabled>Disconnect</button></div><p class="sub" id="artist-folder-status">Optional Windows folder connection: choose your local Dropbox / Sprites / Rando Forge folder. Only the chosen folder is read, and any new or changed images are staged for review. Chrome / Edge support folder access; ordinary folder or ZIP imports remain available elsewhere.</p><div class="artist-drop" id="artist-drop" tabindex="0">Drop individual images or ZIP archives here<br><span class="sub">Use filenames such as sm/hyper-beam_8x.png or separate Standard / 8x folders. Review every detected mapping before saving.</span></div>
 <details><summary>Import a grid sprite sheet</summary><div class="stack"><p class="sub">Choose a sprite sheet and assign item IDs in row-major order. Use a dash (-) for skipped cells. All cell dimensions, spacing and margins are specified in native pixels and multiplied by the selected resolution.</p><div class="cross-fields"><label>Sheet image<input id="artist-grid-file" type="file" accept=".png,.webp,.gif,.jpg,.jpeg,.bmp"></label><label>Sheet scale<select id="artist-grid-scale"><option value="1">Standard 1×</option><option value="8">High resolution 8×</option></select></label></div><div class="grid4"><label>Cell width<input id="artist-grid-w" type="number" min="1" max="64" value="16"></label><label>Cell height<input id="artist-grid-h" type="number" min="1" max="64" value="16"></label><label>Columns<input id="artist-grid-cols" type="number" min="1" max="64" value="8"></label><label>Margin X<input id="artist-grid-x" type="number" min="0" value="0"></label><label>Margin Y<input id="artist-grid-y" type="number" min="0" value="0"></label><label>Gap X<input id="artist-grid-gapx" type="number" min="0" value="0"></label><label>Gap Y<input id="artist-grid-gapy" type="number" min="0" value="0"></label></div><label>Ordered item IDs<textarea id="artist-grid-ids" rows="4" placeholder="morph-ball, bombs, charge-beam, hyper-beam"></textarea></label><div class="row"><button id="artist-grid-fill">Fill catalog order for selected game</button><button id="artist-grid-slice">Slice into pending imports</button></div></div></details>
 </div></details>
 <div id="artist-pending" class="panel stack" hidden><h3>Review imported mappings</h3><p class="sub">Confirm the game, item ID, display type and resolution, then save. Imports do not change the master library until you approve them.</p><div id="artist-stage" class="artist-stage"></div><div class="row"><button class="primary" id="artist-commit">Save mapped masters</button><button id="artist-discard">Discard pending images</button></div></div>
@@ -145,8 +339,9 @@
 </section>
 <section id="workspace-editor" data-workspace="editor" aria-labelledby="mode-editor" hidden>
 <div class="workspace-heading"><div class="row"><button type="button" id="editor-back-artist">← Artist tools</button><button type="button" id="editor-back-extract">← Extraction / import</button></div><h2>Sprite editor / export</h2><p>Edit one item at a time. Choose the source and destination game in Project settings, convert, refine, and save the result as a draft. Approve drafts before exporting a sprite pack.</p></div>
+<nav id="step-bar" aria-label="Editor steps" hidden><button type="button" data-go="step-source"><b>1</b><span>Source</span></button><button type="button" data-go="sprite-editor"><b>2</b><span>Refine</span></button><button type="button" data-go="game-preview-panel"><b>3</b><span>Check in game</span></button><button type="button" data-go="exports"><b>4</b><span>Export</span></button><button type="button" data-go="scale-section"><b>5</b><span>Bigger art</span></button><button type="button" data-go="variant-section"><b>6</b><span>All 5 games</span></button></nav>
 <div class="work">
-<section class="panel stack"><div><div class="eyebrow">01 / Import</div><h2>Source artwork</h2><p class="sub">The source image or extracted sprite. Crop, choose transparency and convert to the destination console. Import a PNG, paste or drag and drop.</p></div><label>Open image<input id="image" type="file" accept="image/*"></label><div class="stage" id="drop"><canvas id="source" aria-label="Source image and crop boundary"></canvas></div><div id="source-info" class="sub"></div>
+<section class="panel stack" id="step-source"><div><div class="eyebrow">01 / Import</div><h2>Source artwork</h2><p class="sub">The source image or extracted sprite. Crop, choose transparency and convert to the destination console. Import a PNG, paste or drag and drop.</p></div><label>Open image<input id="image" type="file" accept="image/*"></label><div class="stage" id="drop"><canvas id="source" aria-label="Source image and crop boundary"></canvas></div><div id="source-info" class="sub"></div>
 <div class="grid4"><label>X<input id="cx" type="number" value="0" min="0"></label><label>Y<input id="cy" type="number" value="0" min="0"></label><label>Width<input id="cw" type="number" value="16" min="1"></label><label>Height<input id="ch" type="number" value="16" min="1"></label></div>
 <div class="grid2"><label>Scaling<select id="fit"><option value="fit">Fit (nearest)</option><option value="native">Native / center (no resize)</option></select></label><label>Alpha cutoff<input id="alpha" type="number" min="1" max="255" value="128"></label></div>
 <label class="check"><input id="auto-trim" type="checkbox" checked> Trim transparent padding on oversized image imports</label><div class="row"><button id="trim-source">Trim transparent padding</button><button id="full-source">Use full image</button></div><p class="sub">Fit scales the chosen crop into the destination frame without smoothing. Native / center preserves pixel size and requires the crop to fit. Original artwork is unchanged.</p>
@@ -173,7 +368,7 @@
 <div class="row"><button id="preview-reset-pos" type="button">Reset position</button><label class="check"><input id="preview-hide-sprite" type="checkbox"> Hide item for comparison</label></div>
 <p class="sub">Click the scene to place your sprite. Select 1× to compare its intended game-pixel footprint; the screenshot itself is not magnified by this control.</p>
 <details><summary>Use your own gameplay screenshot</summary><div class="stack"><p class="sub">Choose a screenshot from your ROM or seed. Saves one local reference per game; files never leave your browser. Original-size emulator PNGs work best. Other images are resized to a 256-pixel-wide viewport for comparison.</p><label>Save screenshot for<select id="preview-custom-game"><option value="target">Current destination game</option></select></label><label>Choose screenshot<input id="preview-custom-file" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.gif"></label><button id="preview-clear-custom" type="button">Remove this game's custom screenshot</button><p id="preview-custom-status" class="sub" role="status" aria-live="polite">Your imported screenshots stay separate from artwork projects.</p></div></details><h2>Format validation</h2><p class="sub">Checks palette and tile encoding, not actual gameplay compatibility.</p><ul class="validation" id="validation"></ul>
-<fieldset id="exports"><div class="stack"><h2>Export sprite</h2><div class="grid2"><button id="png">PNG</button><button id="tiles">Tile binary</button><button id="pal">Palette bytes</button><button id="json">Item JSON</button></div></div></fieldset></section>
+<fieldset id="exports"><div class="stack"><h2>Export sprite</h2><div class="grid2"><button id="png">PNG</button><button id="tiles" title="NES tiles save as .chr (opens in YY-CHR); SNES tiles as 4bpp .bin">Tiles (.chr / .bin)</button><button id="pal">Palette bytes</button><button id="json">Item JSON</button><button id="aseprite-png" title="Indexed PNG: Aseprite opens it with the sprite’s exact palette">Aseprite PNG</button></div><p class="sub">Tiles open in YY-CHR. Aseprite PNG keeps the console palette as an indexed palette.</p></div></fieldset></section>
 </div>
 <details class="tool-section panel" id="scale-section"><summary><strong>Multi-resolution artwork editor · 1× / 2× / 4× / 8× / 10× / 20×</strong><span class="section-note">Create six real pixel canvases, refine each independently, save a project and export transparent PNGs. Higher-resolution art is separate from native ROM tiles.</span></summary>
 <div class="tool-body stack">
@@ -220,5 +415,13 @@
 <div><p>Store variants by source game, item ID, destination and display type. Approve appearance only after visual review; saving edited artwork creates a new draft.</p></div><div class="row"><button class="primary" id="add-library">Save item variant</button><button id="export-library">Export library</button></div><div id="library" class="sub"></div><label>Import library JSON<input id="import-library" type="file" accept=".json,application/json"></label><label>Restore item project JSON<input id="project" type="file" accept=".json,application/json"></label><div id="saved" class="sub"></div>
 </div></details>
 </section>
-<p class="footer">Sprite Forge 2.0 · Local browser processing · Original Sprite Bench remains available in Classic mode.</p>
-</main><script src="./core.js?v=20261205-rotate1" defer></script><script src="./selection.js?v=20261205-quarter1" defer></script><script src="./cross.js?v=zelda-pickups1" defer></script><script src="./artist-core.js?v=zelda-pickups1" defer></script><script src="./native.js?v=zelda-pickups1" defer></script><script src="./workspace.js?v=20261204-scales1" defer></script><script src="./preview-scenes.js?v=20261205-scenes1" defer></script><script src="./scene-core.js?v=20261205-scenes1" defer></script><script src="./scene-preview.js?v=20261205-quarter1" defer></script><script src="./app.js?v=zelda-pickups1" defer></script><script src="./artist-workbench.js?v=20261204-scales1" defer></script><script src="./native-workbench.js?v=zelda-pickups1" defer></script><script src="./scale-core.js?v=20261205-rotate1" defer></script><script src="./scale-workbench.js?v=20261205-quarter1" defer></script></body></html>
+<p class="footer">Rando Forge · part of <a href="https://hugecrankhank.github.io/Rando-hub/">Rando Hub</a> by Hank (@huge_crank_hank) · Everything runs in your browser; your files never leave your computer. Works offline once loaded.</p>
+</main>
+<aside id="compare-dock" aria-label="Before and after" hidden><div class="bar"><strong>BEFORE → AFTER</strong><button type="button" id="cmp-toggle">Hide</button></div><div class="pair"><figure><canvas id="cmp-before" width="112" height="112"></canvas><figcaption>SOURCE</figcaption></figure><span class="arrow" aria-hidden="true">→</span><figure><canvas id="cmp-after" width="112" height="112"></canvas><figcaption>CONSOLE</figcaption></figure></div></aside>
+<div id="drop-veil" hidden><div>DROP TO OPEN<small id="drop-hint"></small></div></div>
+<dialog id="guide" aria-labelledby="guide-title"><div class="gbar"><strong id="guide-title">RANDO FORGE GUIDE</strong><button type="button" class="btn" id="guide-close">Close</button></div><div class="gbody">
+<h3>Quick convert in four steps</h3><ol><li><strong>Open</strong> an image: drop it anywhere on the page, press Ctrl+V, or tap Paste. Drag across the picture to pick one sprite.</li><li><strong>Convert</strong>: Rando Forge picks the best 3 NES colours, or uses your sheet palette. Try Ordered dither or 50% size for big art.</li><li><strong>Put it on a sheet</strong>: open an .nes or .chr file on step 2, tap the tile where the sprite should go, then Paste sprite here. Undo and Redo work with Ctrl+Z / Ctrl+Y.</li><li><strong>Save</strong>: the edited .nes / .chr, a .chr for YY-CHR, or an Aseprite PNG. Going the other way, select tiles on the sheet and use step 3 for SNES 4bpp tiles and a .pal palette.</li></ol>
+<h3>YY-CHR and Aseprite</h3><p><strong>Aseprite PNG</strong> buttons save an indexed PNG: Aseprite opens it in Indexed mode with the exact console palette, so edits stay within the colours the game can show. Import the edited sheet back with <strong>Import edited PNG here</strong>. <strong>.chr</strong> files open directly in YY-CHR.</p>
+<h3>Your work is kept</h3><p>Quick convert remembers your last image, sheet and palette in this browser, and the editor keeps its current sprite. The start screen offers to pick up where you left off. Nothing is uploaded.</p>
+<div id="guide-more"><p>Loading the full workflow…</p></div></div></dialog>
+<script src="./core.js?v=20261205-rotate1" defer></script><script src="./selection.js?v=20261205-quarter1" defer></script><script src="./cross.js?v=zelda-pickups1" defer></script><script src="./artist-core.js?v=zelda-pickups1" defer></script><script src="./native.js?v=zelda-pickups1" defer></script><script src="./workspace.js?v=forge21" defer></script><script src="./preview-scenes.js?v=20261205-scenes1" defer></script><script src="./scene-core.js?v=20261205-scenes1" defer></script><script src="./scene-preview.js?v=20261205-quarter1" defer></script><script src="./app.js?v=forge21" defer></script><script src="./artist-workbench.js?v=20261204-scales1" defer></script><script src="./native-workbench.js?v=zelda-pickups1" defer></script><script src="./scale-core.js?v=20261205-rotate1" defer></script><script src="./scale-workbench.js?v=20261205-quarter1" defer></script><script src="./quick.js?v=forge21" defer></script><script src="./hub.js?v=forge21" defer></script></body></html>

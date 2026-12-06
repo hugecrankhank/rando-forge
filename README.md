@@ -1,13 +1,14 @@
-# SNES → NES Sprite Bench
+# Rando Forge · Rando Hub
 
-A browser tool for NES ROM hacking:
+A browser tool for moving item sprites between NES and SNES games, part of [Rando Hub](https://hugecrankhank.github.io/Rando-hub/) by Hank.
 
-- Convert SNES sprites (PNG rips or raw 2/4/8bpp tiles) to 4-color NES tiles
-- Convert NES tiles back to SNES 4bpp/2bpp tiles with an editable 15-bit palette (.bin, .pal, or inserted into a SNES file)
-- Open `.nes` / `.chr` files, view tiles like YY-CHR, and paste converted sprites in
-- Save the tile sheet as a PNG for Aseprite, then import the edited PNG back in
-- Save the edited `.nes` / `.chr`
+- **Quick convert** (the original SNES → NES Sprite Bench): SNES → NES with the best 3 NES colours, NES → SNES 4bpp/2bpp with an editable 15-bit palette, and a YY-CHR style tile sheet for `.nes` / `.chr` files with paste, undo/redo and an Aseprite round trip
+- **Artist tools**: keep commissioned 1× and 8× originals, sprite sheets, ZIP backups and Dropbox folders
+- **Extraction / import**: pull item and enemy sprites from your own ROM, raw tiles or emulator captures
+- **Sprite editor**: pixel and palette editing, in-game preview, 1×–20× artwork and drafts for all five games
+
+Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 
 Everything runs in your browser. Files never leave your computer.
 
-**Use it:** https://snes-to-nes-sprite-bench.pages.dev/
+**Use it:** https://rando-forge.pages.dev/

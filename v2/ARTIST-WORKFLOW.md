@@ -1,4 +1,4 @@
-# Sprite Forge 2.0 — commissioned artwork
+# Rando Forge — commissioned artwork
 
 ## Choose a workspace
 
@@ -26,7 +26,7 @@ With Zelda I loaded, choose a red or blue Octorok in the Enemies group, then pic
 
 ## Hyper Beam
 
-`sm / hyper-beam` is a dedicated custom item with separate standard and 8x master slots, not a vanilla Super Metroid pickup. The Rando Hub add-on identifies it using base item code `0xF710`; sprite-pack export records that identity. Sprite Forge manages the artwork and does not install the custom PLM or grant logic itself. Rando Hub standalone Super Metroid generators install the commissioned Hyper Beam artwork during seed creation. Rando Cross runtime grant support is separate. A native clean-ROM replacement can replace an existing slot with its picture, but does not award the Hyper Beam.
+`sm / hyper-beam` is a dedicated custom item with separate standard and 8x master slots, not a vanilla Super Metroid pickup. The Rando Hub add-on identifies it using base item code `0xF710`; sprite-pack export records that identity. Rando Forge manages the artwork and does not install the custom PLM or grant logic itself. Rando Hub standalone Super Metroid generators install the commissioned Hyper Beam artwork during seed creation. Rando Cross runtime grant support is separate. A native clean-ROM replacement can replace an existing slot with its picture, but does not award the Hyper Beam.
 
 ## Tests
 
