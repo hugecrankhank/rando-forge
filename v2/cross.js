@@ -10,7 +10,7 @@ sm:{game:"SuperMetroid",name:"Super Metroid",nes:false,formats:["Snes2","Snes4"]
 };
 const catalog={
 z1:["wooden-sword","white-sword","magical-sword","blue-candle","red-candle","bow","raft","ladder","whistle","power-bracelet","magical-key","bombs-4"],
-z2:["candle","handy-glove","raft","boots","flute","cross","hammer","magical-key"],
+z2:["candle","handy-glove","raft","boots","flute","cross","hammer","magical-key","sword","shield","trophy","mirror","water-of-life","child","key","p-bag","magic-container","heart-container","blue-jar","red-jar","1-up-doll"],
 m1:["morph-ball","bombs","long-beam","ice-beam","wave-beam","varia-suit","high-jump-boots","screw-attack","missile","energy-tank"],
 alttp:["hookshot","hammer","lamp","flippers","book","fire-rod","ice-rod","mirror","boots","fighter-sword","master-sword","tempered-sword","golden-sword","bombs-3"],
 sm:["morph-ball","bombs","charge-beam","ice-beam","wave-beam","spazer","plasma-beam","varia-suit","gravity-suit","high-jump-boots","space-jump","screw-attack","speed-booster","grappling-beam","x-ray-scope","spring-ball","missile","super-missile","power-bomb","energy-tank","reserve-tank","hyper-beam"]

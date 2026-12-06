@@ -10,7 +10,7 @@ const revisions=[
 ["sm","Super Metroid Japan/USA",3145728,"12b77c4bc9c1832cee8881244659065ee1d84c70c3d29e6eaf92e6798cc2ca72"]];
 const ids={
 z1:{"bombs-4":0,"wooden-sword":1,"white-sword":2,"magical-sword":3,whistle:5,"blue-candle":6,"red-candle":7,bow:10,"magical-key":11,raft:12,ladder:13,"power-bracelet":20,"red-ring":19,"blue-ring":18,boomerang:29,"magical-boomerang":30,"magical-rod":16,"book-of-magic":17,letter:21,...X.nativePickups.z1},
-z2:Object.fromEntries(["candle","handy-glove","raft","boots","flute","cross","hammer","magical-key"].map((k,i)=>[k,i])),
+z2:{candle:0,"handy-glove":1,raft:2,boots:3,flute:4,cross:5,hammer:6,"magical-key":7,key:8,"p-bag":10,"magic-container":14,"heart-container":15,"blue-jar":16,"red-jar":17,"1-up-doll":18,child:19,trophy:20,"water-of-life":21},
 m1:Object.fromEntries(["bombs","high-jump-boots","long-beam","screw-attack","morph-ball","varia-suit","wave-beam","ice-beam","energy-tank","missile"].map((k,i)=>[k,i])),
 alttp:{"fighter-sword":0x49,"master-sword":1,"tempered-sword":2,"golden-sword":3,"fire-rod":7,"ice-rod":8,hammer:9,hookshot:10,lamp:18,mirror:26,book:29,flippers:30,boots:75,"bombs-3":40,...X.nativePickups.alttp},
 sm:Object.fromEntries(["energy-tank","missile","super-missile","power-bomb","bombs","charge-beam","ice-beam","high-jump-boots","speed-booster","wave-beam","spazer","spring-ball","varia-suit","gravity-suit","x-ray-scope","plasma-beam","grappling-beam","space-jump","screw-attack","morph-ball","reserve-tank"].map((k,i)=>[k,i]))};
@@ -54,6 +54,15 @@ if(game==="z1"){
 else if(game==="z2"){
  const base=16+0x20000;if(r.length!==base+0x20000||r[4]!==8||r[5]!==16)throw Error("Zelda II CHR layout mismatch");
  for(let i=0;i<8;i++){const rel=0x88c0+i*32,at=base+rel,p=[0,nesRGB[0x16],nesRGB[0x27],nesRGB[0x30]],parts=[part(at,4,0,p),part(at+16,4,8,p)],copies=[];for(let k=0;k<13;k++){const q=base+k*0x2000+(rel%0x2000);if(!equal(range(r,q,32),range(r,at,32)))throw Error("Zelda II item bank copy mismatch");copies.push(q)}add(i,{...item(i,[parts],"Native 8×16 item palette approximation; updates 13 matching CHR copies."),copies})}
+ /* The rest of Zelda II's items, as Rando Hub's Zelda II tracker reads them: the top tile (the bottom one follows), and
+    whether the right half is the left one mirrored. Keys, bags, jars and the doll are in every CHR page; the containers
+    only in the overworld and town pages, the trophy and the Water of Life in West Hyrule's, the child in East Hyrule's. */
+ const more={8:[0x8660],10:[0x8720],14:[0x1820,1],15:[0x1800,1],16:[0x88a0],17:[0x88a0],18:[0x8a80],19:[0x5300,1],20:[0x32e0,1],21:[0x3300,1]},tint={14:[0x16,0x30],15:[0x16,0x30],16:[0x12,0x30]},
+  note={8:"Small key; all CHR pages that hold it are updated.",10:"Point bag: the 50, 100, 200 and 500 bags all use this one picture.",14:"Mirrored 16×16; Link’s item palette shown in red.",15:"Mirrored 16×16; Link’s item palette shown in red.",16:"The blue and red magic jars share this picture.",17:"The blue and red magic jars share this picture.",18:"1-up doll.",19:"Side quest: the kidnapped child (East Hyrule pages).",20:"Side quest: the trophy (West Hyrule pages).",21:"Side quest: the Water of Life (West Hyrule pages)."};
+ for(const [n,[rel,mirror]] of Object.entries(more)){const at=base+rel,c=tint[n],p=c?[0,nesRGB[0x0f],nesRGB[c[0]],nesRGB[c[1]]]:[0,nesRGB[0x16],nesRGB[0x27],nesRGB[0x30]];
+  const parts=mirror?[part(at,0,0,p),part(at,8,0,p,"Nes2",true),part(at+16,0,8,p),part(at+16,8,8,p,"Nes2",true)]:[part(at,4,0,p),part(at+16,4,8,p)];
+  const src=range(r,at,32),copies=src.some(v=>v)?Array.from({length:16},(_,k)=>base+k*0x2000+(rel%0x2000)).filter(q=>equal(range(r,q,32),src)):[at];
+  add(+n,{...item(+n,[parts],note[n]+(copies.length>1?" Updates "+copies.length+" matching CHR copies.":"")),copies})}
 }
 else if(game==="m1"){
  const b1=a=>{if(a<0x8000||a>=0xc000)throw Error("Invalid Metroid bank-1 pointer");return 16+0x4000+a-0x8000},chr=16+0x18000,p=palNES(range(r,b1(0xa284)+4,4)),signed=v=>v>127?v-256:v;
