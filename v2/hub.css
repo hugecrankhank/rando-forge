@@ -189,3 +189,15 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 .art-only-box>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px}
 .art-only-box>summary::-webkit-details-marker{display:none}
 .artist-card .art-only{margin:0}
+
+/* hue and colour cycle */
+.cycle-panel{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.cycle-panel>summary{cursor:pointer;display:grid;gap:2px}
+.cycle-panel>summary strong{font:400 11px/1.6 var(--pixel);color:#fff}
+.cyc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px;align-items:end}
+.cyc-grid label output{color:var(--gold);font-variant-numeric:tabular-nums}
+.cyc-cycle{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+@media(max-width:560px){.cyc-cycle{grid-template-columns:minmax(0,1fr)}}
+.cyc-stage{display:grid;justify-items:center;gap:4px}
+.cyc-stage canvas{width:160px;height:160px;image-rendering:pixelated;border-radius:8px;background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/16px 16px}
+.cyc-stage small{color:var(--muted);font-variant-numeric:tabular-nums}
