@@ -1,7 +1,8 @@
 (function workspace(){
 "use strict";
-const $=id=>document.getElementById(id), modes=["artist","extract","editor"], key="sprite-forge-v2-workspace";
+const $=id=>document.getElementById(id), modes=["quick","artist","extract","editor"].filter(m=>$("workspace-"+m)&&$("mode-"+m)), key="sprite-forge-v2-workspace";
 const tips={
+ quick:"Convert a single sprite SNES ⇄ NES, paste it into an .nes or .chr file, or round-trip a tile sheet through Aseprite.",
  artist:"Import originals, browse the collection and open a sprite in the editor. Nothing here edits a ROM.",
  extract:"Choose the extraction or import tool you need. ROM replacement is optional; the original file is never overwritten.",
  editor:"Convert and edit the current sprite, then save a draft or export. Artwork masters and source ROMs remain unchanged."
@@ -14,12 +15,12 @@ function show(mode,{scroll=true,remember=true}={}){
    $("mode-"+name).setAttribute("aria-pressed",String(name===mode));
  }
  const settings=$("project-settings");
- settings.hidden=mode==="artist";
+ settings.hidden=mode==="artist"||mode==="quick";
  // Basic extraction does not need project settings; advanced import opens
  // them below. Keep the current sprite and all tool input state on switches.
  if(mode==="editor")settings.open=true;
  else if(mode==="extract"&&current!==mode)settings.open=false;
- current=mode;$("workspace-tip").textContent=tips[mode];
+ current=mode;$("workspace-tip").textContent=tips[mode];try{document.body.dataset.workspace=mode;window.dispatchEvent(new CustomEvent("forge-workspace",{detail:mode}))}catch(e){}
  if(remember)try{localStorage.setItem(key,mode)}catch(e){}
  if(scroll)$("workspace-top").scrollIntoView({behavior:"auto",block:"start"});
  return true;
