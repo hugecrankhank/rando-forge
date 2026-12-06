@@ -111,6 +111,7 @@ $("cyc-pal").addEventListener("click",async()=>{try{if(smLook())throw Error("The
 $("cyc-apply").addEventListener("click",()=>{try{if(smLook())throw Error("Switch the look to Editor colours to use a step as the sprite’s palette.");const v=+$("cyc-pick").value,{pals}=frames();if(!(v>=1&&v<=pals.length))throw Error("Pick a step");E().setPalettes(pals[v-1]);say("Step "+v+" is now the sprite’s palette. Undo puts it back.")}catch(e){say(e.message)}});
 $("cyc-steps").addEventListener("change",()=>{const n=+$("cyc-steps").value,p=$("cyc-pick");p.replaceChildren(...Array.from({length:n},(_,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent="Step "+(i+1);return o}))});
 $("cyc-steps").dispatchEvent(new Event("change"));
-$("cycle-panel").addEventListener("toggle",e=>{if($("cycle-panel").open)preview();else clearInterval(timer)});
+let lookTouched=false;$("cyc-look").addEventListener("change",()=>{lookTouched=true});
+$("cycle-panel").addEventListener("toggle",e=>{if($("cycle-panel").open){if(!lookTouched&&E()?.meta().target==="sm"){$("cyc-look").value="sm";lookUI()}preview()}else clearInterval(timer)});
 window.ForgeCycle=Object.freeze({shift,shifted,gif,smBase,smStep,frames});
 })(ForgeCore);

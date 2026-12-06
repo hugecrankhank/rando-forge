@@ -201,3 +201,13 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 .cyc-stage{display:grid;justify-items:center;gap:4px}
 .cyc-stage canvas{width:160px;height:160px;image-rendering:pixelated;border-radius:8px;background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/16px 16px}
 .cyc-stage small{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* the colour cycle panel: a card you can see is tappable */
+.cycle-panel{margin-top:14px;border:1px solid var(--gold);border-radius:10px;padding:0;background:var(--panel2)}
+.cycle-panel>summary{list-style:none;position:relative;padding:12px 40px 12px 14px}
+.cycle-panel>summary::-webkit-details-marker{display:none}
+.cycle-panel>summary:after{content:"+";position:absolute;right:14px;top:10px;color:var(--gold);font-size:24px;line-height:1}
+.cycle-panel[open]>summary:after{content:"−"}
+.cycle-panel>:not(summary){margin-left:14px;margin-right:14px}
+.cycle-panel>:last-child{margin-bottom:14px}
+.new-tag{font:400 8px/1 var(--pixel);background:var(--red);color:#fff;border-radius:4px;padding:3px 5px;vertical-align:middle;margin-left:6px}
