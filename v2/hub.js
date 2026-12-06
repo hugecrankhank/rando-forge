@@ -111,6 +111,23 @@ const SHORT={quick:"Quick",artist:"Artist",extract:"ROM",editor:"Editor"};
 for(const [m,t] of Object.entries(SHORT)){const b=$("mode-"+m);if(b&&!b.querySelector(".short")){const i=document.createElement("i");i.className="short";i.textContent=t;b.appendChild(i)}}
 const nav=$("workspace-navigation"),navH=()=>document.documentElement.style.setProperty("--nav-h",(nav.offsetHeight||60)+"px");
 addEventListener("resize",navH);navH();window.__navH=navH;
+/* ---------- check for updates ---------- */
+const here=document.querySelector('meta[name="app-version"]')?.content||"";if(here&&$("app-ver"))$("app-ver").textContent=here;
+function upd(text,ready){$("update-msg").textContent=text;$("update-go").hidden=!ready;$("update-bar").hidden=false}
+async function latest(){const r=await fetch("./index.html?check="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
+  const m=(await r.text()).match(/<meta name="app-version" content="([^"]+)">/);return m?m[1]:""}
+const newer=(a,b)=>{const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+$("hub-update").addEventListener("click",async()=>{const b=$("hub-update");b.setAttribute("aria-busy","true");upd("Checking for updates…",false);
+  try{if(!navigator.onLine)throw Error("offline");const v=await latest();
+    navigator.serviceWorker?.getRegistration("../").then(r=>r&&r.update()).catch(()=>{});
+    if(v&&newer(v,here))upd("Rando Forge "+v+" is ready (you have "+here+"). Reload to get it; your saved work stays.",true);
+    else upd("You’re up to date: Rando Forge "+(here||v)+".",false)}
+  catch(e){upd(e.message==="offline"?"You’re offline. Connect to the internet to check for updates.":"Couldn’t check for updates right now. Try again in a moment.",false)}
+  finally{b.removeAttribute("aria-busy")}});
+$("update-go").addEventListener("click",async()=>{$("update-msg").textContent="Updating…";
+  try{const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith("rando-forge-")||k.startsWith("sprite-forge-")).map(k=>caches.delete(k)))}catch(e){}
+  location.reload()});
+$("update-close").addEventListener("click",()=>{$("update-bar").hidden=true});
 boot();
 })();
 

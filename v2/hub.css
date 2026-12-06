@@ -175,3 +175,17 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 #move-bar p{margin:0;color:var(--ink)}
 #move-bar strong{color:var(--gold)}
 #move-bar .row>*{flex:0 1 auto}
+
+/* check for updates */
+#update-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--panel2);border-bottom:1px solid var(--accent);padding:10px 16px;font-size:14px}
+#update-bar[hidden]{display:none}
+#update-bar button{min-height:36px}
+#hub-update[aria-busy=true]{opacity:.6}
+
+/* items that are artwork only (not in the game's ROM) */
+.art-only{display:inline-block;font:400 8px/1 var(--pixel);color:#1a1405;background:var(--gold);border-radius:4px;padding:4px 6px;margin:4px 0;cursor:help}
+.art-only-why{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.art-only-box{justify-self:start;font-size:12px;color:var(--muted)}
+.art-only-box>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.art-only-box>summary::-webkit-details-marker{display:none}
+.artist-card .art-only{margin:0}
