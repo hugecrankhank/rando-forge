@@ -175,3 +175,9 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 #move-bar p{margin:0;color:var(--ink)}
 #move-bar strong{color:var(--gold)}
 #move-bar .row>*{flex:0 1 auto}
+
+/* check for updates */
+#update-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:var(--panel2);border-bottom:1px solid var(--accent);padding:10px 16px;font-size:14px}
+#update-bar[hidden]{display:none}
+#update-bar button{min-height:36px}
+#hub-update[aria-busy=true]{opacity:.6}
