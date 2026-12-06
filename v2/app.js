@@ -194,6 +194,9 @@ function importNative(game,id,rgba,revision){
  return {item:id,sourceGame:game,targetGame:game,w:16,h:16};
 }
 window.ForgeEditor=Object.freeze({
+ sprite(){return s?clone(s):null},
+ setPalettes(pals,{undo:keep=true}={}){if(!s)throw Error("Convert a sprite first");const next={...clone(s),palettes:pals};if(!C.check(next))throw Error("Those colours don’t fit this console’s palette");if(keep)checkpoint();s=next;refresh()},
+ meta(){return {source:$("source-game").value,target:$("target").value,item:$("item").value,display:$("display").value}},
  importScaleBase(p){if(!Object.hasOwn(games,p.sourceGame)||!Object.hasOwn(games,p.targetGame)||!X.validId(p.item)||!X.displays.includes(p.display)||![p.w,p.h].every(v=>Number.isInteger(v)&&v>=1&&v<=64)||p.rgba.length!==p.w*p.h*4)throw Error("Invalid 1× artwork");$("target").value=p.targetGame;this.importArtist({game:p.sourceGame,item:p.item,display:p.display,w:p.w,h:p.h,rgba:p.rgba,scale:1,name:p.item+" · 1× artwork revision"});},
 
  importArtist(p){if(!X.ids.includes(p.game)||!X.validId(p.item)||!X.displays.includes(p.display)||![p.w,p.h].every(v=>Number.isInteger(v)&&v>=1&&v<=64)||p.rgba.length!==p.w*p.h*4)throw Error("Invalid artist artwork");const c=document.createElement("canvas");c.width=p.w;c.height=p.h;const g=ctx(c),im=g.createImageData(p.w,p.h);im.data.set(p.rgba);g.putImageData(im,0,0);setSource(c,p.w,p.h,p.name+" · artist master "+p.scale+"×"+(p.scale===8?" (native-size derived preview)":""));$("source-game").value=p.game;$("item").value=p.item;$("display").value=p.display;$("frame").value=Math.min(32,Math.ceil(p.w/8)*8)+"x"+Math.min(32,Math.ceil(p.h/8)*8);$("fit").value=p.w>32||p.h>32?"fit":"native";$("alpha").value=128;syncCatalog();convert();renderCross();$("native-art").value="editor";$("native-art").dispatchEvent(new Event("change"));revealEditor(p.item.replace(/-/g," ")+" · "+games[p.game][0]+" · artist master loaded. Ready to edit.");},
