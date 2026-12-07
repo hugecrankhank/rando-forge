@@ -217,3 +217,10 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 .cyc-swap .sw{width:22px;height:22px;border-radius:4px;border:1px solid #0008;flex:none}
 .cyc-swap select,.cyc-swap input{flex:1;min-width:0}
 .cyc-swap input[type=color]{height:32px;padding:0;border:0;background:none}
+
+/* colours to pick from: any, or a game's own */
+.game-colours{margin:10px 0;display:grid;gap:8px}
+.gc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px}
+.gc-sw{height:34px;min-height:34px!important;padding:0;border-radius:6px;border:1px solid #0009;box-shadow:inset 0 0 0 1px #fff2}
+.gc-sw:hover,.gc-sw:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.linkish{background:none;border:0;color:var(--accent);padding:0;min-height:0!important;text-decoration:underline;cursor:pointer;font:inherit}
