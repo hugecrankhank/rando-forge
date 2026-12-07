@@ -224,3 +224,12 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 .gc-sw{height:34px;min-height:34px!important;padding:0;border-radius:6px;border:1px solid #0009;box-shadow:inset 0 0 0 1px #fff2}
 .gc-sw:hover,.gc-sw:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
 .linkish{background:none;border:0;color:var(--accent);padding:0;min-height:0!important;text-decoration:underline;cursor:pointer;font:inherit}
+
+/* your ROMs */
+.rom-shelf{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.rom-shelf-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.rom-shelf-head strong{font:400 10px/1.6 var(--pixel);color:#fff}
+#rom-shelf-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#rom-shelf-list li{display:grid;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.rom-name{display:grid}.rom-name strong{color:var(--gold);font-size:14px}.rom-name small{color:var(--muted);font-size:12.5px;word-break:break-all}
+#rom-shelf-list .row>*{flex:0 1 auto}
