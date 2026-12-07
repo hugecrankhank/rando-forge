@@ -51,7 +51,22 @@ const SM_CHROMA=SM_ROWS[0].filter(([n])=>n!==10&&n!==11);
 function smStep(c,dh){if(c===0||c===0xf8f8f8)return c;const [h,s,l]=toHSL(c);return smNear(SM_CHROMA,fromHSL(h+dh,s,l))[0][1]}
 function spritePixels(sp){const px=Array(sp.w*sp.h).fill(null),tiles=sp.w/8;for(let i=0;i<sp.w*sp.h;i++){const v=sp.pixels[i];if(!v)continue;const x=i%sp.w,y=(i/sp.w)|0;px[i]=sp.palettes[sp.banks[(y>>3)*tiles+(x>>3)]][v]}return px}
 const smLook=()=>$("cyc-look").value==="sm";
+const flashMode=()=>$("cyc-mode").value==="flash";
+/* Flash: the second picture is the first with its colours swapped (one swap per colour). */
+const SM_NAMES={0xf8b000:"gold",0xb87000:"orange",0x602800:"brown",0x88e810:"green",0xd83890:"pink / magenta",0xf8f8f8:"white",0x000000:"black",0x283888:"blue",0x48a838:"mid green",0x285000:"dark green"};
+const SM_ALL=[...new Map([...SM_ROWS[0],...SM_ROWS[1]].map(([,c])=>[c,c])).values()];
+let swap=new Map();
+const hex6=c=>"#"+c.toString(16).padStart(6,"0");
+function firstPicture(sp){const w=sp.w,h=sp.h;if(smLook()){if(w!==16||h!==16)throw Error("The Super Metroid pickup is 16×16. Set the sprite to 16 × 16 first.");const {out,on}=smBase(spritePixels(sp),w,h);return Array.from(out,(c,i)=>on[i]?c:null)}return spritePixels(sp)}
+function swapUI(){const box=$("cyc-swaps");if(!flashMode()){box.replaceChildren();return}let px;try{px=firstPicture(E().sprite())}catch(e){box.textContent=e.message;return}
+  const used=[...new Set(px.filter(c=>c!=null))];for(const k of [...swap.keys()])if(!used.includes(k))swap.delete(k);
+  box.replaceChildren(...used.map(c=>{const row=document.createElement("label");row.className="cyc-swap";const a=document.createElement("span");a.className="sw";a.style.background=hex6(c);const arrow=document.createElement("span");arrow.textContent="→";let input;
+    if(smLook()){input=document.createElement("select");for(const o of SM_ALL){const op=document.createElement("option");op.value=o;op.textContent=SM_NAMES[o]||hex6(o);if((swap.get(c)??c)===o)op.selected=true;input.append(op)}input.addEventListener("change",()=>{swap.set(c,+input.value);b.style.background=hex6(+input.value);if($("cycle-panel").open)preview()})}
+    else{input=document.createElement("input");input.type="color";input.value=hex6(swap.get(c)??c);input.addEventListener("input",()=>{swap.set(c,parseInt(input.value.slice(1),16));b.style.background=input.value;if($("cycle-panel").open)preview()})}
+    const b=document.createElement("span");b.className="sw";b.style.background=hex6(swap.get(c)??c);row.append(a,arrow,b,input);row.title=(SM_NAMES[c]||hex6(c))+" becomes…";return row}))}
+function flashFrames(sp){const px=firstPicture(sp),w=sp.w,h=sp.h;const mk=(map)=>{const cols=[0],m=new Map(),idx=new Uint8Array(w*h);px.forEach((c,i)=>{if(c==null)return;const d=map?(swap.get(c)??c):c;let v=m.get(d);if(v===undefined){v=cols.length;m.set(d,v);cols.push(d)}idx[i]=v});return {idx,cols}};return [mk(false),mk(true)]}
 function frames(){const sp=E()?.sprite();if(!sp)throw Error("Convert or open a sprite first");const n=+$("cyc-steps").value,w=sp.w,h=sp.h,out=[];
+  if(flashMode())return {sp,w,h,frames:flashFrames(sp),pals:null};
   if(smLook()){if(w!==16||h!==16)throw Error("The Super Metroid pickup is 16×16. Set the sprite to 16 × 16 first.");
     const {out:base,on}=smBase(spritePixels(sp),w,h);
     for(let k=0;k<n;k++){const cols=[0],map=new Map(),idx=new Uint8Array(w*h);for(let i=0;i<w*h;i++){if(!on[i])continue;const c=smStep(base[i],k*360/n);let v=map.get(c);if(v===undefined){v=cols.length;map.set(c,v);cols.push(c)}idx[i]=v}out.push({idx,cols})}
@@ -61,7 +76,7 @@ function frames(){const sp=E()?.sprite();if(!sp)throw Error("Convert or open a s
   for(const p of pals){const idx=new Uint8Array(w*h),cols=[0,...p.flatMap(r=>r.slice(1))];for(let i=0;i<w*h;i++){const v=sp.pixels[i];if(!v)continue;const x=i%w,y=(i/w)|0;idx[i]=sp.banks[(y>>3)*tiles+(x>>3)]*np+v}out.push({idx,cols})}
   return {sp,w,h,frames:out,pals}}
 function rgbaOf(w,h,f){const px=new Uint8ClampedArray(w*h*4);for(let i=0;i<w*h;i++){const v=f.idx[i];if(!v)continue;const c=f.cols[v];px.set([c>>16&255,c>>8&255,c&255,255],i*4)}return px}
-const delayMs=()=>smLook()?Math.round(+$("cyc-smrate").value*1000/60):Math.round(1000/+$("cyc-fps").value);
+const delayMs=()=>flashMode()?Math.round(+$("cyc-flashrate").value*1000/60):smLook()?Math.round(+$("cyc-smrate").value*1000/60):Math.round(1000/+$("cyc-fps").value);
 const scene=new Image();scene.src="./preview-scenes/sm-crateria.png";
 let timer=0,run=null;
 function preview(){clearInterval(timer);const cv=$("cyc-preview"),g=cv.getContext("2d");let f;try{f=frames()}catch(e){g.clearRect(0,0,cv.width,cv.height);say(e.message);return}
@@ -70,9 +85,12 @@ function preview(){clearInterval(timer);const cv=$("cyc-preview"),g=cv.getContex
     if(smLook()&&scene.complete&&scene.naturalWidth){const sw=cv.width/z,sh=cv.height/z;g.drawImage(scene,96-sw/2,52-sh/2,sw,sh,0,0,cv.width,cv.height)}
     g.drawImage(tmp,(cv.width-w*z)>>1,(cv.height-h*z)>>1,w*z,h*z);$("cyc-frame").textContent=(k+1)+" / "+fr.length;k=(k+1)%fr.length};
   draw();timer=setInterval(draw,delayMs());run=f;
-  say(smLook()?"Super Metroid pickup: the colours the game’s item palette has, each step held "+$("cyc-smrate").value+" frames, as the Hyper Beam cycles in the ROM.":f.sp.nes?"NES: the colours step around the console’s 12 hues.":"SNES: smooth hue steps, snapped to 15-bit colour.")}
-const lookUI=()=>{const sm=smLook();$("cyc-smrate-wrap").hidden=!sm;$("cyc-fps-wrap").hidden=sm};
-$("cyc-look").addEventListener("change",()=>{lookUI();if($("cycle-panel").open)preview()});
+  say(flashMode()?(smLook()?"Flash, as the Hyper Beam does it in the game: the two pictures in the game’s item colours, each shown "+$("cyc-flashrate").value+" frames.":"Flash between the two colour sets, each shown "+$("cyc-flashrate").value+" frames."):smLook()?"Super Metroid pickup: the colours the game’s item palette has, each step held "+$("cyc-smrate").value+" frames, as the Hyper Beam cycles in the ROM.":f.sp.nes?"NES: the colours step around the console’s 12 hues.":"SNES: smooth hue steps, snapped to 15-bit colour.")}
+const lookUI=()=>{const sm=smLook(),fl=flashMode();$("cyc-smrate-wrap").hidden=!sm||fl;$("cyc-fps-wrap").hidden=sm||fl;$("cyc-steps-wrap").hidden=fl;$("cyc-flash").hidden=!fl;$("cyc-flash-wrap").hidden=!fl;$("cyc-rh").hidden=!fl;$("cyc-pal").hidden=fl;swapUI()};
+$("cyc-look").addEventListener("change",()=>{swap=new Map();lookUI();if($("cycle-panel").open)preview()});
+$("cyc-mode").addEventListener("change",()=>{lookUI();if($("cycle-panel").open)preview()});
+$("cyc-flashrate").addEventListener("change",()=>{if($("cycle-panel").open)preview()});
+window.addEventListener("forge-workspace",()=>{if($("cycle-panel").open)swapUI()});
 $("cyc-smrate").addEventListener("change",()=>{if($("cycle-panel").open)preview()});
 lookUI();
 for(const id of ["cyc-steps","cyc-fps"])$(id).addEventListener("change",()=>{if($("cycle-panel").open)preview()});
@@ -100,15 +118,17 @@ function lzw(idx,min,b){const clear=1<<min,eoi=clear+1;let size=min+1,next=eoi+1
     if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++}else{put(clear);dict=new Map();size=min+1;next=eoi+1}w=k}
   put(w);put(eoi);if(bits)bytes.push(acc&255);
   b(min);for(let i=0;i<bytes.length;i+=255){const c=bytes.slice(i,i+255);b(c.length,...c)}b(0)}
-$("cyc-gif").addEventListener("click",async()=>{try{const f=frames(),r=await save(name()+(smLook()?"-sm-pickup":"")+".gif",gif(f.w,f.h,f.frames,Math.max(2,Math.round(delayMs()/10)),Math.max(1,Math.min(16,+$("cyc-scale").value))),"image/gif");say(r[0]+" · animated, loops forever.")}catch(e){say(e.message)}});
+$("cyc-gif").addEventListener("click",async()=>{try{const f=frames(),r=await save(name().replace(/-cycle$/,flashMode()?"-flash":"-cycle")+(smLook()?"-sm-pickup":"")+".gif",gif(f.w,f.h,f.frames,Math.max(2,Math.round(delayMs()/10)),Math.max(1,Math.min(16,+$("cyc-scale").value))),"image/gif");say(r[0]+" · animated, loops forever.")}catch(e){say(e.message)}});
 $("cyc-strip").addEventListener("click",async()=>{try{const f=frames(),sp={w:f.w,h:f.h},W=sp.w*f.frames.length,rg=new Uint8ClampedArray(W*sp.h*4);
   f.frames.forEach((fr,k)=>{const px=rgbaOf(f.w,f.h,fr);for(let y=0;y<sp.h;y++)rg.set(px.subarray(y*sp.w*4,(y+1)*sp.w*4),(y*W+k*sp.w)*4)});
   const bytes=await window.ForgePNG.fromRGBA(W,sp.h,rg),r=await save(name()+(smLook()?"-sm-pickup":"")+"-strip.png",bytes,"image/png");say(r[0]+" · "+f.frames.length+" frames side by side, "+sp.w+"×"+sp.h+" each (Aseprite: File › Import Sprite Sheet).")}catch(e){say(e.message)}});
+$("cyc-rh").addEventListener("click",async()=>{try{const f=frames(),W=f.w*2,rg=new Uint8ClampedArray(W*f.h*4);f.frames.slice(0,2).forEach((fr,k)=>{const px=rgbaOf(f.w,f.h,fr);for(let y=0;y<f.h;y++)rg.set(px.subarray(y*f.w*4,(y+1)*f.w*4),(y*W+k*f.w)*4)});
+  const r=await save(name().replace(/-cycle$/,"")+"-two-pictures.png",await window.ForgePNG.fromRGBA(W,f.h,rg),"image/png");say(r[0]+" · first picture on the left. In Rando Hub: Change sprite… then set Pickup animation to Flash between its two pictures.")}catch(e){say(e.message)}});
 $("cyc-pal").addEventListener("click",async()=>{try{if(smLook())throw Error("The Super Metroid pickup keeps the game’s own item palette; its steps are pictures, not palettes. Use the GIF or the frame strip.");const {sp,pals}=frames(),hex=v=>v.toString(16).toUpperCase().padStart(2,"0");
   const lines=["Rando Forge colour cycle · "+name()+" · "+pals.length+" steps · "+(sp.nes?"NES palette bytes":"SNES 15-bit colours (BGR555, little-endian words)")];
   pals.forEach((p,k)=>lines.push("step "+(k+1)+": "+p.map((row,r)=>"P"+r+" "+(sp.nes?row.map(c=>hex(nesIndex.get(c)??0x0f)).join(" "):row.map(c=>{const w=C.word(c);return hex(w&255)+hex(w>>8)}).join(" "))).join(" | ")));
   const r=await save(name()+"-palettes.txt",new TextEncoder().encode(lines.join("\n")+"\n"),"text/plain");say(r[0]+" · one line per step.")}catch(e){say(e.message)}});
-$("cyc-apply").addEventListener("click",()=>{try{if(smLook())throw Error("Switch the look to Editor colours to use a step as the sprite’s palette.");const v=+$("cyc-pick").value,{pals}=frames();if(!(v>=1&&v<=pals.length))throw Error("Pick a step");E().setPalettes(pals[v-1]);say("Step "+v+" is now the sprite’s palette. Undo puts it back.")}catch(e){say(e.message)}});
+$("cyc-apply").addEventListener("click",()=>{try{if(smLook()||flashMode())throw Error("Switch to Hue cycle with Editor colours to use a step as the sprite’s palette.");const v=+$("cyc-pick").value,{pals}=frames();if(!(v>=1&&v<=pals.length))throw Error("Pick a step");E().setPalettes(pals[v-1]);say("Step "+v+" is now the sprite’s palette. Undo puts it back.")}catch(e){say(e.message)}});
 $("cyc-steps").addEventListener("change",()=>{const n=+$("cyc-steps").value,p=$("cyc-pick");p.replaceChildren(...Array.from({length:n},(_,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent="Step "+(i+1);return o}))});
 $("cyc-steps").dispatchEvent(new Event("change"));
 let lookTouched=false;$("cyc-look").addEventListener("change",()=>{lookTouched=true});
