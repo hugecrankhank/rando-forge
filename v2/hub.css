@@ -263,3 +263,6 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 #tools>button span,#scale-tool-buttons>button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .ico-btn{display:inline-flex;align-items:center;gap:6px}
 .ico-btn .px-ico{width:18px;height:18px}
+#tools{grid-template-columns:repeat(10,minmax(0,1fr))}
+@container (max-width:519px){#tools{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#mirror.selected{border-color:var(--gold);color:var(--gold)}
