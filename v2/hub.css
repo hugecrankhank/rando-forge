@@ -233,3 +233,25 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 #rom-shelf-list li{display:grid;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .rom-name{display:grid}.rom-name strong{color:var(--gold);font-size:14px}.rom-name small{color:var(--muted);font-size:12.5px;word-break:break-all}
 #rom-shelf-list .row>*{flex:0 1 auto}
+
+/* palette next to the canvas, sized by the editor column (not the window):
+   wide column: canvas | palette, the palette staying in view; narrower: palette strip right above the canvas */
+#sprite-editor{container-type:inline-size}
+.paint-area{display:grid;gap:12px;align-items:start}
+.paint-palette{order:-1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:10px;container-type:inline-size}
+.paint-canvas .stage{max-width:min(100%,44vh);margin:0 auto}
+@container (max-width:519px){.paint-palette{padding:8px 10px;gap:8px}.paint-palette #palette .swatch,.paint-palette #palette .palrow>button{min-height:30px}}
+.paint-palette .label .sub{font-size:12px;text-transform:none;letter-spacing:0}
+.paint-palette #palette .swatch,.paint-palette #palette .palrow>button{min-height:34px}
+.paint-palette .game-colours{margin:0}
+.paint-palette .gc-grid{grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:5px}
+.paint-palette .gc-sw{height:26px;min-height:26px!important}
+.paint-palette .sub{font-size:12px;margin:0}
+.paint-palette #gc-note,.paint-palette .pp-left>.sub{display:none}
+@container (min-width:520px){.paint-palette{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+@container (min-width:820px){
+  .paint-area{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+  .paint-canvas .stage{max-width:min(100%,62vh)}
+  .paint-palette{order:0;grid-template-columns:1fr;position:sticky;top:calc(var(--nav-h,90px) + 64px);max-height:calc(100vh - var(--nav-h,90px) - 80px);overflow:auto}
+  .paint-palette #gc-note,.paint-palette .pp-left>.sub{display:block}
+}
