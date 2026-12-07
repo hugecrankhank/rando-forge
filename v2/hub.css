@@ -255,3 +255,11 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
   .paint-palette{order:0;grid-template-columns:1fr;position:sticky;top:calc(var(--nav-h,90px) + 64px);max-height:calc(100vh - var(--nav-h,90px) - 80px);overflow:auto}
   .paint-palette #gc-note,.paint-palette .pp-left>.sub{display:block}
 }
+
+/* tool icons (pixel art, 16x16) */
+.px-ico{width:24px;height:24px;shape-rendering:crispEdges;flex:none;display:block}
+#tools,#scale-tool-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(38px,1fr));gap:4px}
+#tools>button,#scale-tool-buttons>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px;min-height:54px;font-size:11px;line-height:1.1;white-space:nowrap}
+#tools>button span,#scale-tool-buttons>button span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ico-btn{display:inline-flex;align-items:center;gap:6px}
+.ico-btn .px-ico{width:18px;height:18px}
