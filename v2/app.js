@@ -9,33 +9,57 @@ function integer(id,min,max){const n=Number($(id).value);if(!Number.isInteger(n)
 function offset(id){const v=$(id).value.trim().replace(/^0x|^\$/i,"");if(!/^[0-9a-f]+$/i.test(v))throw Error("Enter a hexadecimal offset");const n=parseInt(v,16);if(!Number.isSafeInteger(n))throw Error("Offset too large");return n}
 function save(name,data,type="application/octet-stream"){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 const name=()=>($("item").value.trim()||"sprite").replace(/[^a-zA-Z0-9_-]+/g,"-"),frame=()=>$("frame").value.split("x").map(Number);
+const timeline = window.createForgeFrames?.({
+ $, on, current: () => s, spriteCanvas, frame, draw, save, name,
+ preview: (p, canvas) => window.ForgeScenePreview?.setNative(canvas, nativePreview(canvas, p, false)),
+ convert: (colors, w, h) => C.convert(colors, w, h, games[$("target").value][1], $("multi").checked),
+ history: () => ({undo, redo}),
+ select: selectFrame,
+ importStrip(p, filename) {
+  sourceReady=false; sourceCapture=null; ctx(cv).clearRect(0,0,cv.width,cv.height);
+  $("source-info").textContent=filename+" · opened as animation frames";
+  $("capture-info").textContent="No fingerprint-bound capture imported.";
+  const id=filename.replace(/\.png$/i,"").replace(/-8x$/i,"").toLowerCase().replace(/[^a-z0-9-]+/g,"-");
+  if(X.validId(id)) $("item").value=id;
+  $("source-game").value=$("target").value;
+  selectFrame(p); syncCatalog(); renderCross();
+ }
+});
+function selectFrame(p, history) {
+ s=p; undo=history?.undo || []; redo=history?.redo || [];
+ selection=null; gesture=null; drag=false; rotationRun=null; outputCapture=null;
+ bank=Math.min(bank,s.palettes.length-1); ink=Math.min(ink,s.palettes[bank].length-1);
+ refresh();
+}
 function sourceDraw(){if(!sourceReady)return;cv.width=src.width;cv.height=src.height;const g=ctx(cv);g.drawImage(src,0,0);g.strokeStyle="#ffca70";g.lineWidth=Math.max(.6,src.width/320);g.strokeRect(...["cx","cy","cw","ch"].map(id=>Number($(id).value)));$("source-info").textContent=sourceName+" · "+src.width+" × "+src.height}
 function setSource(img,w,h,label){if(w<1||h<1||w>2048||h>2048)throw Error("Source must be 1–2048 pixels on each axis");src.width=w;src.height=h;ctx(src).drawImage(img,0,0);key=null;delete cv.dataset.pick;$("alpha").value=128;$("fit").value="fit";sourceName=label;sourceReady=true;sourceCapture=null;$("capture-info").textContent="No fingerprint-bound capture imported.";for(const [id,v] of [["cx",0],["cy",0],["cw",w],["ch",h]])$(id).value=v;sourceDraw()}
 function checkpoint(){rotationRun=null;if(s){undo.push(clone(s));if(undo.length>40)undo.shift();redo=[]}}
 function trimSource(){if(!sourceReady)throw Error("Import artwork first");const rgba=ctx(src).getImageData(0,0,src.width,src.height).data,alpha=integer("alpha",1,255);let l=src.width,r=-1,t=src.height,b=-1;for(let y=0;y<src.height;y++)for(let x=0;x<src.width;x++){const i=(y*src.width+x)*4;if(rgba[i+3]<alpha)continue;const c=rgba[i]<<16|rgba[i+1]<<8|rgba[i+2];if(key!==null&&c===key)continue;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}if(r<l)throw Error("No visible pixels at the selected alpha cutoff");for(const [id,v] of [["cx",l],["cy",t],["cw",r-l+1],["ch",b-t+1]])$(id).value=v;$("fit").value="fit";sourceDraw();return {x:l,y:t,w:r-l+1,h:b-t+1}}
 function sourceColors(){if(!sourceReady)throw Error("Import original artwork or load the demo before converting");const x=integer("cx",0,src.width-1),y=integer("cy",0,src.height-1),cw=integer("cw",1,src.width-x),ch=integer("ch",1,src.height-y),alpha=integer("alpha",1,255),[w,h]=frame(),c=document.createElement("canvas");c.width=w;c.height=h;const g=ctx(c);g.imageSmoothingEnabled=false;if($("fit").value==="native"&&(cw>w||ch>h))throw Error("Native / center does not rescale: the crop is "+cw+"×"+ch+" but the destination is "+w+"×"+h+". Choose Fit (nearest) or reduce the crop.");const z=$("fit").value==="fit"?Math.min(w/cw,h/ch):1,dw=Math.max(1,Math.round(cw*z)),dh=Math.max(1,Math.round(ch*z));g.drawImage(src,x,y,cw,ch,Math.floor((w-dw)/2),Math.floor((h-dh)/2),dw,dh);const rgba=g.getImageData(0,0,w,h).data,colors=[];for(let i=0;i<rgba.length;i+=4){const c=rgba[i]<<16|rgba[i+1]<<8|rgba[i+2];colors.push(rgba[i+3]<alpha||(key!==null&&c===key)?null:c)}if(!colors.some(v=>v!==null))throw Error("Conversion has no visible pixels. Check the crop and alpha cutoff.");return {w,h,colors}}
 function captureFor(sourceGame,item){return sourceCapture&&sourceCapture.sourceGame===sourceGame&&sourceCapture.item===item?clone(sourceCapture):null}
-function convert(){$("confirm").checked=false;const {w,h,colors}=sourceColors(),next=C.convert(colors,w,h,games[$("target").value][1],$("multi").checked);checkpoint();s=next;selection=null;outputCapture=captureFor($("source-game").value,$("item").value);bank=0;ink=1;refresh();status("Converted "+w+"×"+h+" · "+new Set(colors.filter(v=>v!==null)).size+" sampled source colors · "+new Set(next.pixels.flatMap((v,i)=>v?[next.palettes[next.banks[Math.floor(Math.floor(i/w)/8)*(w/8)+Math.floor((i%w)/8)]][v]]:[])).size+" destination colors. Review pixels and palettes before exporting.")}
+function convert(){$("confirm").checked=false;const {w,h,colors}=sourceColors(),next=C.convert(colors,w,h,games[$("target").value][1],$("multi").checked);checkpoint();timeline?.reset();s=next;selection=null;outputCapture=captureFor($("source-game").value,$("item").value);bank=0;ink=1;refresh();status("Converted "+w+"×"+h+" · "+new Set(colors.filter(v=>v!==null)).size+" sampled source colors · "+new Set(next.pixels.flatMap((v,i)=>v?[next.palettes[next.banks[Math.floor(Math.floor(i/w)/8)*(w/8)+Math.floor((i%w)/8)]][v]]:[])).size+" destination colors. Review pixels and palettes before exporting.")}
 const tile=i=>Math.floor(i/s.w/8)*(s.w/8)+Math.floor(i%s.w/8);
 function spriteCanvas(p=s){const c=document.createElement("canvas");c.width=p.w;c.height=p.h;const g=ctx(c),im=g.createImageData(p.w,p.h);p.pixels.forEach((v,i)=>{if(v){const t=Math.floor(Math.floor(i/p.w)/8)*(p.w/8)+Math.floor((i%p.w)/8);im.data.set([...C.rgb(p.palettes[p.banks[t]][v]),255],i*4)}});g.putImageData(im,0,0);return c}
-function nativePreview(currentCanvas){
+function nativePreview(currentCanvas, sprite=s, useSaved=!timeline?.animated()){
  const converted=new Map();
  return game=>{
   const nes=X.profiles[game].nes;
-  if(game!==$("target").value){
+  if(useSaved&&game!==$("target").value){
    const saved=lib.find(p=>p.sourceGame===$("source-game").value&&p.item===$("item").value&&p.display===$("display").value&&p.targetGame===game&&X.project(p));
    if(saved)return {canvas:spriteCanvas(saved.sprite),label:"Saved "+games[game][0]+" variant"};
   }
-  if(s.nes===nes)return {canvas:currentCanvas,label:"Current artwork"};
+  if(sprite.nes===nes)return {canvas:currentCanvas,label:"Current artwork"};
   const multi=nes&&$("multi").checked;
   if(!converted.has(multi)){
-   const colors=s.pixels.map((index,i)=>index?s.palettes[s.banks[tile(i)]][index]:null);
-   converted.set(multi,spriteCanvas(C.convert(colors,s.w,s.h,nes,multi)));
+   const colors=sprite.pixels.map((index,i)=>index?sprite.palettes[sprite.banks[Math.floor(i/sprite.w/8)*(sprite.w/8)+Math.floor(i%sprite.w/8)]][index]:null);
+   converted.set(multi,spriteCanvas(C.convert(colors,sprite.w,sprite.h,nes,multi)));
   }
   return {canvas:converted.get(multi),label:(nes?"NES":"SNES")+" palette preview"};
  };
 }
-function draw(){if(!s)return;const c=spriteCanvas(),z=Math.floor(320/Math.max(s.w,s.h));ed.width=s.w*z;ed.height=s.h*z;const g=ctx(ed);g.imageSmoothingEnabled=false;g.drawImage(c,0,0,ed.width,ed.height);if($("grid").checked){g.strokeStyle="#ffffff30";for(let x=0;x<s.w;x++)for(let y=0;y<s.h;y++)g.strokeRect(x*z+.5,y*z+.5,z,z);g.strokeStyle="#ffca7099";for(let x=0;x<s.w;x+=8)for(let y=0;y<s.h;y+=8)g.strokeRect(x*z+.5,y*z+.5,8*z-1,8*z-1)}if(S.validRect(s,selection)){const q=selection;g.save();g.strokeStyle="#000";g.lineWidth=3;g.strokeRect(q.x*z+.5,q.y*z+.5,q.w*z-1,q.h*z-1);g.strokeStyle="#fff";g.setLineDash([5,4]);g.lineWidth=1.5;g.strokeRect(q.x*z+.5,q.y*z+.5,q.w*z-1,q.h*z-1);g.restore()}if(mirror){g.save();g.strokeStyle="#ffcf5a";g.setLineDash([6,4]);g.lineWidth=2;g.beginPath();g.moveTo(ed.width/2,0);g.lineTo(ed.width/2,ed.height);g.stroke();g.restore()}if(window.ForgeScenePreview)window.ForgeScenePreview.setNative(c,nativePreview(c));else{const p=ctx(pre);p.fillStyle=$("bg").value;p.fillRect(0,0,pre.width,pre.height);p.fillStyle="#0003";for(let x=0;x<pre.width;x+=32)for(let y=0;y<pre.height;y+=32)if((x+y)%64===0)p.fillRect(x,y,32,32);p.imageSmoothingEnabled=false;const scale=+$("preview-scale").value;p.drawImage(c,Math.floor((pre.width-s.w*scale)/2),Math.floor((pre.height-s.h*scale)/2),s.w*scale,s.h*scale);}$("target-info").textContent=(s.nes?"NES 2bpp":"SNES 4bpp")+" · "+s.w+" × "+s.h+" · "+s.banks.length+" tiles"}
+function draw(){if(!s)return;const c=spriteCanvas(),z=Math.floor(320/Math.max(s.w,s.h));ed.width=s.w*z;ed.height=s.h*z;const g=ctx(ed);g.imageSmoothingEnabled=false;
+const ghost=timeline?.onion();if(ghost){g.save();g.globalAlpha=.33;g.drawImage(ghost,0,0,ed.width,ed.height);g.restore()}
+g.drawImage(c,0,0,ed.width,ed.height);if($("grid").checked){g.strokeStyle="#ffffff30";for(let x=0;x<s.w;x++)for(let y=0;y<s.h;y++)g.strokeRect(x*z+.5,y*z+.5,z,z);g.strokeStyle="#ffca7099";for(let x=0;x<s.w;x+=8)for(let y=0;y<s.h;y+=8)g.strokeRect(x*z+.5,y*z+.5,8*z-1,8*z-1)}if(S.validRect(s,selection)){const q=selection;g.save();g.strokeStyle="#000";g.lineWidth=3;g.strokeRect(q.x*z+.5,q.y*z+.5,q.w*z-1,q.h*z-1);g.strokeStyle="#fff";g.setLineDash([5,4]);g.lineWidth=1.5;g.strokeRect(q.x*z+.5,q.y*z+.5,q.w*z-1,q.h*z-1);g.restore()}if(mirror){g.save();g.strokeStyle="#ffcf5a";g.setLineDash([6,4]);g.lineWidth=2;g.beginPath();g.moveTo(ed.width/2,0);g.lineTo(ed.width/2,ed.height);g.stroke();g.restore()}if(window.ForgeScenePreview)window.ForgeScenePreview.setNative(c,nativePreview(c));else{const p=ctx(pre);p.fillStyle=$("bg").value;p.fillRect(0,0,pre.width,pre.height);p.fillStyle="#0003";for(let x=0;x<pre.width;x+=32)for(let y=0;y<pre.height;y+=32)if((x+y)%64===0)p.fillRect(x,y,32,32);p.imageSmoothingEnabled=false;const scale=+$("preview-scale").value;p.drawImage(c,Math.floor((pre.width-s.w*scale)/2),Math.floor((pre.height-s.h*scale)/2),s.w*scale,s.h*scale);}$("target-info").textContent=(s.nes?"NES 2bpp":"SNES 4bpp")+" · "+s.w+" × "+s.h+" · "+s.banks.length+" tiles"}
 function button(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=guard(fn);return b}
 // NES projects store the displayed RGB color. White has two hardware codes.
 const nesColors=new Map();
@@ -93,26 +117,57 @@ function nesColorPicker(current){
  });
  return picker;
 }
-function palette(){const wrap=$("palette");wrap.replaceChildren();s.palettes.forEach((p,k)=>{const row=document.createElement("div");row.className="palrow";const b=button("P"+k,()=>{bank=k;palette()});b.className=bank===k?"selected":"";row.append(b);p.forEach((c,i)=>{const q=button(i.toString(16).toUpperCase(),()=>{bank=k;ink=i;palette()});q.className="swatch "+(bank===k&&ink===i?"selected":"");q.title=i===0?"Transparent":"Palette "+k+" index "+i+" "+hex(c);q.setAttribute("aria-label",q.title);q.style.background=i===0?"repeating-conic-gradient(#313844 0 25%,#535d6a 0 50%) 0/12px 12px":hex(c);row.append(q)});wrap.append(row)});try{window.dispatchEvent(new CustomEvent("forge-ink"))}catch(e){}const box=$("color-edit");box.replaceChildren();if(ink===0){box.textContent="Index 0 is transparent.";return}const c=s.palettes[bank][ink];if(s.nes){box.append(nesColorPicker(c))}else{const input=document.createElement("input");input.type="color";input.setAttribute("aria-label","RGB555 color");input.value=hex(c);input.onchange=()=>{checkpoint();s.palettes[bank][ink]=C.fromWord(C.word(parseInt(input.value.slice(1),16)));refresh()};box.append(input)}}
-const snapshot=()=>({schema:2,item:$("item").value,sourceGame:$("source-game").value,targetGame:$("target").value,display:$("display").value,sprite:clone(s),review:"draft",...(outputCapture&&outputCapture.sourceGame===$("source-game").value&&outputCapture.item===$("item").value?{capture:clone(outputCapture)}:{})});
+const rampIds=["shade-shadow","shade-base","shade-light"];
+let rampKey="", shadeStroke=new Set();
+function shadingPalette() {
+ const colors=s.palettes[bank], key=bank+":"+colors.join(",");
+ if(key===rampKey)return;
+ rampKey=key;
+ const slots=colors.map((color,i)=>({color,i})).slice(1);
+ const lightness=color=>{const [r,g,b]=C.rgb(color);return 0.2126*r+0.7152*g+0.0722*b};
+ const unique=slots.filter(({color},i)=>slots.findIndex(x=>x.color===color)===i)
+   .sort((a,b)=>lightness(a.color)-lightness(b.color));
+ const defaults=[unique[0],unique[Math.floor(unique.length/2)],unique.at(-1)];
+ rampIds.forEach((id,i)=>{
+  const picker=$(id);picker.replaceChildren();
+  for(const {color,i:slot} of slots){
+   const option=document.createElement("option");option.value=String(slot);
+   option.textContent=slot.toString(16).toUpperCase()+" · "+(s.nes?nesColors.get(color)+" · "+hex(color):hex(color));
+   picker.append(option);
+  }
+  picker.value=String(defaults[i].i);
+  const swatch=$(id+"-chip");
+  const tint=()=>{swatch.style.backgroundColor=hex(colors[Number(picker.value)])};
+  picker.onchange=tint;tint();
+ });
+}
+function shadePixel(i) {
+ if(shadeStroke.has(i)||s.banks[tile(i)]!==bank||!s.pixels[i])return;
+ shadeStroke.add(i);
+ const ramp=[...new Set(rampIds.map(id=>Number($(id).value)))];
+ const at=ramp.indexOf(s.pixels[i]);
+ if(at>=0)s.pixels[i]=ramp[Math.max(0,Math.min(at+(tool==="lighten"?1:-1),ramp.length-1))];
+}
+function palette(){shadingPalette();const wrap=$("palette");wrap.replaceChildren();s.palettes.forEach((p,k)=>{const row=document.createElement("div");row.className="palrow";const b=button("P"+k,()=>{bank=k;palette()});b.className=bank===k?"selected":"";row.append(b);p.forEach((c,i)=>{const q=button(i.toString(16).toUpperCase(),()=>{bank=k;ink=i;palette()});q.className="swatch "+(bank===k&&ink===i?"selected":"");q.title=i===0?"Transparent":"Palette "+k+" index "+i+" "+hex(c);q.setAttribute("aria-label",q.title);q.style.background=i===0?"repeating-conic-gradient(#313844 0 25%,#535d6a 0 50%) 0/12px 12px":hex(c);row.append(q)});wrap.append(row)});try{window.dispatchEvent(new CustomEvent("forge-ink"))}catch(e){}const box=$("color-edit");box.replaceChildren();if(ink===0){box.textContent="Index 0 is transparent.";return}const c=s.palettes[bank][ink];if(s.nes){box.append(nesColorPicker(c))}else{const input=document.createElement("input");input.type="color";input.setAttribute("aria-label","RGB555 color");input.value=hex(c);input.onchange=()=>{checkpoint();s.palettes[bank][ink]=C.fromWord(C.word(parseInt(input.value.slice(1),16)));refresh()};box.append(input)}}
+const snapshot=()=>({schema:2,item:$("item").value,sourceGame:$("source-game").value,targetGame:$("target").value,display:$("display").value,sprite:clone(s),...timeline?.snapshot(),review:"draft",...(outputCapture&&outputCapture.sourceGame===$("source-game").value&&outputCapture.item===$("item").value?{capture:clone(outputCapture)}:{})});
 const matches=()=>games[$("target").value][1]===s.nes;
 function autosave(){if(!matches())return;try{localStorage.setItem(KEY,JSON.stringify(snapshot()));$("saved").textContent="Destination sprite saved locally. Source image is not autosaved."}catch(e){$("saved").textContent="Local save unavailable; export JSON."}}
 function validate(){const ok=C.check(s),rt=ok&&C.decode(C.encode(s),s.w,s.h,s.nes).every((v,i)=>v===s.pixels[i]);let scan=0;for(let y=0;y<s.h;y+=8){let n=0;for(let x=0;x<s.w;x+=8){let used=false;for(let j=0;j<8;j++)if(s.pixels.slice((y+j)*s.w+x,(y+j)*s.w+x+8).some(Boolean))used=true;if(used)n++}scan=Math.max(scan,n)}$("validation").replaceChildren();for(const [type,msg] of [[ok?"pass":"fail","Palette and index bounds"],[matches()?"pass":"fail","Destination console matches tile format"],[rt?"pass":"fail","Tile encoding round trip"],["pass",C.encode(s).length+" tile bytes · "+C.paletteBytes(s).length+" palette bytes"],["warn",s.nes?"Up to "+scan+" of 8 hardware sprites per scanline for item alone (8×8 layout); room budget unknown.":"SNES OBJ palette slot and VRAM layout unverified."],["warn","Game-specific placement and pickup behavior unverified."]]){const li=document.createElement("li");li.className=type;li.textContent=(type==="pass"?"✓ ":type==="fail"?"✕ ":"! ")+msg;$("validation").append(li)}$("exports").disabled=!ok||!rt||!matches()}
-function refresh(){$("confirm").checked=false;if(!S.validRect(s,selection))selection=null;draw();selectionUI();palette();validate();autosave();$("undo").disabled=!undo.length;$("redo").disabled=!redo.length;$("multi").disabled=!games[$("target").value][1]}
-function valid(o){return o&&o.schema===2&&C.check(o.sprite)&&Object.hasOwn(games,o.sourceGame)&&Object.hasOwn(games,o.targetGame)&&games[o.targetGame][1]===o.sprite.nes&&typeof o.item==="string"&&o.item.length<=100&&["pickup","ground","inventory","tracker"].includes(o.display)}
-function load(o,keepSource=false){rotationRun=null;if(!valid(o))throw Error("Invalid or incompatible item project");if(!keepSource){sourceReady=false;sourceCapture=null;ctx(cv).clearRect(0,0,cv.width,cv.height);$("source-info").textContent="Original artwork not restored. Import the source to reconvert.";$("capture-info").textContent="Capture not reverified in this session.";}outputCapture=X.captureMetadata(o)?clone(o.capture):null;s=clone(o.sprite);selection=null;$("item").value=o.item;$("target").value=o.targetGame;$("source-game").value=o.sourceGame;$("display").value=o.display;$("frame").value=s.w+"x"+s.h;$("multi").checked=s.palettes.length>1;bank=0;ink=1;undo=[];redo=[];refresh();syncCatalog();renderCross();status(keepSource?"Variant opened. Save any edits as a new draft.":"Destination restored. Reimport original artwork to reconvert.")}
+function refresh(){$("confirm").checked=false;if(!S.validRect(s,selection))selection=null;draw();timeline?.render();selectionUI();palette();validate();autosave();$("undo").disabled=!undo.length;$("redo").disabled=!redo.length;$("multi").disabled=!games[$("target").value][1]}
+function valid(o){return o&&o.schema===2&&C.check(o.sprite)&&(timeline?.valid(o.animation,o.sprite)??true)&&Object.hasOwn(games,o.sourceGame)&&Object.hasOwn(games,o.targetGame)&&games[o.targetGame][1]===o.sprite.nes&&typeof o.item==="string"&&o.item.length<=100&&["pickup","ground","inventory","tracker"].includes(o.display)}
+function load(o,keepSource=false){rotationRun=null;if(!valid(o))throw Error("Invalid or incompatible item project");if(!keepSource){sourceReady=false;sourceCapture=null;ctx(cv).clearRect(0,0,cv.width,cv.height);$("source-info").textContent="Original artwork not restored. Import the source to reconvert.";$("capture-info").textContent="Capture not reverified in this session.";}outputCapture=X.captureMetadata(o)?clone(o.capture):null;timeline?.restore(o.animation && clone(o.animation));s=clone(o.sprite);selection=null;$("item").value=o.item;$("target").value=o.targetGame;$("source-game").value=o.sourceGame;$("display").value=o.display;$("frame").value=s.w+"x"+s.h;$("multi").checked=s.palettes.length>1;bank=0;ink=1;undo=[];redo=[];refresh();syncCatalog();renderCross();status(keepSource?"Variant opened. Save any edits as a new draft.":"Destination restored. Reimport original artwork to reconvert.")}
 function point(e){const r=ed.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*s.w/r.width),y=Math.floor((e.clientY-r.top)*s.h/r.height);return x>=0&&y>=0&&x<s.w&&y<s.h?y*s.w+x:-1}
 const mi=i=>{const x=i%s.w;return i-x+(s.w-1-x)};
 function put(i,v){s.pixels[i]=v;if(mirror)s.pixels[mi(i)]=v}
 function fillAt(i,v){const old=s.pixels[i],b=s.banks[tile(i)];if(old===v)return;const q=[i],seen=new Set([i]);while(q.length){const n=q.pop();if(s.pixels[n]!==old||s.banks[tile(n)]!==b)continue;s.pixels[n]=v;const x=n%s.w,y=Math.floor(n/s.w);for(const j of [x>0?n-1:-1,x<s.w-1?n+1:-1,y>0?n-s.w:-1,y<s.h-1?n+s.w:-1])if(j>=0&&!seen.has(j)){seen.add(j);q.push(j)}}}
-function paint(i){if(i<0||i===last)return;last=i;const t=tile(i),b=s.banks[t];if(tool==="pick"){bank=b;ink=s.pixels[i];palette();return}if(tool==="bank"){s.banks[t]=bank;if(mirror)s.banks[tile(mi(i))]=bank;draw();return}const v=tool==="eraser"?0:ink;if(tool==="fill"){fillAt(i,v);if(mirror)fillAt(mi(i),v)}else put(i,v);bank=b;draw();palette()}
+function paint(i){if(i<0||i===last)return;last=i;const t=tile(i),b=s.banks[t];if(tool==="lighten"||tool==="darken"){shadePixel(i);if(mirror)shadePixel(mi(i));draw();return}if(tool==="pick"){bank=b;ink=s.pixels[i];palette();return}if(tool==="bank"){s.banks[t]=bank;if(mirror)s.banks[tile(mi(i))]=bank;draw();return}const v=tool==="eraser"?0:ink;if(tool==="fill"){fillAt(i,v);if(mirror)fillAt(mi(i),v)}else put(i,v);bank=b;draw();palette()}
 /* line and rectangle: drawn from where you press to where you let go, previewed while you drag */
 function cellsOf(kind,a,b){const out=[];if(kind==="line"){let x=a.x,y=a.y;const dx=Math.abs(b.x-a.x),dy=-Math.abs(b.y-a.y),sx=a.x<b.x?1:-1,sy=a.y<b.y?1:-1;let e=dx+dy;for(;;){out.push(y*s.w+x);if(x===b.x&&y===b.y)break;const e2=2*e;if(e2>=dy){e+=dy;x+=sx}if(e2<=dx){e+=dx;y+=sy}}}else{const x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),y0=Math.min(a.y,b.y),y1=Math.max(a.y,b.y);for(let x=x0;x<=x1;x++){out.push(y0*s.w+x,y1*s.w+x)}for(let y=y0;y<=y1;y++){out.push(y*s.w+x0,y*s.w+x1)}}return out}
 function shape(g){for(let k=0;k<g.base.length;k++)s.pixels[k]=g.base[k];for(const i of cellsOf(g.kind,g.start,g.end))put(i,ink);draw()}
 function setMirror(on){mirror=!!on;const b=$("mirror");if(b){b.setAttribute("aria-pressed",String(mirror));b.classList.toggle("selected",mirror)}if(s)draw()}
 
 function selectionUI(){const has=S.validRect(s,selection),ready=!!s;for(const id of ["select-copy","select-cut","select-delete","select-clear"])$(id).disabled=!has;$("select-all").disabled=!ready;$("select-paste").disabled=!S.validClip(clip);$("selection-status").textContent=(has?"Selected "+selection.w+" × "+selection.h+" at "+selection.x+", "+selection.y+". ":"No selection. ")+(clip?"Clipboard: "+clip.w+" × "+clip.h+". ":"Clipboard empty. ")+"Paste uses existing destination palettes."}
-function setTool(t){tool=t;for(const q of $("tools").querySelectorAll("button[data-tool]"))q.classList.toggle("selected",q.dataset.tool===t)}
+function setTool(t){tool=t;for(const q of $("shade-tools").querySelectorAll("button"))q.setAttribute("aria-pressed",String(q.dataset.tool===t));for(const q of $("tools").querySelectorAll("button[data-tool]"))q.classList.toggle("selected",q.dataset.tool===t)}
 function setSelection(q){rotationRun=null;selection=q;draw();selectionUI()}
 function clipboardCanvas(c){const cv=document.createElement("canvas");cv.width=c.w;cv.height=c.h;const g=ctx(cv),im=g.createImageData(c.w,c.h);im.data.set(c.rgba);g.putImageData(im,0,0);return cv}
 function copySelection(cut=false){if(!S.validRect(s,selection))throw Error("Select an area first");clip=S.read(s,selection);if(cut){checkpoint();s=S.erase(s,selection);refresh()}selectionUI();status((cut?"Cut ":"Copied ")+clip.w+" × "+clip.h+" pixels to the internal clipboard.");if(typeof ClipboardItem!=="undefined"&&navigator.clipboard?.write){try{const png=new Promise((resolve,reject)=>clipboardCanvas(clip).toBlob(b=>b?resolve(b):reject(Error("PNG encoding failed")),"image/png"));navigator.clipboard.write([new ClipboardItem({"image/png":png})]).catch(()=>{})}catch(e){}}}
@@ -121,10 +176,10 @@ async function externalClip(f){if(!f||f.size>16*1024*1024)throw Error("Clipboard
 function moveSelection(x,y){if(!S.validRect(s,selection))return;const p=S.move(s,selection,x,y);if(p.rect.x===selection.x&&p.rect.y===selection.y)return;checkpoint();s=p.sprite;selection=p.rect;refresh();status("Moved selection. "+p.remapped+" colors remapped to destination palettes.");}
 const inside=(r,x,y)=>r&&x>=r.x&&y>=r.y&&x<r.x+r.w&&y<r.y+r.h;
 function pointerXY(e){const b=ed.getBoundingClientRect();return {x:Math.max(0,Math.min(s.w-1,Math.floor((e.clientX-b.left)*s.w/b.width))),y:Math.max(0,Math.min(s.h-1,Math.floor((e.clientY-b.top)*s.h/b.height)))}}
-ed.addEventListener("pointerdown",e=>{if(!s||e.button!==0)return;e.preventDefault();ed.focus();const p=pointerXY(e);ed.setPointerCapture(e.pointerId);if(tool==="select"){gesture={kind:"select",start:p};setSelection(S.rect(s,p.x,p.y,p.x,p.y));return}if(tool==="move"){if(inside(selection,p.x,p.y))gesture={kind:"move",start:p,origin:{...selection},end:p};return}if(tool==="line"||tool==="rect"){checkpoint();gesture={kind:tool,start:p,end:p,base:s.pixels.slice()};shape(gesture);return}if(tool!=="pick")checkpoint();drag=true;last=-1;paint(point(e))});
-ed.addEventListener("pointermove",e=>{if(gesture){const p=pointerXY(e);if(gesture.kind==="select")setSelection(S.rect(s,gesture.start.x,gesture.start.y,p.x,p.y));else{gesture.end=p;if(gesture.kind==="line"||gesture.kind==="rect")shape(gesture)}return}if(drag&&["pencil","eraser","bank"].includes(tool))paint(point(e))});
+ed.addEventListener("pointerdown",e=>{if(!s||e.button!==0)return;e.preventDefault();ed.focus();const p=pointerXY(e);ed.setPointerCapture(e.pointerId);if(tool==="select"){gesture={kind:"select",start:p};setSelection(S.rect(s,p.x,p.y,p.x,p.y));return}if(tool==="move"){if(inside(selection,p.x,p.y))gesture={kind:"move",start:p,origin:{...selection},end:p};return}if(tool==="line"||tool==="rect"){checkpoint();gesture={kind:tool,start:p,end:p,base:s.pixels.slice()};shape(gesture);return}if(tool!=="pick")checkpoint();shadeStroke.clear();drag=true;last=-1;paint(point(e))});
+ed.addEventListener("pointermove",e=>{if(gesture){const p=pointerXY(e);if(gesture.kind==="select")setSelection(S.rect(s,gesture.start.x,gesture.start.y,p.x,p.y));else{gesture.end=p;if(gesture.kind==="line"||gesture.kind==="rect")shape(gesture)}return}if(drag&&["pencil","eraser","bank","darken","lighten"].includes(tool))paint(point(e))});
 for(const ev of ["pointerup","pointercancel","lostpointercapture"])ed.addEventListener(ev,()=>{if(gesture){const q=gesture;gesture=null;if(q.kind==="line"||q.kind==="rect"){refresh();return}if(q.kind==="move"&&ev==="pointerup")moveSelection(q.origin.x+q.end.x-q.start.x,q.origin.y+q.end.y-q.start.y);return}if(drag){drag=false;last=-1;refresh()}});
-on("tools","click",e=>{const b=e.target.closest("[data-tool]");if(b)setTool(b.dataset.tool)});on("mirror","click",()=>setMirror(!mirror));
+on("shade-tools","click",e=>{const b=e.target.closest("[data-tool]");if(b)setTool(b.dataset.tool)});on("tools","click",e=>{const b=e.target.closest("[data-tool]");if(b)setTool(b.dataset.tool)});on("mirror","click",()=>setMirror(!mirror));
 on("select-all","click",()=>{setTool("select");setSelection({x:0,y:0,w:s.w,h:s.h});ed.focus()});on("select-clear","click",()=>setSelection(null));on("select-copy","click",()=>copySelection());on("select-cut","click",()=>copySelection(true));on("select-paste","click",()=>pasteSelection());on("select-delete","click",()=>{if(S.validRect(s,selection)){checkpoint();s=S.erase(s,selection);refresh()}});
 on("paste-system","click",async()=>{if(!navigator.clipboard?.read)throw Error("Focus the editor and press Ctrl+V, or use internal Paste.");for(const item of await navigator.clipboard.read()){const type=item.types.find(t=>t.startsWith("image/"));if(type){await externalClip(await item.getType(type));return}}throw Error("System clipboard has no image.")});
 ed.addEventListener("keydown",guard(e=>{const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();if(mod&&k==="a"){e.preventDefault();setTool("select");setSelection({x:0,y:0,w:s.w,h:s.h})}else if(mod&&k==="c"&&selection){e.preventDefault();copySelection()}else if(mod&&k==="x"&&selection){e.preventDefault();copySelection(true)}else if(mod&&k==="z"){e.preventDefault();e.shiftKey?restore(redo,undo):restore(undo,redo)}else if(mod&&k==="y"){e.preventDefault();restore(redo,undo)}else if(k==="escape"){e.preventDefault();setSelection(null)}else if((k==="delete"||k==="backspace")&&selection){e.preventDefault();checkpoint();s=S.erase(s,selection);refresh()}else if(selection&&["arrowleft","arrowright","arrowup","arrowdown"].includes(k)){e.preventDefault();const d=e.shiftKey?8:1;moveSelection(selection.x+(k==="arrowleft"?-d:k==="arrowright"?d:0),selection.y+(k==="arrowup"?-d:k==="arrowdown"?d:0))}}));
