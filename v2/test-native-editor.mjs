@@ -1,6 +1,6 @@
 import fs from "node:fs";
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),"utf8");
-async function regression(core,cross,selection,app,native,html,workspace){
+async function regression(core,cross,selection,app,native,html,workspace,frames){
   let n=0,active=null,scroll=null,exported=[],encoded=null;
   const ok=(v,m)=>{if(!v)throw Error(m);n++};
   class El{
@@ -58,7 +58,7 @@ async function regression(core,cross,selection,app,native,html,workspace){
   const big=new Uint8ClampedArray(1254*1254*4);
   for(let y=130;y<1060;y++)for(let x=217;x<1037;x++){const insideX=x-217,insideY=y-130;const c=insideX<180||insideX>=640?[112,64,144,255]:insideY>330&&insideY<600&&insideX>320&&insideX<490?[240,248,32,255]:[32,96,0,255];big.set(c,(y*1254+x)*4)}
   const FakeImage=class{constructor(){this.naturalWidth=this.naturalHeight=this.width=this.height=1254;this.data=big}async decode(){}};
-  const run=new Function("document","window","localStorage","ForgeROM","URL","Blob","Event","setTimeout","Image",core+"\n"+cross+"\n"+selection+"\n"+workspace+"\n"+app+"\n"+native+"\nreturn window.ForgeEditor;");
+  const run=new Function("document","window","localStorage","ForgeROM","URL","Blob","Event","setTimeout","Image",core+"\n"+cross+"\n"+selection+"\n"+workspace+"\n"+frames+"\n"+app+"\n"+native+"\nreturn window.ForgeEditor;");
   const E=run(document,window,localStorage,N,fakeUrl,fakeBlob,event,()=>{},FakeImage);
   ok(typeof E.importNative==="function","editor boot");
   const W=window.ForgeWorkspace;
@@ -157,6 +157,23 @@ async function regression(core,cross,selection,app,native,html,workspace){
     await $("undo").fire("click");
     ok($("color-edit").querySelector("summary").attrs["aria-label"]===original,"swatch edit undo");
   }
+  const first=E.sprite();
+  await $("frames-duplicate").fire("click");
+  ok($("frames-count").textContent==="Frame 2 of 2","duplicate opens an independent frame");
+  await $("flip-x").fire("click");
+  const second=E.sprite();
+  await $("frames-list").children[0].onclick();
+  ok(JSON.stringify(E.sprite())===JSON.stringify(first),"frame switching preserves original");
+  await $("frames-list").children[1].onclick();
+  ok(JSON.stringify(E.sprite())===JSON.stringify(second),"frame switching preserves edit");
+  await $("undo").fire("click");
+  ok(JSON.stringify(E.sprite())===JSON.stringify(first),"undo follows the active frame");
+  const saved=JSON.parse(localStorage.getItem("sprite-forge-v2-project"));
+  ok(saved.animation.active===1&&saved.animation.frames.length===2,"autosave includes the timeline");
+  await $("frames-export-strip").fire("click");
+  ok(encoded.width===first.w*2&&encoded.height===first.h,"strip export keeps both complete cells");
+  $("frames-output-scale").value="8";await $("frames-export-one").fire("click");
+  ok(encoded.width===first.w*8&&encoded.height===first.h*8,"single-frame 8x export");
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");
@@ -165,4 +182,4 @@ async function regression(core,cross,selection,app,native,html,workspace){
   return n;
 }
 
-console.log("Passed "+await regression(...["core.js","cross.js","selection.js","app.js","native-workbench.js","index.html","workspace.js"].map(read))+" workspace, editor import and PNG assertions.");
+console.log("Passed "+await regression(...["core.js","cross.js","selection.js","app.js","native-workbench.js","index.html","workspace.js","frames.js"].map(read))+" workspace, editor import and PNG assertions.");
