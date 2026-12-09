@@ -6,6 +6,7 @@ A browser tool for moving item sprites between NES and SNES games, part of [Rand
 - **Artist tools**: keep commissioned 1× and 8× originals, sprite sheets, ZIP backups and Dropbox folders
 - **Extraction / import**: pull item and enemy sprites from your own ROM, raw tiles or emulator captures
 - **ROM Explorer**: inspect local ROMs or raw VRAM/tile dumps, browse banked graphics, build sprites up to 128×128 with per-tile palettes and flips, and export transparent PNGs, sprite sheets, GIFs or ZIPs. Zelda II tracker naming presets are included; raw tiles are not automatically identified as named assets.
+- **NES boss art:** select and crop authorized local captures, remove a background color, trim transparency, and export or send artwork to the Bigger art editor. This is a manual capture workflow, not automatic boss discovery.
 - **Sprite editor**: pixel and palette editing, in-game preview, 1×–20× artwork and drafts for all five games
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
