@@ -3,7 +3,7 @@
 const $=id=>document.getElementById("nd-"+id), C=ForgeNESDiscovery;
 if(!$("panel"))return;
 let nes=null,last=null,baseline=null,groups=[],timer=null,serial=0,epoch=0,pressed=new Set();
-let metroidSource=null, bossJob=0, extracting=false;
+let metroidSource=null, zeldaSource=null, zeldaGame=null, bossJob=0, extracting=false;
 const say=s=>$("status").textContent=s;
 const guard=fn=>async(...a)=>{try{await fn(...a)}catch(e){pause();say(e.message||String(e))}};
 const on=(id,ev,fn)=>$(id).addEventListener(ev,guard(fn));
@@ -12,11 +12,11 @@ function release(){if(nes)for(const k of pressed)nes.buttonUp(1,k);pressed.clear
 function pause(){if(timer!==null)clearInterval(timer);timer=null;release();$("run").textContent="Run"}
 function category(p){return p?.category || (p?.name?"boss":"candidate")}
 function plural(p){return {enemy:"enemies",boss:"bosses",candidate:"candidates"}[category(p)]}
-function controls(){for(const id of ["run","step","scan","baseline"])$(id).disabled=!nes||extracting;$("diff").disabled=!baseline||!nes||extracting;$("zip").disabled=!groups.length||extracting;$("bosses").hidden=!metroidSource;$("bosses").disabled=extracting;$("enemies").hidden=!metroidSource;$("enemies").disabled=extracting;$("zip").textContent=groups[0]?.name?"Export "+category(groups[0])+" PNGs (1× and 8× ZIP)":"Export candidate ZIP (1× and 8×)"}
+function controls(){for(const id of ["run","step","scan","baseline"])$(id).disabled=!nes||extracting;$("diff").disabled=!baseline||!nes||extracting;$("zip").disabled=!groups.length||extracting;$("bosses").hidden=!metroidSource;$("bosses").disabled=extracting;$("enemies").hidden=!(metroidSource||zeldaSource);$("enemies").textContent="Extract "+(zeldaGame?ForgeZeldaEnemies.titles[zeldaGame]:"Metroid")+" enemies";$("enemies").disabled=extracting;$("zip").textContent=groups[0]?.name?"Export "+category(groups[0])+" PNGs (1× and 8× ZIP)":"Export candidate ZIP (1× and 8×)"}
 function advance(){if(nes)nes.frame()}
 function scan(){pause();groups=C.assemble(C.sprites(nes.ppu),Number($("gap").value));gallery();say(groups.length+" candidate sprite groups in this frame. Groups are based on current sprite positions, not character recognition.")}
 const slug=s=>s.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"candidate";
-function label(i,p=groups[i]){if(p?.name)return "m1-"+category(p)+"-"+slug(p.name);return $("game").value+"-"+slug($("prefix").value)+"-"+String(i+1).padStart(2,"0")}
+function label(i,p=groups[i]){if(p?.name)return (p.game||"m1")+"-"+category(p)+"-"+slug(p.name);return $("game").value+"-"+slug($("prefix").value)+"-"+String(i+1).padStart(2,"0")}
 function png(p,z){const src=paint(document.createElement("canvas"),p),cv=document.createElement("canvas");cv.width=p.w*z;cv.height=p.h*z;const g=cv.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(src,0,0,cv.width,cv.height);return new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(Error("PNG export failed")),"image/png"))}
 function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
 function gallery(){
@@ -28,23 +28,24 @@ function gallery(){
    const detail=document.createElement("small");detail.textContent=p.w+"×"+p.h+" · "+(p.name?"in-game palette":p.tiles?p.tiles+" hardware sprite(s)":"changed region");
    const row=document.createElement("div");row.className="row";
    for(const z of [1,8]){const b=document.createElement("button");b.type="button";b.textContent=z+"× PNG";b.onclick=guard(async()=>download(label(i,p)+(z===8?"-8x":"")+".png",await png(p,z)));row.append(b)}
-   const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=guard(async()=>{if(!window.ForgeScaleEditor)throw Error("Bigger art editor unavailable.");const game=p.name?"m1":$("game").value;await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:p.name?category(p)+"-"+slug(p.name):slug($("prefix").value)+"-"+String(i+1).padStart(2,"0"),display:"tracker"},{w:p.w,h:p.h,rgba:p.rgba.slice()},[],1)});row.append(edit);
+   const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=guard(async()=>{if(!window.ForgeScaleEditor)throw Error("Bigger art editor unavailable.");const game=p.name?(p.game||"m1"):$("game").value;await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:p.name?category(p)+"-"+slug(p.name):slug($("prefix").value)+"-"+String(i+1).padStart(2,"0"),display:"tracker"},{w:p.w,h:p.h,rgba:p.rgba.slice()},[],1)});row.append(edit);
    card.append(name,cv,detail,row);grid.append(card);
  });controls();
 }
 async function load(bytes){
- bossJob++;extracting=false;metroidSource=null;pause();nes=null;last=baseline=null;groups=[];serial=0;gallery();controls();
+ bossJob++;extracting=false;metroidSource=null;zeldaSource=null;zeldaGame=null;pause();nes=null;last=baseline=null;groups=[];serial=0;gallery();controls();
  if(!(bytes instanceof Uint8Array)||bytes.length<16||bytes.length>16*1024*1024||![78,69,83,26].every((v,i)=>bytes[i]===v))throw Error("Choose an iNES-format .nes file, up to 16 MiB.");
  if(!window.jsnes?.NES)throw Error("NES runtime could not initialize.");
  let data="";for(let i=0;i<bytes.length;i+=16384)data+=String.fromCharCode(...bytes.subarray(i,i+16384));
  const instance=new window.jsnes.NES({emulateSound:false,onFrame:buf=>{last=C.frame(buf);paint($("screen"),last);serial++;$("frames").textContent=String(serial)}});
- instance.loadROM(data);nes=instance;try{advance()}catch(e){nes=null;controls();throw e}metroidSource=typeof ForgeMetroidBosses !== "undefined" && ForgeMetroidBosses.supports(bytes)?bytes:null;controls();say("NES ROM loaded locally. Run or step, then scan the current scene.");
+ instance.loadROM(data);nes=instance;try{advance()}catch(e){nes=null;controls();throw e}metroidSource=typeof ForgeMetroidBosses !== "undefined" && ForgeMetroidBosses.supports(bytes)?bytes:null;zeldaGame=typeof ForgeZeldaEnemies!=="undefined" && ForgeZeldaEnemies.identify(bytes);zeldaSource=zeldaGame?bytes:null;controls();say("NES ROM loaded locally. Run or step, then scan the current scene.");
 }
 async function extractNamed(bytes,enemies){
  const job=++bossJob;
  pause();extracting=true;groups=[];gallery();
  try {
-   const extractor=enemies?ForgeMetroidEnemies:ForgeMetroidBosses;
+   const zelda=enemies && typeof ForgeZeldaEnemies!=="undefined" && ForgeZeldaEnemies.identify(bytes);
+   const extractor=zelda?ForgeZeldaEnemies:enemies?ForgeMetroidEnemies:ForgeMetroidBosses;
    const images=await extractor.extract(bytes,window.jsnes.NES,{
      progress:name=>say("Rendering "+name+"…"),
      checkpoint:async()=>{
@@ -53,13 +54,13 @@ async function extractNamed(bytes,enemies){
      }
    });
    if(job!==bossJob)return;
-   groups=images;gallery();say(enemies?"Verified "+images.length+" enemy poses from five areas. Choose a PNG or export all enemies.":"Verified three boss poses against their rendered rooms. Choose a PNG or export all three.");
+   groups=images;gallery();say(enemies?"Verified "+images.length+" enemy poses from "+(zelda?ForgeZeldaEnemies.titles[zelda]:"five areas")+". Choose a PNG or export all enemies.":"Verified three boss poses against their rendered rooms. Choose a PNG or export all three.");
  }catch(e){if(job===bossJob)say(e.message||String(e))}
  finally{if(job===bossJob){extracting=false;controls()}}
 }
 const extractBosses=bytes=>extractNamed(bytes,false), extractEnemies=bytes=>extractNamed(bytes,true);
 window.ForgeNESRuntime=Object.freeze({extractBosses,extractEnemies});
-on("enemies","click",()=>extractEnemies(metroidSource));
+on("enemies","click",()=>extractEnemies(zeldaSource||metroidSource));
 on("bosses","click",()=>extractBosses(metroidSource));
 on("file","change",async e=>{const file=e.target.files[0],token=++epoch;if(!file)return;if(file.size>16*1024*1024)throw Error("ROM exceeds 16 MiB.");const bytes=new Uint8Array(await file.arrayBuffer());if(token===epoch)await load(bytes)});
 on("source","click",async()=>{epoch++;const src=window.ForgeNative?.romBytes("src");if(!src)throw Error("Load a NES source ROM in the adjacent native extraction tool first.");const meta=window.ForgeNative.loaded("src");if(["z1","z2","m1"].includes(meta?.game))$("game").value=meta.game;await load(src)});
@@ -71,7 +72,7 @@ on("diff","click",()=>{pause();groups=C.changes(baseline,last,Number($("min").va
 on("zip","click",async()=>{const list=groups.slice(),files=[];for(let i=0;i<list.length;i++)for(const z of [1,8]){const b=await png(list[i],z);files.push({path:z+"x/"+label(i,list[i])+".png",bytes:new Uint8Array(await b.arrayBuffer())})}if(list[0]?.name){
    const palettes=Object.fromEntries(list.map(p=>[p.name,p.palettes]));
    files.push({path:"nes-palettes.json",bytes:new TextEncoder().encode(JSON.stringify(palettes,null,2))});
- }download(list[0]?.name?"metroid-usa-"+plural(list[0])+".zip":"nes-scene-candidates.zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));say("Exported "+list.length+" "+plural(list[0])+" at 1× and 8×.")});
+ }download(list[0]?.name?({z1:"zelda-i-usa-rev1",z2:"zelda-ii-usa"}[list[0].game]||"metroid-usa")+"-"+plural(list[0])+".zip":"nes-scene-candidates.zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));say("Exported "+list.length+" "+plural(list[0])+" at 1× and 8×.")});
 const keys={ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7,KeyZ:0,KeyX:1,Enter:3,ShiftLeft:2};
 function press(k){if(nes&&!pressed.has(k)){nes.buttonDown(1,k);pressed.add(k)}}
 function unpress(k){if(nes&&pressed.has(k)){nes.buttonUp(1,k);pressed.delete(k)}}

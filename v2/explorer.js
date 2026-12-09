@@ -81,7 +81,11 @@ async function load(file,game){
  if(token!==loadToken)return;
  stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;layouts=[];layoutHash=null;renderLayouts();resetScan();
  if(game&&[...$("game").options].some(o=>o.value===game))$("game").value=game;
- $("boss-row").hidden=!(typeof ForgeMetroidBosses !== "undefined" && ForgeMetroidBosses.supports(bytes));
+ const metroid=typeof ForgeMetroidBosses!=="undefined" && ForgeMetroidBosses.supports(bytes);
+ const zelda=typeof ForgeZeldaEnemies!=="undefined" && ForgeZeldaEnemies.identify(bytes);
+ $("boss-row").hidden=!(metroid||zelda);
+ $("bosses").hidden=!metroid;
+ $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
 async function shelf(){
