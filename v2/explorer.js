@@ -1,8 +1,8 @@
 (function explorer(){
 "use strict";
-const $=id=>document.getElementById("rx-"+id), root=document.getElementById("workspace-explorer"), C=ForgeExplorerCore;
+const $=id=>document.getElementById("rx-"+id), root=document.getElementById("workspace-explorer"), C=ForgeExplorerCore, L=ForgeExtractionLayouts;
 if(!root)return;
-let rom=null, data=null, info=null, region=null, offset=0, selected=null, palette=[], w=16,h=16,parts=new Map(),undo=[],frames=[],active=-1,timer=null,playing=0,loadToken=0;
+let rom=null, data=null, info=null, region=null, offset=0, selected=null, palette=[], w=16,h=16,parts=new Map(),undo=[],frames=[],active=-1,timer=null,playing=0,loadToken=0,layouts=[],layoutHash=null;
 const say=t=>$("status").textContent=t;
 const guard=fn=>async(...args)=>{try{await fn(...args)}catch(e){say(e.message||String(e))}};
 const on=(id,fn,event="click")=>$(id).addEventListener(event,guard(fn));
@@ -54,11 +54,17 @@ function board(){
  const cells=[];
  for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){const key=x+","+y,b=button("Cell "+(x/8+1)+", "+(y/8+1),()=>{
     if(!$("erase").checked&&selected===null)throw Error("Select a tile first");
-    checkpoint();if($("erase").checked)parts.delete(key);else parts.set(key,makePart(C.tile(data,selected,fmt()),x,y));board();
+    checkpoint();if($("erase").checked)parts.delete(key);else {const p=makePart(C.tile(data,selected,fmt()),x,y);p.origin=data===rom?{offset:selected,format:fmt()}:null;parts.set(key,p)}board();
  });
  const p=parts.get(key);b.append(canvas(C.compose(p?[{...p,x:0,y:0}]:[],8,8)));cells.push(b)}
  $("board").replaceChildren(...cells);$("undo").disabled=!undo.length;
- const has=visible(image());for(const id of ["png","png8","editor","add"])$(id).disabled=!has||id==="editor"&&(w>64||h>64||$("game").value==="other");
+ const has=visible(image());for(const id of ["png","png8","editor","add","layout-add"])$(id).disabled=!has||id==="editor"&&(w>64||h>64||$("game").value==="other");
+}
+function renderLayouts(){
+ const previous=$("layout-list").value; $("layout-list").replaceChildren(...layouts.map(a=>new Option(a.name,a.name)));
+ if(layouts.some(a=>a.name===previous))$("layout-list").value=previous;
+ $("layout-count").textContent=layouts.length+" of "+L.LIMIT+" layouts ready";
+ for(const id of ["layout-save","layout-export","layout-remove","layout-preview"])$(id).disabled=!layouts.length;
 }
 function frameUI(){
  $("frames").replaceChildren(...frames.map((f,i)=>{const b=button("Frame "+(i+1),()=>{stop();active=i;frameUI()});b.setAttribute("aria-pressed",String(i===active));b.append(canvas(f),document.createTextNode(String(i+1)));return b}));
@@ -68,12 +74,12 @@ function frameUI(){
 }
 function raw(){data=rom;const s=$("region");s.replaceChildren(...info.regions.map((r,i)=>new Option(r.label,String(i))));$("format").value=info.format;updatePalette();setRegion(info.regions[0]);say(info.note)}
 async function load(file,game){
- if(!file)return;if((parts.size||frames.length)&&!window.confirm("Loading another ROM clears the current assembly and frames. Continue?"))return;
+ if(!file)return;if((parts.size||frames.length||layouts.length)&&!window.confirm("Loading another ROM clears the current assembly, frames and unsaved layouts. Continue?"))return;
  const token=++loadToken;
  if(file.size>32*1024*1024)throw Error("File exceeds 32 MiB");
  const bytes=new Uint8Array(await file.arrayBuffer()), parsed=C.regions(bytes,file.name);
  if(token!==loadToken)return;
- stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;
+ stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;layouts=[];layoutHash=null;renderLayouts();
  if(game&&[...$("game").options].some(o=>o.value===game))$("game").value=game;
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
@@ -120,6 +126,46 @@ on("gif",()=>download(name()+".gif",new Blob([C.gif(frames,delay())],{type:"imag
 on("zip",async()=>{const fs=frames.slice(),base=name(),files=[];for(let i=0;i<fs.length;i++){for(const z of [1,8]){const b=await png(fs[i],z);files.push({path:z+"x/"+base+"-"+String(i+1).padStart(2,"0")+".png",bytes:new Uint8Array(await b.arrayBuffer())})}}
  files.push({path:"manifest.json",bytes:new TextEncoder().encode(JSON.stringify({name:base,game:$("game").value,category:$("category").value,item:item(),width:fs[0].w,height:fs[0].h,frames:fs.length,delay_ms:delay()},null,2))});
  download(base+".zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));
+});
+async function currentHash(){
+ const source=rom;if(!source)throw Error("Load the exact source file first.");
+ const h=layoutHash||await L.fingerprint(source);
+ if(source!==rom)throw Error("Source changed. Try again.");
+ layoutHash=h;return h;
+}
+on("layout-add",async()=>{
+ requireImage();await currentHash();
+ const a=L.fromAssembly({name:name(),game:$("game").value,category:$("category").value,item:item(),w,h},parts,rom);
+ const at=layouts.findIndex(v=>v.name===a.name);
+ if(at>=0){if(!window.confirm("Replace the saved layout named "+a.name+"?"))return;layouts[at]=a}
+ else{if(layouts.length>=L.LIMIT)throw Error("Layout queue is full.");layouts.push(a)}
+ renderLayouts();$("layout-list").value=a.name;say("Saved extraction layout "+a.name+". Download the layout file to reuse it later.");
+});
+on("layout-remove",()=>{const at=layouts.findIndex(a=>a.name===$("layout-list").value);if(at>=0){layouts.splice(at,1);renderLayouts()}});
+on("layout-save",async()=>download("extraction-layouts.json",new Blob([JSON.stringify(L.manifest(await currentHash(),layouts),null,2)],{type:"application/json"})));
+on("layout-import",async e=>{
+ const file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024)throw Error("Layout JSON exceeds 2 MiB.");
+ const source=rom,h=await currentHash(),doc=JSON.parse(await file.text());
+ if(source!==rom)throw Error("Source changed during import.");
+ const checked=L.verify(doc,h,source);
+ if(layouts.length&&!window.confirm("Replace the current layout queue with this file?"))return;
+ layouts=checked.assets;renderLayouts();say("Loaded "+layouts.length+" revision-matched extraction layouts.");
+},"change");
+on("layout-preview",()=>{
+ const a=layouts.find(v=>v.name===$("layout-list").value);if(!a)throw Error("Select a saved layout.");
+ if(frames.length)throw Error("Remove animation frames before loading an extraction layout.");
+ checkpoint();w=a.w;h=a.h;parts=new Map(L.parts(a,rom).map(p=>[p.x+","+p.y,p]));
+ $("game").value=a.game;$("category").value=a.category;$("name").value=["character","enemy","boss","other"].includes(a.category)?a.item.replace(new RegExp("^"+a.category+"-"),""):a.item;
+ board();say("Restored "+a.name+" from source bytes.");
+});
+on("layout-export",async()=>{
+ const source=rom,h=await currentHash(),doc=L.verify(L.manifest(h,layouts.slice()),h,source),files=[];
+ for(const a of doc.assets){
+   const p=L.extract(a,source);
+   for(const z of [1,8]){const b=await png(p,z);files.push({path:z+"x/"+a.name+".png",bytes:new Uint8Array(await b.arrayBuffer())})}
+ }
+ files.push({path:"extraction-layouts.json",bytes:new TextEncoder().encode(JSON.stringify(doc,null,2))});
+ download("automatic-extraction.zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));say("Extracted "+doc.assets.length+" saved layouts into a 1×/8× ZIP.");
 });
 window.addEventListener("forge-workspace",e=>{if(e.detail==="explorer")guard(shelf)();else stop()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});

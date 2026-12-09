@@ -49,7 +49,7 @@ const Option=class extends El{constructor(text,value){super("option");this.textC
 let imported=null,downloaded;
 const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,()=>{});
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,()=>{});
 const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
@@ -57,6 +57,15 @@ const rx=id=>$("rx-"+id);
 assert.equal(rx("controls").hidden,false);assert.equal(rx("tiles").children.length,128);
 rx("target").value="Down Thrust";await rx("target").fire("change");assert.equal(rx("name").value,"down-thrust");rx("target").value="Shield";await rx("target").fire("change");assert.equal(rx("name").value,"shield-spell");rx("target").value="Down Thrust";await rx("target").fire("change");
 await rx("tiles").children[0].click();await rx("board").children[0].click();
+await rx("layout-add").fire("click");assert.equal(rx("layout-count").textContent,"1 of 16 layouts ready");
+await rx("layout-save").fire("click");assert.equal(exported.at(-1),"extraction-layouts.json");const layoutFile=downloaded;
+const manifest=JSON.parse(await layoutFile.text());assert.equal(manifest.assets[0].name,"z2-down-thrust");assert.equal(manifest.assets[0].parts[0].offset,16400);assert.equal(manifest.assets[0].parts[0].indices,undefined);
+await rx("clear").fire("click");await rx("layout-preview").fire("click");assert.equal(rx("png").disabled,false);
+await rx("layout-remove").fire("click");assert.equal(rx("layout-count").textContent,"0 of 16 layouts ready");
+rx("layout-import").files=[layoutFile];await rx("layout-import").fire("change");assert.equal(rx("layout-count").textContent,"1 of 16 layouts ready");
+await rx("layout-export").fire("click");assert.equal(exported.at(-1),"automatic-extraction.zip");
+assert.ok(new TextDecoder().decode(await downloaded.arrayBuffer()).includes("8x/z2-down-thrust.png"));
+
 await rx("add").fire("click");assert.equal(rx("frames").children.length,1);
 await rx("png").fire("click");assert.equal(exported.at(-1),"z2-down-thrust.png");assert.equal(encoded.width,16);
 await rx("png8").fire("click");assert.equal(encoded.width,128);assert.equal(encoded.height,128);
