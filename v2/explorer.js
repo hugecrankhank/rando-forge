@@ -1,8 +1,8 @@
 (function explorer(){
 "use strict";
-const $=id=>document.getElementById("rx-"+id), root=document.getElementById("workspace-explorer"), C=ForgeExplorerCore;
+const $=id=>document.getElementById("rx-"+id), root=document.getElementById("workspace-explorer"), C=ForgeExplorerCore, L=ForgeExtractionLayouts, W=ForgeWholeROM;
 if(!root)return;
-let rom=null, data=null, info=null, region=null, offset=0, selected=null, palette=[], w=16,h=16,parts=new Map(),undo=[],frames=[],active=-1,timer=null,playing=0,loadToken=0;
+let rom=null, data=null, info=null, region=null, offset=0, selected=null, palette=[], w=16,h=16,parts=new Map(),undo=[],frames=[],active=-1,timer=null,playing=0,loadToken=0,layouts=[],layoutHash=null,scanEpoch=0,scanBusy=false,scanResults=[],scanPalette=[],scanPage=0,scanSelected=new Map();
 const say=t=>$("status").textContent=t;
 const guard=fn=>async(...args)=>{try{await fn(...args)}catch(e){say(e.message||String(e))}};
 const on=(id,fn,event="click")=>$(id).addEventListener(event,guard(fn));
@@ -54,11 +54,17 @@ function board(){
  const cells=[];
  for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){const key=x+","+y,b=button("Cell "+(x/8+1)+", "+(y/8+1),()=>{
     if(!$("erase").checked&&selected===null)throw Error("Select a tile first");
-    checkpoint();if($("erase").checked)parts.delete(key);else parts.set(key,makePart(C.tile(data,selected,fmt()),x,y));board();
+    checkpoint();if($("erase").checked)parts.delete(key);else {const p=makePart(C.tile(data,selected,fmt()),x,y);p.origin=data===rom?{offset:selected,format:fmt()}:null;parts.set(key,p)}board();
  });
  const p=parts.get(key);b.append(canvas(C.compose(p?[{...p,x:0,y:0}]:[],8,8)));cells.push(b)}
  $("board").replaceChildren(...cells);$("undo").disabled=!undo.length;
- const has=visible(image());for(const id of ["png","png8","editor","add"])$(id).disabled=!has||id==="editor"&&(w>64||h>64||$("game").value==="other");
+ const has=visible(image());for(const id of ["png","png8","editor","add","layout-add"])$(id).disabled=!has||id==="editor"&&(w>64||h>64||$("game").value==="other");
+}
+function renderLayouts(){
+ const previous=$("layout-list").value; $("layout-list").replaceChildren(...layouts.map(a=>new Option(a.name,a.name)));
+ if(layouts.some(a=>a.name===previous))$("layout-list").value=previous;
+ $("layout-count").textContent=layouts.length+" of "+L.LIMIT+" layouts ready";
+ for(const id of ["layout-save","layout-export","layout-remove","layout-preview"])$(id).disabled=!layouts.length;
 }
 function frameUI(){
  $("frames").replaceChildren(...frames.map((f,i)=>{const b=button("Frame "+(i+1),()=>{stop();active=i;frameUI()});b.setAttribute("aria-pressed",String(i===active));b.append(canvas(f),document.createTextNode(String(i+1)));return b}));
@@ -68,12 +74,12 @@ function frameUI(){
 }
 function raw(){data=rom;const s=$("region");s.replaceChildren(...info.regions.map((r,i)=>new Option(r.label,String(i))));$("format").value=info.format;updatePalette();setRegion(info.regions[0]);say(info.note)}
 async function load(file,game){
- if(!file)return;if((parts.size||frames.length)&&!window.confirm("Loading another ROM clears the current assembly and frames. Continue?"))return;
+ if(!file)return;if((parts.size||frames.length||layouts.length)&&!window.confirm("Loading another ROM clears the current assembly, frames and unsaved layouts. Continue?"))return;
  const token=++loadToken;
  if(file.size>32*1024*1024)throw Error("File exceeds 32 MiB");
  const bytes=new Uint8Array(await file.arrayBuffer()), parsed=C.regions(bytes,file.name);
  if(token!==loadToken)return;
- stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;
+ stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;layouts=[];layoutHash=null;renderLayouts();resetScan();
  if(game&&[...$("game").options].some(o=>o.value===game))$("game").value=game;
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
@@ -121,7 +127,105 @@ on("zip",async()=>{const fs=frames.slice(),base=name(),files=[];for(let i=0;i<fs
  files.push({path:"manifest.json",bytes:new TextEncoder().encode(JSON.stringify({name:base,game:$("game").value,category:$("category").value,item:item(),width:fs[0].w,height:fs[0].h,frames:fs.length,delay_ms:delay()},null,2))});
  download(base+".zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));
 });
-window.addEventListener("forge-workspace",e=>{if(e.detail==="explorer")guard(shelf)();else stop()});
+function scanKey(c){return c.regionStart+":"+c.offset}
+function scanButtons(){
+ $("scan-go").disabled=scanBusy;$("scan-cancel").disabled=!scanBusy;
+ $("scan-export").disabled=!scanSelected.size||scanBusy;
+ $("scan-selected").textContent=scanSelected.size+" selected (max 64)";
+}
+function resetScan(){
+ scanEpoch++;scanBusy=false;scanResults=[];scanPage=0;scanPalette=[];scanSelected.clear();
+ $("scan-region").replaceChildren(new Option("All regions",""));$("scan-progress").value=0;
+ $("scan-status").textContent="No scan yet.";drawScan();
+}
+function scanImage(c){return C.compose(W.imageParts(rom,c.offset,c.format,c.cols,c.rows,scanPalette),c.cols*8,c.rows*8)}
+function drawScan(){
+ const list=scanResults.filter(c=>!$("scan-region").value||String(c.regionStart)===$("scan-region").value);
+ scanPage=Math.max(0,Math.min(scanPage,Math.ceil(list.length/W.PAGE)-1));
+ const pages=Math.ceil(list.length/W.PAGE);
+ $("scan-page").textContent=list.length?("Page "+(scanPage+1)+" / "+pages+" · "+list.length+" candidates"):"0 results";
+ $("scan-prev").disabled=!scanPage||scanBusy;$("scan-next").disabled=scanPage>=pages-1||scanBusy;
+ const cards=list.slice(scanPage*W.PAGE,(scanPage+1)*W.PAGE).map(c=>{
+   const card=document.createElement("div");card.className="panel";card.style.minWidth="0";
+   const caption=document.createElement("small");caption.textContent=c.region+" · "+C.hex(c.offset)+" · score "+c.score;
+   const cv=canvas(scanImage(c));cv.style.width="100%";cv.style.height="96px";cv.style.objectFit="contain";cv.style.imageRendering="pixelated";cv.style.background="repeating-conic-gradient(#343c46 0 25%,#1a2028 0 50%) 0/12px 12px";
+   const label=document.createElement("label");label.className="check";const check=document.createElement("input");check.type="checkbox";check.checked=scanSelected.has(scanKey(c));
+   check.addEventListener("change",()=>{const k=scanKey(c);if(check.checked){if(scanSelected.size>=64){check.checked=false;$("scan-status").textContent="Select up to 64 candidates per ZIP.";return}scanSelected.set(k,c)}else scanSelected.delete(k);scanButtons()});
+   label.append(check,document.createTextNode(" Select"));const open=button("Open candidate in assembly",()=>{if(frames.length)throw Error("Remove animation frames before restoring another assembly.");checkpoint();w=c.cols*8;h=c.rows*8;parts=new Map(W.imageParts(rom,c.offset,c.format,c.cols,c.rows,scanPalette).map(p=>[p.x+","+p.y,p]));$("name").value="candidate-"+c.offset.toString(16);board();say("Candidate "+C.hex(c.offset)+" opened in assembly. Tile order and palette are unverified.");$("board").scrollIntoView?.({block:"center"})});open.textContent="Open in assembly";
+   card.append(caption,cv,label,open);return card;
+ });
+ $("scan-grid").replaceChildren(...cards);scanButtons();
+}
+on("scan-go",async()=>{
+ if(!rom)throw Error("Load a ROM first.");
+ const [cols,rows]=$("scan-shape").value.split("x").map(Number),options={format:fmt(),cols,rows,deep:$("scan-deep").checked},source=rom;
+ W.plan(source,info.regions,options);resetScan();const token=scanEpoch;
+ scanBusy=true;scanPalette=palette.slice();scanButtons();$("scan-status").textContent="Scanning file regions…";
+ try{
+   const r=await W.scan(source,info.regions,options,{canceled:()=>token!==scanEpoch||source!==rom,progress:p=>{if(token!==scanEpoch)return;$("scan-progress").max=Math.max(1,p.total);$("scan-progress").value=p.visited;$("scan-status").textContent=p.region+" · "+p.visited.toLocaleString()+" / "+p.total.toLocaleString()+" windows"}});
+   if(token!==scanEpoch||source!==rom)return;
+   scanResults=r.candidates;const byRegion=new Map(scanResults.map(c=>[c.regionStart,c.region]));
+   $("scan-region").replaceChildren(new Option("All regions",""),...Array.from(byRegion,([k,v])=>new Option(v,String(k))));
+   $("scan-status").textContent="Scanned "+r.visited.toLocaleString()+" windows across "+r.stats.length+" regions. Retained "+r.candidates.length+" ranked candidates (up to "+W.PER_REGION+" per region). These are not verified sprites.";
+ }catch(e){if(token===scanEpoch)$("scan-status").textContent=e.message||String(e)}
+ finally{if(token===scanEpoch){scanBusy=false;drawScan()}}
+});
+on("scan-cancel",()=>{if(!scanBusy)return;scanEpoch++;scanBusy=false;$("scan-status").textContent="Scan canceled. Start again when ready.";drawScan()});
+on("scan-region",()=>{scanPage=0;drawScan()},"change");
+on("scan-prev",()=>{scanPage--;drawScan()});on("scan-next",()=>{scanPage++;drawScan()});
+on("scan-export",async()=>{
+ const chosen=[...scanSelected.values()],source=rom,pal=scanPalette.slice(),game=$("game").value;
+ if(!chosen.length)throw Error("Select at least one candidate.");
+ const files=[],items=[];
+ for(const c of chosen){
+   const base=game+"-candidate-"+c.offset.toString(16),p=C.compose(W.imageParts(source,c.offset,c.format,c.cols,c.rows,pal),c.cols*8,c.rows*8);
+   for(const z of [1,8]){const b=await png(p,z);files.push({path:z+"x/"+base+".png",bytes:new Uint8Array(await b.arrayBuffer())})}
+   items.push({name:base,offset:c.offset,region:c.region,format:c.format,width:p.w,height:p.h,score:c.score});
+ }
+ files.push({path:"manifest.json",bytes:new TextEncoder().encode(JSON.stringify({format:"rando-forge-raw-candidates",verification:"heuristic; not verified sprites or game palettes",palette:pal,items},null,2))});
+ download("whole-rom-candidates.zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));say("Exported "+chosen.length+" unverified candidates.");
+});
+async function currentHash(){
+ const source=rom;if(!source)throw Error("Load the exact source file first.");
+ const h=layoutHash||await L.fingerprint(source);
+ if(source!==rom)throw Error("Source changed. Try again.");
+ layoutHash=h;return h;
+}
+on("layout-add",async()=>{
+ requireImage();await currentHash();
+ const a=L.fromAssembly({name:name(),game:$("game").value,category:$("category").value,item:item(),w,h},parts,rom);
+ const at=layouts.findIndex(v=>v.name===a.name);
+ if(at>=0){if(!window.confirm("Replace the saved layout named "+a.name+"?"))return;layouts[at]=a}
+ else{if(layouts.length>=L.LIMIT)throw Error("Layout queue is full.");layouts.push(a)}
+ renderLayouts();$("layout-list").value=a.name;say("Saved extraction layout "+a.name+". Download the layout file to reuse it later.");
+});
+on("layout-remove",()=>{const at=layouts.findIndex(a=>a.name===$("layout-list").value);if(at>=0){layouts.splice(at,1);renderLayouts()}});
+on("layout-save",async()=>download("extraction-layouts.json",new Blob([JSON.stringify(L.manifest(await currentHash(),layouts),null,2)],{type:"application/json"})));
+on("layout-import",async e=>{
+ const file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024)throw Error("Layout JSON exceeds 2 MiB.");
+ const source=rom,h=await currentHash(),doc=JSON.parse(await file.text());
+ if(source!==rom)throw Error("Source changed during import.");
+ const checked=L.verify(doc,h,source);
+ if(layouts.length&&!window.confirm("Replace the current layout queue with this file?"))return;
+ layouts=checked.assets;renderLayouts();say("Loaded "+layouts.length+" revision-matched extraction layouts.");
+},"change");
+on("layout-preview",()=>{
+ const a=layouts.find(v=>v.name===$("layout-list").value);if(!a)throw Error("Select a saved layout.");
+ if(frames.length)throw Error("Remove animation frames before loading an extraction layout.");
+ checkpoint();w=a.w;h=a.h;parts=new Map(L.parts(a,rom).map(p=>[p.x+","+p.y,p]));
+ $("game").value=a.game;$("category").value=a.category;$("name").value=["character","enemy","boss","other"].includes(a.category)?a.item.replace(new RegExp("^"+a.category+"-"),""):a.item;
+ board();say("Restored "+a.name+" from source bytes.");
+});
+on("layout-export",async()=>{
+ const source=rom,h=await currentHash(),doc=L.verify(L.manifest(h,layouts.slice()),h,source),files=[];
+ for(const a of doc.assets){
+   const p=L.extract(a,source);
+   for(const z of [1,8]){const b=await png(p,z);files.push({path:z+"x/"+a.name+".png",bytes:new Uint8Array(await b.arrayBuffer())})}
+ }
+ files.push({path:"extraction-layouts.json",bytes:new TextEncoder().encode(JSON.stringify(doc,null,2))});
+ download("automatic-extraction.zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));say("Extracted "+doc.assets.length+" saved layouts into a 1×/8× ZIP.");
+});
+window.addEventListener("forge-workspace",e=>{if(e.detail==="explorer")guard(shelf)();else{stop();if(scanBusy){scanEpoch++;scanBusy=false;$("scan-status").textContent="Scan canceled when leaving ROM Explorer.";drawScan()}}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
 window.ForgeExplorer=Object.freeze({load});
 if(window.ForgeWorkspace?.current==="explorer")guard(shelf)();
