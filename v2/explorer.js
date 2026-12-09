@@ -81,6 +81,7 @@ async function load(file,game){
  if(token!==loadToken)return;
  stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;layouts=[];layoutHash=null;renderLayouts();resetScan();
  if(game&&[...$("game").options].some(o=>o.value===game))$("game").value=game;
+ $("boss-row").hidden=!(typeof ForgeMetroidBosses !== "undefined" && ForgeMetroidBosses.supports(bytes));
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
 async function shelf(){
@@ -89,6 +90,10 @@ async function shelf(){
  return list;
 }
 on("file",e=>load(e.target.files[0]),"change");
+on("bosses",async()=>{
+  window.ForgeWorkspace.open("nd-panel","extract");
+  await window.ForgeNESRuntime.extractBosses(rom);
+});
 on("refresh",shelf);on("shelf",async()=>{const hash=$("shelf").value,list=await window.ForgeROMs?.list()||[],r=list.find(v=>v.hash===hash);if(r)await load(new File([r.bytes],r.name),r.game)},"change");
 on("region",()=>{if(data===rom)setRegion(info.regions[Number($("region").value)])},"change");
 on("format",()=>{selected=null;updatePalette();browse()},"change");
