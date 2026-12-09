@@ -2,7 +2,7 @@
 (function hub(){
 "use strict";
 const $=id=>document.getElementById(id),W=()=>window.ForgeWorkspace,body=document.body;
-const NAMES={quick:"Quick convert",artist:"Artist tools",extract:"Extraction / import",editor:"Sprite editor"};
+const NAMES={quick:"Quick convert",artist:"Artist tools",extract:"Extraction / import",editor:"Sprite editor",explorer:"ROM Explorer"};
 const SKIP="sprite-forge-skip-start",LAST="sprite-forge-v2-workspace";
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -56,13 +56,14 @@ const veil=$("drop-veil");let depth=0;
 const isImg=f=>/^image\//.test(f.type)||/\.(png|gif|webp|bmp|jpe?g)$/i.test(f.name);
 const ext=f=>(f.name.match(/\.([a-z0-9]+)$/i)||[,""])[1].toLowerCase();
 function where(){return body.classList.contains("choosing")?"start":W()?.current}
-function hint(){const w=where();return w==="artist"?"Images or ZIPs go into the artist import":w==="extract"?"ROMs open in Extract original ROM sprites; images open in the editor":w==="editor"?"Images open as the editor’s source artwork":"Images convert; .nes / .chr / .bin open as a tile sheet"}
+function hint(){const w=where();return w==="explorer"?"ROMs and tile dumps open in ROM Explorer":w==="artist"?"Images or ZIPs go into the artist import":w==="extract"?"ROMs open in Extract original ROM sprites; images open in the editor":w==="editor"?"Images open as the editor’s source artwork":"Images convert; .nes / .chr / .bin open as a tile sheet"}
 function fileInput(id,files){const i=$(id);if(!i)return false;const dt=new DataTransfer();for(const f of files)dt.items.add(f);i.files=dt.files;i.dispatchEvent(new Event("change",{bubbles:true}));return true}
 async function route(files){
   const f=files[0];if(!f)return;const w=where(),e=ext(f);
   if(w==="start"){go(/^(sfc|smc)$/.test(e)?"extract":"quick")}
   const now=where();
   if(now==="quick"){const Q=window.ForgeQuick;if(isImg(f)){Q.tab_==="p3"?Q.openPNGForSnes(f):Q.loadImage(f)}else await Q.openFile(f);return}
+  if(now==="explorer"&&!isImg(f)){await window.ForgeExplorer.load(f);return}
   if(now==="artist"){fileInput("artist-files",files);return}
   if(now==="extract"&&!isImg(f)){$("native-extract-section").open=true;fileInput("native-src-rom",[f]);return}
   if(isImg(f)){if(now!=="editor")W().show("editor",{scroll:false});await window.ForgeEditor?.openImage(f);return}
@@ -107,7 +108,7 @@ $("hub-install").addEventListener("click",async()=>{if(!ask)return;ask.prompt();
 if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("../sw.js",{scope:"../"}).catch(()=>{}));
 
 /* short names for the workspace buttons on phones, and the bar's height for sticky offsets */
-const SHORT={quick:"Quick",artist:"Artist",extract:"ROM",editor:"Editor"};
+const SHORT={quick:"Quick",artist:"Artist",extract:"ROM",editor:"Editor",explorer:"Explore"};
 for(const [m,t] of Object.entries(SHORT)){const b=$("mode-"+m);if(b&&!b.querySelector(".short")){const i=document.createElement("i");i.className="short";i.textContent=t;b.appendChild(i)}}
 const nav=$("workspace-navigation"),navH=()=>document.documentElement.style.setProperty("--nav-h",(nav.offsetHeight||60)+"px");
 addEventListener("resize",navH);navH();window.__navH=navH;
@@ -136,3 +137,4 @@ boot();
   const st=document.getElementById("status");try{const E=window.ForgeEditor,P=window.ForgePNG;if(!E||!P)throw Error("Still loading.");
     const a=E.artwork(),bytes=await P.fromRGBA(a.w,a.h,a.rgba),name=[a.sourceGame,a.item||"sprite",a.targetGame,a.display].filter(Boolean).join("-").replace(/[^\w.-]+/g,"-")+"-indexed.png";
     const r=await P.save(name,bytes);st.textContent=r[0]+" · opens in Aseprite with the console palette."}catch(e){st.textContent=e.message||String(e)}})})();
+
