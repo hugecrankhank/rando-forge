@@ -37,12 +37,15 @@ const ForgeNESDiscovery = (() => {
     for(let i=0;i<sprites.length;i++)for(let j=i+1;j<sprites.length;j++)if(near(sprites[i],sprites[j]))parent[root(j)]=root(i);
     const groups=new Map();
     sprites.forEach((s,i)=>{const k=root(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(s)});
-    return [...groups.values()].map(g=>{
-      const x=Math.min(...g.map(s=>s.left)),y=Math.min(...g.map(s=>s.top)),w=Math.max(...g.map(s=>s.right))-x+1,h=Math.max(...g.map(s=>s.bottom))-y+1;
-      const rgba=new Uint8ClampedArray(w*h*4);
-      for(const s of g.sort((a,b)=>b.i-a.i))for(const p of s.pixels)rgba.set(color(p.c),((p.y-y)*w+p.x-x)*4);
-      return {x,y,w,h,rgba,tiles:g.length,kind:"sprite"};
-    }).sort((a,b)=>a.y-b.y||a.x-b.x);
+    return [...groups.values()].map(compose).sort((a,b)=>a.y-b.y||a.x-b.x);
+  }
+  // The caller can also supply all hardware sprites belonging to one known actor.
+  function compose(g){
+    if(!g.length)return;
+    const x=Math.min(...g.map(s=>s.left)),y=Math.min(...g.map(s=>s.top)),w=Math.max(...g.map(s=>s.right))-x+1,h=Math.max(...g.map(s=>s.bottom))-y+1;
+    const rgba=new Uint8ClampedArray(w*h*4);
+    for(const s of [...g].sort((a,b)=>b.i-a.i))for(const p of s.pixels)rgba.set(color(p.c),((p.y-y)*w+p.x-x)*4);
+    return {x,y,w,h,rgba,tiles:g.length,kind:"sprite"};
   }
   // Compare two user-selected frames with the same camera/background. Only pixels
   // different in the current image are retained; these are candidates, not semantic objects.
@@ -64,5 +67,5 @@ const ForgeNESDiscovery = (() => {
     }
     return out.sort((a,b)=>b.pixels-a.pixels).slice(0,64);
   }
-  return Object.freeze({frame,sprites,assemble,changes});
+  return Object.freeze({frame,sprites,assemble,compose,changes});
 })();
