@@ -49,8 +49,8 @@ const Option=class extends El{constructor(text,value){super("option");this.textC
 let imported=null,downloaded;
 const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,()=>{});
-const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,fn=>queueMicrotask(fn));
+const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;fileBytes.set([0,24,60,126,126,60,24,0],16464);
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
 const rx=id=>$("rx-"+id);
@@ -75,5 +75,11 @@ await rx("gif").fire("click");assert.equal(exported.at(-1),"z2-down-thrust.gif")
 await rx("zip").fire("click");assert.equal(exported.at(-1),"z2-down-thrust.zip");assert.equal(downloaded.type,"application/zip");
 await rx("editor").fire("click");assert.equal(imported.item,"down-thrust");assert.equal(imported.game,"z2");
 await rx("left").fire("click");assert.equal(rx("frames").children[0].attrs["aria-pressed"],"true");
+rx("scan-shape").value="1x1";await rx("scan-go").fire("click");
+assert.ok(rx("scan-status").textContent.includes("Scanned"));assert.ok(rx("scan-grid").children.length>0);
+const firstCandidate=rx("scan-grid").children[0];const check=firstCandidate.children[2].children[0];check.checked=true;await check.fire("change");
+assert.ok(rx("scan-selected").textContent.startsWith("1 selected"));
+await rx("scan-export").fire("click");assert.equal(exported.at(-1),"whole-rom-candidates.zip");
+assert.ok(new TextDecoder().decode(await downloaded.arrayBuffer()).includes("manifest.json"));
 assert.deepEqual(fileBytes,original);
 console.log("ROM Explorer simulated UI tests passed");
