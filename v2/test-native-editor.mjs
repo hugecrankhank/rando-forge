@@ -52,7 +52,7 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   let render;
   const rgba=new Uint8ClampedArray(1024);for(let y=1;y<15;y++)for(let x=3;x<13;x++)rgba.set([x%2?248:0,y%2?248:0,248,255],(y*16+x)*4);
   const records=["bombs-3","speed-booster","missile","super-missile"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
-  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":"ALttP Japan",hash:"a".repeat(64),named:records.filter(x=>game==="sm"?x.id!=="bombs-3":x.id==="bombs-3")}),render:()=>rgba,aliases:()=>[]};
+  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3":x.id==="bombs-3")}),render:()=>rgba,aliases:()=>[]};
   // Image files use the browser decoder in production. Exercise its exact
   // import callback using a synthetic RGBA raster with transparent margins.
   const big=new Uint8ClampedArray(1254*1254*4);
@@ -179,6 +179,13 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");
   ok($("native-open-status").classes.has("error")&&$("native-open-status").textContent.includes("did not initialize"),"local visible bridge failure");
   ok(!$("native-png").disabled,"fallback export remains available");
+  // PR #25: ROM source menu stays concise, including after Explorer navigation.
+  game="z2";await $("native-src-rom").fire("change");
+  ok($("native-src-item").children.length===18,"Zelda II source lists only the 18 native fixture entries");
+  ok($("native-src-info").textContent==="Zelda II USA · 18 item sprites · aaaaaaaaaaaa…","ROM tab omits long art-only explanations");
+  await $("mode-explorer").fire("click");ok(W.current==="explorer"&&$("workspace-extract").hidden,"Explorer opens separately");
+  await $("mode-extract").fire("click");ok($("native-src-info").textContent==="Zelda II USA · 18 item sprites · aaaaaaaaaaaa…","ROM info preserved across Explorer navigation");
+
   return n;
 }
 
