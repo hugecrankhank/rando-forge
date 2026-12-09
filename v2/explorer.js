@@ -94,6 +94,10 @@ on("bosses",async()=>{
   window.ForgeWorkspace.open("nd-panel","extract");
   await window.ForgeNESRuntime.extractBosses(rom);
 });
+on("enemies",async()=>{
+  window.ForgeWorkspace.open("nd-panel","extract");
+  await window.ForgeNESRuntime.extractEnemies(rom);
+});
 on("refresh",shelf);on("shelf",async()=>{const hash=$("shelf").value,list=await window.ForgeROMs?.list()||[],r=list.find(v=>v.hash===hash);if(r)await load(new File([r.bytes],r.name),r.game)},"change");
 on("region",()=>{if(data===rom)setRegion(info.regions[Number($("region").value)])},"change");
 on("format",()=>{selected=null;updatePalette();browse()},"change");

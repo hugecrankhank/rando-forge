@@ -152,5 +152,5 @@ const ForgeMetroidBosses = (() => {
     }
     return images;
   }
-  return Object.freeze({supports,extract});
+  return Object.freeze({supports,extract,matchesFrame,paletteRegisters});
 })();
