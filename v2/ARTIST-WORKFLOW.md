@@ -4,6 +4,12 @@
 
 Artist tools manages original 1x and 8x files, Dropbox, sheets and backups. Extraction / import reads clean ROM item graphics, standalone image files, raw tiles and emulator captures; ROM replacement and manual patching are separate optional collapsed tools. Sprite editor / export is the shared editing surface, destination preview, console conversion and saved variants. Opening artwork automatically opens the editor. Switching workspaces keeps the current loaded files, unsaved editor pixels and import mappings. Collapse any unused tool by clicking its heading; the one-line note stays visible. The last selected workspace is remembered locally.
 
+## Work on a Hub game
+
+In ROM Explorer, load your local ROM and choose **Read named artwork**. Pick an asset, then **Open in Bigger art** to edit at its original dimensions. Some games run an opening scene or inventory menu locally before the artwork appears. Download a single asset or export a category with both 1× and 8× versions. The [per-game artwork list](../README.md#snes-and-nes-game-support) describes the available categories.
+
+Use the game filter in Artist tools to work on that game's sheet. Under Game preview, you can save a local screenshot for any of the 40 titles. Auto preview uses the target game's screenshot. The Rando Cross batch command still produces the five crossover destinations.
+
 ## Import and preserve masters
 
 Use the Artist sprite library & sheets section. Choose individual image files, an artwork folder, a ZIP archive, or a grid sprite sheet. PNG is recommended for pixel artwork and transparency. Other supported formats are WebP, GIF (first decoded frame for conversion), JPEG and BMP. Each original file is retained unchanged in local IndexedDB; grid-sheet imports are lossless PNG crops rather than copies of the entire source sheet.

@@ -24,7 +24,7 @@ function learn(c){if(!c||!GAMES[c.game]||!Array.isArray(c.named))return;const se
   if(!seen.size)return;learned[c.game]={cols:[...seen].sort((a,b)=>lum(a)-lum(b)),revision:c.revision||"",when:Date.now()};
   try{localStorage.setItem(KEY,JSON.stringify(learned))}catch(e){}draw(true)}
 const lum=c=>(c>>16&255)*.3+(c>>8&255)*.59+(c&255)*.11;
-function pick(){const t=E()?.meta().target;const all=sets();const want=t==="sm"?"sm-items":learned[t]?"rom-"+t:(["z1","z2","m1"].includes(t)?"nes-all":"sm-items");return all.some(x=>x.id===want)?want:all[0].id}
+function pick(){const t=E()?.meta().target;const all=sets();const want=t==="sm"?"sm-items":learned[t]?"rom-"+t:(ForgeCross.profiles[t]?.nes?"nes-all":"sm-items");return all.some(x=>x.id===want)?want:all[0].id}
 let chosen=null;
 function draw(keep){const all=sets(),sel=$("gc-set"),cur=keep&&chosen?chosen:pick();chosen=all.some(x=>x.id===cur)?cur:all[0].id;
   sel.replaceChildren(...all.map(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.name;o.selected=x.id===chosen;return o}));

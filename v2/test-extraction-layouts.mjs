@@ -2,7 +2,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import assert from "node:assert/strict";
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),"utf8");
-const L=vm.runInThisContext(read("explorer-core.js")+"\n"+read("extraction-layouts.js")+"\nForgeExtractionLayouts");
+const L=vm.runInThisContext(read("core.js")+"\n"+read("cross.js")+"\n"+read("explorer-core.js")+"\n"+read("extraction-layouts.js")+"\nForgeExtractionLayouts");
 const data=new Uint8Array(64);data[0]=128;data[16+7]=128;
 const hash=await L.fingerprint(data);
 const p={x:0,y:0,offset:0,format:"Nes2",palette:[0,0xff0000,0,0],fx:false,fy:false,transparent:true};

@@ -8,7 +8,7 @@ const ForgeExtractionLayouts = ((C) => {
     return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),v=>v.toString(16).padStart(2,"0")).join("");
   }
   function validAsset(a,bytes){
-    if(!a||!id(a.name)||!["z1","z2","m1","alttp","sm","other"].includes(a.game)||!id(a.category)||!id(a.item)||![a.w,a.h].every(n=>Number.isInteger(n)&&n>=8&&n<=128&&n%8===0)||!Array.isArray(a.parts)||a.parts.length<1||a.parts.length>a.w*a.h/64)throw Error("Invalid extraction layout metadata.");
+    if(!a||!id(a.name)||(a.game!=="other"&&!ForgeCross.ids.includes(a.game))||!id(a.category)||!id(a.item)||![a.w,a.h].every(n=>Number.isInteger(n)&&n>=8&&n<=128&&n%8===0)||!Array.isArray(a.parts)||a.parts.length<1||a.parts.length>a.w*a.h/64)throw Error("Invalid extraction layout metadata.");
     const seen=new Set();
     for(const p of a.parts){
       const n=C.stride[p?.format],key=p?.x+","+p?.y;
