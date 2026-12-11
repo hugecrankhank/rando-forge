@@ -9,7 +9,50 @@ A browser tool for moving item sprites between NES and SNES games, part of [Rand
 - **NES runtime discovery:** load a local NES ROM in the bundled Apache-2.0 JSNES runtime, inspect active sprite groups and compare framebuffer regions without a saved tile layout. For the original Metroid (USA) ROM, choose **Extract Kraid, Ridley and Mother Brain** here or in ROM Explorer. Forge starts isolated emulators, visits each room and exports one transparent boss pose at 1× or 8× with its in-game palette. **Extract Metroid enemies** scans all five area banks for regular and special encounters, including alternate palettes, Fake Kraid and Tourian defenses. Download individual transparent PNGs or a 1×/8× ZIP with NES palette values.
 - **Zelda enemy extraction** supports The Legend of Zelda (USA Rev 1) and Zelda II (USA). Load the ROM in ROM Explorer or NES runtime discovery and choose **Extract Zelda I enemies** or **Extract Zelda II enemies**. The game draws each pose with its room or area palette. Export an individual transparent PNG or download the 1× and 8× gallery ZIP with its NES palette values.
 - **NES boss art:** select and crop authorized local captures, remove a background color, trim transparency, and export or send artwork to the Bigger art editor. This is a manual capture workflow, not automatic boss discovery.
-- **Sprite editor**: pixel and palette editing, in-game preview, 1×–20× artwork and drafts for all five games
+- **Sprite editor**: pixel and palette editing, in-game preview, 1×–20× artwork, game-specific screenshot previews and drafts for 40 SNES and NES games
+
+## SNES and NES game support
+
+Forge includes 20 SNES and 20 NES games from Rando Hub. Open **ROM Explorer**, choose your local cartridge, then choose **Read named artwork**. Select a category and an asset to preview its native pixels, edit it in **Bigger art**, or download a 1× PNG, 8× PNG or category ZIP. Large categories offer a range selector. The five original Rando Cross games retain their existing extraction controls.
+
+Named artwork depends on the cartridge revision. Patched ROMs and other revisions can use manual tile browsing or saved layouts. Editor projects and artwork folders work across all 40 games. The 35 additions use your own screenshots for gameplay backgrounds. Their extraction profiles read artwork and export images. ROM replacement and the five-destination Rando Cross pack continue to use the original profiles.
+
+| New SNES game | Named artwork available |
+|---|---|
+| Zelda: Third Quest (Satellaview) | 29 pickups |
+| Final Fantasy IV | 14 portraits |
+| Final Fantasy V | 109 character and job poses |
+| Final Fantasy VI | 370 enemies and bosses, 27 espers, 14 portraits and 231 equipment entries that share menu icons |
+| Final Fantasy Mystic Quest | 64 menu icons |
+| Chrono Trigger | 7 portraits |
+| Secret of Mana | 72 weapon levels, 8 spirits and 10 ring items |
+| Super Mario RPG | 38 boss poses |
+| Super Mario World | 5 power-ups |
+| Illusion of Gaia | 36 inventory items |
+| Soul Blazer | 64 inventory items |
+| Terranigma | Ark and Elle |
+| EarthBound | 152 enemies and 61 bosses |
+| Castlevania: Dracula X | Richter Belmont and a candle |
+| Mega Man 7 | Mega Man and Rush |
+| Mega Man X | X and the life energy meter |
+| Mega Man X2 | X |
+| Mega Man X3 | X and the extra-life icon |
+
+| New NES game | Named artwork available |
+|---|---|
+| Final Fantasy | 12 character classes and 5 world-map objects |
+| The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
+| Blaster Master | SOPHIA III and the power gauge |
+| Crystalis | Hero |
+| Dragon Warrior | Hero, King Lorik and a Tantegel guard |
+| Dragon Warrior II | King and Princess of Moonbrooke and a soldier |
+| Dragon Warrior III | Hero’s mother and grandfather |
+| Dragon Warrior IV | Ragnar McRyan, King of Burland and a royal soldier |
+| Castlevania | Simon Belmont and a brazier |
+| Castlevania II: Simon’s Quest | 21 inventory icons |
+| Castlevania III: Dracula’s Curse | Trevor Belmont and a brazier |
+| Mega Man | 6 Robot Master stage-select portraits |
+| Mega Man 2, 3, 4, 5 and 6 | 8 Robot Master stage-select portraits per game |
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 

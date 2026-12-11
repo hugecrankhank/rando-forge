@@ -1,8 +1,8 @@
 "use strict";
 const ForgeSceneCore=(function(){
- const games=Object.freeze({z1:"Zelda I",z2:"Zelda II",m1:"Metroid (NES)",alttp:"A Link to the Past",sm:"Super Metroid"});
+ const games=Object.freeze(Object.fromEntries(ForgeCross.ids.map(id=>[id,ForgeCross.profiles[id].name])));
  const own=(o,k)=>Object.hasOwn(o,k),bound=(v,l,h)=>Math.max(l,Math.min(h,v));
- function choose(assets,value,target){if(value==="plain")return null;if(value==="auto")return assets.find(a=>a.game===target)||null;if(typeof value==="string"&&value.startsWith("local:")&&own(games,value.slice(6)))return {id:value,game:value.slice(6),local:true,label:games[value.slice(6)]+" · My screenshot",w:256,h:value==="local:sm"||value==="local:alttp"?224:240};return assets.find(a=>a.id===value)||null}
+ function choose(assets,value,target){if(value==="plain")return null;if(value==="auto")return assets.find(a=>a.game===target)||choose(assets,"local:"+target,target);if(typeof value==="string"&&value.startsWith("local:")&&own(games,value.slice(6)))return {id:value,game:value.slice(6),local:true,label:games[value.slice(6)]+" · My screenshot",w:256,h:ForgeCross.profiles[value.slice(6)].nes?240:224};return assets.find(a=>a.id===value)||null}
  function validChoice(assets,v){return v==="auto"||v==="plain"||assets.some(a=>a.id===v)||(typeof v==="string"&&v.startsWith("local:")&&own(games,v.slice(6)))}
  function place(w,h,sw,sh,variant=1,zoom=1,x=50,y=60,density=1){
   if(![w,h,sw,sh,variant,zoom,density].every(v=>Number.isFinite(v)&&v>0))throw Error("Invalid preview size");

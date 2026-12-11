@@ -22,5 +22,5 @@ function rotationTests(C,S,M){
  for(const z of M.SCALES){const a=pr.variants[z],snap=M.SCALES.filter(x=>x!==z).map(x=>[x,pr.variants[x].rgba.slice()]);const out=M.rotate(a,1);ok(out.image.w===16*z&&out.image.h===16*z,"scale dimensions "+z);pr.variants[z]=out.image;ok(snap.every(([x,b])=>same(pr.variants[x].rgba,b)),"independent rotation "+z);}
  let rejected=false;try{C.rotateRGBA(p,.5)}catch{rejected=true}ok(rejected,"reject fractional angle");return n;
 }
-const args=new Function(["core.js","selection.js","scale-core.js"].map(read).join("\n")+"\nreturn [ForgeCore,ForgeSelection,ForgeScaleCore]")();
+const args=new Function(["core.js","cross.js","selection.js","scale-core.js"].map(read).join("\n")+"\nreturn [ForgeCore,ForgeSelection,ForgeScaleCore]")();
 console.log("Passed "+rotationTests(...args)+" rotation checks.");
