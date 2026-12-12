@@ -1,0 +1,16 @@
+FAIL frame-palettes: composite frame 0
+FAIL legacy-palette-packets: composite frame 0
+FAIL modern-over-legacy: composite frame 0
+FAIL legacy-six-bit: composite frame 0
+FAIL background-mask: composite frame 0
+FAIL layer-hierarchy: composite frame 0
+FAIL opacity-and-alpha: layer 1, frame 0
+FAIL old-layer-opacity: composite frame 0
+FAIL gray-alpha: layer 0, frame 0
+FAIL cel-z-order: composite frame 0
+PASS linked-position-opacity
+FAIL legacy-duration: Expected values to be strictly deep-equal:
+FAIL palette-entry-alpha: layer 0, frame 0
+PASS forge-indexed-layers
+FAIL forge-partial-alpha: Expected values to be strictly equal:
+Compatibility cases: 2 passed, 13 failed (13 independent inputs, 2 independent export checks).

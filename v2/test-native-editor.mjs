@@ -5,7 +5,8 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const ok=(v,m)=>{if(!v)throw Error(m);n++};
   class El{
     constructor(tag="div"){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.style={};this.events={};this.classes=new Set();this.classList={toggle:(k,v)=>v===undefined?(this.classes.has(k)?this.classes.delete(k):this.classes.add(k)):v?this.classes.add(k):this.classes.delete(k),add:k=>this.classes.add(k),remove:k=>this.classes.delete(k)};this.value="";this.textContent="";this.checked=false;this.disabled=false;this.files=[];}
-    append(...children){this.children.push(...children);if(this.tagName==="SELECT"&&this.children.length&&this.value==="")this.value=this.children[0].value}
+    get options(){return this.children.filter(c=>c?.tagName==="OPTION")}
+    append(...children){for(const c of children)if(typeof c==="object")c.parent=this;this.children.push(...children);if(this.tagName==="SELECT"&&this.children.length&&this.value==="")this.value=this.children[0].value}
     replaceChildren(...children){this.children=[];if(this.tagName==="SELECT")this.value="";this.append(...children)}
     setAttribute(k,v){(this.attrs??={})[k]=v}
     querySelector(sel){
@@ -23,7 +24,7 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
     dispatchEvent(e){this.fire(e.type)}
     focus(){active=this}
     scrollIntoView(){scroll=this}
-    remove(){}
+    remove(){if(this.parent)this.parent.children=this.parent.children.filter(c=>c!==this)}
     click(){if(this.download)exported.push(this.download);else return this.fire("click")}
   }
   class Canvas extends El{
@@ -41,7 +42,7 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
     }}
     toBlob(fn){encoded={width:this.width,height:this.height,rgba:this.data.slice()};fn({type:"image/png",size:this.data.length})}
   }
-  const elements={};for(const m of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*\bid="([^"]+)"[^>]*)>/g)){const [full,tag,attrs,id]=m,e=tag==="canvas"?new Canvas():new El(tag);const value=attrs.match(/\bvalue="([^"]*)"/);e.value=value?.[1]||"";e.hidden=/\bhidden\b/.test(attrs);e.open=/\bopen\b/.test(attrs);e.checked=/\bchecked\b/.test(attrs);e.disabled=/\bdisabled\b/.test(attrs);if(tag==="canvas"){e.width=+(attrs.match(/\bwidth="(\d+)"/)?.[1]||16);e.height=+(attrs.match(/\bheight="(\d+)"/)?.[1]||16)}if(tag==="select"){const tail=html.slice(m.index+full.length).split("</select>")[0],opts=[...tail.matchAll(/<option([^>]*)>([^<]*)<\/option>/g)];const o=opts.find(x=>/\bselected\b/.test(x[1]))||opts[0];if(o)e.value=o[1].match(/\bvalue="([^"]*)"/)?.[1]??o[2];}elements[id]=e}
+  const elements={};for(const m of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*\bid="([^"]+)"[^>]*)>/g)){const [full,tag,attrs,id]=m,e=tag==="canvas"?new Canvas():new El(tag);const value=attrs.match(/\bvalue="([^"]*)"/);e.value=value?.[1]||"";e.hidden=/\bhidden\b/.test(attrs);e.open=/\bopen\b/.test(attrs);e.checked=/\bchecked\b/.test(attrs);e.disabled=/\bdisabled\b/.test(attrs);if(tag==="canvas"){e.width=+(attrs.match(/\bwidth="(\d+)"/)?.[1]||16);e.height=+(attrs.match(/\bheight="(\d+)"/)?.[1]||16)}if(tag==="select"){const tail=html.slice(m.index+full.length).split("</select>")[0],opts=[...tail.matchAll(/<option([^>]*)>([^<]*)<\/option>/g)];const o=opts.find(x=>/\bselected\b/.test(x[1]))||opts[0];for(const entry of opts){const opt=new El("option");opt.value=entry[1].match(/\bvalue="([^"]*)"/)?.[1]??entry[2];opt.textContent=entry[2];e.append(opt)}if(o)e.value=o[1].match(/\bvalue="([^"]*)"/)?.[1]??o[2];}elements[id]=e}
   const $=id=>{if(!elements[id])throw Error("Missing element "+id);return elements[id]};
   const document={getElementById:$,createElement:tag=>tag==="canvas"?new Canvas():new El(tag),body:new El("body"),addEventListener(){},get activeElement(){return active}};
   const window={document,confirm:()=>true};

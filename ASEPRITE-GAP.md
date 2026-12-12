@@ -65,3 +65,7 @@ Pencil, eraser, fill, colour pick, rectangle select, move, line, box, mirror dra
 ## How REA Workbench fits
 
 REA Workbench 1.4 (Dropbox, REA Tool folder) inspects cartridges, traces NES routines and compares Windows emulator and app builds. Its App diagnostics reads an app's architecture, exports and dependencies, not the features it offers, so it can't produce this list on its own. With Aseprite's Windows build it can compare builds over time. The feature list above comes from Aseprite's published command list.
+
+## Compatibility validation (development follow-up; not released)
+
+The independent compatibility checkpoint is documented in [tests/ase-compat](tests/ase-compat/README.md). It includes specification fixtures, native read-only Aseprite trial results, LibreSprite pixel/metadata comparisons, timeline regressions and current release gates. Full licensed Aseprite export verification is still outstanding.

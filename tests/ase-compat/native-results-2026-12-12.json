@@ -1,0 +1,927 @@
+{
+  "aseprite_version": {
+    "exit": 0,
+    "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Aseprite 1.3.18.6-x64-trial\n",
+    "stderr": ""
+  },
+  "libresprite_version": {
+    "exit": 0,
+    "stdout": "LibreSprite 1.3\nLoading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\n",
+    "stderr": ""
+  },
+  "fixture_generation": {
+    "exit": 0,
+    "stdout": "PASS frame-palettes\nPASS legacy-palette-packets\nPASS modern-over-legacy\nPASS legacy-six-bit\nPASS background-mask\nPASS layer-hierarchy\nPASS opacity-and-alpha\nPASS old-layer-opacity\nPASS gray-alpha\nPASS cel-z-order\nPASS linked-position-opacity\nPASS legacy-duration\nPASS palette-entry-alpha\nPASS forge-indexed-layers\nPASS forge-partial-alpha\nCompatibility cases: 15 passed, 0 failed (13 independent inputs, 2 independent export checks).\n",
+    "stderr": ""
+  },
+  "native_aseprite_read_only": {
+    "background-mask": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Paper\nInk\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Paper",
+        "Ink"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "cel-z-order": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Low\nHigh\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Low",
+        "High"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "forge-indexed-layers": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Ink\nHidden\n\nBack bounce\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Ink",
+        "Hidden"
+      ],
+      "expected_tag_names": [
+        "Back bounce"
+      ],
+      "reported_names_match": true
+    },
+    "forge-partial-alpha": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Low\nHigh\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Low",
+        "High"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "frame-palettes": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Ink\n\nFwd\nBack bounce\nBounce\nRéverse\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Ink"
+      ],
+      "expected_tag_names": [
+        "Fwd",
+        "Réverse",
+        "Bounce",
+        "Back bounce"
+      ],
+      "reported_names_match": true
+    },
+    "gray-alpha": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Gray\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Gray"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "layer-hierarchy": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Bottom\nHidden group/\n  Nested\nTop\nHidden\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Bottom",
+        "Hidden group",
+        "Nested",
+        "Top",
+        "Hidden"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "legacy-duration": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Old speed\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Old speed"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "legacy-palette-packets": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Old\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Old"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "legacy-six-bit": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Warning: Unsupported chunk type 17 (skipping)Ink\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Ink"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "linked-position-opacity": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Ink\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Ink"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "modern-over-legacy": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Ink\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Ink"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "old-layer-opacity": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Old\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Old"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "opacity-and-alpha": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Bottom\nTop\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Bottom",
+        "Top"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    },
+    "palette-entry-alpha": {
+      "exit": 0,
+      "stdout": "Save operation is not supported in trial version.\nGo to http://www.aseprite.org/download/ and get the full-version.Ink\n\n",
+      "stderr": "",
+      "expected_layer_names": [
+        "Ink"
+      ],
+      "expected_tag_names": [],
+      "reported_names_match": true
+    }
+  },
+  "libresprite_sheet_comparison": {
+    "background-mask": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/background-mask.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nPaper\nInk\n",
+        "stderr": ""
+      }
+    },
+    "cel-z-order": {
+      "pixel_match": false,
+      "pixel_mismatches": [
+        {
+          "frame": 0,
+          "count": 1,
+          "first": [
+            [
+              0,
+              [
+                255,
+                0,
+                0,
+                255
+              ],
+              [
+                0,
+                0,
+                255,
+                255
+              ]
+            ]
+          ]
+        }
+      ],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/cel-z-order.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nLow\nHigh\n",
+        "stderr": ""
+      }
+    },
+    "forge-indexed-layers": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        123,
+        65535
+      ],
+      "actual_durations": [
+        123,
+        65535
+      ],
+      "tags_match": false,
+      "expected_tags": [
+        [
+          "Back bounce",
+          0,
+          1,
+          "pingpong_reverse"
+        ]
+      ],
+      "actual_tags": [
+        [
+          "Back bounce",
+          0,
+          1,
+          "forward"
+        ]
+      ],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/forge-indexed-layers.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\nBack bounce\n",
+        "stderr": ""
+      }
+    },
+    "forge-partial-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/forge-partial-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nLow\nHigh\n",
+        "stderr": ""
+      }
+    },
+    "frame-palettes": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        73,
+        181,
+        249,
+        1000
+      ],
+      "actual_durations": [
+        73,
+        181,
+        249,
+        1000
+      ],
+      "tags_match": false,
+      "expected_tags": [
+        [
+          "Back bounce",
+          0,
+          3,
+          "pingpong_reverse"
+        ],
+        [
+          "Bounce",
+          0,
+          2,
+          "pingpong"
+        ],
+        [
+          "Fwd",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Réverse",
+          1,
+          3,
+          "reverse"
+        ]
+      ],
+      "actual_tags": [
+        [
+          "Back bounce",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Bounce",
+          0,
+          2,
+          "pingpong"
+        ],
+        [
+          "Fwd",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Réverse",
+          1,
+          3,
+          "reverse"
+        ]
+      ],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/frame-palettes.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\nFwd\nBounce\nBack bounce\nRéverse\n",
+        "stderr": ""
+      }
+    },
+    "gray-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/gray-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nGray\n",
+        "stderr": ""
+      }
+    },
+    "layer-hierarchy": {
+      "pixel_match": false,
+      "pixel_mismatches": [
+        {
+          "frame": 0,
+          "count": 1,
+          "first": [
+            [
+              1,
+              [
+                255,
+                0,
+                0,
+                255
+              ],
+              [
+                0,
+                255,
+                0,
+                255
+              ]
+            ]
+          ]
+        }
+      ],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/layer-hierarchy.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nBottom\nHidden group-Nested\nTop\n",
+        "stderr": ""
+      }
+    },
+    "legacy-duration": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        177
+      ],
+      "actual_durations": [
+        177
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/legacy-duration.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nOld speed\n",
+        "stderr": ""
+      }
+    },
+    "legacy-palette-packets": {
+      "pixel_match": false,
+      "pixel_mismatches": [
+        {
+          "frame": 0,
+          "count": 2,
+          "first": [
+            [
+              0,
+              [
+                255,
+                0,
+                0,
+                255
+              ],
+              [
+                0,
+                0,
+                255,
+                255
+              ]
+            ],
+            [
+              1,
+              [
+                0,
+                0,
+                255,
+                255
+              ],
+              [
+                0,
+                0,
+                0,
+                255
+              ]
+            ]
+          ]
+        },
+        {
+          "frame": 1,
+          "count": 1,
+          "first": [
+            [
+              1,
+              [
+                0,
+                0,
+                255,
+                255
+              ],
+              [
+                0,
+                0,
+                0,
+                255
+              ]
+            ]
+          ]
+        }
+      ],
+      "duration_match": true,
+      "expected_durations": [
+        125,
+        250
+      ],
+      "actual_durations": [
+        125,
+        250
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/legacy-palette-packets.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nOld\n",
+        "stderr": ""
+      }
+    },
+    "legacy-six-bit": {
+      "pixel_match": false,
+      "pixel_mismatches": [
+        {
+          "frame": 0,
+          "count": 1,
+          "first": [
+            [
+              0,
+              [
+                255,
+                0,
+                255,
+                255
+              ],
+              [
+                0,
+                0,
+                0,
+                255
+              ]
+            ]
+          ]
+        }
+      ],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/legacy-six-bit.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nWarning: Unsupported chunk type 17 (skipping)\nLibreSprite can't load file \"<WORKSPACE>/compat-evidence/fixtures/legacy-six-bit.aseprite\"\nWarning: Unsupported chunk type 17 (skipping)\n\nInk\n",
+        "stderr": ""
+      }
+    },
+    "linked-position-opacity": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        55,
+        600,
+        80
+      ],
+      "actual_durations": [
+        55,
+        600,
+        80
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/linked-position-opacity.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\n",
+        "stderr": ""
+      }
+    },
+    "modern-over-legacy": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100,
+        100
+      ],
+      "actual_durations": [
+        100,
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/modern-over-legacy.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\n",
+        "stderr": ""
+      }
+    },
+    "old-layer-opacity": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/old-layer-opacity.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nOld\n",
+        "stderr": ""
+      }
+    },
+    "opacity-and-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/opacity-and-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nBottom\nTop\n",
+        "stderr": ""
+      }
+    },
+    "palette-entry-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "app_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/palette-entry-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\n",
+        "stderr": ""
+      }
+    }
+  },
+  "libresprite_saved_import": {
+    "frame-palettes": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        73,
+        181,
+        249,
+        1000
+      ],
+      "actual_durations": [
+        73,
+        181,
+        249,
+        1000
+      ],
+      "tags_match": true,
+      "expected_tags": [
+        [
+          "Back bounce",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Bounce",
+          0,
+          2,
+          "pingpong"
+        ],
+        [
+          "Fwd",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Réverse",
+          1,
+          3,
+          "reverse"
+        ]
+      ],
+      "actual_tags": [
+        [
+          "Back bounce",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Bounce",
+          0,
+          2,
+          "pingpong"
+        ],
+        [
+          "Fwd",
+          0,
+          3,
+          "forward"
+        ],
+        [
+          "Réverse",
+          1,
+          3,
+          "reverse"
+        ]
+      ],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/frame-palettes.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/frame-palettes.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\nFwd\nBounce\nBack bounce\nRéverse\n",
+        "stderr": ""
+      }
+    },
+    "forge-indexed-layers": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        123,
+        65535
+      ],
+      "actual_durations": [
+        123,
+        65535
+      ],
+      "tags_match": true,
+      "expected_tags": [
+        [
+          "Back bounce",
+          0,
+          1,
+          "forward"
+        ]
+      ],
+      "actual_tags": [
+        [
+          "Back bounce",
+          0,
+          1,
+          "forward"
+        ]
+      ],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/forge-indexed-layers.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/forge-indexed-layers.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\nBack bounce\n",
+        "stderr": ""
+      }
+    },
+    "forge-partial-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/forge-partial-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/forge-partial-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nLow\nHigh\n",
+        "stderr": ""
+      }
+    },
+    "opacity-and-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/opacity-and-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/opacity-and-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nBottom\nTop\n",
+        "stderr": ""
+      }
+    },
+    "linked-position-opacity": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        55,
+        600,
+        80
+      ],
+      "actual_durations": [
+        55,
+        600,
+        80
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/linked-position-opacity.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/linked-position-opacity.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nInk\n",
+        "stderr": ""
+      }
+    },
+    "gray-alpha": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        100
+      ],
+      "actual_durations": [
+        100
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/fixtures/gray-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/gray-alpha.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nGray\n",
+        "stderr": ""
+      }
+    },
+    "independent-animation": {
+      "pixel_match": true,
+      "pixel_mismatches": [],
+      "duration_match": true,
+      "expected_durations": [
+        70,
+        180,
+        250
+      ],
+      "actual_durations": [
+        70,
+        180,
+        250
+      ],
+      "tags_match": true,
+      "expected_tags": [],
+      "actual_tags": [],
+      "libresprite_save_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/independent-animation.gif\" (gif)\nUsing loader for format gif\n",
+        "stderr": ""
+      },
+      "libresprite_render_log": {
+        "exit": 0,
+        "stdout": "Loading file \"<LIBRESPRITE_CONFIG>/palettes/./default.ase\" (ase)\nUsing loader for format ase,aseprite\nLoading file \"<WORKSPACE>/compat-evidence/libresprite-saved/independent-animation.aseprite\" (aseprite)\nUsing loader for format ase,aseprite\nLayer\n",
+        "stderr": ""
+      },
+      "independent_gif_ground_truth": true
+    }
+  }
+}

@@ -1,0 +1,96 @@
+=== v2/test-artist.mjs
+Passed 50 artist master assertions.
+EXIT=0
+=== v2/test-ase-compat.mjs
+PASS frame-palettes
+PASS legacy-palette-packets
+PASS modern-over-legacy
+PASS legacy-six-bit
+PASS background-mask
+PASS layer-hierarchy
+PASS opacity-and-alpha
+PASS old-layer-opacity
+PASS gray-alpha
+PASS cel-z-order
+PASS linked-position-opacity
+PASS legacy-duration
+PASS palette-entry-alpha
+PASS forge-indexed-layers
+PASS forge-partial-alpha
+Compatibility cases: 15 passed, 0 failed (13 independent inputs, 2 independent export checks).
+EXIT=0
+=== v2/test-ase-file.mjs
+Passed 13 Aseprite file checks.
+EXIT=0
+=== v2/test-ase-timeline.mjs
+Timeline PASS: four directions, exact frame delays, imported duration display, project validation, ASE re-export, hidden layers, changing visibility and z-order flattening.
+EXIT=0
+=== v2/test-cross.mjs
+Passed 448 five-game regression assertions.
+EXIT=0
+=== v2/test-explorer-ui.mjs
+ROM Explorer simulated UI tests passed
+EXIT=0
+=== v2/test-explorer.mjs
+ROM Explorer core tests passed
+EXIT=0
+=== v2/test-extraction-layouts.mjs
+Fingerprint-bound layout serialization, validation and automatic extraction passed
+EXIT=0
+=== v2/test-metroid-bosses.mjs
+Metroid unsupported-ROM check passed. Supply a Metroid (USA) .nes path for the three real-room tests.
+EXIT=0
+=== v2/test-metroid-enemies.mjs
+Unsupported ROM rejected. Supply a Metroid (USA) ROM path to test enemy extraction.
+EXIT=0
+=== v2/test-native-editor.mjs
+Passed 101 workspace, editor import and PNG assertions.
+EXIT=0
+=== v2/test-native.mjs
+{
+  "assertions": 156,
+  "fixtures": [
+    "Zelda I USA Rev 1",
+    "Zelda II USA",
+    "Metroid USA",
+    "ALttP USA",
+    "ALttP Japan",
+    "Super Metroid Japan/USA"
+  ]
+}
+EXIT=0
+=== v2/test-nes-boss-ui.mjs
+NES capture UI tests passed
+EXIT=0
+=== v2/test-nes-boss.mjs
+NES capture crop, edge mask, trim and immutability tests passed
+EXIT=0
+=== v2/test-nes-discovery-ui.mjs
+NES runtime scene discovery simulated UI and export tests passed
+EXIT=0
+=== v2/test-nes-discovery.mjs
+JSNES synthetic ROM: live sprite grouping, exact palette and changed-region tests passed
+EXIT=0
+=== v2/test-rotation.mjs
+Passed 76 rotation checks.
+EXIT=0
+=== v2/test-scale-core.mjs
+Passed 219 resolution and independent pixel edit assertions.
+EXIT=0
+=== v2/test-scale-workbench.mjs
+Passed 30 simulated multi-resolution editing, export and restore assertions.
+EXIT=0
+=== v2/test-scene-preview.mjs
+Passed 137 game scene preview checks.
+EXIT=0
+=== v2/test-selection.mjs
+Passed 97 selection and clipboard assertions.
+EXIT=0
+=== v2/test-sm-bosses.mjs
+Skipped: pass a Super Metroid ROM path.
+EXIT=0
+=== v2/test-whole-rom.mjs
+Whole ROM alignment, raw byte scanning, region coverage, duplicate filtering, rendering and cancel tests passed
+EXIT=0
+=== v2/test-zelda-enemies.mjs
+EXIT=0

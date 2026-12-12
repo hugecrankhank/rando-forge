@@ -21,15 +21,17 @@ window.createForgeFrames = function createForgeFrames(editor) {
   function snapshot() {
     return frames.length > 1 ? { animation: Object.assign({ active, frames: structuredClone(sequence()) }, tags.length ? { tags: structuredClone(tags) } : {}) } : {};
   }
-  // tags: named frame ranges with a direction (0 forward, 1 reverse, 2 ping-pong), like Aseprite's
-  const DUR = [0, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 750, 1000];
-  const validTags = (t, n) => t === undefined || (Array.isArray(t) && t.length <= 16 && t.every((g) => g && typeof g.name === "string" && g.name.length <= 40 && Number.isInteger(g.from) && Number.isInteger(g.to) && g.from >= 0 && g.from <= g.to && g.to < n && [0, 1, 2].includes(g.dir)));
+  // tags: named frame ranges with a direction (0 forward, 1 reverse, 2 ping-pong, 3 reverse ping-pong), like Aseprite's
+  const MODES = ["loop", "reverse", "pingpong", "pingpong-reverse"];
+  const DIRECTIONS = ["forward", "reverse", "ping-pong", "reverse ping-pong"];
+  const direction = mode => Math.max(0, MODES.indexOf(mode));
+  const validTags = (t, n) => t === undefined || (Array.isArray(t) && t.length <= 16 && t.every((g) => g && typeof g.name === "string" && g.name.length <= 40 && Number.isInteger(g.from) && Number.isInteger(g.to) && g.from >= 0 && g.from <= g.to && g.to < n && [0, 1, 2, 3].includes(g.dir)));
   const dur = (p) => (p && Number.isInteger(p.duration) && p.duration > 0 ? p.duration : Number($("frames-speed").value));
   function valid(animation, sprite) {
     return animation === undefined || (animation && Array.isArray(animation.frames) &&
       animation.frames.length >= 2 && animation.frames.length <= limit &&
       Number.isInteger(animation.active) && animation.active >= 0 && animation.active < animation.frames.length &&
-      animation.frames.every(p => ForgeCore.check(p) && p.nes === sprite.nes && p.w === sprite.w && p.h === sprite.h && (p.duration === undefined || (Number.isInteger(p.duration) && p.duration > 0 && p.duration <= 60000))) &&
+      animation.frames.every(p => ForgeCore.check(p) && p.nes === sprite.nes && p.w === sprite.w && p.h === sprite.h && (p.duration === undefined || (Number.isInteger(p.duration) && p.duration > 0 && p.duration <= 65535))) &&
       validTags(animation.tags, animation.frames.length));
   }
   function restore(animation) {
@@ -71,7 +73,15 @@ window.createForgeFrames = function createForgeFrames(editor) {
     });
     $("frames-count").textContent = "Frame " + (active + 1) + " of " + items.length;
     renderTags(items.length);
-    const fd = $("frame-duration"); if (fd) { const d = current().duration; fd.value = String(DUR.includes(d) ? d : 0); }
+    const fd = $("frame-duration");
+    if (fd) {
+      const d = current().duration || 0;
+      for (const option of Array.from(fd.options)) if (option.dataset.imported) option.remove();
+      if (!Array.from(fd.options).some(o => +o.value === d)) {
+        const o = document.createElement("option"); o.value = String(d); o.textContent = d + " ms (imported)"; o.dataset.imported = "1"; fd.append(o);
+      }
+      fd.value = String(d);
+    }
     $("frames-play").disabled = items.length < 2;
     $("frames-duplicate").disabled = items.length >= limit;
     for (const id of ["frames-remove", "frames-left", "frames-right", "frames-reverse"]) { const b = $(id); if (b) b.disabled = items.length < 2; }
@@ -123,17 +133,18 @@ window.createForgeFrames = function createForgeFrames(editor) {
     reorder(order, to);
   }
   function reverse() { const items = sequence(); if (items.length < 2) return; reorder(items.map((_, i) => items.length - 1 - i), items.length - 1 - active); }
-  // Loop, Ping-pong (forward then back) or Reverse, like Aseprite's tag directions
+  // All four file-format animation directions, with each frame’s own duration
   function chosenTag() { const v = $("tag-list") ? $("tag-list").value : ""; return v === "" ? null : tags[+v] || null; }
   function order(n) {
-    const t = chosenTag(), mode = t ? ["loop", "reverse", "pingpong"][t.dir] : ($("frames-mode") ? $("frames-mode").value : "loop");
+    const t = chosenTag(), mode = t ? MODES[t.dir] : ($("frames-mode") ? $("frames-mode").value : "loop");
     const from = t ? Math.min(t.from, n - 1) : 0, to = t ? Math.min(t.to, n - 1) : n - 1, f = []; for (let i = from; i <= to; i++) f.push(i);
-    return mode === "reverse" ? f.reverse() : mode === "pingpong" && f.length > 2 ? f.concat(f.slice(1, -1).reverse()) : f;
+    if (mode === "reverse" || mode === "pingpong-reverse") f.reverse();
+    return (mode === "pingpong" || mode === "pingpong-reverse") && f.length > 2 ? f.concat(f.slice(1, -1).reverse()) : f;
   }
   function play() {
     if (timer !== null) { stop(); draw(); paintPreview(current()); return; }
     const items = sequence(), seq = order(items.length);
-    let i = Math.max(0, seq.indexOf(active));
+    let i = 0; // start at the first frame of the chosen direction
     function tick() {
       const sprite = items[seq[i]];
       preview(sprite, paintPreview(sprite));
@@ -196,7 +207,7 @@ window.createForgeFrames = function createForgeFrames(editor) {
     tags = tags.filter((t) => t.from < n).map((t) => Object.assign({}, t, { to: Math.min(t.to, n - 1) }));
     const sel = $("tag-list"); if (!sel) return; const keep = sel.value; sel.replaceChildren();
     const all = document.createElement("option"); all.value = ""; all.textContent = "All frames"; sel.append(all);
-    tags.forEach((t, k) => { const o = document.createElement("option"); o.value = String(k); o.textContent = t.name + " · " + (t.from + 1) + "–" + (t.to + 1) + " · " + ["forward", "reverse", "ping-pong"][t.dir]; sel.append(o); });
+    tags.forEach((t, k) => { const o = document.createElement("option"); o.value = String(k); o.textContent = t.name + " · " + (t.from + 1) + "–" + (t.to + 1) + " · " + DIRECTIONS[t.dir]; sel.append(o); });
     sel.value = keep !== "" && tags[+keep] ? keep : "";
     for (const id of ["tag-from", "tag-to"]) { const e = $(id); if (e) { e.max = String(n); if (+e.value > n) e.value = String(n); } }
     if ($("tag-delete")) $("tag-delete").disabled = sel.value === "";
@@ -205,25 +216,25 @@ window.createForgeFrames = function createForgeFrames(editor) {
     const n = sequence().length, from = Math.max(1, Math.min(n, +$("tag-from").value || 1)) - 1, to = Math.max(from + 1, Math.min(n, +$("tag-to").value || n)) - 1;
     if (tags.length >= 16) throw Error("Up to 16 tags.");
     const mode = $("frames-mode").value, name = ($("tag-name").value || "Tag " + (tags.length + 1)).trim().slice(0, 40);
-    tags.push({ name, from, to, dir: mode === "reverse" ? 1 : mode === "pingpong" ? 2 : 0 });
+    tags.push({ name, from, to, dir: direction(mode) });
     if (frames.length < 2) frames = sequence().slice();
     render(); $("tag-list").value = String(tags.length - 1); renderTags(n); editor.changed && editor.changed();
     $("frames-note").textContent = "Tag “" + name + "” covers frames " + (from + 1) + "–" + (to + 1) + ". Pick it next to Play to play just those.";
   }
   function rgbaOf(p) { const c = spriteCanvas(p); return c.getContext("2d").getImageData(0, 0, c.width, c.height).data; }
-  function tagOf(n) { if (tags.length) return tags.filter((t) => t.to < n); const m = $("frames-mode") ? $("frames-mode").value : "loop"; return [{ name: "Animation", from: 0, to: n - 1, dir: m === "reverse" ? 1 : m === "pingpong" ? 2 : 0 }]; }
+  function tagOf(n) { if (tags.length) return tags.filter((t) => t.to < n); const m = $("frames-mode") ? $("frames-mode").value : "loop"; return [{ name: "Animation", from: 0, to: n - 1, dir: direction(m) }]; }
   /* .aseprite: opens in Aseprite with every frame, its duration and the play direction (one layer, indexed) */
   function exportAse() {
     if (!window.ForgeAse) throw Error("Reload the page: the Aseprite file support did not load.");
     const items = sequence(), { w, h } = current(), ms = Number($("frames-speed").value);
     // layers go across as layers when every frame has the same ones; otherwise each frame is saved flattened
-    const names = (p) => (p.layers ? p.layers.map((L) => L.name).join("\n") : ""), first = names(items[0]);
-    const layered = !!first && items.every((p) => names(p) === first);
+    const signature = p => p.layers ? JSON.stringify(p.layers.map(L => [L.name, L.visible])) : "";
+    const first = signature(items[0]), layered = !!first && items.every(p => signature(p) === first);
     const bytes = ForgeAse.write(layered
       ? { w, h, layers: items[0].layers.map((L) => ({ name: L.name, visible: L.visible })), frames: items.map((p) => p.layers.map((L) => rgbaOf(Object.assign({}, p, { pixels: L.pixels })))), durations: items.map(dur), tags: items.length > 1 ? tagOf(items.length) : [] }
       : { w, h, frames: items.map(rgbaOf), durations: items.map(dur), tags: items.length > 1 ? tagOf(items.length) : [] });
     save(name() + ".aseprite", bytes, "application/octet-stream");
-    $("frames-note").textContent = "Saved " + items.length + " frame" + (items.length === 1 ? "" : "s") + " as " + name() + ".aseprite.";
+    $("frames-note").textContent = "Saved " + items.length + " frame" + (items.length === 1 ? "" : "s") + " as " + name() + ".aseprite." + (!layered && items.some(p => p.layers) ? " Different layer layouts or visibility across frames: saved flattened to preserve appearance." : "");
   }
   /* sprite sheet + JSON: the strip PNG and a JSON in Aseprite's "array" layout, for engines and trackers */
   function exportSheet() {
@@ -231,7 +242,7 @@ window.createForgeFrames = function createForgeFrames(editor) {
     const base = name() + (scale === 8 ? "-8x" : ""), W = w * scale, H = h * scale;
     exportPNG(true);
     const json = { frames: items.map((_, i) => ({ filename: name() + " " + i + ".png", frame: { x: i * W, y: 0, w: W, h: H }, rotated: false, trimmed: false, spriteSourceSize: { x: 0, y: 0, w: W, h: H }, sourceSize: { w: W, h: H }, duration: dur(items[i]) })),
-      meta: { app: "Rando Forge", image: base + ".png", format: "RGBA8888", size: { w: W * items.length, h: H }, scale: String(scale), frameTags: tagOf(items.length).map((t) => ({ name: t.name, from: t.from, to: t.to, direction: ["forward", "reverse", "pingpong"][t.dir] })), layers: [{ name: "Sprite", opacity: 255, blendMode: "normal" }] } };
+      meta: { app: "Rando Forge", image: base + ".png", format: "RGBA8888", size: { w: W * items.length, h: H }, scale: String(scale), frameTags: tagOf(items.length).map((t) => ({ name: t.name, from: t.from, to: t.to, direction: ["forward", "reverse", "pingpong", "pingpong_reverse"][t.dir] })), layers: [{ name: "Sprite", opacity: 255, blendMode: "normal" }] } };
     setTimeout(() => save(base + ".json", JSON.stringify(json, null, 1), "application/json"), 400);
   }
   async function importAse(input) {
@@ -242,11 +253,18 @@ window.createForgeFrames = function createForgeFrames(editor) {
     if (a.w !== w || a.h !== h) throw Error("This file is " + a.w + " × " + a.h + ". Set Frame in Project settings to " + a.w + " × " + a.h + " (or resize it in Aseprite) and open it again.");
     if (a.frames.length > limit) throw Error("Rando Forge keeps up to " + limit + " frames; this file has " + a.frames.length + ".");
     const toColors = (rgba) => { const colors = []; for (let k = 0; k < rgba.length; k += 4) colors.push(rgba[k + 3] < 128 ? null : (rgba[k] << 16 | rgba[k + 1] << 8 | rgba[k + 2])); return colors; };
-    const C = ForgeCore, multi = a.layerInfo && a.layerInfo.length >= 2 && a.layerInfo.length <= 8;
-    // every visible layer together sets the palettes; with layers, each layer's pixels are then matched to them
+    const C = ForgeCore, multi = !a.nonDefaultOrder && a.layerInfo && a.layerInfo.length >= 2 && a.layerInfo.length <= 8;
+    // Prioritize what the player actually sees. Hidden/occluded colors can
+    // contribute in empty tile pixels, but must not replace the visible composite.
     const result = a.frames.map((rgba, f) => {
       if (!multi) return convert(toColors(rgba), w, h);
-      const all = new Uint8ClampedArray(rgba.length); a.layerFrames[f].forEach((L) => { for (let i = 0; i < L.length; i += 4) if (L[i + 3] >= 128) all.set(L.subarray(i, i + 4), i); });
+      const all = new Uint8ClampedArray(rgba.length);
+      a.layerFrames[f].forEach((L, k) => {
+        if (a.layerInfo[k].visible) for (let i = 0; i < L.length; i += 4) if (L[i + 3] >= 128) all.set(L.subarray(i, i + 4), i);
+      });
+      a.layerFrames[f].forEach(L => {
+        for (let i = 0; i < L.length; i += 4) if (all[i + 3] === 0 && L[i + 3] >= 128) all.set(L.subarray(i, i + 4), i);
+      });
       const p = convert(toColors(all), w, h), tileOf = (i) => Math.floor(i / w / 8) * (w / 8) + Math.floor((i % w) / 8);
       p.layers = a.layerFrames[f].map((L, k) => ({ name: String(a.layerInfo[k].name || "Layer " + (k + 1)).slice(0, 40), visible: !!a.layerInfo[k].visible, pixels: toColors(L).map((c, i) => (c === null ? 0 : C.near(c, p.palettes[p.banks[tileOf(i)]], 1))) }));
       p.layer = p.layers.length - 1;
@@ -255,11 +273,11 @@ window.createForgeFrames = function createForgeFrames(editor) {
     });
     reset(); frames = result.length > 1 ? result : [];
     const d = a.durations[0] || 250, opts = [...$("frames-speed").options].map((o) => +o.value), near = opts.reduce((x, y) => Math.abs(y - d) < Math.abs(x - d) ? y : x, opts[0]); $("frames-speed").value = String(near);
-    const t = a.tags[0]; if (t && $("frames-mode")) $("frames-mode").value = t.dir === 1 ? "reverse" : t.dir >= 2 ? "pingpong" : "loop";
-    result.forEach((p, i) => { if (a.durations[i] && a.durations[i] !== near) p.duration = a.durations[i]; });
-    tags = a.tags.filter((g) => g.to < result.length && g.from <= g.to).slice(0, 16).map((g) => ({ name: (g.name || "Tag").slice(0, 40), from: g.from, to: g.to, dir: g.dir === 1 ? 1 : g.dir >= 2 ? 2 : 0 }));
+    const t = a.tags[0]; if (t && $("frames-mode")) $("frames-mode").value = MODES[t.dir] || "loop";
+    result.forEach((p, i) => { if (a.durations[i]) p.duration = a.durations[i]; });
+    tags = a.tags.filter((g) => g.to < result.length && g.from <= g.to).slice(0, 16).map((g) => ({ name: (g.name || "Tag").slice(0, 40), from: g.from, to: g.to, dir: MODES[g.dir] ? g.dir : 0 }));
     editor.importStrip(result[0], file.name.replace(/\.ase(prite)?$/i, ".png"));
-    $("frames-note").textContent = "Opened " + file.name + ": " + a.frames.length + " frame" + (a.frames.length === 1 ? "" : "s") + (multi ? " with its " + a.layerInfo.length + " layers" : a.layers.length > 1 ? ", its layers flattened" : "") + ", colours fitted to the destination game.";
+    $("frames-note").textContent = "Opened " + file.name + ": " + a.frames.length + " frame" + (a.frames.length === 1 ? "" : "s") + (multi ? " with its " + a.layerInfo.length + " layers" : a.layers.length > 1 ? ", its layers flattened" : "") + ", colours fitted to the destination game." + (a.nonDefaultOrder ? " Cel z-order was baked into the flattened frames." : "") + (a.warnings?.length ? " " + a.warnings.join(" ") : "");
   }
   const guard = (fn) => async (e) => { try { await fn(e); } catch (error) { $("frames-note").textContent = error.message || String(error); } };
   on("frames-remove", "click", guard(removeFrame));
