@@ -20,7 +20,7 @@ Rando Forge does a lot that Aseprite doesn't. None of it is removed or changed b
 
 Pencil, eraser, fill, colour pick, rectangle select, move, line, box, mirror drawing, darken and lighten shading ink with a ramp, undo and redo, flip and rotate (including free rotation), cut, copy, paste and delete, the system clipboard, palette editing, zoom and a pixel grid, animation frames with onion skin, play and frame duration, PNG strips in and out, and an animated GIF from the colour cycle panel.
 
-## Added now (version 2.1.23)
+## Added in the first round (version 2.1.23)
 
 | Aseprite has | Rando Forge now has |
 |---|---|
@@ -38,16 +38,29 @@ Pencil, eraser, fill, colour pick, rectangle select, move, line, box, mirror dra
 | Export Sprite Sheet with JSON data | **Save sheet + JSON**: the strip PNG plus a JSON in Aseprite's "array" layout, with frame tags |
 | .aseprite files | **Save .aseprite** (frames, durations and play direction, indexed) and **Open Aseprite file** (every visible layer flattened, colours fitted to the destination game) |
 
-## Still missing, in suggested order
+## Added in the second round (same version)
 
-1. **Layers**: several layers per frame with show/hide, opacity, reorder, merge down and flatten. This is the largest gap, and it changes how a sprite is stored. It's the next step.
-2. **Per-frame durations and several tags**: today every frame shares one duration and the whole animation is one tag.
-3. **More selection shapes**: magic wand, lasso and elliptical selection (the selection is a rectangle today), plus invert and select by colour.
-4. **Sprite size and canvas size**: resize and crop without starting over.
-5. **Colour adjustments**: hue, saturation, brightness and contrast over a selection, and palette sort, load and save (.gpl, .act, .pal).
-6. **More drawing tools**: gradient, spray, curve, polygon and contour.
-7. **Onion skin over several frames, and tiled mode** (preview a sprite repeated, for tiles and patterns).
-8. **Slices and tilemap layers**: less important for item and boss sprites.
+| Aseprite has | Rando Forge now has |
+|---|---|
+| Layers: new, duplicate, delete, reorder, show/hide, rename, merge down, flatten | **Layers** panel with all of these, up to 8 layers. Every tool draws on the chosen layer. Exports, the ROM, previews and frames always use every visible layer together, so nothing downstream had to change. Undo covers layer changes. |
+| Layers in .aseprite files | **Save .aseprite** keeps the layers (names and hidden ones). **Open Aseprite file** brings image layers back as layers, matched to one set of console palettes. |
+| Frame duration per frame | **This frame lasts**: each frame can have its own time. Playback, the sheet JSON and .aseprite use it. |
+| Several tags with directions | **Tags**: up to 16 named frame ranges, each forward, reverse or ping-pong. Pick one next to Play to play just it. They're saved in the project, the sheet JSON and .aseprite, and read back from .aseprite. |
+| Magic wand, lasso, elliptical marquee, select by colour, invert | **Wand** (touching pixels of one colour, or every pixel of it with **By colour**), **Lasso**, **Oval sel.** and **Invert**. Shaped selections work with Copy, Cut, Delete, Move, Outline and Gradient. |
+| Canvas size, sprite size | **Resize canvas** (8 to 32 per side, in the console's 8-pixel tiles, with an anchor) and **Scale 200% / 50%**, applied to every frame and layer. |
+| Hue/saturation/lightness | **Adjust colours** (one tile palette or all), matched to the console's own colours. |
+| Palette load and save | **Save palette** as .gpl, .act or JASC .pal, and **Load palette** (.gpl, .act, .pal, .hex), matched to the console's colours. |
+| Contour, spray, gradient | **Contour** (freehand shape, filled), **Spray** (width from Brush) and **Gradient** (dithered, from the colour where you press to the drawing colour, over the selection). |
+| Onion skin over several frames, tiled mode | **Onion skin**: previous, previous and next, or 2 or 3 either side. **Tiled preview** shows the sprite 3 × 3. |
+| Tool keys | Also W wand, Q lasso, Shift+M oval select, D contour, Shift+S spray, Shift+G gradient |
+
+## Left out on purpose
+
+- **Layer opacity and blend modes, and RGB colour mode**: NES and SNES sprites have no partial transparency and only the console's palettes. They'd show something the game can't.
+- **Slices and tilemap layers**: built for UI art and level tiles, not item, enemy and boss sprites. Tile palettes already cover what these consoles do per tile.
+- **Curve and polygon tools**: Line, Contour and the shapes cover these on 8–32 pixel sprites.
+- **Text tool, scripting and the extension store**: big features with little use for console sprites.
+- **Linked cels**: a layer's copy of a frame is its own picture here; Duplicate frame still copies everything.
 
 ## How REA Workbench fits
 
