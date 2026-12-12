@@ -270,7 +270,7 @@ const ForgeHubROMArt = (() => {
     });
   }
   const extractors={...ForgeInventoryCaptures,...ForgeSceneCaptures,...ForgeNESLayouts,tq:thirdQuest,glr:guardianLegend,
-    ...Object.fromEntries(Object.keys(megaManSelect).map(id=>[id,(r,add,opts)=>megaMan(r,add,opts,id)])),ff6,ff5,ff4,ct,som,ff1,cv2, eb:earthbound,smw:marioWorld,
+    ...Object.fromEntries(Object.keys(megaManSelect).map(id=>[id,(r,add,opts)=>megaMan(r,add,opts,id)])),ff6,ff5,ff4,ct(r,add){ct(r,add);ForgeSNESArt.ct(r,add);},som,ff1,cv2, eb:earthbound,smw(r,add){marioWorld(r,add);ForgeSNESArt.smw(r,add);},mmx2:ForgeSNESArt.mmx2,
     smrpg(r,add) {
       for(const [label,id] of Object.entries(ForgeMarioBosses.bosses))
         add("Bosses",label,()=>ForgeMarioBosses.render(r,id));
@@ -303,6 +303,11 @@ const ForgeHubROMArt = (() => {
     return {game,r,hash,file};
   }
   async function assets(source,options={}) {
+    if (["mmx2","ct","smw"].includes(source?.game)) {
+      if (!(source.r instanceof Uint8Array)) throw Error("Identify the original cartridge first.");
+      const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",source.r)),n=>n.toString(16).padStart(2,"0")).join("");
+      if (actual !== source.hash || ![].concat(revisions[source.game]).includes(actual)) throw Error("Unsupported cartridge revision; use manual ROM Explorer.");
+    }
     const list=[];
     function add(group,label,render,number) {
       const slug=label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");

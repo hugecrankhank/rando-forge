@@ -1,0 +1,206 @@
+{
+  "mmx2/Characters/X": {
+    "w": 30,
+    "h": 34,
+    "sha256": "172859edbe9b02ef9a567a9ab4f55fa2238d2d652dd67ffd26d7ef59c8b78c86",
+    "reference": "3000 object-layer selection"
+  },
+  "mmx2/Characters/X title stance": {
+    "w": 30,
+    "h": 34,
+    "sha256": "60ce1d38cecf107ccb41c65db38b3e207e7a6cbc65a02447e9520c1e2cae5523",
+    "reference": "900 object-layer selection"
+  },
+  "mmx2/Characters/X running": {
+    "w": 32,
+    "h": 34,
+    "sha256": "eacc0c3abe75c84859194e673046e214adcc109f534bb1912c694cfe740f2eff",
+    "reference": "run2-240 object-layer selection"
+  },
+  "mmx2/Characters/X Ride Chaser": {
+    "w": 51,
+    "h": 41,
+    "sha256": "26b4140ef5bfbde3302e8b10dab19912a96ca285f5ba3792dd19bf78319bf315",
+    "reference": "1500 object-layer selection"
+  },
+  "mmx2/Enemies/Cannon Driver": {
+    "w": 53,
+    "h": 39,
+    "sha256": "0e396f1e6644170341e2f92ae42bf01ea36b57d0349a93e940c46003d7a2de1f",
+    "reference": "2700 object-layer selection"
+  },
+  "mmx2/Enemies/Factory sentry": {
+    "w": 32,
+    "h": 44,
+    "sha256": "166098e7bdd3f83285384b591993af49cf516b90284e90dfa9685a1eee181000",
+    "reference": "run3-60 object-layer selection"
+  },
+  "mmx2/Items/Small life energy": {
+    "w": 16,
+    "h": 12,
+    "sha256": "e45b17d4cb0cbfbdc9a39226e23c108df1fc1f46652c0ed128854bde94f620ab",
+    "reference": "run3-180 object-layer selection"
+  },
+  "smw/Characters/Mario small stance": {
+    "w": 14,
+    "h": 20,
+    "sha256": "8e4df17e44a3fbf83668b485916e8f92a99f3baba520458dd43159dfe7fc7dfd",
+    "reference": "900 object-layer selection"
+  },
+  "smw/Characters/Mario jump": {
+    "w": 16,
+    "h": 22,
+    "sha256": "a8ddfe0561bcefaf805c29e0a03e8326726586ca06a762088b068cb482b36a5e",
+    "reference": "play-300 object-layer selection"
+  },
+  "smw/Enemies/Shell-less Koopa": {
+    "w": 16,
+    "h": 15,
+    "sha256": "bd54f3326bf2bc3b790fcfe8269b590d92893cbb4a585d9bff301343fc4ed24b",
+    "reference": "play-300 object-layer selection"
+  },
+  "smw/Enemies/Rex": {
+    "w": 20,
+    "h": 31,
+    "sha256": "dce213438ad657fbf795e2da4f23bfbac204d291b27b7963aae96d1dc5939e73",
+    "reference": "play-540 object-layer selection"
+  },
+  "smw/Enemies/Banzai Bill": {
+    "w": 64,
+    "h": 64,
+    "sha256": "1c0d0bda2d786a1f74ed9270f73d91b146f2fa826677b68380019017b76f7795",
+    "reference": "play-540 object-layer selection"
+  },
+  "smw/Enemies/Chargin Chuck jump": {
+    "w": 28,
+    "h": 27,
+    "sha256": "644917b8c0dbc62074b860c06770a4bba589da05c88447675d69cbc7df78dfe9",
+    "reference": "roy-more-120 object-layer selection"
+  },
+  "smw/Bosses/Wendy pipe pose": {
+    "w": 30,
+    "h": 21,
+    "sha256": "bdf0b36da8bdd64c0a9decaebeeff3e7709fa3e100bcd8b0f698fd900ef8d193",
+    "reference": "wendy-more-840 object-layer selection"
+  },
+  "mmx2/Boss portraits/Wire Sponge stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "74972ce16cd116d859d5183809393f8d19e5e1c2cb02ec039ce9c2c739c67f4e",
+    "reference": "stage-select2 framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Flame Stag stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "fc70115c18c2275898aeac48edd9ed1c603a80a1a56cb4b76ba218dd09ae4087",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Magna Centipede stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "08fb999b45a9758a8b62c022bf6dc685b6acbd6a70dc6278cca44af9e06b906b",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Overdrive Ostrich stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "bb72eb0ae30f77bdff89b7d3512874c1ad15601e23f2529c06ec7c34202caa85",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Bubble Crab stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "e37520f992ea6d303ce348e046dc301d4e0708a9e5ab5e1a56525a01c4554628",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Wheel Gator stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "464b1bdaba70ae54c67b30af4d67a9becb232a48fef9c35792a53cd0b642f56e",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Crystal Snail stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "d422c9b707409494cac5b15b86497b3399af898c1ab3738a9928403ae53e0c76",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Morph Moth stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "6af4752dc37df638f3def17b30f11a60aa65f254d96507b685bf93963fd6d87f",
+    "reference": "stage-select framebuffer interior crop; one underlying native BG pixel"
+  },
+  "mmx2/Items/Extra life menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "eed82bb211249c92e5f4ef0b9a72660c64a1c0974e1cd547b9906bf58679a2b6",
+    "reference": "3000 framebuffer menu tile match, green backdrop masked"
+  },
+  "ct/Characters/Crono": {
+    "w": 16,
+    "h": 35,
+    "sha256": "72995a430655db600826d8e7d761a4e10f71d4c4a3455abe295c927097c4e6d5",
+    "reference": "wake-420 native object-layer selection"
+  },
+  "ct/Equipment menu icons/Katana": {
+    "w": 8,
+    "h": 8,
+    "sha256": "3f967b7d8943436f1120807e894a6130d2c9431d195bac0e5f52b1d6e0cfe268",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Bow": {
+    "w": 8,
+    "h": 8,
+    "sha256": "f9248f715d5ec340c9fd5249b016cda3da247ba3f97c9fbad34bf54c94cb793c",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Gun": {
+    "w": 8,
+    "h": 8,
+    "sha256": "a0b10bd96d75668a7e17a5a3a502d7b088ca8efbcc302627aef44167c83e5a1c",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Arm": {
+    "w": 8,
+    "h": 8,
+    "sha256": "209819295651fc5904164d3e0ec84db88137c6d336647bab9a71928c5ce7929e",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Sword": {
+    "w": 8,
+    "h": 8,
+    "sha256": "7c4dc099a0ba7e08f4314781301286cd27c62f6f2a09f4258a90fa887b3645b7",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Fist": {
+    "w": 8,
+    "h": 8,
+    "sha256": "915227f1853a82d733317d607dff1307a2f4f6810706be8980e1bf88acaf3197",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Scythe": {
+    "w": 8,
+    "h": 8,
+    "sha256": "400995dbaa6a97af254ac649a71bdd28e2993b36387e126378c1e6103ef5f0a1",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Helmet": {
+    "w": 8,
+    "h": 8,
+    "sha256": "e0d1192b98350c686f364311685423b17901b7e1737ab329255e1f0684a68afe",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Armor": {
+    "w": 8,
+    "h": 8,
+    "sha256": "3db63640a21d2831854218d72419f10c5886dcb61276c4a624074005ce8ded8f",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Accessory": {
+    "w": 8,
+    "h": 8,
+    "sha256": "211e67a536c5267b7c198150f1f71f2226cad57aa6f136d17422db13e6e1552c",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  }
+}

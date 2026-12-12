@@ -24,10 +24,10 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Final Fantasy V | 109 character and job poses |
 | Final Fantasy VI | 370 enemies and bosses, 27 espers, 14 portraits and 231 equipment entries that share menu icons |
 | Final Fantasy Mystic Quest | 64 menu icons |
-| Chrono Trigger | 7 portraits |
+| Chrono Trigger | 7 portraits, 7 playable character poses, 56 enemy poses, 23 boss/body-component poses, 10 shared equipment menu icons |
 | Secret of Mana | 72 weapon levels, 8 spirits and 10 ring items |
 | Super Mario RPG | 38 boss poses |
-| Super Mario World | 5 power-ups |
+| Super Mario World | 5 power-ups, 2 Mario poses, 4 enemies, 1 Wendy boss pose |
 | Illusion of Gaia | 36 inventory items |
 | Soul Blazer | 64 inventory items |
 | Terranigma | Ark and Elle |
@@ -35,7 +35,7 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Castlevania: Dracula X | Richter Belmont and a candle |
 | Mega Man 7 | Mega Man and Rush |
 | Mega Man X | X and the life energy meter |
-| Mega Man X2 | X |
+| Mega Man X2 | 4 X poses, 2 enemies, 2 item icons, 8 Maverick stage-select portraits |
 | Mega Man X3 | X and the extra-life icon |
 
 | New NES game | Named artwork available |
@@ -53,6 +53,8 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Castlevania III: Dracula’s Curse | Trevor Belmont and a brazier |
 | Mega Man | 6 Robot Master stage-select portraits |
 | Mega Man 2, 3, 4, 5 and 6 | 8 Robot Master stage-select portraits per game |
+
+The expanded Chrono Trigger, Super Mario World, and Mega Man X2 profiles use original, revision-bound direct ROM readers, without emulator execution. See [validation and commercial distribution notes](tests/snes-art-expansion/README.md).
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 

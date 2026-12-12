@@ -8,6 +8,8 @@ Artist tools manages original 1x and 8x files, Dropbox, sheets and backups. Extr
 
 In ROM Explorer, load your local ROM and choose **Read named artwork**. Pick an asset, then **Open in Bigger art** to edit at its original dimensions. Some games run an opening scene or inventory menu locally before the artwork appears. Download a single asset or export a category with both 1× and 8× versions. The [per-game artwork list](../README.md#snes-and-nes-game-support) describes the available categories.
 
+Mega Man X2, Chrono Trigger and Super Mario World have expanded, read-only native extraction profiles that check the exact supported cartridge revision before extracting. These entries do not execute the emulator. Boss portraits and body components are labeled separately from battle sprites. No ROM or extracted game artwork is provided by these profiles; use local files and export only artwork you have rights to distribute.
+
 Use the game filter in Artist tools to work on that game's sheet. Under Game preview, you can save a local screenshot for any of the 40 titles. Auto preview uses the target game's screenshot. The Rando Cross batch command still produces the five crossover destinations.
 
 ## Import and preserve masters
