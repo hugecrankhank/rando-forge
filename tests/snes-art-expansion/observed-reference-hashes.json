@@ -622,5 +622,227 @@
     "h": 16,
     "sha256": "04778d2994bc253b519aead1c40353d5008be1862e185153eb69f61b81384f9c",
     "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "cvdx/Characters/Richter Belmont": {
+    "w": 21,
+    "h": 44,
+    "sha256": "d56325e1f1d53ebe230eedcfd4f4543388abb82703db47ab587c78961fdf20d4",
+    "reference": "2400 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter jump ascent": {
+    "w": 23,
+    "h": 45,
+    "sha256": "1b6cf0d37c483a77406123d83a2fb5288ea2aa9ea87af60f417e1177909f4ff3",
+    "reference": "poses-1 OAM 0,1,2,3,4 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter jump apex": {
+    "w": 23,
+    "h": 38,
+    "sha256": "9d34f3c274dd769ff828ee5d25ea453277177a46eb2b4441269f1d1bea24c6bc",
+    "reference": "poses-2 OAM 0,1,2,3,4 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter airborne whip preparation": {
+    "w": 32,
+    "h": 44,
+    "sha256": "ff4462126b61342f5f855a309fb6e0948a55b29116a1dd320d0748658f2cdb3e",
+    "reference": "poses-3 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter airborne whip backswing": {
+    "w": 42,
+    "h": 43,
+    "sha256": "c14352ee42e49ba029327641d163f46d227457eacb3549218ecf7acdc037d0de",
+    "reference": "poses-4 OAM 0,1,2,3,4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter airborne whip extension": {
+    "w": 82,
+    "h": 40,
+    "sha256": "10ebfa4e984fe08ca21e491664527280d8c47c8ddf017ec4d70da78298118d59",
+    "reference": "poses-5 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter landing pose": {
+    "w": 24,
+    "h": 43,
+    "sha256": "b802f844163328b38d9fa870c397c8e0dc51a8a5051bbd8bb2a254bd526004c3",
+    "reference": "poses-6 OAM 0,1,2,3,4,5,6,7,8 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter whip ready stance": {
+    "w": 21,
+    "h": 43,
+    "sha256": "1fd0ff79d7bc58a83ee00573d885fcb25becc78331c9f66326cd2e13c48f5b11",
+    "reference": "poses-8 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter ground whip backswing": {
+    "w": 43,
+    "h": 44,
+    "sha256": "7d5f9c2a768b4caa261a016e521f29cff7778e61ec7aa9e989af1f823191c042",
+    "reference": "poses-9 OAM 0,1,2,3,4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stride": {
+    "w": 26,
+    "h": 43,
+    "sha256": "fa59ab00c48261b3710e3a8949406f367f921454c1f5715db60a4e42bacfc597",
+    "reference": "poses-11 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter second whip backswing": {
+    "w": 32,
+    "h": 43,
+    "sha256": "fe34a749f08d55b1bf27e846cd22a9bde238516f19df8886aebca0764ee59393",
+    "reference": "poses-12 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter ground whip recoil": {
+    "w": 66,
+    "h": 40,
+    "sha256": "2c0aa04fd59b140ad06e74341272d0614ff25a1fcd59b752bfa8ffb18220d05b",
+    "reference": "poses-13 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark": {
+    "w": 17,
+    "h": 31,
+    "sha256": "901e552a91186e6c545c929e19abf8b2b07e9d9b818c2ccd975c9d79e57eb8c9",
+    "reference": "4200 OAM 4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Elle": {
+    "w": 15,
+    "h": 31,
+    "sha256": "c8f33dea6512cb1c28e5d32ae3539904a33fbc7b230664d92e959add3928b433",
+    "reference": "4200 OAM 12,13,14,15 isolated native object-layer crop"
+  },
+  "terra/Characters/Elle walking": {
+    "w": 16,
+    "h": 30,
+    "sha256": "6d91de40ffe95c3a0436e3fa52feafd06673c1fdff2bc224415271bd93fb3a75",
+    "reference": "5400 OAM 0,1,2,3 isolated native object-layer crop"
+  },
+  "terra/Characters/Elle departure pose": {
+    "w": 16,
+    "h": 30,
+    "sha256": "a8fe07c862f608d675a2d8a121951853ee51bfa808b26f37f797609183cdc3ca",
+    "reference": "poses-1 OAM 0,1,2,3,4,5,6 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark left-facing pose": {
+    "w": 16,
+    "h": 30,
+    "sha256": "9f58b3aacf6d0801e6a2d485cb479d8957c4651e824a89da992d308921c80d6a",
+    "reference": "poses-2 OAM 8,9,10,11,12,13 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark rear-facing": {
+    "w": 19,
+    "h": 29,
+    "sha256": "2495f25a4f55772a4f929101bb9d5c932bb5f315ca1c08a2a6a67c8fbaf539e3",
+    "reference": "poses-3 OAM 7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark front movement": {
+    "w": 19,
+    "h": 29,
+    "sha256": "ea630a2ad9c3c3d3cf15e8f4dd035b8f984d56e5ce8b6754fb091caaa8405386",
+    "reference": "poses-4 OAM 5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark right-facing stride": {
+    "w": 22,
+    "h": 31,
+    "sha256": "98eeb6961643c823d448d99765a3917cbccd5a75d3a6484e6fb866b940ed8470",
+    "reference": "poses-5 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark front stance": {
+    "w": 20,
+    "h": 29,
+    "sha256": "6f1e5dc2eab5171d6101f9dda3c6ff0522c9dee9bbc292c5206a61896a7344f2",
+    "reference": "poses-6 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark left-facing stride": {
+    "w": 22,
+    "h": 31,
+    "sha256": "03dc7321d79d5a47165a37514991ddc015a45b66e49b92589a17189074382cf9",
+    "reference": "poses-7 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark rear movement": {
+    "w": 20,
+    "h": 30,
+    "sha256": "3d52e3cc53ff140b3e341ad4d214ebf236c5c108d8005b48b95b8ef58a99de92",
+    "reference": "poses-8 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark front pose alternate": {
+    "w": 17,
+    "h": 31,
+    "sha256": "9a1a05e1cd173afb2350f66bbdc564a7c4b7b693ba610fd5b8b5cdd9f9851964",
+    "reference": "poses-9 OAM 4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta villager": {
+    "w": 15,
+    "h": 31,
+    "sha256": "f82644fd28967a25cf340062619048b46ebe73f7ce6d73701f74c5eda19fcd06",
+    "reference": "wake-10 OAM 0,1,2,3 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta resident": {
+    "w": 14,
+    "h": 32,
+    "sha256": "6bcb7ea357fffd77795685482f85bc6c72d01a94935821eecff35929385d0369",
+    "reference": "wake-10 OAM 4,5 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark doorway stride": {
+    "w": 15,
+    "h": 30,
+    "sha256": "31cab86997b4f200e18dc72654b0040f2788419becf5b45341d0d382fe7cbc63",
+    "reference": "wake-11 OAM 6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark forward stride": {
+    "w": 18,
+    "h": 30,
+    "sha256": "2c13271db841af3a6cb621fb7a077be8e68fcc0fc0acdd35fc4fea683491e2e6",
+    "reference": "wake-12 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta house resident": {
+    "w": 16,
+    "h": 29,
+    "sha256": "a7c78cbb17cb25375a768ef8208ddd9463dc23e97ad512a2c33147b02c2fec96",
+    "reference": "village-3 OAM 0,1,2,3,4,5,6,7,8,9 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark moving right": {
+    "w": 20,
+    "h": 31,
+    "sha256": "51605ea86ff3d90ec39487fdc5ecf728296ee07e7f78609938318a596c143d17",
+    "reference": "village-4 OAM 10,11,12,13,14,15,16,17 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark moving down": {
+    "w": 19,
+    "h": 29,
+    "sha256": "7071bb17f5cf667d3d0fbee757be83a602eb58781ea9f4269f7e17e2cb6a63e9",
+    "reference": "village-5 OAM 0,1,2,3,4,5,6 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta house resident (alternate)": {
+    "w": 16,
+    "h": 29,
+    "sha256": "6eeec421ebaaafdeaed1d9c6f47b2a911456608d74bd5083ffb4e09490f9c55e",
+    "reference": "village-6 OAM 8,9,10,11,12,13,14,15 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 3": {
+    "w": 18,
+    "h": 45,
+    "sha256": "a51000a1bfd1618dfa46d0f1dc7d049763e61792e9771772f1b2d0f2237f9824",
+    "reference": "stairs-3 OAM 0,1,2,3,4 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 4": {
+    "w": 19,
+    "h": 45,
+    "sha256": "967d1288521f3589ecc81b50cf9e50182e001197952c8ab04053de4b02911e02",
+    "reference": "stairs-4 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 5": {
+    "w": 16,
+    "h": 45,
+    "sha256": "2ff7565ee46b5b85cd83c89affdebf57230b9477bdc6068be75f3c80236eb430",
+    "reference": "stairs-5 OAM 0,1,2 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 6": {
+    "w": 19,
+    "h": 45,
+    "sha256": "955aab45d1d0ac496bc1aa11cad7ad4967239597ecde0b1b0e83295b470a129f",
+    "reference": "stairs-6 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 7": {
+    "w": 18,
+    "h": 45,
+    "sha256": "97ebeae334c3bcde51688ff8010bf8e912f2b64f655dc6e6dfabc46dbb45558b",
+    "reference": "stairs-7 OAM 0,1,2,3,4,5 isolated native object-layer crop"
   }
 }

@@ -142,9 +142,53 @@ const ForgeSNESArt = (() => {
     return opaque ? image : ForgeNESBossCore.crop(image, {x:0,y:0,w,h}, {trim:true});
   }
 
+  // Terranigma streams declare the output length and start with a literal.
+  // MSB-first control bits select literal, short or long overlapping copies.
+  // Verify all source and destination bounds and the explicit end marker.
+  function terraLz(r, at) {
+    checkRange(r, at, 4);
+    if (r[at] !== 0) throw Error("Invalid Terranigma graphic header");
+    const size = u16(r, at + 1);
+    if (!size) throw Error("Invalid Terranigma graphic length");
+    const out = new Uint8Array(size);
+    out[0] = r[at + 3]; at += 4;
+    let pos = 1, flags = 0, mask = 0;
+    const read = () => { checkRange(r, at, 1); return r[at++]; };
+    const bit = () => {
+      if (mask === 0) { flags = read(); mask = 128; }
+      const value = (flags & mask) !== 0; mask >>>= 1; return value;
+    };
+    while (true) {
+      if (bit()) {
+        if (pos === size) throw Error("Terranigma graphic overflow");
+        out[pos++] = read(); continue;
+      }
+      let distance, count;
+      if (bit()) {
+        const high = read(), low = read();
+        distance = 8192 - ((high << 5) | (low >>> 3));
+        count = low & 7;
+        if (count) count += 2;
+        else {
+          count = read();
+          if (count === 0) {
+            if (pos !== size) throw Error("Incomplete Terranigma graphic");
+            return out;
+          }
+          count++;
+        }
+      } else {
+        count = Number(bit()) * 2 + Number(bit()) + 2;
+        distance = 256 - read();
+      }
+      if (distance > pos || count > size - pos) throw Error("Invalid Terranigma graphic copy");
+      for (let i = 0; i < count; i++, pos++) out[pos] = out[pos - distance];
+    }
+  }
+
   function layouts(game, r, add) {
     const cache = new Map(), readBank = id => {
-      if (!cache.has(id)) cache.set(id, game === "smw" ? smwBank(r,id) : capcomBank(game,r,id));
+      if (!cache.has(id)) cache.set(id, game === "smw" ? smwBank(r,id) : game === "terra" ? terraLz(r,id) : capcomBank(game,r,id));
       return cache.get(id);
     };
     for (const recipe of ForgeSNESLayouts[game]) {
@@ -227,6 +271,6 @@ const ForgeSNESArt = (() => {
       add("Equipment menu icons",label,() => ({...image,rgba:image.rgba.slice()}));
     });
   }
-  return Object.freeze({ct, ...Object.fromEntries(["mmx","mmx2","mmx3","mm7","smw"].map(game=>[game,(r,add)=>layouts(game,r,add)])),
-    ctPose,ctLz,x1Rle,x2Lz,smwLz,loROM,hiROM});
+  return Object.freeze({ct, ...Object.fromEntries(["mmx","mmx2","mmx3","mm7","smw","cvdx","terra"].map(game=>[game,(r,add)=>layouts(game,r,add)])),
+    ctPose,ctLz,terraLz,x1Rle,x2Lz,smwLz,loROM,hiROM});
 })();

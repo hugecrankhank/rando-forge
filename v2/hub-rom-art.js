@@ -271,6 +271,11 @@ const ForgeHubROMArt = (() => {
   }
   const extractors={...ForgeInventoryCaptures,...ForgeSceneCaptures,...ForgeNESLayouts,tq:thirdQuest,glr:guardianLegend,
     ...Object.fromEntries(Object.keys(megaManSelect).map(id=>[id,(r,add,opts)=>megaMan(r,add,opts,id)])),ff6,ff5,ff4,ct(r,add){ct(r,add);ForgeSNESArt.ct(r,add);},som,ff1,cv2, eb:earthbound,smw(r,add){marioWorld(r,add);ForgeSNESArt.smw(r,add);},mmx:ForgeSNESArt.mmx,mmx2:ForgeSNESArt.mmx2,mmx3:ForgeSNESArt.mmx3,mm7:ForgeSNESArt.mm7,
+    terra:ForgeSNESArt.terra, async cvdx(r,add,opts) {
+      ForgeSNESArt.cvdx(r,add);
+      // Preserve the existing candle capture until its compressed source is verified.
+      await ForgeSceneCaptures.cvdx(r,(group,label,render)=>{if(group==="Objects")add(group,label,render);},opts);
+    },
     smrpg(r,add) {
       for(const [label,id] of Object.entries(ForgeMarioBosses.bosses))
         add("Bosses",label,()=>ForgeMarioBosses.render(r,id));
@@ -303,10 +308,17 @@ const ForgeHubROMArt = (() => {
     return {game,r,hash,file};
   }
   async function assets(source,options={}) {
-    if (["mmx","mmx2","mmx3","mm7","ct","smw"].includes(source?.game)) {
+    if (["mmx","mmx2","mmx3","mm7","ct","smw","cvdx","terra"].includes(source?.game) || ForgeNESArtExpansion.supports(source?.game)) {
       if (!(source.r instanceof Uint8Array)) throw Error("Identify the original cartridge first.");
+      source={...source,r:source.r.slice()};
       const actual=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",source.r)),n=>n.toString(16).padStart(2,"0")).join("");
       if (actual !== source.hash || ![].concat(revisions[source.game]).includes(actual)) throw Error("Unsupported cartridge revision; use manual ROM Explorer.");
+      if (ForgeNESArtExpansion.supports(source.game)) {
+        const [prg,chr,flags6,flags7]=nesHeaders[source.game];
+        const file=new Uint8Array(source.r.length+16);
+        file.set([78,69,83,26,prg,chr,flags6&0xfb,flags7&0xf0]);file.set(source.r,16);
+        source={...source,file};
+      }
     }
     const list=[];
     function add(group,label,render,number) {
@@ -314,6 +326,7 @@ const ForgeHubROMArt = (() => {
       list.push({group,label,id:(group.toLowerCase().replaceAll(" ","-")+"-"+slug+(number===undefined?"":"-"+number)),render});
     }
     await extractors[source.game](source.r,add,{...options,source});
+    if (ForgeNESArtExpansion.supports(source.game)) ForgeNESArtExpansion.add(source.game,source.r,add);
     return list;
   }
   return {identify,assets};

@@ -1,0 +1,946 @@
+{
+  "mm1/Characters/Mega Man standing": {
+    "w": 21,
+    "h": 24,
+    "sha256": "df49bafaad8013fec91fa0302a137cd8fa2aa8269909ecd2b789f15b338b0a6e",
+    "reference": "intro-12 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm1/Characters/Mega Man airborne": {
+    "w": 16,
+    "h": 24,
+    "sha256": "6f664961bca40dc5f351fe6af9c3247bedb071ab2da4f30be132dce11c4be127",
+    "reference": "play-1 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm1/Characters/Mega Man firing": {
+    "w": 24,
+    "h": 22,
+    "sha256": "10918e4e142fc6f586d0ad9b0476c721ed022cd9a8592ff388d000ef14fbd0e2",
+    "reference": "play-4 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm1/Characters/Mega Man running": {
+    "w": 21,
+    "h": 22,
+    "sha256": "27a77b4cde94995640b85a7bc061c85343ea4b7cc13880bfb763a3359d4e579f",
+    "reference": "play-7 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm1/Enemies/Helmet rotor robot": {
+    "w": 16,
+    "h": 20,
+    "sha256": "658d56ebf3ff7a22060a4773551860de449ccf491b1d37457869764499cb641f",
+    "reference": "play-1 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm1/Items/Small blue energy capsule": {
+    "w": 12,
+    "h": 8,
+    "sha256": "3fd63304b7ba3eab3e5f643d5cc8d4e551fb95448aca60b998e1b74e7de753e7",
+    "reference": "play-4 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Characters/Mega Man running": {
+    "w": 21,
+    "h": 22,
+    "sha256": "27a77b4cde94995640b85a7bc061c85343ea4b7cc13880bfb763a3359d4e579f",
+    "reference": "fight-2 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Characters/Mega Man jumping": {
+    "w": 26,
+    "h": 30,
+    "sha256": "314f35124e03e5627907e678d7b4d211897ffac8348062dca5d2e989bcdc115c",
+    "reference": "fight-4 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Characters/Mega Man standing": {
+    "w": 21,
+    "h": 24,
+    "sha256": "df49bafaad8013fec91fa0302a137cd8fa2aa8269909ecd2b789f15b338b0a6e",
+    "reference": "fight-5 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Characters/Mega Man airborne": {
+    "w": 16,
+    "h": 24,
+    "sha256": "6f664961bca40dc5f351fe6af9c3247bedb071ab2da4f30be132dce11c4be127",
+    "reference": "fight-6 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Projectiles/Wood Man stage falling bomb": {
+    "w": 16,
+    "h": 23,
+    "sha256": "6a6e99302ce38a70fa059a9cd1b3aefa0d8380cfc835621beaf7819e29b8795e",
+    "reference": "fight-2 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Enemies/Wood Man stage bat robot": {
+    "w": 24,
+    "h": 18,
+    "sha256": "5ff856ad4d7a565abb39da3a38a1bbe28385265b213086061c8d6558ede75680",
+    "reference": "fight-6 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Top Man stage-intro pose": {
+    "w": 25,
+    "h": 31,
+    "sha256": "d9b390b748048a7f2b53b5004cb65f92860189d09d58d5ce97a0420ad97736fb",
+    "reference": "play-5 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Characters/Mega Man airborne": {
+    "w": 16,
+    "h": 24,
+    "sha256": "e1ec57f22581676c797163e9e62008766c43b670a56cafc34358d4fd22676b1e",
+    "reference": "play-13 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Characters/Mega Man running": {
+    "w": 21,
+    "h": 22,
+    "sha256": "6d20a6927f73f0a49f56368a7a3acfb5bf1d55ad4551fe410e797beb1282565b",
+    "reference": "play-15 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Objects/Blue platform (wide)": {
+    "w": 27,
+    "h": 16,
+    "sha256": "84811b044d4c3e4808db6915a86b86b788a1ff1f6b9e5f359737e4f1bf306f6a",
+    "reference": "play-15 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Objects/Blue platform (narrow)": {
+    "w": 22,
+    "h": 16,
+    "sha256": "f17041ba0b260ee990888107305c410b8fa5ab553e61f926ed28d1852344f97d",
+    "reference": "play-17 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "mm4/Bosses/Bright Man stage-intro pose": {
+    "w": 30,
+    "h": 35,
+    "sha256": "c855c18e447d1f27a17fe2115421262043a2810ca3364c9564c8d15420c4e30d",
+    "reference": "play-5 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Characters/Mega Man airborne": {
+    "w": 16,
+    "h": 24,
+    "sha256": "e1ec57f22581676c797163e9e62008766c43b670a56cafc34358d4fd22676b1e",
+    "reference": "play-15 OAM group 1",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Characters/Mega Man running": {
+    "w": 21,
+    "h": 22,
+    "sha256": "6d20a6927f73f0a49f56368a7a3acfb5bf1d55ad4551fe410e797beb1282565b",
+    "reference": "play-17 OAM group 3",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Characters/Mega Man firing": {
+    "w": 24,
+    "h": 22,
+    "sha256": "4b7b02f8c03ce239a667c860e9e8f8d61b238c7c027e682d80a3595b038913bb",
+    "reference": "play-23 OAM group 1",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Enemies/Flying round robot": {
+    "w": 30,
+    "h": 21,
+    "sha256": "2d9dcb8e244f989e7eef6bc39a230a10c131e7f9a97b5553dfe06c4c10a11a2f",
+    "reference": "play-17 OAM group 2",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Enemies/Flying round robot (alternate)": {
+    "w": 30,
+    "h": 22,
+    "sha256": "050b9ce02bbc2a8dc5fca258d2f098c4ac2af608e11758d45fddce62e0c6c1d5",
+    "reference": "play-19 OAM group 2",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm5/Bosses/Napalm Man stage-intro pose": {
+    "w": 39,
+    "h": 29,
+    "sha256": "8db794658f66fca5e8967564b7c916559b2b988d9a9fb55c13fea864d5d98aac",
+    "reference": "play-10 OAM group 5",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Characters/Mega Man airborne": {
+    "w": 16,
+    "h": 24,
+    "sha256": "66ff818e21d56018a9f4277a1b23a1c86dd308877f80f385e08c063e505f6e0f",
+    "reference": "play-17 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Characters/Mega Man jumping": {
+    "w": 26,
+    "h": 30,
+    "sha256": "dc605dcaad9ae5985265ebbf9379b991d68d42cb461c9570ead345f75460b515",
+    "reference": "play-23 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Enemies/Stage robot": {
+    "w": 38,
+    "h": 31,
+    "sha256": "de7d5e12a615278e4ec3c3b734f93165d6ae8f8a4ef1f34899d11bf107878dd4",
+    "reference": "play-19 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Tomahawk Man stage-intro pose": {
+    "w": 34,
+    "h": 35,
+    "sha256": "3ed7d37c7535b5cf32da5ad41c1fffdf8761b962b874226e0fda11b59cd403a5",
+    "reference": "play-6 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Characters/Mega Man running": {
+    "w": 24,
+    "h": 22,
+    "sha256": "4b7b02f8c03ce239a667c860e9e8f8d61b238c7c027e682d80a3595b038913bb",
+    "reference": "play-13 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Characters/Mega Man airborne": {
+    "w": 16,
+    "h": 24,
+    "sha256": "66ff818e21d56018a9f4277a1b23a1c86dd308877f80f385e08c063e505f6e0f",
+    "reference": "play-15 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Enemies/Green spear robot": {
+    "w": 45,
+    "h": 32,
+    "sha256": "574ce6be38502f6c3762ce61287ce6a5c993209c16552e8b9cc613250cd5965d",
+    "reference": "play-15 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Vehicles/SOPHIA III (moving)": {
+    "w": 24,
+    "h": 16,
+    "sha256": "ad0d0189c38722b237c8e5ecb2edc4b8982206d486bb56fde5171c698a1c70d8",
+    "reference": "play-1 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Projectiles/SOPHIA III shot": {
+    "w": 8,
+    "h": 6,
+    "sha256": "5da6891a9b5a67f606de6a249e2b5824643f421a3f3a4ef0828f6a425a939048",
+    "reference": "play-1 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Enemies/Cavern creature": {
+    "w": 14,
+    "h": 29,
+    "sha256": "b12b371bae28f899f2f2d2333fc2cfae85dc0d89b6aa43ba3972dace6b5e237e",
+    "reference": "play-4 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Enemies/Cavern creature (alternate)": {
+    "w": 13,
+    "h": 24,
+    "sha256": "eb9b34238dddd4e2ba9858e9f70e55664a1b41bcbbbe75c39aafc2abb58c247d",
+    "reference": "play-4 OAM group 4",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Vehicles/SOPHIA III green palette": {
+    "w": 24,
+    "h": 17,
+    "sha256": "cf6e831d1fd54f702306e21f9db8ca38387c8c9efbb727a0a22043a50959d841",
+    "reference": "play-7 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Vehicles/SOPHIA III alternate pose": {
+    "w": 24,
+    "h": 15,
+    "sha256": "ec25ee0f54183c5e01a466946430392244f26972a65a7155cc787a24cf2d6f80",
+    "reference": "play-13 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Characters/Simon walking": {
+    "w": 12,
+    "h": 31,
+    "sha256": "2f336466b75851860685343464d11d0a2f1acce5c2de351ef8de1d8f0326155e",
+    "reference": "unpause-3 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Characters/Simon stride": {
+    "w": 15,
+    "h": 30,
+    "sha256": "a367b3b7a097e2325ab7478b4a5780759faf5112ed349f37cd1a215a0b515c42",
+    "reference": "unpause-4 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "cv2/Characters/Simon rear-facing pose": {
+    "w": 15,
+    "h": 31,
+    "sha256": "791744ef2c5a03ce20700ac7223e673410e31e5cdd4dd2c9ab3016f454f3341d",
+    "reference": "start-14 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "cv2/Characters/Simon Belmont": {
+    "w": 16,
+    "h": 30,
+    "sha256": "8367a24336be845feed79af9f9ebf7dd11302f28191d9fe56df78d4de67cab39",
+    "reference": "start-14 OAM group 4",
+    "core": "JSNES 1.2.1"
+  },
+  "cv2/Characters/Simon whip attack": {
+    "w": 31,
+    "h": 30,
+    "sha256": "f57ce172236e3013e2b158aa20a0b0095bbf93d273463ffbc9328afa60b10129",
+    "reference": "play-1 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "cv3/Characters/Trevor kneeling": {
+    "w": 16,
+    "h": 22,
+    "sha256": "ad9a41e38a91f2451fa79deebe8d6995e5123e1be15a26a8cd3a74398a3c4e17",
+    "reference": "play-1 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "cv3/Characters/Trevor rising": {
+    "w": 16,
+    "h": 31,
+    "sha256": "04632f2d8d7e66ab75de259ae0eb08f04cf786dcd84c81425764eaa7f0346fdb",
+    "reference": "play-3 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "cv3/Characters/Trevor standing": {
+    "w": 16,
+    "h": 32,
+    "sha256": "48ab2e2c0933edd34462979a9da106fffd0f3264203cb1547409531deaffffeb",
+    "reference": "play-5 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "cv3/Characters/Trevor walking": {
+    "w": 16,
+    "h": 30,
+    "sha256": "e0650905ad8bb1d65b603944e2d1db2f83166ebfc455a4e7dbae0a5988c6a343",
+    "reference": "play-6 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "glr/Enemies/Red corridor drone": {
+    "w": 8,
+    "h": 13,
+    "sha256": "0ed9b0bebc175d83658f3a9d1303469d74e474df44db3f3573e953f8a6dfddb7",
+    "reference": "play-16 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "glr/Enemies/Blue corridor drone": {
+    "w": 8,
+    "h": 13,
+    "sha256": "85d67686147685b3f9abd96cbbac81bcf58cb677d528fbc12052096d8e4d6079",
+    "reference": "play-16 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "glr/Enemies/Red corridor drone (alternate)": {
+    "w": 8,
+    "h": 13,
+    "sha256": "6f141586efeb678649916d512acdd460b1e8d7a08ea1beeb6448c49b1b8ae21a",
+    "reference": "play-16 OAM group 10",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Hero front-facing": {
+    "w": 14,
+    "h": 26,
+    "sha256": "5373a67ecc68d9ebf687b4c925485e7bc7553d4d90e8263952836e98cff55c72",
+    "reference": "awake-9 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Hero right-facing": {
+    "w": 14,
+    "h": 26,
+    "sha256": "32bdc0fb07911e071cb03f3449b7ea83ab2fd8680f3f4dcca2ab0bad419e9e06",
+    "reference": "awake-10 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Hero left-facing": {
+    "w": 14,
+    "h": 25,
+    "sha256": "b08c72d14f44dd6c6f629d805d763d8e365bec9903f317eeea8ded722cec59e7",
+    "reference": "walk-1 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Hero back-facing": {
+    "w": 15,
+    "h": 26,
+    "sha256": "dcfdb63c4a3f753fda574b57637a4f006b48640a603d6502deb1b6502184803f",
+    "reference": "walk-2 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Hero front-facing alternate": {
+    "w": 14,
+    "h": 26,
+    "sha256": "62f399f8763e28a591eac7aaeb5279e7849586a6f5e4c48df3c79272f3caee33",
+    "reference": "walk-4 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Opening cave resident": {
+    "w": 15,
+    "h": 22,
+    "sha256": "f76d67366dd990d9eb0c67ea39a4b30a86a6a90b1b3888432bb65d5b73bfb147",
+    "reference": "wake-10 OAM group 1; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Tantegel guard (side pose)": {
+    "w": 10,
+    "h": 16,
+    "sha256": "b67823261ca0f8373dafc5611f869d757edf320b1b72f26ecd77c6f5ef21570b",
+    "reference": "roam-8 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Moonbrooke soldier (front pose)": {
+    "w": 14,
+    "h": 16,
+    "sha256": "27b405d9931e8ad0b0a293edc6cf3605e9d9e22d81336e321a6777d88e858ce5",
+    "reference": "roam-1 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Moonbrooke soldier (back pose)": {
+    "w": 14,
+    "h": 16,
+    "sha256": "707580919b005a14070d0f7d1598897508db85edd497a82f868537cdd6c37fe0",
+    "reference": "roam-7 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "dw3/Characters/Hero\u2019s mother (side pose)": {
+    "w": 12,
+    "h": 16,
+    "sha256": "02462ab5ff50124d30695ab4bb9390501c5f1f118b0ead9388176f5a955326b4",
+    "reference": "roam-9 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero\u2019s mother (front pose)": {
+    "w": 14,
+    "h": 16,
+    "sha256": "33970d6b3f4859906dcc577605ec3f7f583e2c98f82a875fb9400fbed9031dd7",
+    "reference": "roam-10 OAM group 2",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero\u2019s grandfather (alternate pose)": {
+    "w": 15,
+    "h": 15,
+    "sha256": "135906d9769b569bba9b75588dbd76361119168c5f4a268071a3d610e8751751",
+    "reference": "roam-10 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "ff1/Characters/Thief (party selection)": {
+    "w": 16,
+    "h": 23,
+    "sha256": "b0ba2b843a8cd6ee13ae3e7d042faa1b8ee94e6a434bd82f9b7be48374ce0884",
+    "reference": "start-3 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "ff1/Characters/Black Belt (party selection)": {
+    "w": 16,
+    "h": 23,
+    "sha256": "2d4b8494614064d698294f330bdfdaa72fc672f29dc8f0b7b47c6a3f5ec273c6",
+    "reference": "start-3 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "ff1/Characters/Red Mage (party selection)": {
+    "w": 16,
+    "h": 23,
+    "sha256": "1a3983988450f8f5a1f85eacdad101656de3a4005ca2b32afd4842dc25526eb0",
+    "reference": "start-3 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "ff1/Characters/Fighter (party selection)": {
+    "w": 16,
+    "h": 24,
+    "sha256": "6f6da49295ec29e28485835ec4f25c98d4de1c6202bcd527d7dddb0121acdb22",
+    "reference": "quest-7 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "ff1/Characters/Fighter front-facing": {
+    "w": 14,
+    "h": 16,
+    "sha256": "1499a1ba9f515c20425edaeb8974b3011ce7293abe7dae1d914ef3e7f76ff0cd",
+    "reference": "roam-1 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "ff1/Characters/Fighter back-facing": {
+    "w": 14,
+    "h": 16,
+    "sha256": "dccfd3c807c7b75240d9ac875d89897809cccbbf297390211b8f07ecdf931665",
+    "reference": "roam-4 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "ff1/Characters/Fighter side-facing": {
+    "w": 12,
+    "h": 16,
+    "sha256": "4fb9c06b97f9d18044ed946d0c23551384dbb99292e97df72d8515a2cb7a4e12",
+    "reference": "roam-7 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "dw4/Characters/Royal guard (front pose)": {
+    "w": 15,
+    "h": 16,
+    "sha256": "7629793d955fea11ce0ba006a0a915b4130cd7ffa62633ad4aec3590a9b3dd51",
+    "reference": "castle-4 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Royal court soldier": {
+    "w": 15,
+    "h": 16,
+    "sha256": "c046e386f315fe5ba7ec00aa5073491e2e3327a34a73d2f316561db1af06671c",
+    "reference": "castle-4 OAM group 2",
+    "core": "FCEUmm fb919fb"
+  },
+  "cv1/Characters/Simon whip attack": {
+    "w": 32,
+    "h": 30,
+    "sha256": "f5b9e20ea716238cb241d266f2a4194f9c6d8a274029faf8157c3121c22b9d71",
+    "reference": "attack-4 OAM group 4",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Characters/Simon ready stance": {
+    "w": 16,
+    "h": 30,
+    "sha256": "6c0dbebeba80d92a3e226dc6b7006240c69c0ba21a093bea2e49fc041688fe5f",
+    "reference": "attack-2 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "cv2/Characters/Town resident (front-facing)": {
+    "w": 16,
+    "h": 32,
+    "sha256": "c2e4a4a40b127b636b8559d2fe22d3f6d2c971cd4b2c7f3a2562c73425e13dab",
+    "reference": "field-4 OAM group 4",
+    "core": "JSNES 1.2.1"
+  },
+  "cv2/Characters/Town resident (back-facing)": {
+    "w": 16,
+    "h": 32,
+    "sha256": "7b84a35b212ba4dc9f39422336baf76f26c975697e09b515ff3c1657304527ae",
+    "reference": "field-5 OAM group 4",
+    "core": "JSNES 1.2.1"
+  },
+  "cv2/Characters/Simon running": {
+    "w": 16,
+    "h": 30,
+    "sha256": "a1673844183864bfd57e367edee03850c5a4e78092afc53ffdb2b49ba7f8576a",
+    "reference": "field-2 OAM group 4",
+    "core": "JSNES 1.2.1"
+  },
+  "cv3/Characters/Trevor whip attack": {
+    "w": 48,
+    "h": 30,
+    "sha256": "eb50586e29ab30abbb48759ebf4df371176a66e91dbc0adc24526061f208f895",
+    "reference": "attack-3 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "cv3/Characters/Trevor long whip attack": {
+    "w": 48,
+    "h": 30,
+    "sha256": "ab8b0038752a4467648e4e563a7dd515c558a3f7e767d1b9931d3b2fffd5e4c5",
+    "reference": "attack-7 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "cv3/Objects/Brazier flame pose": {
+    "w": 16,
+    "h": 32,
+    "sha256": "756dd3fe1ce97423dedcc6ca4df4f3727fc7916405db07bc8110638ee0104d09",
+    "reference": "attack-1 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "ff1/Enemies/Imp": {
+    "w": 31,
+    "h": 31,
+    "sha256": "ca3a975d17a58b0a95700a567f80aea0776592670acb61e724ab6ca406ec5a85",
+    "reference": "battle-10 BG tile assembly; native framebuffer verified before palette normalization",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/HUD/Equipped dagger display": {
+    "w": 32,
+    "h": 22,
+    "sha256": "d4622cb6181aef5499eecedb76a1b7697f0738657697c54771ebc0f622a4f06f",
+    "reference": "deep-5 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Objects/Castle wall candle": {
+    "w": 8,
+    "h": 14,
+    "sha256": "45570235e53c2798c2b071171d50cf2f912f1554d5af6aad6bd864214b5fd3de",
+    "reference": "deep-11 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Objects/Castle wall candle alternate": {
+    "w": 8,
+    "h": 16,
+    "sha256": "f4ab77ac77980d3f9a207049bc3947fbc4722ab4517511ff2ae4d16994854b90",
+    "reference": "deep-12 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Enemies/Stage 1 zombie walking": {
+    "w": 16,
+    "h": 32,
+    "sha256": "7ca341377b4858235fe2920ddc3aefd3d5ee6b1f3adbc0ba864d3ad6d58723a0",
+    "reference": "deep-11 OAM group 6",
+    "core": "JSNES 1.2.1"
+  },
+  "cv1/Enemies/Stage 1 zombie alternate step": {
+    "w": 16,
+    "h": 31,
+    "sha256": "4718cade58c1223685a686f4219dee101c9964e5eb10b9407765c9264db5ab91",
+    "reference": "deep-13 OAM group 8",
+    "core": "JSNES 1.2.1"
+  },
+  "cv3/Objects/Stage wall candle": {
+    "w": 8,
+    "h": 14,
+    "sha256": "0dec95cbff986199581797b93548c504030a9694ba34ab326e50d6505f5de561",
+    "reference": "deep-1 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw1/Characters/Tantegel guard front pose": {
+    "w": 10,
+    "h": 16,
+    "sha256": "51937a0efc1183234b381f302fd2415621a3eb56e612778462913afa1e285e4e",
+    "reference": "deep-18 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Tantegel guard rear pose": {
+    "w": 10,
+    "h": 16,
+    "sha256": "6d83d76fda28174e62816e1512749c09bb738ea2beaa36ed71cc4494b0e0f4b3",
+    "reference": "deep-20 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Moonbrooke princess front pose": {
+    "w": 13,
+    "h": 16,
+    "sha256": "14cff6f4b72e48be9e6a6f41c512e876c985d426e5eee44aae090dc59faa7fd2",
+    "reference": "deep-21 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Moonbrooke king side pose": {
+    "w": 14,
+    "h": 16,
+    "sha256": "54c225c2a3048a34a097f91e2a58d114dbc89de1dd455bef08db159161c65b26",
+    "reference": "deep-21 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Moonbrooke guard side pose": {
+    "w": 10,
+    "h": 16,
+    "sha256": "a7d006261ec715924ff7ee3755f4ad70bf93a9a22e210e69bb0876124e8a9464",
+    "reference": "deep-20 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Town resident rear pose": {
+    "w": 14,
+    "h": 24,
+    "sha256": "af4c899fc341443b58f7b9172c7527bdc6843d711d16582551cb0169d736b6b3",
+    "reference": "explore-7 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Town resident side pose": {
+    "w": 12,
+    "h": 24,
+    "sha256": "d9a08962d0599ab9ed71c612aa95c98c1b220a71a3d9842396603b786ae797ca",
+    "reference": "explore-8 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "crys/Characters/Town resident rear alternate": {
+    "w": 14,
+    "h": 24,
+    "sha256": "a4093ddb5bd9412b0427963daf720f6693c769a5e2fbb7b7aba868de9a99e56e",
+    "reference": "explore-9 OAM group 0; scanline-split live OAM with visible actor",
+    "core": "JSNES 1.2.1"
+  },
+  "glr/Effects/Corridor explosion": {
+    "w": 16,
+    "h": 16,
+    "sha256": "360463a99ccc5e7ceeab5d66f16a0274c80e1b4cb0b42c48932877ff2efebd14",
+    "reference": "deep-2 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "glr/Enemies/Red corridor drone turning": {
+    "w": 8,
+    "h": 13,
+    "sha256": "643b318281e3d36bacdcb15403eb49f6a0fec31b77a187d733ac6d48c5d67b18",
+    "reference": "deep-2 OAM group 3",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Vehicles/SOPHIA III airborne": {
+    "w": 24,
+    "h": 20,
+    "sha256": "e0340e534e5764d82f3839b2ea735b54505fb8da050e626273839b30213ac66c",
+    "reference": "deep-7 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "bm/Enemies/Cavern creature airborne pose": {
+    "w": 14,
+    "h": 23,
+    "sha256": "63bf93048d24a4eb30af9ee2c795578e88b3fd45318f2d8100cae5af84ef53c1",
+    "reference": "deep-10 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Quick Man stage-intro pose": {
+    "w": 25,
+    "h": 26,
+    "sha256": "26f2dd63d2b1027ad15d6e91dd37db7a257f96885dc34292208a5b92f76c7730",
+    "reference": "boss-up-9 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Crash Man stage-intro pose": {
+    "w": 29,
+    "h": 24,
+    "sha256": "6adcd6e82e9e87dcaf87cb7c050756a9086563c1264218650bccbec5e15f19ba",
+    "reference": "boss-down-9 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Snake Man stage-intro pose": {
+    "w": 34,
+    "h": 29,
+    "sha256": "b6012a63fdec6dde9a780008332a9db6915642a4bd0c4e6ef901c721bb4b3e82",
+    "reference": "boss-up-9 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Hard Man stage-intro pose": {
+    "w": 36,
+    "h": 38,
+    "sha256": "5d7ebc22b49705fb2fbccdf83816468490aea795fab62fb9dcbe634bfdff4d17",
+    "reference": "boss-left-9 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Magnet Man stage-intro pose": {
+    "w": 32,
+    "h": 29,
+    "sha256": "892e139fd35c655e0215353d598e0441dd700e9d1fab5364ce6a7b2868d81a57",
+    "reference": "boss-down-9 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm4/Bosses/Dive Man stage-intro pose": {
+    "w": 31,
+    "h": 37,
+    "sha256": "65beba5b39adda6d9d080af807c9a257e39859d692eba2c545822018604d1413",
+    "reference": "boss-up-9 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Bosses/Pharaoh Man stage-intro pose": {
+    "w": 27,
+    "h": 32,
+    "sha256": "0b64369a5000c848d14f64095b38193ccb74f1abb028e41050f535fccdf6576e",
+    "reference": "boss-left-9 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Bosses/Drill Man stage-intro pose": {
+    "w": 31,
+    "h": 32,
+    "sha256": "ed0bc5dc6881949c6ce1788f79571fd72d12038fb0eb4bcdc995b0c88353455a",
+    "reference": "boss-down-9 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm5/Bosses/Gravity Man stage-intro pose": {
+    "w": 30,
+    "h": 36,
+    "sha256": "8cc23e7ba988fb492aad544784787c407e43209c8be4f9795549cc277b86688a",
+    "reference": "boss-up-9 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Bosses/Charge Man stage-intro pose": {
+    "w": 28,
+    "h": 38,
+    "sha256": "b74d35f04cd34b6f1074e047470434ff158d31714bb7d4af4f939f8318de0158",
+    "reference": "boss-left-9 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Bosses/Star Man stage-intro pose": {
+    "w": 27,
+    "h": 35,
+    "sha256": "db5c1b14003a115ae4470fabb86dda60308cb4872df353ff563d75ba86409d12",
+    "reference": "boss-down-9 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Wind Man stage-intro pose": {
+    "w": 40,
+    "h": 39,
+    "sha256": "73099398267476d96c5eb44cd8f30282d6d07ff0c90ba9991352dc45d3805885",
+    "reference": "boss-up-9 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Plant Man stage-intro pose": {
+    "w": 34,
+    "h": 35,
+    "sha256": "190c58619c8ded421fb9983f6b68a7f8831271e33c3aeb47a96263a76dfb1fd6",
+    "reference": "boss-left-9 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Knight Man stage-intro pose": {
+    "w": 42,
+    "h": 37,
+    "sha256": "70d50878c8dee6fa07f61d78c2c79c326b755b8cbda84c85ba2ba35cbc6ce392",
+    "reference": "boss-down-9 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Wood Man stage-intro pose": {
+    "w": 32,
+    "h": 31,
+    "sha256": "61f8c9752321bfe374c81843340a313c336dddf651aeaf58aa8bcfa3edbedf10",
+    "reference": "stage-8 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Heat Man stage-intro pose": {
+    "w": 29,
+    "h": 25,
+    "sha256": "a9aace962725f3a679381a69481cae81bc547dbf0b134baaffe7a07c4b7e94ac",
+    "reference": "corner-ll-11 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Air Man stage-intro pose": {
+    "w": 32,
+    "h": 30,
+    "sha256": "945844d21ea336f6493a6ff8e821ef46c7b1ad87090cdbac8f76fddb95193c45",
+    "reference": "corner-ul-11 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Bubble Man stage-intro pose": {
+    "w": 28,
+    "h": 27,
+    "sha256": "8e0365fcfaedcba1b48030efb4472e570f6b224251a252a9e96ff9142a625fff",
+    "reference": "corner-ull-13 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Flash Man stage-intro pose": {
+    "w": 29,
+    "h": 24,
+    "sha256": "94e10bcb40ac8e19bb4e5eadd09e9d70477599217a3b6cfaf986768cf005c9c7",
+    "reference": "corner-dl-11 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm2/Bosses/Metal Man stage-intro pose": {
+    "w": 23,
+    "h": 24,
+    "sha256": "e32fb75dc996e87bb9dad94601b519946650fb16f742c568cfd740b4ef2f81c3",
+    "reference": "corner-dll-13 OAM group 21",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Spark Man stage-intro pose": {
+    "w": 30,
+    "h": 32,
+    "sha256": "ddfbc1a2233fc2d11d4355cea54c21f73bea2581775ffd1a3d92fb1e0b418447",
+    "reference": "corner-ul-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Needle Man stage-intro pose": {
+    "w": 32,
+    "h": 36,
+    "sha256": "f540b80043c7afdac4bd022c5aa3033a328d0c97598e4edda1a62311c4318eec",
+    "reference": "corner-ur-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Gemini Man stage-intro pose": {
+    "w": 27,
+    "h": 27,
+    "sha256": "731f0879610fed4f7a44a613cbb3e580bb080fdd244aa09d540c14c3d6e7dce6",
+    "reference": "corner-dl-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm3/Bosses/Shadow Man stage-intro pose": {
+    "w": 29,
+    "h": 30,
+    "sha256": "1426ce4c405e3a5ee2386727b62d2bd27c06d5fc9cda8a446961210969c51036",
+    "reference": "corner-dr-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm4/Bosses/Ring Man stage-intro pose": {
+    "w": 27,
+    "h": 32,
+    "sha256": "3076a651e20c90247bf3bec884fce03bfb434f6495014450485c6de5dae221db",
+    "reference": "corner-ul-11 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Bosses/Skull Man stage-intro pose": {
+    "w": 27,
+    "h": 27,
+    "sha256": "ed1d71d2d63b6298390263d1385c0789662c3e82d55f29c08fc707a1d5f4a23f",
+    "reference": "corner-ur-11 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Bosses/Toad Man stage-intro pose": {
+    "w": 46,
+    "h": 34,
+    "sha256": "2d08cbae537b9380e0d96545f50baa2677566bf9827a6bdbd259b7b56df75443",
+    "reference": "corner-dl-11 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm4/Bosses/Dust Man stage-intro pose": {
+    "w": 32,
+    "h": 31,
+    "sha256": "f6a07d8711a3761c98b8aa0609b5a62b9a7cf75c078546ff4f6ce487a5c1b14a",
+    "reference": "corner-dr-11 OAM group 0",
+    "core": "JSNES 1.2.1",
+    "alternateRevisionReference": "Same observed OAM digest on both pinned cartridges"
+  },
+  "mm5/Bosses/Stone Man stage-intro pose": {
+    "w": 40,
+    "h": 39,
+    "sha256": "70afd1561cadb81f18d90523a5432ed7ea3622aac7c884df43d9e28f4f93c460",
+    "reference": "corner-ul-11 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Bosses/Crystal Man stage-intro pose": {
+    "w": 31,
+    "h": 29,
+    "sha256": "c357dc7fd60dfacbabb61b703b29a9ecc2b566a31ed6ef5529039cf4541a0d1e",
+    "reference": "corner-ur-11 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Bosses/Wave Man stage-intro pose": {
+    "w": 30,
+    "h": 32,
+    "sha256": "7a88747a75a5aef163b276eb8f5e3eb803bf5059c440fec880bada2eccc1b471",
+    "reference": "corner-dl-11 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm5/Bosses/Gyro Man stage-intro pose": {
+    "w": 28,
+    "h": 29,
+    "sha256": "90db249b297dcd7878f6171be2a311c6b81caaa608d8f29090c56849dbe98669",
+    "reference": "corner-dr-11 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Blizzard Man stage-intro pose": {
+    "w": 49,
+    "h": 40,
+    "sha256": "bf9da8425830450be6df53f703ca217c9d85a7e192cec69361d4d5a0fd8cb4ff",
+    "reference": "corner-ul-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Flame Man stage-intro pose": {
+    "w": 32,
+    "h": 32,
+    "sha256": "695c0d25d4f64534f7d6fcdc3b55f42f8fb0ea182e4d80fe519333154b8bf8d3",
+    "reference": "corner-ur-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Yamato Man stage-intro pose": {
+    "w": 32,
+    "h": 37,
+    "sha256": "c43ced57dbd3d8e68644a9204e33ed409705f1572f43485fdc305d47855ecfa6",
+    "reference": "corner-dl-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "mm6/Bosses/Centaur Man stage-intro pose": {
+    "w": 32,
+    "h": 48,
+    "sha256": "451e54842b6fbbf0e825e7d8042ebdd172d85ea14f758fcd57a2dafd60f2c8cb",
+    "reference": "corner-dr-11 OAM group 0",
+    "core": "JSNES 1.2.1"
+  }
+}
