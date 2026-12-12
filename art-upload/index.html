@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload pickup art · Rando Forge</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0e1116;color:#e6e9ee}main{max-width:36rem;margin:5vh auto;padding:1rem}a{color:#9fd4ac}h1{line-height:1.2}form{padding:1.4rem;background:#161b22;border:1px solid #303943;border-radius:12px}label{display:block;margin-bottom:1rem}input:not([type=checkbox]),select,button{box-sizing:border-box;display:block;width:100%;margin-top:.25rem;padding:.65rem;border-radius:6px;border:1px solid #44505c;background:#202731;color:inherit;font:inherit}button{background:#ffcf5a;color:#201800;font-weight:700;cursor:pointer}button:disabled{opacity:.6}code{overflow-wrap:anywhere;color:#a9d9b3}#status{min-height:1.5em}img{max-width:100%;max-height:120px;image-rendering:pixelated}
+</style></head><body><main>
+<a href="/v2/#artist">← Artist tools</a><h1>Upload pickup art</h1>
+<form id="upload">
+<label>Game<select id="game" required></select></label>
+<label>Art tier<select id="tier" required></select></label>
+<label>PNG file<input id="png" type="file" accept="image/png,.png" required></label>
+<img id="preview" alt="Selected pickup artwork" hidden>
+<label>Library filename<input id="filename" maxlength="100" placeholder="pegasus-boots.png" required></label>
+<p><code id="destination"></code></p>
+<label><input type="checkbox" id="replace"> Replace existing artwork at this path</label>
+<button type="submit" id="send" disabled>Upload and update manifest</button>
+</form><p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./form.js"></script></main></body></html>
