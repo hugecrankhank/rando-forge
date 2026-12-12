@@ -11,7 +11,7 @@ for (const module of ["core", "cross", "explorer-core", "nes-boss-core", "nes-di
 }
 const counts = {
   tq:29, ff4:14, ff5:109, ff6:642, ffmq:64, ct:103, som:90, smrpg:38,
-  smw:12, iog:36, sb:64, terra:2, eb:213, cvdx:2, mm7:2, mmx:2, mmx2:16, mmx3:2,
+  smw:12, iog:36, sb:64, terra:2, eb:213, cvdx:2, mm7:28, mmx:16, mmx2:16, mmx3:26,
   ff1:17, glr:21, bm:2, crys:1, dw1:3, dw2:3, dw3:2, dw4:3, cv1:2, cv2:21,
   cv3:2, mm1:6, mm2:8, mm3:8, mm4:8, mm5:8, mm6:8
 };

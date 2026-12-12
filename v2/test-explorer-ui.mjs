@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {join} from "node:path";
 const read=name=>fs.readFileSync(new URL(name,import.meta.url),"utf8");
 const html=read("index.html");
 let active=null,scroll=null,exported=[],encoded=null;
@@ -46,10 +48,10 @@ let active=null,scroll=null,exported=[],encoded=null;
   const document={getElementById:$,createTextNode:s=>s,createElement:tag=>tag==="canvas"?new Canvas():new El(tag),body:new El("body"),addEventListener(){},get activeElement(){return active}};
 
 const Option=class extends El{constructor(text,value){super("option");this.textContent=text;this.value=value}};
-let imported=null,downloaded;
-const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]}};
+let imported=null,downloaded,namedEditor=null;
+const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]},ForgeScaleEditor:{start:async(meta,base)=>{namedEditor={meta,base}}}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,fn=>queueMicrotask(fn));
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","hub-rom-art.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,fn=>queueMicrotask(fn));
 const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;fileBytes.set([0,24,60,126,126,60,24,0],16464);
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
@@ -83,3 +85,31 @@ await rx("scan-export").fire("click");assert.equal(exported.at(-1),"whole-rom-ca
 assert.ok(new TextDecoder().decode(await downloaded.arrayBuffer()).includes("manifest.json"));
 assert.deepEqual(fileBytes,original);
 console.log("ROM Explorer simulated UI tests passed");
+const romDir=process.argv.indexOf("--rom-dir");
+if(romDir!==-1){
+  const refs=JSON.parse(read("../tests/snes-art-expansion/observed-reference-hashes.json"));
+  const cases=[["mmx","mmx.smc",16,"Bosses","Boomer Kuwanger stage-intro pose"],["mmx3","mmx3.smc",26,"Bosses","Tunnel Rhino stage-intro pose"],["mm7","mm7.smc",28,"Bosses","Shirokumachine GTV attack pose with effect"],["mmx2","mmx2.smc",16,"Characters","X"],["ct","ct.sfc",103,"Characters","Crono"],["smw","smw.sfc",12,"Bosses","Wendy pipe pose"]];
+  const sha=b=>createHash("sha256").update(b).digest("hex");
+  for(const [game,file,count,group,label] of cases){
+    const bytes=new Uint8Array(fs.readFileSync(join(process.argv[romDir+1],file))),before=sha(bytes);
+    await window.ForgeExplorer.load({name:file,size:bytes.length,arrayBuffer:async()=>bytes.buffer});
+    assert.equal(rx("native-art").hidden,false,game);
+    await rx("native-read").fire("click");assert.equal(rx("native-results").hidden,false,rx("native-message").textContent);
+    assert.equal(rx("native-group").children.reduce((n,o)=>n+Number(o.textContent.match(/\((\d+)\)$/)[1]),0),count);
+    rx("native-group").value=group;await rx("native-group").fire("change");
+    const selected=rx("native-asset").children.find(o=>o.textContent===label);
+    assert.ok(selected);rx("native-asset").value=selected.value;await rx("native-asset").fire("change");
+    const ref=refs[[game,group,label].join("/")];assert.equal(sha(rx("native-preview").data),ref.sha256);
+    await rx("native-png").fire("click");assert.equal(sha(encoded.rgba),ref.sha256);assert.equal(encoded.width,ref.w);
+    await rx("native-png8").fire("click");assert.equal(encoded.width,ref.w*8);assert.equal(encoded.height,ref.h*8);
+    const sampled=new Uint8ClampedArray(ref.w*ref.h*4);
+    for(let y=0;y<ref.h;y++)for(let x=0;x<ref.w;x++)sampled.set(encoded.rgba.subarray((y*8*encoded.width+x*8)*4,(y*8*encoded.width+x*8)*4+4),(y*ref.w+x)*4);
+    assert.equal(sha(sampled),ref.sha256);
+    await rx("native-zip").fire("click");
+    assert.equal(downloaded.type,"application/zip");const zip=await downloaded.arrayBuffer(),dv=new DataView(zip);
+    assert.equal(dv.getUint16(zip.byteLength-14,true),rx("native-asset").children.length*2);
+    await rx("native-edit").fire("click");assert.equal(namedEditor.meta.sourceGame,game);assert.equal(sha(namedEditor.base.rgba),ref.sha256);
+    assert.equal(sha(bytes),before);
+    console.log(game,count,"named-art UI selection, 1x/8x canvas, ZIP and Bigger art handoff passed");
+  }
+}

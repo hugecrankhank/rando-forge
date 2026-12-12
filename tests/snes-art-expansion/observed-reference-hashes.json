@@ -202,5 +202,425 @@
     "h": 8,
     "sha256": "211e67a536c5267b7c198150f1f71f2226cad57aa6f136d17422db13e6e1552c",
     "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "mmx/Characters/X": {
+    "w": 30,
+    "h": 34,
+    "sha256": "286f4edc2a59e95966b6ebadf1ea6807b5e2c53532362518a5ca55185d0cfd73",
+    "reference": "1800 isolated native object-layer crop"
+  },
+  "mmx/HUD/Life energy meter": {
+    "w": 14,
+    "h": 52,
+    "sha256": "a09ddf871435d7b6a741dc4c8f39ad9a271ea8d423b6a14aa51762b387debc64",
+    "reference": "1800 isolated native object-layer crop"
+  },
+  "mmx/Characters/X jump": {
+    "w": 19,
+    "h": 46,
+    "sha256": "646a21a2ae060214bd45711aed2c07e16a1941c932e55fca7dbeb8db3c53d74c",
+    "reference": "run-120 isolated native object-layer crop"
+  },
+  "mmx/Characters/X running": {
+    "w": 29,
+    "h": 34,
+    "sha256": "e9d0aee2d39fcf023e3e05e9be3ee94764ceaa175381067634481da1f3b34dc2",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mmx/Enemies/Gun Volt": {
+    "w": 44,
+    "h": 62,
+    "sha256": "121489997358c50f4e61cccb16cf1383f188e4898aa589d8bbd3d821d3ecf668",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mmx/Enemies/Crusher": {
+    "w": 29,
+    "h": 35,
+    "sha256": "5438d5f5b51c1479e7be7497d0bc85e7263d006ea0e6bdb2a785a3306061caa9",
+    "reference": "run-720 isolated native object-layer crop"
+  },
+  "mmx/Enemies/Chill Penguin stage ground mechaniloid": {
+    "w": 39,
+    "h": 38,
+    "sha256": "6d7d0c48be3682ebe4e14f671e4703955cdc5bd167fc222aec876dd9db7228db",
+    "reference": "penguin-540 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X": {
+    "w": 30,
+    "h": 34,
+    "sha256": "e633e2f88565814b0375aa2a5355922d6c2599cfcbd5bcb8830d34eef0bbfc0f",
+    "reference": "4200 isolated native object-layer crop"
+  },
+  "mmx3/Characters/Zero": {
+    "w": 38,
+    "h": 44,
+    "sha256": "98522a02ecf55b9ca26c7af8ae2efd2e179d7b07e6ddeffe4fd8774e621a549d",
+    "reference": "2700 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X intro stance": {
+    "w": 30,
+    "h": 34,
+    "sha256": "09bb3cc3a44ef7ed035dea39082111b1fda4b3345a88f1b2bf35d2c5023c91ce",
+    "reference": "2700 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X wall jump": {
+    "w": 28,
+    "h": 42,
+    "sha256": "43b0bba0d8c3e3bc1544aa2523d7b3f92335af87d620e40d91a9eb32013c74ab",
+    "reference": "walljump selected OAM reference; unrelated objects excluded"
+  },
+  "mmx3/HUD/Extra life": {
+    "w": 16,
+    "h": 16,
+    "sha256": "97a5093715435c6f8241bcb9cabbf0778cc8005efcfe75f31811dff52ea1df67",
+    "reference": "4200 isolated native object-layer crop"
+  },
+  "mmx3/Items/Small life energy": {
+    "w": 16,
+    "h": 12,
+    "sha256": "bc179fdb4dd86a3808314a9248330b6a96d0cb91eac66d03fdcf06fd55c104c7",
+    "reference": "run-240 isolated native object-layer crop"
+  },
+  "mmx3/HUD/Life energy meter": {
+    "w": 14,
+    "h": 52,
+    "sha256": "a09ddf871435d7b6a741dc4c8f39ad9a271ea8d423b6a14aa51762b387debc64",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mmx3/Enemies/Blizzard Buffalo stage suspended mechaniloid": {
+    "w": 39,
+    "h": 37,
+    "sha256": "f767c2693bdaaeacb7ca3ccc359a848ef11c53ccd334dddc70f78c62c86653b1",
+    "reference": "buffalo-420 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X airborne running pose": {
+    "w": 31,
+    "h": 34,
+    "sha256": "54e718ecedfc301d46d8db93b380841e6db972de2102a0950fe581ab44270407",
+    "reference": "buffalo-420 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X jump": {
+    "w": 19,
+    "h": 46,
+    "sha256": "912633fbf64bd37e37eefc3429b56cd5fdc63f89036530a1cf0f9e55a24b35c1",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man": {
+    "w": 34,
+    "h": 40,
+    "sha256": "2db854be5fe9837ad0dcc3504d3b43d721c94c507d950e956b81bb6c9ddda6b2",
+    "reference": "run-900 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man crouching": {
+    "w": 34,
+    "h": 40,
+    "sha256": "e097183ba77523de03b85ef7f2e0382a5ebba120f8b0bb018bb376a9772e6658",
+    "reference": "mega-intro selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Characters/Rush": {
+    "w": 36,
+    "h": 35,
+    "sha256": "b9243243713b869794d13c5651f239d4589670200786e894f7fc5e8c9e8b1355",
+    "reference": "5400 isolated native object-layer crop"
+  },
+  "mm7/Characters/Dr. Light (crouching)": {
+    "w": 48,
+    "h": 30,
+    "sha256": "a17285c04f1f015b045e141e177b702c70babc407154ef107461b0fa3f9d0aef",
+    "reference": "light-crouch selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Characters/Mega Man intro stance": {
+    "w": 34,
+    "h": 40,
+    "sha256": "d190d0b87536a355001191692c98681a859f3587a52726dcedc5bb9f1866f1e4",
+    "reference": "run-1800 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man running": {
+    "w": 44,
+    "h": 37,
+    "sha256": "cbff74b467db8d02fcd9a693d8b2e324c1406c75b74cfaae049f3a5ad421c21a",
+    "reference": "stage0-300 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man airborne": {
+    "w": 25,
+    "h": 35,
+    "sha256": "ad4d32c32df1d09827dbc295e4475d242fe8a3a48238ff7cdad8aa46c60cc4c9",
+    "reference": "stage2-300 isolated native object-layer crop"
+  },
+  "mm7/Characters/Dr. Light": {
+    "w": 42,
+    "h": 46,
+    "sha256": "601060cdb8488b44b959754005f9106849acff75661b3056960b118855cb6f7b",
+    "reference": "light-stand selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Characters/Rush alternate pose": {
+    "w": 36,
+    "h": 35,
+    "sha256": "7d7dfe688db36c28d27dece28e160455ac4aab2bce601c99b517a6823aa6d733",
+    "reference": "rush-alt selected OAM reference; unrelated objects excluded"
+  },
+  "mmx/Bosses/Boomer Kuwanger stage-intro pose": {
+    "w": 55,
+    "h": 49,
+    "sha256": "47e2d9c4b06f9241a253533e489aee35ed3ebd99385bf2b21b76fe38a7112fb2",
+    "reference": "title-5 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Blast Hornet stage-intro pose": {
+    "w": 79,
+    "h": 90,
+    "sha256": "e08233493c94c975ec4e4beb88cb0f7fac98c3b5d97c273e54225ad1f82fa6bb",
+    "reference": "named-0 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Blizzard Buffalo stage-intro pose": {
+    "w": 72,
+    "h": 67,
+    "sha256": "013be33b55c83fa85992e8be2534526b33550d147088bc5c0e26c50648e0cc99",
+    "reference": "named-1 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Gravity Beetle stage-intro pose": {
+    "w": 48,
+    "h": 61,
+    "sha256": "fcfd2d805082fe43f37902cccd5dfc2babdf8299fec5acc79a064f944eac4e42",
+    "reference": "named-2 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Toxic Seahorse stage-intro pose": {
+    "w": 79,
+    "h": 61,
+    "sha256": "0a75d8ed9e371e543e2628045fa24f20d8184be25fd9c34fde9fcd675da19915",
+    "reference": "named-3 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Volt Catfish stage-intro pose": {
+    "w": 75,
+    "h": 46,
+    "sha256": "52f27406e8c3ead1f8eb7bb2c21ced44341ff78caca7b15eab16bbc7d75954b8",
+    "reference": "named-4 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Crush Crawfish stage-intro pose": {
+    "w": 66,
+    "h": 68,
+    "sha256": "b3d4068836d051853678092eb975b2a98745c9e7c8da22ff5855cd0e6e6d8e4e",
+    "reference": "named-5 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Neon Tiger stage-intro pose": {
+    "w": 66,
+    "h": 55,
+    "sha256": "277a2e0951cadf4d117040645d6fa5cac37a9baa30d2a95aa6acef1b8d9d8870",
+    "reference": "named-6 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Tunnel Rhino stage-intro pose": {
+    "w": 97,
+    "h": 59,
+    "sha256": "0e81ff0f5281c229d06658a84f6dbf1f07d33e04b83ec41c172ce311e980717f",
+    "reference": "named-rhino isolated native object-layer crop"
+  },
+  "mm7/Enemies/Freeze Man stage flying robot": {
+    "w": 50,
+    "h": 52,
+    "sha256": "b72226ceeb777ede73ef02767442d34b44d02847cba44e8c602399fcf585d53f",
+    "reference": "freeze-fly selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Bosses/Shirokumachine GTV attack pose with effect": {
+    "w": 104,
+    "h": 67,
+    "sha256": "1df1b32da48da7f940f37bd8f4f70cd069cb28ab98008e44a3c71e51c7af00d5",
+    "reference": "freeze-snow selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Enemies/Cloud Man stage flying robot": {
+    "w": 31,
+    "h": 22,
+    "sha256": "07e89f98cbc93ffbfa0ea093bd40c20a599992beb02b63ad05b699e08b207ae5",
+    "reference": "play1-180 isolated native object-layer crop"
+  },
+  "mm7/Enemies/Junk Man stage flying robot": {
+    "w": 31,
+    "h": 45,
+    "sha256": "6daca1975cad44e0f6470ce9f82b727535416c64445025f4c47dcf124daf4ea1",
+    "reference": "play2-180 isolated native object-layer crop"
+  },
+  "mm7/Enemies/Burst Man stage standing robot": {
+    "w": 38,
+    "h": 47,
+    "sha256": "92dc09316caaf35ff0f34e0b8cfbef7665b7ca85efa7ee82f7c27bba0dea813f",
+    "reference": "play3-180 isolated native object-layer crop"
+  },
+  "mm7/Objects/Timed bomb hazard (3)": {
+    "w": 29,
+    "h": 35,
+    "sha256": "a8299513bdae2e05cbae286499c93fc7004c666e7ea176a57745b979e87fa4d1",
+    "reference": "burst-round selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/HUD/Life energy meter": {
+    "w": 13,
+    "h": 79,
+    "sha256": "175f634b93e8bc63b650765d66b6ee1d4f6fcf0633064e3949f125912aa96ba5",
+    "reference": "later-0 isolated native object-layer crop"
+  },
+  "mmx/Boss portraits/Launch Octopus stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "f42407f9292cde3bbf2c6517399d96cb6b2776cba7d9d6f4de9f8eaa3cfb9448",
+    "reference": "stage-alt framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Chill Penguin stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "2ae2c426b6149e87b2b2273bf7bd2e433668db8291890da7a1e6c44493d09a4a",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Armored Armadillo stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "55f9e12cddd416e65399519d8b1fd6fc2a12528ec2ed6eec7bdba7bc1328325c",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Flame Mammoth stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "d5287b014c3de87fec3c84ecf251504e8050e9e1cb84edaeae822f80773dd340",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Storm Eagle stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "1aaafb614fd4e90d23a9edd5f024f1b48c4ec31a24a91baf81b7139f44ccfe1f",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Boomer Kuwanger stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "c29655f367e8f45198afd2fe901604286e01c9561c34d5cf6b58a0cc0091d5bc",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Spark Mandrill stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "b3d7ba99784926aed64742d072d48de9d91e7871a437a4f6e2824ddfbcef71e1",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Sting Chameleon stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "48357193e04b1ab3f9f140df558dc93993cd6a0509d331ca28e4f0aa8a5c520a",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Blast Hornet stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "1f5ab9d530962910e495d4e15e860f139e913891fda18630f4e06fd7bf3c7f71",
+    "reference": "stage-alt framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Blizzard Buffalo stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "227e7597528aeb80d08ec879fb12365d6ea12bb0c2e9f1d86f76b2abfef35a1f",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Gravity Beetle stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "9792001e1216db00d96f55088e05ed3354bd46ce58f833b85503a5bd6068eaf9",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Toxic Seahorse stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "5c8887d3ee1c9565ba2ebdf531368d7ac003505670933058c77256fac1c6dca0",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Volt Catfish stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "bcabca097981051e5c099809b943e2316bc1325663bb896a49599d5fe572b774",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Crush Crawfish stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "fa479cdba3dc4e9ccebbf8e29c5e219a77ed3f509dddc8e5f0b52b223ff10168",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Tunnel Rhino stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "e655ce7c3d309e77a40ec69f3532e03a9a497584fecce85a4766698ff279ff00",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Neon Tiger stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "1febde14c06274782505b0a58d18444a7a9c1fea2ede3caabb7466241f46ce6c",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Freeze Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "386c42d811eaf9cfa5932ce224db5ba7bc83513b06e9857fd7e70fdc8cd2d908",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Cloud Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "d336e6e55ffadb4bbb2994dece5114e6887ec9da09de20f8a4db8cfeab9cec57",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Junk Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "3c5c79e10dda8c2f6cdda847396827afa8305a68f07bedb2632a699611949938",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Burst Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "046714fa9b6ec6547991b2325243fdec1887027cbcc783d6ed1dbad0bc355f5f",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Spring Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "e339d67f88bdd0c5141dc1a4ea2a84c2b75519522fa6bd35fdc7a681a4cee576",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Slash Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "68f71e654d3467adbbb25e9f2396a48c747b681bb7bca46ca92ae580fd2fdc8d",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Turbo Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "89b5fc072654a4bca9bf5a0cf9a9db0e6be7dd9e852d3d806c15c4badc4c519d",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Shade Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "814c46c4dc63384ec647c08d73a42f8972ca4075215021154ab5b7bbd5a1e22f",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Items/Energy tank menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "f87365faf97f9622e9a307c94b8f3e1b549d578b0143820b3c690cbf3ebf542a",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "mm7/Items/Weapon tank menu icon": {
+    "w": 14,
+    "h": 16,
+    "sha256": "9ce76c723808857b6201bc868e4fd07a96993477e282fa51062e10a036580c1f",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "mm7/Items/Super tank menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "19f2fa47925014aa4777645c97f3e2bf5b461b788ce2030249117f59110b5bf2",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "mm7/Items/Extra life menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "04778d2994bc253b519aead1c40353d5008be1862e185153eb69f61b81384f9c",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
   }
 }

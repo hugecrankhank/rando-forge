@@ -8,6 +8,10 @@ for(const n of ["core","cross","native","explorer-core","nes-boss-core","nes-dis
   runInThisContext(readFileSync(new URL(n+".js",import.meta.url),"utf8"));
 const A=ForgeSNESArt, b=(...xs)=>Uint8Array.of(...xs), eq=(a,o)=>assert.deepEqual(Array.from(a),o);
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
+eq(A.x1Rle(b(0x41,0xaa,0x55,0x33),0,8),[170,85,170,170,170,170,170,51]);
+eq(A.x1Rle(b(0,9,255,1,1,2,3,4,5,6,7,8),0,16),[9,9,9,9,9,9,9,9,1,2,3,4,5,6,7,8]);
+assert.throws(()=>A.x1Rle(b(1,9),0,8),/outside/);
+assert.throws(()=>A.x1Rle(b(0,9),0,7),/length/);
 eq(A.x2Lz(b(0x40,0x95,0x14,1),0,6),Array(6).fill(0x95));
 eq(A.x2Lz(b(0,1,2,3,4,5,6,7,8,0,9),0,9),[1,2,3,4,5,6,7,8,9]);
 assert.throws(()=>A.x2Lz(b(0x80,4,1),0,1),/copy/);
@@ -31,8 +35,8 @@ assert.throws(()=>A.ctLz(b(2,0,0,1,0),0),/Truncated/);
 assert.equal(A.loROM(0x808000),0);assert.equal(A.loROM(0x86fa01),0x37a01);
 assert.equal(A.hiROM(0xe42000),0x242000);
 assert.throws(()=>A.loROM(0x800001));assert.throws(()=>A.hiROM(0xbfffff));
-const counts={mmx2:{Characters:4,Enemies:2,Items:2,"Boss portraits":8},ct:{Portraits:7,Characters:7,Enemies:56,Bosses:23,"Equipment menu icons":10},smw:{"Power-ups":5,Characters:2,Enemies:4,Bosses:1}};
-const pinned={mmx2:"f3246755f608a1e1dc9c848b61da3b824c7853b29b3be40df6fc7f2793a887ed",ct:"06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",smw:"0838e531fe22c077528febe14cb3ff7c492f1f5fa8de354192bdff7137c27f5b"};
+const counts={mmx:{Characters:3,Enemies:3,HUD:1,Bosses:1,"Boss portraits":8},mmx3:{Characters:6,HUD:2,Items:1,Enemies:1,Bosses:8,"Boss portraits":8},mm7:{Characters:9,Enemies:4,Bosses:1,Objects:1,HUD:1,"Boss portraits":8,Items:4},mmx2:{Characters:4,Enemies:2,Items:2,"Boss portraits":8},ct:{Portraits:7,Characters:7,Enemies:56,Bosses:23,"Equipment menu icons":10},smw:{"Power-ups":5,Characters:2,Enemies:4,Bosses:1}};
+const pinned={mmx:"b8f70a6e7fb93819f79693578887e2c11e196bdf1ac6ddc7cb924b1ad0be2d32",mmx3:"65b03268afac296330e8ff8d60dd0825879e13ed658b37713c034a3bd074f1d7",mm7:"a255fec32453739903a1954149f19bc9658f4a415600b44badf1d4e5e13a16f9",mmx2:"f3246755f608a1e1dc9c848b61da3b824c7853b29b3be40df6fc7f2793a887ed",ct:"06d1c2b06b716052c5596aaa0c2e5632a027fee1a9a28439e509f813c30829a9",smw:"0838e531fe22c077528febe14cb3ff7c492f1f5fa8de354192bdff7137c27f5b"};
 for (const game of Object.keys(pinned)){
   const wrong=new Uint8Array(32768);
   assert.equal(await ForgeHubROMArt.identify(wrong),null);
@@ -45,9 +49,9 @@ assert.ok(scripts.every(name=>html.includes('./'+name)&&sw.includes('/v2/'+name)
 assert.ok(html.indexOf(scripts[0])<html.indexOf(scripts[1])&&html.indexOf(scripts[1])<html.indexOf(scripts[2]));
 console.log("Synthetic decompression, pointer, revision rejection and original five-game routing checks passed.");
 const arg=process.argv.indexOf("--rom-dir");
-if(arg===-1){console.log("Three real-cartridge profiles skipped: supply --rom-dir containing mmx2.smc, ct.sfc, smw.sfc.");process.exit(0);}
+if(arg===-1){console.log("Six real-cartridge profiles skipped: supply --rom-dir containing mmx.smc, mmx2.smc, mmx3.smc, mm7.smc, ct.sfc, smw.sfc.");process.exit(0);}
 const dir=resolve(process.argv[arg+1]), expected=JSON.parse(readFileSync(new URL("../tests/snes-art-expansion/observed-reference-hashes.json",import.meta.url),"utf8"));
-const files={mmx2:"mmx2.smc",ct:"ct.sfc",smw:"smw.sfc"};
+const files={mmx:"mmx.smc",mmx3:"mmx3.smc",mm7:"mm7.smc",mmx2:"mmx2.smc",ct:"ct.sfc",smw:"smw.sfc"};
 let observations=0, total=0;
 for(const [game,file] of Object.entries(files)){
   const input=new Uint8Array(readFileSync(join(dir,file))),before=sha(input);
@@ -77,6 +81,11 @@ for(const [game,file] of Object.entries(files)){
   console.log(game,entries.length,JSON.stringify(groups));
 }
 assert.equal(observations,Object.keys(expected).length);
+if(existsSync(join(dir,"mmx10.smc"))) {
+  const alternate=new Uint8Array(readFileSync(join(dir,"mmx10.smc")));
+  assert.equal(await ForgeHubROMArt.identify(alternate),null,"USA Rev 1.0 is not the verified X1 revision");
+  console.log("Mega Man X USA Rev 1.0 rejected; USA Rev 1.1 supported.");
+}
 console.log("Real cartridge entries:",total,"; independent native reference hashes:",observations);
 
 // Optional original five-game test: still uses the unmodified native API with real local cartridges.

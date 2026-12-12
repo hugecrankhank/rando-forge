@@ -45,11 +45,32 @@ const ForgeSNESArt = (() => {
     }
     return out;
   }
-  function x2Bank(r, id) {
-    if (!Number.isInteger(id) || id < 0 || id >= 165) throw Error("Unknown X2 graphic bank");
-    const row = 0x37a01 + id * 5, length = u16(r, row + 3);
-    if (!length || length % 32) throw Error("X2 record is not a tile bank");
-    return x2Lz(r, loROM(u24(r, row)), length);
+  // X1 packs eight output bytes per mask. Zero bits repeat the supplied
+  // constant, set bits consume literal bytes. Bound both source and output.
+  function x1Rle(r, at, size) {
+    if (!Number.isInteger(size) || size < 8 || size > 65536 || size % 8) throw Error("Invalid X1 graphic length");
+    const result = new Uint8Array(size);
+    let position = 0;
+    const read = () => { checkRange(r, at, 1); return r[at++]; };
+    while (position < size) {
+      const mask = read(), fill = read();
+      for (let bit = 7; bit >= 0; bit--) result[position++] = (mask & (1 << bit)) ? read() : fill;
+    }
+    return result;
+  }
+  // Independently checked directories in the pinned US cartridge revisions.
+  // X1's first entry is not a usable cartridge graphics pointer.
+  const capcomDirectory = {
+    mmx:[0x376f4,169,1], mmx2:[0x37a01,165,0],
+    mmx3:[0x37732,221,0], mm7:[0xe993,184,0]
+  };
+  function capcomBank(game, r, id) {
+    const [start,count,min] = capcomDirectory[game];
+    if (!Number.isInteger(id) || id < min || id >= count) throw Error("Unknown Capcom graphic bank");
+    const row = start + id * 5, length = u16(r,row + 3);
+    if (!length || length % 32) throw Error("Capcom record is not a tile bank");
+    const address = u24(r,row), at = game === "mm7" ? hiROM(address) : loROM(address);
+    return game === "mmx" ? x1Rle(r,at,length) : x2Lz(r,at,length);
   }
   // LC_LZ2: short/extended commands, literal/fill/sequence/absolute copy.
   // The SMW bank directory supplies a fixed expected output size.
@@ -123,7 +144,7 @@ const ForgeSNESArt = (() => {
 
   function layouts(game, r, add) {
     const cache = new Map(), readBank = id => {
-      if (!cache.has(id)) cache.set(id, game === "mmx2" ? x2Bank(r,id) : smwBank(r,id));
+      if (!cache.has(id)) cache.set(id, game === "smw" ? smwBank(r,id) : capcomBank(game,r,id));
       return cache.get(id);
     };
     for (const recipe of ForgeSNESLayouts[game]) {
@@ -206,6 +227,6 @@ const ForgeSNESArt = (() => {
       add("Equipment menu icons",label,() => ({...image,rgba:image.rgba.slice()}));
     });
   }
-  return Object.freeze({ct, mmx2:(r,add)=>layouts("mmx2",r,add), smw:(r,add)=>layouts("smw",r,add),
-    ctPose,ctLz,x2Lz,smwLz,loROM,hiROM});
+  return Object.freeze({ct, ...Object.fromEntries(["mmx","mmx2","mmx3","mm7","smw"].map(game=>[game,(r,add)=>layouts(game,r,add)])),
+    ctPose,ctLz,x1Rle,x2Lz,smwLz,loROM,hiROM});
 })();

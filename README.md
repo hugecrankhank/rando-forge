@@ -33,10 +33,10 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Terranigma | Ark and Elle |
 | EarthBound | 152 enemies and 61 bosses |
 | Castlevania: Dracula X | Richter Belmont and a candle |
-| Mega Man 7 | Mega Man and Rush |
-| Mega Man X | X and the life energy meter |
+| Mega Man 7 | 9 Mega Man, Rush and Dr. Light poses, 4 stage enemies, Shirokumachine GTV attack pose, 8 Robot Master stage-select portraits, 4 item-menu icons, a timed hazard and HUD |
+| Mega Man X (USA Rev 1.1) | 3 X poses, 3 enemies, 8 Maverick stage-select portraits, Boomer Kuwanger stage-intro pose and HUD |
 | Mega Man X2 | 4 X poses, 2 enemies, 2 item icons, 8 Maverick stage-select portraits |
-| Mega Man X3 | X and the extra-life icon |
+| Mega Man X3 | 6 character poses (including Zero), 1 enemy, 8 Maverick stage-select portraits, 8 stage-intro body poses, 1 life-energy pickup and 2 HUD entries |
 
 | New NES game | Named artwork available |
 |---|---|
@@ -54,7 +54,7 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Mega Man | 6 Robot Master stage-select portraits |
 | Mega Man 2, 3, 4, 5 and 6 | 8 Robot Master stage-select portraits per game |
 
-The expanded Chrono Trigger, Super Mario World, and Mega Man X2 profiles use original, revision-bound direct ROM readers, without emulator execution. See [validation and commercial distribution notes](tests/snes-art-expansion/README.md).
+The expanded Chrono Trigger, Super Mario World, and four SNES Mega Man profiles use original, revision-bound direct ROM readers, without emulator execution. See [validation and commercial distribution notes](tests/snes-art-expansion/README.md).
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 
