@@ -7,7 +7,7 @@ for(const [game,label] of Object.entries(C.games)){const group=document.createEl
 const gameButtons={native:new Map(),scale:new Map()};
 for(const [kind,buttons] of Object.entries(gameButtons)){
  const group=$(kind==="native"?"preview-games":"scale-preview-games");
- for(const [game,label] of Object.entries(C.games)){
+ for(const [game,label] of Object.entries(C.games).filter(([id])=>assets.some(a=>a.game===id))){
   const button=document.createElement("button");
   button.type="button";button.textContent=label;button.setAttribute("aria-pressed","false");
   button.addEventListener("click",()=>{

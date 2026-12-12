@@ -1,5 +1,5 @@
 import fs from "node:fs";
-const M=new Function(fs.readFileSync(new URL("scale-core.js",import.meta.url),"utf8")+"\nreturn ForgeScaleCore")();
+const M=new Function(["core.js","cross.js","scale-core.js"].map(f=>fs.readFileSync(new URL(f,import.meta.url),"utf8")).join("\n")+"\nreturn ForgeScaleCore")();
 function tests(M){
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++},same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]),reject=(f,m)=>{let e=false;try{f()}catch{e=true}ok(e,m)};
  const meta={sourceGame:"sm",targetGame:"sm",item:"hyper-beam",display:"pickup"};

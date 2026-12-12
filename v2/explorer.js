@@ -76,17 +76,105 @@ function raw(){data=rom;const s=$("region");s.replaceChildren(...info.regions.ma
 async function load(file,game){
  if(!file)return;if((parts.size||frames.length||layouts.length)&&!window.confirm("Loading another ROM clears the current assembly, frames and unsaved layouts. Continue?"))return;
  const token=++loadToken;
+ if(typeof ForgeHubROMArt!=="undefined") clearNamed();
  if(file.size>32*1024*1024)throw Error("File exceeds 32 MiB");
  const bytes=new Uint8Array(await file.arrayBuffer()), parsed=C.regions(bytes,file.name);
  if(token!==loadToken)return;
  stop();rom=bytes;info=parsed;parts.clear();undo=[];frames=[];active=-1;layouts=[];layoutHash=null;renderLayouts();resetScan();
  if(game&&[...$("game").options].some(o=>o.value===game))$("game").value=game;
+ if(typeof ForgeHubROMArt!=="undefined") {
+   const identified=await ForgeHubROMArt.identify(bytes);
+   if(token!==loadToken)return;
+   if(identified) {
+     namedSource=identified;
+     $("game").value=identified.game;
+     $("native-title").textContent=ForgeCross.profiles[identified.game].name+" · named ROM artwork";
+     $("native-art").hidden=false;
+   }
+ }
  const metroid=typeof ForgeMetroidBosses!=="undefined" && ForgeMetroidBosses.supports(bytes);
  const zelda=typeof ForgeZeldaEnemies!=="undefined" && ForgeZeldaEnemies.identify(bytes);
+ if(metroid||zelda)$("game").value=metroid?"m1":zelda;
  $("boss-row").hidden=!(metroid||zelda);
  $("bosses").hidden=!metroid;
  $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
+}
+let namedSource=null, namedAssets=[], namedGroup=[];
+function clearNamed(){
+ namedSource=null;namedAssets=[];namedGroup=[];
+ $("native-asset").replaceChildren();$("native-group").replaceChildren();
+ $("native-art").hidden=$("native-results").hidden=true;
+ $("native-read").disabled=false;$("native-message").textContent="";
+}
+function selectedNamed(){return namedGroup[Number($("native-asset").value)]}
+function previewNamed(){
+ const asset=selectedNamed(), p=asset.render();
+ if(!p)throw Error("Could not decode "+asset.label);
+ draw($("native-preview"),p);
+ $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels";
+}
+function chooseNamedPage(){
+ const start=Number($("native-page").value)||0;
+ const page=namedGroup.slice(start,start+250);
+ $("native-asset").replaceChildren(...page.map((a,i)=>new Option(a.label,String(start+i))));
+ previewNamed();
+}
+function chooseNamedGroup(){
+ namedGroup=namedAssets.filter(a=>a.group===$("native-group").value);
+ const pages=[];
+ for(let i=0;i<namedGroup.length;i+=250)pages.push(new Option((i+1)+"–"+Math.min(i+250,namedGroup.length),String(i)));
+ $("native-page").replaceChildren(...pages);$("native-page-label").hidden=pages.length===1;
+ $("native-zip").textContent=pages.length===1?"Download category ZIP":"Download selected range ZIP";
+ chooseNamedPage();
+}
+if(typeof ForgeHubROMArt!=="undefined"){
+ on("native-read",async()=>{
+   const source=namedSource, token=loadToken;
+   if(!source)return;
+   $("native-read").disabled=true;
+   $("native-message").textContent="Reading artwork from this ROM…";
+   try {
+     const checkpoint=async()=>{
+       await new Promise(resolve=>setTimeout(resolve,0));
+       if(token!==loadToken)throw Error("Source changed.");
+     };
+     const assets=await ForgeHubROMArt.assets(source,{jsnes:window.jsnes,snes:window.Snes9xCore,wasm:"./emu/snes9x.wasm",checkpoint});
+     if(token!==loadToken)return;
+     if(!assets.length)throw Error("No named artwork was decoded.");
+     namedAssets=assets;
+     const groups=[...new Set(assets.map(a=>a.group))];
+     $("native-group").replaceChildren(...groups.map(g=>new Option(g+" ("+assets.filter(a=>a.group===g).length+")",g)));
+     $("native-results").hidden=false;chooseNamedGroup();
+   }catch(e){if(token===loadToken){$("native-message").textContent=e.message;$("native-read").disabled=false}}
+ });
+ on("native-page",chooseNamedPage,"change");on("native-group",chooseNamedGroup,"change");on("native-asset",previewNamed,"change");
+ for(const [id,z] of [["native-png",1],["native-png8",8]])on(id,async()=>{
+   const asset=selectedNamed(),name=namedSource.game+"-"+asset.id;
+   download(name+"-"+z+"x.png",await png(asset.render(),z));
+ });
+ on("native-edit",async()=>{
+   const asset=selectedNamed(),game=namedSource.game;
+   await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:asset.id,display:"tracker"},asset.render(),[],1);
+ });
+ on("native-zip",async()=>{
+   const group=namedGroup.slice(),game=namedSource.game,token=loadToken;
+   // Each ZIP stays within the existing artist import file-count limit.
+   const start=Number($("native-page").value)||0;
+   {
+     const files=[];
+     for(const asset of group.slice(start,start+250)){
+       const image=asset.render();
+       for(const z of [1,8]){
+         const blob=await png(image,z);
+         if(token!==loadToken)return;
+         files.push({path:game+"/tracker/"+z+"x/"+asset.id+".png",bytes:new Uint8Array(await blob.arrayBuffer())});
+       }
+     }
+     const suffix=group.length>250?"-"+(1+start/250):"";
+     download(game+"-"+slug(group[0].group)+suffix+".zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));
+   }
+ });
 }
 async function shelf(){
  const list=await window.ForgeROMs?.list()||[];

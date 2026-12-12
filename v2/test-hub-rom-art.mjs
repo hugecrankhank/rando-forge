@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { runInThisContext } from "node:vm";
+
+const require = createRequire(import.meta.url);
+const read = (name) => readFileSync(new URL(name, import.meta.url));
+for (const module of ["core", "cross", "explorer-core", "nes-boss-core", "nes-discovery-core",
+  "smrpg-art", "inventory-captures", "nes-layouts", "scene-captures", "hub-rom-art"]) {
+  runInThisContext(read(module + ".js").toString());
+}
+const counts = {
+  tq:29, ff4:14, ff5:109, ff6:642, ffmq:64, ct:7, som:90, smrpg:38,
+  smw:5, iog:36, sb:64, terra:2, eb:213, cvdx:2, mm7:2, mmx:2, mmx2:1, mmx3:2,
+  ff1:17, glr:21, bm:2, crys:1, dw1:3, dw2:3, dw3:2, dw4:3, cv1:2, cv2:21,
+  cv3:2, mm1:6, mm2:8, mm3:8, mm4:8, mm5:8, mm6:8
+};
+assert.deepEqual(Object.keys(counts).sort(), ForgeCross.ids.filter(g=>!ForgeCross.crossIds.includes(g)).sort());
+assert.equal(ForgeCross.ids.filter(g=>ForgeCross.profiles[g].nes).length,20);
+assert.equal(ForgeCross.ids.filter(g=>!ForgeCross.profiles[g].nes).length,20);
+assert.equal(await ForgeHubROMArt.identify(new Uint8Array(32768)),null);
+
+// Optional paths are local cartridges. No ROM or decoded artwork is required
+// to check the catalog, and neither is stored by this test.
+for (const filename of process.argv.slice(2)) {
+  const original=new Uint8Array(readFileSync(filename));
+  const src=await ForgeHubROMArt.identify(original);
+  assert.ok(src,"Unrecognized cartridge: "+filename);
+  const nes=ForgeCross.profiles[src.game].nes;
+  const wrapped=new Uint8Array(src.r.length+512+(nes?16:0));
+  if(nes){wrapped.set(src.file.subarray(0,16));wrapped[6]|=4;}
+  wrapped.set(src.r,wrapped.length-src.r.length);
+  assert.equal((await ForgeHubROMArt.identify(wrapped))?.game,src.game);
+  wrapped[wrapped.length-1]^=1;
+  assert.equal(await ForgeHubROMArt.identify(wrapped),null);
+  if(nes){
+    const bad=src.file.slice();bad[6]^=16;
+    assert.equal(await ForgeHubROMArt.identify(bad),null);
+  }
+  const assets=await ForgeHubROMArt.assets(src,{
+    jsnes:require("./emu/jsnes/jsnes.min.js"),snes:require("./emu/core.js"),
+    wasm:read("emu/snes9x.wasm"),checkpoint:async()=>{}
+  });
+  assert.equal(assets.length,counts[src.game]);
+  assert.equal(new Set(assets.map(a=>a.id)).size,assets.length);
+  for(const asset of assets){
+    assert.ok(ForgeCross.validId(asset.id),asset.id);
+    const pose=asset.render();
+    assert.equal(pose.rgba.length,pose.w*pose.h*4,asset.id);
+    assert.ok(pose.rgba.some((v,i)=>i%4===3&&v),asset.id);
+  }
+  console.log(src.game,assets.length,"named entries");
+}
+console.log("Hub catalog checks passed.");

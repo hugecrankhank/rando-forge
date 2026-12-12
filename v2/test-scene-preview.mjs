@@ -1,6 +1,8 @@
 import fs from "node:fs";
 const read=f=>fs.readFileSync(new URL(f,import.meta.url),"utf8");
+const profiles=read("core.js")+"\n"+read("cross.js")+"\n";
 async function tests(assetsCode,coreCode,ui,html){
+ coreCode=profiles+coreCode;
  let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++};
  const {C,assets}=new Function(assetsCode+"\n"+coreCode+"\nreturn {C:ForgeSceneCore,assets:ForgeSceneAssets};")();
  ok(assets.length===8,"eight scenes");ok(new Set(assets.map(x=>x.game)).size===5,"all games");
@@ -35,7 +37,7 @@ async function tests(assetsCode,coreCode,ui,html){
  ok(buttons.length===5&&scaleButtons.length===5,"five shortcuts in each editor");
  const version=new Canvas();version.width=8;version.height=16;
  window.ForgeScenePreview.setNative(sprite,game=>game==="m1"?{canvas:version,label:"Saved Metroid variant"}:{canvas:sprite});
- for(const [i,[game,label]] of Object.entries(C.games).entries()){
+ for(const [i,[game,label]] of Object.entries(C.games).filter(([id])=>assets.some(a=>a.game===id)).entries()){
   const group=i%2?buttons:scaleButtons;
   ok(group[i].textContent===label,"button label "+game);
   await group[i].fire("click");await flush();

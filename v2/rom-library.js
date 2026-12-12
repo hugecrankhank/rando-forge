@@ -5,7 +5,7 @@
 "use strict";
 const $=id=>document.getElementById(id),box=$("rom-shelf");if(!box)return;
 const DB="rando-forge-roms",ST="roms",PREF="rando-forge-rom-prefs";
-const GAMES={z1:"Zelda I",z2:"Zelda II",m1:"Metroid",alttp:"A Link to the Past",sm:"Super Metroid"};
+const GAMES=Object.fromEntries(ForgeCross.ids.map(id=>[id,ForgeCross.profiles[id].name]));
 let pref={remember:true,src:null,dst:null};try{Object.assign(pref,JSON.parse(localStorage.getItem(PREF)||"{}"))}catch(e){}
 const savePref=()=>{try{localStorage.setItem(PREF,JSON.stringify(pref))}catch(e){}};
 function db(){return new Promise((ok,no)=>{if(typeof indexedDB==="undefined")return no(Error("This browser can’t keep files"));const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>q.result.createObjectStore(ST,{keyPath:"hash"});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
@@ -31,8 +31,8 @@ async function draw(){
   ul.replaceChildren(...list.map(r=>{const li=document.createElement("li"),t=document.createElement("div"),b=document.createElement("div");
     t.className="rom-name";t.innerHTML="<strong></strong><small></small>";t.firstChild.textContent=(GAMES[r.game]||r.game)+(r.revision?" · "+r.revision:"");t.lastChild.textContent=r.name+(pref.src===r.hash?" · source":"")+(pref.dst===r.hash?" · destination":"");
     b.className="row";const btn=(label,fn,title)=>{const x=document.createElement("button");x.type="button";x.textContent=label;if(title)x.title=title;x.addEventListener("click",fn);b.append(x)};
-    btn("Source",()=>use("src",r.hash),"Load as the source ROM");btn("Destination",()=>use("dst",r.hash),"Load as the destination ROM");
-    if(r.game&&/^(z1|z2|m1)$/.test(r.game))btn("Tile sheet",async()=>{window.ForgeWorkspace?.show("quick");await window.ForgeQuick?.openFile(new File([r.bytes],r.name))},"Open in Quick convert’s NES tile sheet");
+    btn("Source",()=>use("src",r.hash),"Load as the source ROM");if(ForgeCross.crossIds.includes(r.game))btn("Destination",()=>use("dst",r.hash),"Load as the destination ROM");
+    if(ForgeCross.profiles[r.game]?.nes)btn("Tile sheet",async()=>{window.ForgeWorkspace?.show("quick");await window.ForgeQuick?.openFile(new File([r.bytes],r.name))},"Open in Quick convert’s NES tile sheet");
     btn("Remove",()=>remove(r.hash),"Forget this ROM in this browser");li.append(t,b);return li}))}
 $("rom-remember").addEventListener("change",e=>{pref.remember=e.target.checked;savePref();say(pref.remember?"ROMs you load will be kept in this browser.":"New ROMs won’t be kept. The ones already kept stay until you remove them.")});
 $("rom-forget-all").addEventListener("click",async()=>{for(const r of await all())await tx("readwrite",o=>o.delete(r.hash));pref.src=pref.dst=null;savePref();draw();say("All kept ROMs removed from this browser.")});

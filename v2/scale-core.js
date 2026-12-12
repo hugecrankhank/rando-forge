@@ -3,7 +3,7 @@
 // are deliberately enforced only by the existing 1x console editor.
 const ForgeScaleCore = (function(){
  const SCALES=Object.freeze([1,2,4,8,10,20]),MAX_BASE=320,MAX_SIDE=1280,scalesFor=(w,h)=>SCALES.filter(s=>w*s<=MAX_SIDE&&h*s<=MAX_SIDE),MAX_HISTORY=24*1024*1024;
- const games=["z1","z2","m1","alttp","sm"],displays=["pickup","ground","inventory","tracker"];
+ const games=ForgeCross.ids,displays=["pickup","ground","inventory","tracker"];
  const validId=s=>typeof s==="string"&&/^[a-z0-9][a-z0-9._-]{0,99}$/.test(s);
  function dimensions(w,h){if(![w,h].every(v=>Number.isInteger(v)&&v>=1&&v<=MAX_SIDE))throw Error("Artwork dimensions must be 1–1280 pixels");return w*h*4}
  function validImage(p){return !!p&&[p.w,p.h].every(v=>Number.isInteger(v)&&v>=1&&v<=MAX_SIDE)&&p.rgba instanceof Uint8ClampedArray&&p.rgba.length===p.w*p.h*4}
