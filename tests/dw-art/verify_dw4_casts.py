@@ -3,6 +3,7 @@ import ctypes as C
 import json
 import hashlib
 from collections import defaultdict
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -91,6 +92,86 @@ def check_sample(record, key, frame, symbols, rgb_at):
         assert all(v == code for i, v in enumerate(pal) if i < 16 or i % 4)
 
 
+# PRG payload offsets. The 195 selector bytes end where the bank bitset begins.
+ENCOUNTER_MAP = 0x532d5
+BANK_FLAGS = 0x53398
+READ = C.CFUNCTYPE(C.c_uint8, C.c_uint)
+
+
+@contextmanager
+def native_encounter(selector, read_table, run, checkpoint):
+    first, second = 0x6e45, 0x6e46
+    old = {addr: read_table[addr] for addr in (first, second)}
+    handlers = {addr: READ(ptr) for addr, ptr in old.items()}
+    seen = False
+
+    @READ
+    def encounter(addr):
+        nonlocal seen
+        handlers[addr](addr)
+        seen = True
+        return selector if addr == first else 255
+
+    try:
+        for addr in old:
+            read_table[addr] = C.cast(encounter, C.c_void_p).value
+        for button in ['UP', 'RIGHT', 'DOWN', 'LEFT'] * 4:
+            run(100, button)
+            if seen:
+                run(260)
+                break
+        assert seen, f'Encounter selector {selector} never reached battle setup'
+        checkpoint()
+        yield
+    finally:
+        for addr, ptr in old.items():
+            read_table[addr] = ptr
+
+
+def verify_encounter_bounds(lib, rom, symbols, run, checkpoint):
+    """Observe the native banked reader in three valid and two out-of-table trials."""
+    payload = memoryview(rom)[16:]
+    assert payload[0x51f11:0x51f14] == bytes.fromhex('bd d5 b2')
+    assert payload[0x51f53:0x51f56] == bytes.fromhex('b9 98 b3')
+    size = lib.retro_serialize_size()
+    initial = C.create_string_buffer(size)
+    assert lib.retro_serialize(initial, size)
+    table = (C.c_void_p * 65536).from_address(symbols['ARead'])
+    pages = (C.c_void_p * 32).from_address(symbols['Page'])
+    prg = (C.c_void_p * 32).from_address(symbols['PRGptr'])[0]
+    pc = C.c_uint16.from_address(symbols['X'] + 4)
+    try:
+        for selector, graphic, text in [(70, 20, 'Rogue'), (173, 173, 'item shop'),
+                                        (194, 193, 'Bakor'), (204, 20, 'Alchemist'),
+                                        (206, 173, 'Guardsman')]:
+            assert lib.retro_unserialize(initial, size)
+            offset = ENCOUNTER_MAP + selector
+            addr = 0x8000 + offset % 0x4000
+            original = table[addr]
+            handler = READ(original)
+            reads = []
+
+            @READ
+            def observe(address):
+                value = handler(address)
+                if pc.value == 0xff7b:
+                    reads.append((pages[address >> 11] + address - prg, value))
+                return value
+
+            try:
+                table[addr] = C.cast(observe, C.c_void_p).value
+                with native_encounter(selector, table, run, checkpoint):
+                    run(1, 'WAIT')
+                    assert (offset, graphic) in reads and payload[offset] == graphic
+                    assert C.c_uint8.from_address(symbols['RAM'] + 0x440).value == graphic
+                    assert text in cast_message(rom, symbols), (selector, cast_message(rom, symbols))
+            finally:
+                table[addr] = original
+    finally:
+        assert lib.retro_unserialize(initial, size)
+    print('Verified three in-range selectors and two out-of-range reads into the graphics-bank table.')
+
+
 def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs = json.loads(Path(__file__).with_name('dw4-remaining-motion-refs.json').read_text())
     refs.update(json.loads(Path(__file__).with_name('dw4-outcome-refs.json').read_text()))
@@ -98,26 +179,25 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs.update(json.loads(Path(__file__).with_name('dw4-slime-formation-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-split-and-breath-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-double-and-breath-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-staff-and-wave-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
         if replay:
+            selector = replay['selector']
+            assert 0 <= selector < BANK_FLAGS - ENCOUNTER_MAP, ('Out-of-table encounter', selector)
+            assert rom[16 + ENCOUNTER_MAP + selector] == record.get('monsterId', 0)
             caster = record.get('caster', {}).get('id', -1)
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 273
+    assert sum(map(len, trials.values())) == 277
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
     assert lib.retro_serialize(initial, size)
     sram = lib.retro_get_memory_data(0)
     read_table = (C.c_void_p * 65536).from_address(symbols['ARead'])
-    read_type = C.CFUNCTYPE(C.c_uint8, C.c_uint)
-    first, second = 0x6e45, 0x6e46
-    old = {addr: read_table[addr] for addr in (first, second)}
-    handlers = {addr: read_type(ptr) for addr, ptr in old.items()}
-
     for (selector, caster, slot, shift, target, female_hero), records in sorted(trials.items()):
         assert lib.retro_unserialize(initial, size)
         if caster >= 0:
@@ -129,30 +209,24 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 assert target == 0
                 # Hero appearance option written by the original new-quest menu.
                 C.c_uint8.from_address(sram + 0x15c).value = 1
-        seen = False
-
-        @read_type
-        def encounter(addr):
-            nonlocal seen
-            handlers[addr](addr)
-            seen = True
-            return selector if addr == first else 255
-
-        try:
-            for addr in old:
-                read_table[addr] = C.cast(encounter, C.c_void_p).value
-            for button in ['UP', 'RIGHT', 'DOWN', 'LEFT'] * 4:
-                run(100, button)
-                if seen:
-                    run(260)
-                    break
-            assert seen, f'Encounter selector {selector} never reached battle setup'
-            checkpoint()
+        with native_encounter(selector, read_table, run, checkpoint):
             monster = C.c_uint8.from_address(symbols['RAM'] + 0x440).value
             assert all(record.get('monsterId', 0) == monster for record in records)
             samples, messages, enemy_records = defaultdict(list), defaultdict(list), {}
             enemy_groups = {}
             for record in records:
+                preceding = record['replay'].get('precedingFlash')
+                if preceding:
+                    flash = refs[preceding['id']]
+                    assert flash['effect'] == 'overlay' and flash['monsterId'] == monster
+                    assert flash['spellName'] == record['actionName']
+                    tick = preceding['start']
+                    samples[tick - 1].append((flash, 'normal'))
+                    for step in flash['sheet']['timeline']:
+                        for _ in range(step['durationFrames']):
+                            samples[tick].append((flash, step['key']))
+                            tick += 1
+                    samples[tick].append((flash, 'normal'))
                 start = record['sheet']['observedStart']
                 end = record['sheet']['observedStableFrame']
                 if record.get('continuation', {}).get('observedStart', 0) == 0:
@@ -199,7 +273,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 for msg in messages.get(t, ()):
                     text = cast_message(rom, symbols)
                     assert (' ' + msg + ' ') in (' ' + text + ' '), (selector, t, msg, text)
-        finally:
-            for addr, ptr in old.items():
-                read_table[addr] = ptr
-    print('Verified 273 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 277 player and enemy replays, battle messages, native timings and display pixels.')

@@ -20,10 +20,25 @@ const ForgeDW4Art=(()=>{
       return ForgeNESBossCore.crop(ForgeExplorerCore.compose(parts,w,h),{x:0,y:0,w,h},{trim:true});
     }}));
   }
-  function graphics(r,id,bank){
+  const encounterMap=0x532d5,bankFlags=0x53398;
+  function encounterGraphic(r,selector){
+    check(r);
+    if(!Number.isInteger(selector)||selector<0||selector>=bankFlags-encounterMap)throw Error('Invalid DWIV encounter selector');
+    const id=r[encounterMap+selector];
+    if(id>=194)throw Error('Invalid encounter graphics record');
+    return id;
+  }
+  function graphicsBank(r,id){
+    // Bank 20's selector routine handles six records before reading the packed flags.
+    if([0x14,0x2e,0x3f,0xb2,0xc0].includes(id))return 20;
+    if(id===0xb1)return 16;
+    return 6+((r[bankFlags+(id>>>3)]>>>(7-(id&7)))&1);
+  }
+  function graphics(r,id){
     check(r);if(!Number.isInteger(id)||id<0||id>=194)throw Error('Invalid monster record ID');
     const at=0x533b1+id*5,n=r[at],ptr=r[at+1]|r[at+2]<<8,pp=(r[at+3]|r[at+4]<<8)+0x48000;
-    if(!n||!Number.isInteger(bank)||bank<0||bank>=32||ptr<0x8000||ptr>=0xc000||pp<0x5377b||pp>=0x54000)throw Error('Invalid monster descriptor');
+    const bank=graphicsBank(r,id);
+    if(!n||ptr<0x8000||ptr>=0xc000||pp<0x5377b||pp>=0x54000)throw Error('Invalid monster descriptor');
     let pos=bank*0x4000+ptr-0x8000,end=(bank+1)*0x4000;
     const read=()=>{if(pos>=end)throw Error('Truncated monster stream');return r[pos++];};
     const tiles=[];
@@ -42,7 +57,7 @@ const ForgeDW4Art=(()=>{
   }
   function enemy(r,id,visibleParts){
     check(r);if(!Number.isInteger(id)||id<0||id>=194)throw Error('Invalid monster record ID');
-    const [,bank,layout]=ForgeDW4MonsterLayouts[id],{tiles,palettes}=graphics(r,id,bank);
+    const layout=ForgeDW4MonsterLayouts[id][2],{tiles,palettes}=graphics(r,id);
     const parts=layout.map(([x,y,t,p,f,behind])=>{
       if(!tiles[t]||!palettes[p]||behind)throw Error('Invalid observed battle layout');
       return {x,y,indices:tiles[t],palette:palettes[p],fx:!!(f&1),fy:!!(f&2),transparent:true};
@@ -90,7 +105,7 @@ const ForgeDW4Art=(()=>{
     function tile(source,index){
       if(!Number.isInteger(source)||!Number.isInteger(index))throw Error('Invalid transformation tile selector');
       if(source===-4){if(index!==0)throw Error('Invalid erase mask');return new Uint8Array(64).fill(1);}
-      if(source===-1){initial??=graphics(r,174,7).tiles;const t=initial[index];if(!t)throw Error('Invalid initial battle tile');return t;}
+      if(source===-1){initial??=graphics(r,174).tiles;const t=initial[index];if(!t)throw Error('Invalid initial battle tile');return t;}
       if(source===-2){if(index<start||index+16>end)throw Error('Invalid raw transformation tile pointer');return ForgeExplorerCore.tile(r,index,'Nes2');}
       if(source===-3){
         const at=Math.floor(index/4),skip=index%4;
@@ -303,5 +318,5 @@ const ForgeDW4Art=(()=>{
     ForgeDW4NecroLayouts.forEach(([name],i)=>register('Bosses',name,()=>transformation(r,i+1),`necro-${i+1}`));
     for(const e of items(r))register('Item labels',e.name,e.render,e.id);
   }
-  return Object.freeze({items,enemy,transformation,transformationFrame,outcomeFrame,slimeFormation,add});
+  return Object.freeze({items,enemy,encounterGraphic,transformation,transformationFrame,outcomeFrame,slimeFormation,add});
 })();

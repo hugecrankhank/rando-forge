@@ -49,7 +49,7 @@ const corrupt2=src2.r.slice();corrupt2[0x11101]=0;assert.throws(()=>ForgeDW2Art.
 await assert.rejects(ForgeHubROMArt.assets({...src2,r:corrupt2}),/revision/);assert.equal(sha(in2),hash2);
 console.log('DW2: all 82 native monster IDs, 61 named item records, 355 integrated entries, revision rejection and input immutability passed.');
 
-for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,562],['dw4',ForgeDW4Art,126,1068]]){
+for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,562],['dw4',ForgeDW4Art,126,1072]]){
   const expected=refs(game+'-items-refs');assert.equal(Object.keys(expected).length,count);
   const file=new Uint8Array(readFileSync(join(process.argv[arg+1],game+'.nes'))),original=sha(file),source=await ForgeHubROMArt.identify(file);
   assert.equal(source?.game,game);const records=art.items(source.r);assert.equal(records.length,count);
@@ -67,6 +67,13 @@ for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,562],['dw4',ForgeDW4
   }
   if(game==='dw4'){
     const battle=refs('dw4-monster-refs');for(let id=0;id<194;id++)compare(ForgeDW4Art.enemy(source.r,id),battle[id]);
+    const lookup=selector=>ForgeDW4Art.encounterGraphic(source.r,selector);
+    assert.deepEqual([...new Set(Array.from({length:195},(_,i)=>lookup(i)))].sort((a,b)=>a-b),Array.from({length:194},(_,i)=>i));
+    assert.deepEqual([70,173,187,190,194].map(lookup),[20,173,171,171,193]);
+    for(const selector of [-1,0.5,195,204,206,255])assert.throws(()=>lookup(selector),/encounter selector/);
+    const mismatched=source.r.slice();
+    mismatched[0x532d5+129]=lookup(165);
+    assert.throws(()=>ForgeDWEventArt.clips('dw4',mismatched),/encounter mismatch/);
     const stages=refs('dw4-necrosaro-refs');
     compare(ForgeDW4Art.transformation(source.r,0),battle[174]);
     const digests=new Set([battle[174].sha256]);

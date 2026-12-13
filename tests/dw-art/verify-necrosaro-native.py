@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--rom", type=Path, required=True)
     ap.add_argument("--spell-flashes", action="store_true",
                     help="Replay verified DWIV player casts, enemy cast flashes, damage shakes, escapes and battle outcomes")
+    ap.add_argument("--encounter-bounds", action="store_true",
+                    help="Trace the encounter table boundary and the two disputed NPC names")
     args = ap.parse_args()
     rom = args.rom.read_bytes()
     assert len(rom) == 524304 and rom[:4] == b"NES\x1a", "Expected USA iNES cartridge"
@@ -148,6 +150,12 @@ def main():
         sequence([('LEFT',16),('DOWN',100)]);checkpoint()
         run(100,'DOWN');checkpoint()
         sequence([('LEFT',64),('DOWN',240),('DOWN',240),('LEFT',100),('DOWN',150),('RIGHT',100)]);checkpoint()
+        if args.encounter_bounds:
+            from verify_dw4_casts import verify_encounter_bounds
+            verify_encounter_bounds(lib, rom, symbols, run, checkpoint)
+            if not args.spell_flashes:
+                assert args.rom.read_bytes() == rom
+                return
         if args.spell_flashes:
             from verify_dw4_casts import verify_casts
             verify_casts(lib, rom, symbols, run, checkpoint, lambda: frame, rgb_at)

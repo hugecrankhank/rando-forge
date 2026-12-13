@@ -432,3 +432,24 @@ Eight new Impostor clips follow the native battle from the Transform announcemen
 | Noctabat | | Dodged |
 
 The thirteen breath clips start at the attacker’s announcement. Each checks the observed delay to the HUD status change or two-line dodge message and the stationary enemy field. Two additional encounters announced Alchemist and Guardsman while selecting graphics records cataloged as Rogue Knight and Shopkeeper. Those encounters are excluded from these counts. Dragon Warrior IV now has 720 combat/event entries and 1,068 named entries.
+
+## Encounter selectors, Staff of Thunder and freezing waves in development 2.1.39
+
+The US cartridge maps **195 encounter selectors (0–194)** to **194 graphics records (0–193)**. Selectors 187 and 190 both map to graphic 171. The selector map begins at PRG payload offset `0x532D5` and ends immediately before `0x53398`. All offsets here exclude the iNES header. The next 25 bytes select the graphics bank with one bit per graphics record. The cartridge handles six exceptional bank choices before consulting those bits. Forge now reads those banks from the cartridge and checks selectors on the new clips.
+
+| Selector | Observed byte offset | Result in the US cartridge replay |
+|---|---|---|
+| 70 | `0x5331B` | Rogue Knight, graphic 20 |
+| 173 | `0x53382` | Item shop, graphic 173 |
+| 194 | `0x53397` | Bakor, graphic 193, last valid selector |
+| 204 | `0x533A1` | Forced Alchemist encounter reads bank flags with value 20 |
+| 206 | `0x533A3` | Forced Guardsman encounter reads bank flags with value 173 |
+
+The banked CPU reader at `$FF7B` returned each observed byte from its mapped PRG address. Bank 20's code indexes the selector table at `$9F11` and the separate bank flags at `$9F53`. The out-of-range trials explain the previous name mismatch. They provide no valid enemy-to-graphics mapping for either NPC. Every cataloged native replay now checks its selector and expected graphic before entering battle. To reproduce the five control trials, add `--encounter-bounds` to the native verifier command above.
+
+| Actor | New combat clips |
+|---|---|
+| Karon | The Staff of Thunder’s three-line lightning-bolt message and the two-pixel damage shake when Ragnar takes 27 damage in this replay. |
+| Master Malice and Esturk | A separate freezing-wave clip for each actor shows the blinding-lights message, the pause as it clears and the message that the spell effect wears off. The native message rows and timing differ between encounters. |
+
+The native verifier checks the existing yellow staff flash and both white wave flashes in the same encounters as their new outcomes. Each of the four new animation exports records its encounter selector and graphics record. Dragon Warrior IV has 724 combat/event entries and 1,072 named entries in this build.

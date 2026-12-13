@@ -150,6 +150,10 @@ const ForgeDWEventArt=(()=>{
         ...(clip.caster ? {caster:{...clip.caster}} : {monsterId:clip.monster}),
         frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
         timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
+      if(clip.encounterSelector!==undefined){
+        if(game!=='dw4'||ForgeDW4Art.encounterGraphic(r,clip.encounterSelector)!==clip.monster)throw Error('Battle outcome encounter mismatch');
+        animation.encounterSelector=clip.encounterSelector;
+      }
       if(clip.arrivingMonsterId!==undefined)animation.arrivingMonsterId=clip.arrivingMonsterId;
       if(clip.screenOrigin)animation.viewport={w:256,h:240,mode:'battle-display-crop',origin:[...clip.screenOrigin]};
       if(clip.continuation)animation.continuation={...clip.continuation};

@@ -61,7 +61,7 @@ const ForgeDW4RemainingMotion=(() => {
     }
     // Each step selects the visible rows on the current battle-text page.
     // Glyph indices refer to the checked cartridge's font. Zero rows clears the page.
-    function textOutcome(monster,id,action,outcome,kind,heightInRows,rows,steps){
+    function textOutcome(monster,id,action,outcome,kind,heightInRows,rows,steps,y=152){
       const poses={normal:null},timing=[],pageKeys=new Map();
       for(const [count,duration,first=0] of steps){
         let key='normal';
@@ -76,7 +76,7 @@ const ForgeDW4RemainingMotion=(() => {
         }
         timing.push([key,duration]);
       }
-      return clip(monster,id,action,outcome,kind,[32,152,192,heightInRows*8],1,poses,timing,'normal');
+      return clip(monster,id,action,outcome,kind,[32,y,192,heightInRows*8],1,poses,timing,'normal');
     }
     // The split scrolls the enemy rows right by two pixels on alternating frames.
     // Four scroll positions per sheet leave space for both stationary formations.
@@ -120,6 +120,17 @@ const ForgeDW4RemainingMotion=(() => {
       return clip(monster,id,action,outcome,kind,box,cols,
         {normal:shifted(0,0),up:shifted(0,-2),left:shifted(-2,0)},
         hitTiming(),'normal');
+    }
+    function freezingWaves(monster,selector,y,delay){
+      const rows=[
+        [38,22,19,24,14,19,24,17,0,22,19,17,18,30,29,0,29,18,19,24,15],
+        [31,26,25,24,0,54,11,17,24,11,28,120],
+        [56,18,15,0,15,16,16,15,13,30,0,25,16,0,30,18,15,0,29,26,15,22,22],
+        [25,24,0,54,11,17,24,11,28,0,33,15,11,28,29,0,25,16,16,110]
+      ];
+      const outcome=textOutcome(monster,'wave-result','Freezing waves','spell effect wears off','special',2,
+        rows,[[0,delay],[1,1],[2,48],[0,5],[1,2,2],[2,47,2]],y);
+      return {...outcome,encounterSelector:selector};
     }
     function failedCall(caller,delay,hold){
       const message=[38,31,30,0,24,25,30,18,19,24,17,0,18,11,26,26,15,24,29,110];
@@ -169,6 +180,16 @@ const ForgeDW4RemainingMotion=(() => {
     }
     return [
       ...linguars(),
+      freezingWaves(134,165,176,69),
+      freezingWaves(188,188,168,68),
+      {...textOutcome(107,'staff-bolt','Staff of Thunder','lightning bolt message','item',3,[
+        [37,0,12,25,22,30,0,25,16,0,22,19,17,18,30,24,19,24,17],
+        [29,18,25,25,30,29,0,25,31,30,0,16,28,25,23,0,30,18,15],
+        [29,30,11,16,16,110]
+      ],
+        [[0,15],[1,1],[2,1],[3,53]],168),encounterSelector:129},
+      {...damageOutcome(107,'staff-hit','Staff of Thunder','damage shake','item',
+        [110,86,34,54],3,[[2,2]]),encounterSelector:129},
       damageOutcome(64,'party-blaze','Raging blaze','party damage shake','special',
         [62,79,138,50],1,[[2,2],[50,2],[98,2]]),
       damageOutcome(188,'eerie-lights','Eerie lights','damage shake','special',
