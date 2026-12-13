@@ -369,3 +369,23 @@ Dragon Warrior IV has 639 combat/event clips and 987 named entries. The 32 new c
 The native verifier reads the battle message and enemy group records, then compares the crop against the emulator framebuffer for every frame through the settled hold. On mixed-species calls where the battle window only says “appears,” the new group record and the complete sprite identify the ally. Dragonpup’s Butterfly Dragon, for example, takes three video frames to appear. The partial frames use the visible cartridge tile placements and keep the completed sprite’s position. The Slime reinforcement trial uses battle record 169.
 
 Run the existing native replay command with `--spell-flashes` to include these encounters. The fixtures store sprite IDs, observed placements, battle messages and hashes. Forge decodes the artwork from the supplied cartridge.
+
+## King Slime formation in development 2.1.35
+
+In **ROM Explorer → Combat animations**, select any **Slime — King Slime formation** part and choose **Play full phase**. The 20 sheets fit the editor’s 320-pixel limit. Full playback keeps the same 184 × 88 battle area across all sheets. Each animation JSON includes the sheet’s native screen origin and the common playback bounds. Six separate clips cover Slime-C through Slime-H answering calls. With the existing Slime-B arrival, the sequence accounts for all seven reinforcements.
+
+The US NES replay starts with calling Slime record 169. After eight are on screen, the ROM moves them into a stack, compresses them and draws King Slime. The battle group temporarily clears before switching to record 112. The verifier identifies the result by the battle record and settled artwork. The final native dialogue in this encounter reads “Turns into Slime.”
+
+| Replay event | NTSC frame |
+|---|---:|
+| The battle window announces the Slimes | 1015 |
+| First visible movement | 1052 |
+| Old battle group clears | 1184 |
+| King Slime battle record appears | 1225 |
+| Crown and body begin to appear | 1228 |
+| Last spark clears | 1241 |
+| Battle commands return | 1278 |
+
+The phase takes 263 video frames and has 138 distinct visible states. The last 37 frames hold the settled King Slime. The renderer decodes the normal, jumping and compressed poses and the spark tiles from the cartridge. It preserves the native sprite order and eight-sprite scanline limit while the actors overlap.
+
+The native replay checks every frame against both the segment crop and the full battle area. The full-phase UI test checks the displayed pixels and delays across segment boundaries. To repeat it with a local cartridge, run `node v2/test-explorer-ui.mjs --rom-dir <rom-directory> --games dw4 --phase-only --phase-zip king-slime`. The native replay is included in the existing `--spell-flashes` command. Dragon Warrior IV now has 665 combat/event entries and 1,013 named entries.

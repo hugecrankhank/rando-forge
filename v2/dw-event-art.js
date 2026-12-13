@@ -104,6 +104,7 @@ const ForgeDWEventArt=(()=>{
     const d=config(game,r),state=clip.states.find(s=>s.key===key);
     if(!state)throw Error('Unknown roster combat frame');
     const rgba=new Uint8ClampedArray(clip.w*clip.h*4);
+    if(state.mode==='slime-formation')return ForgeDW4Art.slimeFormation(r,clip,state.pose);
     if(state.mode==='hidden')return {w:clip.w,h:clip.h,rgba};
     if(game==='dw4'&&state.mode==='outcome')return ForgeDW4Art.outcomeFrame(r,clip,state);
     if(state.mode==='overlay'){
@@ -151,6 +152,8 @@ const ForgeDWEventArt=(()=>{
         timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
       if(clip.arrivingMonsterId!==undefined)animation.arrivingMonsterId=clip.arrivingMonsterId;
       if(clip.screenOrigin)animation.viewport={w:256,h:240,mode:'battle-display-crop',origin:[...clip.screenOrigin]};
+      if(clip.continuation)animation.continuation={...clip.continuation};
+      if(clip.playbackBounds)animation.viewport.playbackBounds=[...clip.playbackBounds];
       if(clip.spellName){animation.spellName=clip.spellName;animation.nativeActionKind=clip.nativeActionKind||'spell';}
       if(clip.actionName){animation.actionName=clip.actionName;animation.nativeActionKind=clip.nativeActionKind;}
       if(clip.kind==='native-screen-overlay')animation.viewport={w:256,h:240,mode:'solid-color-overlay',paletteIndex:clip.paletteCode};

@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {runInThisContext} from 'node:vm';
 import {join} from 'node:path';
-for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-combat-layouts','dw2-remaining-motion','dw3-remaining-motion','dw4-remaining-motion','dw4-necro-motion','dw-event-art','hub-rom-art'])
+for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-combat-layouts','dw2-remaining-motion','dw3-remaining-motion','dw4-slime-motion','dw4-remaining-motion','dw4-necro-motion','dw-event-art','hub-rom-art'])
   runInThisContext(readFileSync(new URL(n+'.js',import.meta.url),'utf8'));
 const refs=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-event-refs.json',import.meta.url),'utf8'));
 const roster=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-roster-motion-refs.json',import.meta.url),'utf8'));
@@ -18,6 +18,7 @@ for(const game of Object.keys(roster)){
 Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-necro-motion-refs.json',import.meta.url),'utf8')));
 Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-outcome-refs.json',import.meta.url),'utf8')));
 Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-reinforcement-refs.json',import.meta.url),'utf8')));
+Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-slime-formation-refs.json',import.meta.url),'utf8')));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 let count=0;
 for(const [game,r] of Object.entries(refs)){
@@ -36,13 +37,13 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,1117);assert.equal(rosterFrames,4045);
+assert.equal(rosterSheets,1143);assert.equal(rosterFrames,4214);
 // All native combat records are covered, excluding noncombat special records.
 for(const [game,start,end,exclude] of [['dw2',1,82,[]],['dw3',0,138,[135]],['dw4',0,193,[173]]]){
   const covered=new Set([start,...Object.values(roster[game]).filter(c=>!c.caster).map(c=>c.monsterId)]);
   assert.deepEqual([...covered].sort((a,b)=>a-b),Array.from({length:end-start+1},(_,i)=>i+start).filter(id=>!exclude.includes(id)));
 }
-const stages=Object.values(roster.dw4).filter(c=>c.continuation);
+const stages=Object.values(roster.dw4).filter(c=>c.continuation&&c.monsterId===174);
 for(const phase of [1,2,3,4,5,6,7]){
   const segments=stages.filter(c=>c.continuation.phase===phase);
   assert.ok(segments.every(c=>c.continuation.completePhase));assert.equal(segments[0].continuation.observedStart,0);
@@ -68,7 +69,7 @@ assert.deepEqual([0,1,2,3,4].map(id=>playerCasts.filter(c=>c.caster.id===id).len
 assert.equal(new Set(playerCasts.map(c=>c.caster.id+'/'+c.spellName)).size,66);
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('63 original/acquisition event references, five original sheets, 4045 roster combat frames and 1117 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('63 original/acquisition event references, five original sheets, 4214 roster combat frames and 1143 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);

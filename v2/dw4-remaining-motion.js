@@ -95,7 +95,23 @@ const ForgeDW4RemainingMotion=(() => {
         {normal:first,joined:pair},[['normal',1]],'joined'),
       clip(8,'reinforcement-c','Reinforcements','Troglodyte-C appears','summon',fieldBox,2,
         {normal:second,joined:pair},[['normal',1]],'joined'),
+      ...ForgeDW4SlimeMotion.segments.map(segment=>{
+        const {box,keys,cols,timeline,final,continuation}=segment;
+        const number=continuation.segment;
+        return {id:'slime-fusion-'+number,label:'Slime — King Slime formation, part '+number,
+          monster:169,actionName:'King Slime formation',nativeActionKind:'transformation',
+          kind:'native-battle-outcome',playbackBounds:[48,56,184,88],screenOrigin:box.slice(0,2),w:box[2],h:box[3],cols,
+          states:keys.map(pose=>({key:String(pose),mode:'slime-formation',pose})),
+          timeline:timeline.map(([pose,durationFrames])=>({key:String(pose),durationFrames})),
+          finalFrame:String(final),continuation};
+      }),
       arrival(169,169,"B",[144,120,15,16]),
+      arrival(169,169,"C",[96,120,15,16]),
+      arrival(169,169,"D",[168,120,15,16]),
+      arrival(169,169,"E",[72,120,15,16]),
+      arrival(169,169,"F",[192,120,15,16]),
+      arrival(169,169,"G",[48,120,15,16]),
+      arrival(169,169,"H",[216,120,15,16]),
       arrival(26,26,"B",[152,84,32,40]),
       arrival(20,15,"",[88,104,16,23]),
       arrival(62,15,"",[88,104,16,23]),

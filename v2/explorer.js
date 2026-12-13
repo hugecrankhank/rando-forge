@@ -202,6 +202,15 @@ if(typeof ForgeHubROMArt!=="undefined"){
    for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
    return {w:f.w,h:f.h,rgba};
  }
+ function playbackFrame(image,frame,animation,fullPhase){
+   const pose=animationFrame(image,frame),bounds=animation.viewport?.playbackBounds;
+   if(!fullPhase||!bounds)return pose;
+   const [left,top,w,h]=bounds,x=animation.viewport.origin[0]-left,y=animation.viewport.origin[1]-top;
+   if(x<0||y<0||x+pose.w>w||y+pose.h>h)throw Error("Invalid phase playback bounds");
+   const rgba=new Uint8ClampedArray(w*h*4);
+   for(let row=0;row<pose.h;row++)rgba.set(pose.rgba.subarray(row*pose.w*4,(row+1)*pose.w*4),((row+y)*w+x)*4);
+   return {w,h,rgba};
+ }
  async function playNamed(fullPhase=false){
    if(namedPlaying){previewNamed();return;}
    const asset=selectedNamed();if(!asset?.animation)return;
@@ -214,7 +223,7 @@ if(typeof ForgeHubROMArt!=="undefined"){
    try{
      for(const clip of clips){
        if(token!==namedPlayback)return;
-       const a=clip.animation,image=clip.render(),frames=new Map(a.frames.map(f=>[f.key,animationFrame(image,f)]));
+       const a=clip.animation,image=clip.render(),frames=new Map(a.frames.map(f=>[f.key,playbackFrame(image,f,a,fullPhase)]));
        $("native-message").textContent=clip.label+" · playing native effect";
        for(const step of a.timeline){
          if(token!==namedPlayback)return;

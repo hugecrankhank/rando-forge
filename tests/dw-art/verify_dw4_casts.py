@@ -60,13 +60,18 @@ def check_sample(record, key, frame, symbols, rgb_at):
     data, w, h, pitch, fmt = frame
     assert (w, h) == (256, 240)
     depth = 4 if fmt == 1 else 2
-    if record['effect'] in ('shake', 'flee', 'outcome'):
+    if record['effect'] in ('shake', 'flee', 'outcome', 'fusion'):
         # Match every pixel in the aligned display crop on every native frame.
         ref = record['frames'][key]
         x, y = ref['origin']
         crop = b''.join(data[i*pitch + x*depth:i*pitch + (x+ref['w'])*depth]
                         for i in range(y, y + ref['h']))
         assert hashlib.sha256(crop).hexdigest() == record['replay']['displayHashes'][key]
+        scene = record['replay'].get('wholeScene')
+        if scene:
+            x, y, width, height = scene['box']
+            area = b''.join(data[i*pitch+x*depth:i*pitch+(x+width)*depth] for i in range(y,y+height))
+            assert hashlib.sha256(area).hexdigest() == scene['hashes'][key]
         field = record['replay'].get('enemyField')
         if field:
             x, y, width, height = field['box']
@@ -90,6 +95,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs = json.loads(Path(__file__).with_name('dw4-remaining-motion-refs.json').read_text())
     refs.update(json.loads(Path(__file__).with_name('dw4-outcome-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-reinforcement-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-slime-formation-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
@@ -98,7 +104,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 192
+    assert sum(map(len, trials.values())) == 218
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -147,7 +153,8 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             for record in records:
                 start = record['sheet']['observedStart']
                 end = record['sheet']['observedStableFrame']
-                samples[start - 1].append((record, 'normal'))
+                if record.get('continuation', {}).get('observedStart', 0) == 0:
+                    samples[start - 1].append((record, record['replay'].get('beforeKey', 'normal')))
                 for step in record['sheet']['timeline']:
                     for _ in range(step['durationFrames']):
                         samples[start].append((record, step['key']))
@@ -160,7 +167,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                     damage = record['replay']['damage']
                     unit = 'Point' if damage == 1 else 'Points'
                     msg = f"{record['nativeActionMessage']} Ragnar gets {damage} Damage {unit}"
-                elif record['effect'] in ('flee', 'outcome'):
+                elif record['effect'] in ('flee', 'outcome', 'fusion'):
                     msg = record['nativeActionMessage']
                 else:
                     msg = record['nativeSpellMessage']
@@ -193,4 +200,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
         finally:
             for addr, ptr in old.items():
                 read_table[addr] = ptr
-    print('Verified 192 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 218 player and enemy replays, battle messages, native timings and display pixels.')

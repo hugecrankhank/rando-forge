@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {runInThisContext} from "node:vm";
 import {resolve,join} from "node:path";
-for(const n of ["core","cross","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","dw1-art","dw2-layouts","dw2-art","dw3-monster-layouts","dw3-art","dw4-item-layouts","dw4-monster-layouts","dw4-art","dw-event-layouts","dw-combat-layouts","dw2-remaining-motion","dw3-remaining-motion","dw4-remaining-motion","dw4-necro-motion","dw-event-art","hub-rom-art"])
+for(const n of ["core","cross","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","dw1-art","dw2-layouts","dw2-art","dw3-monster-layouts","dw3-art","dw4-item-layouts","dw4-monster-layouts","dw4-art","dw-event-layouts","dw-combat-layouts","dw2-remaining-motion","dw3-remaining-motion","dw4-slime-motion","dw4-remaining-motion","dw4-necro-motion","dw-event-art","hub-rom-art"])
   runInThisContext(readFileSync(new URL(n+".js",import.meta.url),"utf8"));
 const A=ForgeNESArtExpansion,sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const refs=JSON.parse(readFileSync(new URL("../tests/nes-art-expansion/observed-reference-hashes.json",import.meta.url)));
@@ -20,7 +20,7 @@ for(const game of games) {
   await assert.rejects(ForgeHubROMArt.assets({game,r:new Uint8Array(65536),hash:"0".repeat(64)}),/revision/);
 }
 const html=readFileSync(new URL("index.html",import.meta.url),"utf8"),sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");
-const scripts=["nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","hub-rom-art.js"];
+const scripts=["nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","hub-rom-art.js"];
 assert.ok(scripts.every(n=>html.includes("./"+n)&&sw.includes("/v2/"+n)));
 assert.ok(scripts.every((n,i)=>i===0||html.indexOf("./"+scripts[i-1])<html.indexOf("./"+n)));
 console.log("17 NES profiles: metadata, revision rejection and page routing passed.");

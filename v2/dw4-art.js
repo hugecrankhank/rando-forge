@@ -250,11 +250,57 @@ const ForgeDW4Art=(()=>{
     }
     return {w,h,rgba};
   }
+  function slimeFormation(r,clip,key){
+    check(r);
+    const w=184,h=88,rgba=new Uint8ClampedArray(w*h*4);
+    const state=ForgeDW4SlimeMotion.states[key];
+    if(!state)throw Error('Unknown Slime formation frame');
+    const ordinary=enemy(r,169),claimed=new Uint8Array(w*h),spriteCount=new Uint8Array(h);
+    function tilePose(at,cols,rows,palette){
+      const parts=[];
+      for(let x=0;x<cols;x++)for(let y=0;y<rows;y++){
+        const indices=ForgeExplorerCore.tile(r,at+(x*rows+y)*16,'Nes2');
+        parts.push({x:x*8,y:y*8,indices,palette:palette.map(c=>ForgeCore.NES[c]),transparent:true});
+      }
+      return ForgeExplorerCore.compose(parts,cols*8,rows*8);
+    }
+    function place(image,x,y,sprite=false){
+      // Each Slime uses two side-by-side sprite tiles on every occupied scanline.
+      // The PPU counts even their transparent rows toward its eight-sprite limit.
+      for(let row=0;row<image.h;row++){
+        if(sprite){
+          const used=spriteCount[y+row];
+          spriteCount[y+row]+=2;
+          if(used>=8)continue;
+        }
+        for(let col=0;col<image.w;col++){
+          const src=(row*image.w+col)*4,dst=(y+row)*w+x+col;
+          if(!image.rgba[src+3]||(sprite&&claimed[dst]))continue;
+          rgba.set(image.rgba.subarray(src,src+4),dst*4);
+          if(sprite)claimed[dst]=1;
+        }
+      }
+    }
+    for(const id of state){
+      const [kind,a,b,c]=ForgeDW4SlimeMotion.parts[id];
+      // Background Slime, sprite Slime, jumping pose, then compressed pose.
+      if(kind<4){
+        const pose=kind<2?ordinary:tilePose(kind===2?0x52151:0x52111,2,2,[63,48,21,28]);
+        place(pose,a,b,kind!==0);
+      }else if(kind===4){
+        const king=enemy(r,112,ForgeDW4SlimeMotion.kingParts[a]);
+        place(king,56,32);
+      }else if(kind===5){
+        place(tilePose(0x523d1+a*16,1,1,[63,48,60,44]),b,c);
+      }else throw Error('Invalid Slime formation placement');
+    }
+    return ForgeNESBossCore.crop({w,h,rgba},{x:clip.screenOrigin[0]-48,y:clip.screenOrigin[1]-56,w:clip.w,h:clip.h});
+  }
   function add(r,register){
     check(r);const bosses=new Set([143,144,146,147,170,171,172,174,175,176,177,178,179,180,181,188,190,192,193]);
     ForgeDW4MonsterLayouts.forEach(([name],id)=>register(id===173?'Characters':bosses.has(id)?'Bosses':'Enemies',name,()=>enemy(r,id),id));
     ForgeDW4NecroLayouts.forEach(([name],i)=>register('Bosses',name,()=>transformation(r,i+1),`necro-${i+1}`));
     for(const e of items(r))register('Item labels',e.name,e.render,e.id);
   }
-  return Object.freeze({items,enemy,transformation,transformationFrame,outcomeFrame,add});
+  return Object.freeze({items,enemy,transformation,transformationFrame,outcomeFrame,slimeFormation,add});
 })();
