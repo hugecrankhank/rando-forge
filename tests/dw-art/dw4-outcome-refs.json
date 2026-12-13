@@ -1,0 +1,828 @@
+{
+  "monster-39-poison-gas-status": {
+    "label": "Poison Lizard — Poison gas (poisoned)",
+    "monsterId": 39,
+    "actionName": "Poison gas",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Poison Lizard emits poison gas Ragnar is poisoned",
+    "finalFrame": "poisoned",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 8,
+        "sha256": "6d207467d7d0d59979fddc664a8478f12919aebe57b2f25965271cafc12c0782",
+        "nativeOpaquePixels": 59,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 292
+      },
+      "poisoned": {
+        "w": 32,
+        "h": 8,
+        "sha256": "eee2b42177be740b79b7835c395463466a167ca75a6619b49c36c6040761ca77",
+        "nativeOpaquePixels": 93,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 319
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 8,
+      "sha256": "1dd1fae8cfa129b1e5aaa9420752323cb8dfc3eca8fef6f8f51ef9567be23653",
+      "nativeOpaquePixels": 152,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 27
+        }
+      ],
+      "observedStart": 292,
+      "observedStableFrame": 319
+    },
+    "replay": {
+      "selector": 42,
+      "inputShift": 9,
+      "messageFrame": 322,
+      "messages": [],
+      "displayHashes": {
+        "normal": "b3cf92580e1eeb86ef19ca2084326dcdac64384bae61b8f7e4d6bd81f5180db7",
+        "poisoned": "5719c6a8b8bd47425822b66da505b3c340e1e7ae58dbb1c6b847be3c65768123"
+      },
+      "stableCheckFrames": 10,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "43639eaf6a0ff71446371f8bbdecb7c71cc9812d13ee36571efe980c5d567448"
+      }
+    }
+  },
+  "monster-39-poison-gas-dodge": {
+    "label": "Poison Lizard — Poison gas (dodged)",
+    "monsterId": 39,
+    "actionName": "Poison gas",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Poison Lizard emits poison gas Ragnar dodges the breath",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 144,
+        "h": 16,
+        "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 68
+      },
+      "line": {
+        "w": 144,
+        "h": 16,
+        "sha256": "4591a997ac618f82ca72e8db9e55412f175ca7026904d582ec67002f23bcdbc2",
+        "nativeOpaquePixels": 375,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 100
+      },
+      "dodged": {
+        "w": 144,
+        "h": 16,
+        "sha256": "463e428ff377a8cfd1ea0fce716a0b26e9e1075cdc132a7842418e6d51fc481a",
+        "nativeOpaquePixels": 539,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 101
+      }
+    },
+    "sheet": {
+      "w": 144,
+      "h": 48,
+      "sha256": "6f6f338e31e8c390f315c234894aa63ce7ca57ebe99bf61d4da64bd027e7f7f3",
+      "nativeOpaquePixels": 914,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 32
+        },
+        {
+          "key": "line",
+          "durationFrames": 1
+        },
+        {
+          "key": "dodged",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 68,
+      "observedStableFrame": 118
+    },
+    "replay": {
+      "selector": 42,
+      "inputShift": 9,
+      "messageFrame": 110,
+      "messages": [],
+      "displayHashes": {
+        "normal": "953212b52efc5ce84adf1cb0390b5999e3385784ee10a66a13f00ab0b4524ade",
+        "line": "ad3d150e9fabc6bffad71c89e69f3327fc0418e3ea164c19342297b115c0d461",
+        "dodged": "31a6facb1fe3e0dcab8c31bd180167ed13d4c190bfbfcd27803efe337b06a108"
+      },
+      "stableCheckFrames": 4,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "43639eaf6a0ff71446371f8bbdecb7c71cc9812d13ee36571efe980c5d567448"
+      }
+    }
+  },
+  "monster-105-sweet-breath-status": {
+    "label": "Bebanbar — Sweet breath (asleep and awake)",
+    "monsterId": 105,
+    "actionName": "Sweet breath",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Bebanbar emits gales of sweet breath Ragnar falls asleep",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 8,
+        "sha256": "6d207467d7d0d59979fddc664a8478f12919aebe57b2f25965271cafc12c0782",
+        "nativeOpaquePixels": 59,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 860
+      },
+      "asleep": {
+        "w": 32,
+        "h": 8,
+        "sha256": "2131214572bdf74d6adb451d58bd0c1b5e79cb56fa40b683fb14209b42f6cc7a",
+        "nativeOpaquePixels": 87,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 880
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 8,
+      "sha256": "808e57908cc1dc130a71998608e6cc8363c452ca57df36f3ae2a15d89b933dec",
+      "nativeOpaquePixels": 146,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 20
+        },
+        {
+          "key": "asleep",
+          "durationFrames": 32
+        }
+      ],
+      "observedStart": 860,
+      "observedStableFrame": 912
+    },
+    "replay": {
+      "selector": 122,
+      "inputShift": 0,
+      "messageFrame": 880,
+      "messages": [
+        [
+          920,
+          "Ragnar wakes up"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "b3cf92580e1eeb86ef19ca2084326dcdac64384bae61b8f7e4d6bd81f5180db7",
+        "asleep": "e0c17e4e7f0f2856de3aa34a2027bea870ca1439f85b0f80ddccb667fd00f487"
+      },
+      "stableCheckFrames": 8,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "37fa119f946bf6d2c6fab323be419a1e9bfd5c3c41aa6b91b7f7003d77a3514a"
+      }
+    }
+  },
+  "monster-105-sweet-breath-dodge": {
+    "label": "Bebanbar — Sweet breath (dodged)",
+    "monsterId": 105,
+    "actionName": "Sweet breath",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Bebanbar emits gales of sweet breath Ragnar dodges the breath",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 144,
+        "h": 16,
+        "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 571
+      },
+      "line": {
+        "w": 144,
+        "h": 16,
+        "sha256": "4591a997ac618f82ca72e8db9e55412f175ca7026904d582ec67002f23bcdbc2",
+        "nativeOpaquePixels": 375,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 607
+      },
+      "dodged": {
+        "w": 144,
+        "h": 16,
+        "sha256": "463e428ff377a8cfd1ea0fce716a0b26e9e1075cdc132a7842418e6d51fc481a",
+        "nativeOpaquePixels": 539,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 608
+      }
+    },
+    "sheet": {
+      "w": 144,
+      "h": 48,
+      "sha256": "6f6f338e31e8c390f315c234894aa63ce7ca57ebe99bf61d4da64bd027e7f7f3",
+      "nativeOpaquePixels": 914,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 36
+        },
+        {
+          "key": "line",
+          "durationFrames": 1
+        },
+        {
+          "key": "dodged",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 571,
+      "observedStableFrame": 625
+    },
+    "replay": {
+      "selector": 122,
+      "inputShift": 0,
+      "messageFrame": 620,
+      "messages": [],
+      "displayHashes": {
+        "normal": "953212b52efc5ce84adf1cb0390b5999e3385784ee10a66a13f00ab0b4524ade",
+        "line": "ad3d150e9fabc6bffad71c89e69f3327fc0418e3ea164c19342297b115c0d461",
+        "dodged": "31a6facb1fe3e0dcab8c31bd180167ed13d4c190bfbfcd27803efe337b06a108"
+      },
+      "stableCheckFrames": 5,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "37fa119f946bf6d2c6fab323be419a1e9bfd5c3c41aa6b91b7f7003d77a3514a"
+      }
+    }
+  },
+  "monster-49-lethargy-sleep": {
+    "label": "Necrodain — Sword of Lethargy (asleep)",
+    "monsterId": 49,
+    "actionName": "Sword of Lethargy",
+    "nativeActionKind": "weapon",
+    "effect": "outcome",
+    "nativeActionMessage": "Necrodain swings the Sword of Lethargy Eerie mists surround the enemy",
+    "finalFrame": "asleep",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 8,
+        "sha256": "6d207467d7d0d59979fddc664a8478f12919aebe57b2f25965271cafc12c0782",
+        "nativeOpaquePixels": 59,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 1758
+      },
+      "asleep": {
+        "w": 32,
+        "h": 8,
+        "sha256": "2131214572bdf74d6adb451d58bd0c1b5e79cb56fa40b683fb14209b42f6cc7a",
+        "nativeOpaquePixels": 87,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 1850
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 8,
+      "sha256": "808e57908cc1dc130a71998608e6cc8363c452ca57df36f3ae2a15d89b933dec",
+      "nativeOpaquePixels": 146,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 92
+        }
+      ],
+      "observedStart": 1758,
+      "observedStableFrame": 1850
+    },
+    "replay": {
+      "selector": 132,
+      "inputShift": 9,
+      "messageFrame": 1798,
+      "messages": [
+        [
+          1858,
+          "Ragnar falls asleep"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "b3cf92580e1eeb86ef19ca2084326dcdac64384bae61b8f7e4d6bd81f5180db7",
+        "asleep": "e0c17e4e7f0f2856de3aa34a2027bea870ca1439f85b0f80ddccb667fd00f487"
+      },
+      "stableCheckFrames": 10,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "901464cc6a7ad01d0eac159a860056a1ddd4a32bf574e06ef39ecf1d2a70bb1f"
+      }
+    }
+  },
+  "monster-49-lethargy-resisted": {
+    "label": "Necrodain — Sword of Lethargy (mists and resistance)",
+    "monsterId": 49,
+    "actionName": "Sword of Lethargy",
+    "nativeActionKind": "weapon",
+    "effect": "outcome",
+    "nativeActionMessage": "Necrodain swings the Sword of Lethargy Eerie mists surround the enemy",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 16,
+        "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 750
+      },
+      "line": {
+        "w": 192,
+        "h": 16,
+        "sha256": "8efe25c0583e90cf8bfe3ccc1efd982c60ff66d44403f39fc5d096d437a3d320",
+        "nativeOpaquePixels": 514,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 774
+      },
+      "mists": {
+        "w": 192,
+        "h": 16,
+        "sha256": "51f6e1d4248f179196de17058c64d9b297a3757c6ec6dcc801efdcfeaf84dfa4",
+        "nativeOpaquePixels": 668,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 775
+      },
+      "resisted": {
+        "w": 192,
+        "h": 16,
+        "sha256": "82c3c6ccb8c62c97e6b371259b120f7937708feec35e7f37e6e9534385613c28",
+        "nativeOpaquePixels": 485,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 839
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 64,
+      "sha256": "5e8b7efed2243119cba280f6867f495748ab4c168a1361edabf24acdd6d4e187",
+      "nativeOpaquePixels": 1667,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 24
+        },
+        {
+          "key": "line",
+          "durationFrames": 1
+        },
+        {
+          "key": "mists",
+          "durationFrames": 53
+        },
+        {
+          "key": "normal",
+          "durationFrames": 11
+        },
+        {
+          "key": "resisted",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 750,
+      "observedStableFrame": 856
+    },
+    "replay": {
+      "selector": 132,
+      "inputShift": 0,
+      "messageFrame": 780,
+      "messages": [
+        [
+          841,
+          "Doesn t work on Ragnar"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "0eb4204a54fcaa9ab344c5ee3151a473454a9458de10a9f849b1aea2072e175e",
+        "line": "cab2b967a9a18afc16bc7394749a78a89abeccdde0fd9ff99e3acae849211521",
+        "mists": "fc6f06776e8e262267e48c417bcd4ac529993cd016e08249511529703d1753be",
+        "resisted": "fa26ace568ee750ba86183620b613b2e1279919b132d09b90c14aaac02f0b008"
+      },
+      "stableCheckFrames": 2,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "901464cc6a7ad01d0eac159a860056a1ddd4a32bf574e06ef39ecf1d2a70bb1f"
+      }
+    }
+  },
+  "monster-8-reinforcement-b": {
+    "label": "Troglodyte — Reinforcements (Troglodyte-B appears)",
+    "monsterId": 8,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Troglodyte calls for reinforcements Troglodyte B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 88,
+        "h": 48,
+        "sha256": "6a85151c3462af4a18f4bb2f360aeca5bdc4d4efed3a38629b0bd4fcb0540bf5",
+        "nativeOpaquePixels": 657,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 311
+      },
+      "joined": {
+        "w": 88,
+        "h": 48,
+        "sha256": "c8aa7d784f4c3ba75aad90950e7cdfe2a49b00916e831c72c54eb9eb37f9ac95",
+        "nativeOpaquePixels": 1314,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 312
+      }
+    },
+    "sheet": {
+      "w": 176,
+      "h": 48,
+      "sha256": "4a717eb45e8c5bcfb765a28ac3d3011c2e3a879ab7ab5f28c935ec8f38367ff3",
+      "nativeOpaquePixels": 1971,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 311,
+      "observedStableFrame": 312
+    },
+    "replay": {
+      "selector": 11,
+      "inputShift": 0,
+      "messageFrame": 331,
+      "messages": [],
+      "displayHashes": {
+        "normal": "a897978903c2d66e8214339c3388f6ae5accaee2588ed62268ee9aea8e643fa8",
+        "joined": "08523109eed4dbcdfd3764e6b0984ca6ede47fa130381c116277596b59a2539d"
+      },
+      "stableCheckFrames": 25
+    }
+  },
+  "monster-8-reinforcement-c": {
+    "label": "Troglodyte — Reinforcements (Troglodyte-C appears)",
+    "monsterId": 8,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Troglodyte B calls for reinforcements Troglodyte C appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 88,
+        "h": 48,
+        "sha256": "87639456b7337a21ed4eb84e13605362b6ecd885bebf1773a1396a43199ff4ba",
+        "nativeOpaquePixels": 657,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 558
+      },
+      "joined": {
+        "w": 88,
+        "h": 48,
+        "sha256": "c8aa7d784f4c3ba75aad90950e7cdfe2a49b00916e831c72c54eb9eb37f9ac95",
+        "nativeOpaquePixels": 1314,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 559
+      }
+    },
+    "sheet": {
+      "w": 176,
+      "h": 48,
+      "sha256": "75ac891f8db38f91b54256f4a0eb25904a002fd7099dbff90b2baa8e8f40999e",
+      "nativeOpaquePixels": 1971,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 558,
+      "observedStableFrame": 559
+    },
+    "replay": {
+      "selector": 11,
+      "inputShift": 0,
+      "messageFrame": 580,
+      "messages": [],
+      "displayHashes": {
+        "normal": "66f62b984c9da38d518fb918967b63093ed97db577da40e641b701c1c518237b",
+        "joined": "08523109eed4dbcdfd3764e6b0984ca6ede47fa130381c116277596b59a2539d"
+      },
+      "stableCheckFrames": 25
+    }
+  },
+  "monster-126-transform-ragnar": {
+    "label": "Impostor — Transform (Ragnar’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Ragnar",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "7154347cdf3143126123f0738325b32dcc75c6c1164ce1965e7f2ea596ffa478",
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "905986e5275c7e2d81b28c9cdfb6565679bec5b0bcd4f2a6ae9b55ccc2dd19b1",
+        "nativeOpaquePixels": 816,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "2dd6df7c8d62ab7bf6a1131cfb74cbe6ae06ea130d94811935b15790b1fb5673",
+        "nativeOpaquePixels": 760,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "e2d27527a1625b8e8ab932e1b0cc19f5edbf50ef672ed24610385ea43b4130ad",
+      "nativeOpaquePixels": 5345,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 142,
+      "messages": [],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "ecd6b0280be5cd1f376cf72845d8cd9039277c1dbc48bbae4d1139dacf1f1092",
+        "sparks": "d4dc69747fdfc97fd43efdcd67830e2e2206e9f2fa73383e41d664143c4f2791",
+        "fading": "f1a65d42ea5b8744247a949e941c5a29617ce72b2c2ff1564eea3af9d0ad5ae8"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          246
+        ],
+        [
+          152,
+          246
+        ]
+      ]
+    }
+  }
+}

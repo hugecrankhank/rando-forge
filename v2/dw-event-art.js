@@ -105,6 +105,7 @@ const ForgeDWEventArt=(()=>{
     if(!state)throw Error('Unknown roster combat frame');
     const rgba=new Uint8ClampedArray(clip.w*clip.h*4);
     if(state.mode==='hidden')return {w:clip.w,h:clip.h,rgba};
+    if(game==='dw4'&&state.mode==='outcome')return ForgeDW4Art.outcomeFrame(r,clip,state);
     if(state.mode==='overlay'){
       if(clip.kind!=='native-screen-overlay'||!(game==='dw3'?[0x10]:[0x10,0x12,0x14,0x20,0x26,0x28]).includes(clip.paletteCode))throw Error('Invalid native screen overlay');
       const code=clip.paletteOffset===null?clip.paletteCode:r[clip.paletteOffset];
@@ -148,6 +149,7 @@ const ForgeDWEventArt=(()=>{
         ...(clip.caster ? {caster:{...clip.caster}} : {monsterId:clip.monster}),
         frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
         timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
+      if(clip.screenOrigin)animation.viewport={w:256,h:240,mode:'battle-display-crop',origin:[...clip.screenOrigin]};
       if(clip.spellName){animation.spellName=clip.spellName;animation.nativeActionKind=clip.nativeActionKind||'spell';}
       if(clip.actionName){animation.actionName=clip.actionName;animation.nativeActionKind=clip.nativeActionKind;}
       if(clip.kind==='native-screen-overlay')animation.viewport={w:256,h:240,mode:'solid-color-overlay',paletteIndex:clip.paletteCode};

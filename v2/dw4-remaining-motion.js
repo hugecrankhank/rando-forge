@@ -27,6 +27,52 @@ const ForgeDW4RemainingMotion=(() => {
       timeline: Array.from({length: 11}, (_, i) => ({key: moves[i % 4], durationFrames: 3}))
     };
   }
+  function battleOutcomes(){
+    const level=[[55,113,0,2]],poison=[[55,113,52,51]],sleep=[[55,113,55,48]];
+    const dodgeLine=[54,11,17,24,11,28,0,14,25,14,17,15,29,0,30,18,15];
+    const breathLine=[12,28,15,11,30,18,110];
+    const mistLine=[41,15,28,19,15,0,23,19,29,30,29,0,29,31,28,28,25,31,24,14,0,30,18,15];
+    const enemyLine=[15,24,15,23,35,110];
+    const resistedLine=[40,25,15,29,24,107,30,0,33,25,28,21,0,25,24,0,54,11,17,24,11,28,110];
+    const first={enemies:[[0,3]]},second={enemies:[[48,3]]},pair={enemies:[[0,3],[48,3]]};
+    const impostor={enemies:[[8,0]]},double={double:true};
+    const cloud=(tile,x,y,cols,rows,spacing=8,repeat=false)=>({tile,x,y,cols,rows,spacing,repeat});
+    function clip(monster,id,actionName,outcome,nativeActionKind,box,cols,poses,timing,finalFrame){
+      const [x,y,w,h]=box;
+      return {id:`monster-${monster}-${id}`,label:`${ForgeDW4MonsterLayouts[monster][0]} — ${actionName} (${outcome})`,
+        monster,actionName,nativeActionKind,kind:'native-battle-outcome',screenOrigin:[x,y],w,h,cols,
+        states:Object.entries(poses).map(([key,pose])=>({key,mode:pose?'outcome':'hidden',...pose})),
+        timeline:timing.map(([key,durationFrames])=>({key,durationFrames})),finalFrame};
+    }
+    const statusBox=[32,64,32,8],dodgeBox=[32,168,144,16],fieldBox=[112,88,88,48];
+    const dodge={normal:null,line:{rows:[dodgeLine]},dodged:{rows:[dodgeLine,breathLine]}};
+    return [
+      clip(39,'poison-gas-status','Poison gas','poisoned','breath',statusBox,2,
+        {normal:{rows:level},poisoned:{rows:poison}},[['normal',27]],'poisoned'),
+      clip(39,'poison-gas-dodge','Poison gas','dodged','breath',dodgeBox,1,dodge,
+        [['normal',32],['line',1],['dodged',17]],'normal'),
+      clip(105,'sweet-breath-status','Sweet breath','asleep and awake','breath',statusBox,2,
+        {normal:{rows:level},asleep:{rows:sleep}},[['normal',20],['asleep',32]],'normal'),
+      clip(105,'sweet-breath-dodge','Sweet breath','dodged','breath',dodgeBox,1,dodge,
+        [['normal',36],['line',1],['dodged',17]],'normal'),
+      clip(49,'lethargy-sleep','Sword of Lethargy','asleep','weapon',statusBox,2,
+        {normal:{rows:level},asleep:{rows:sleep}},[['normal',92]],'asleep'),
+      clip(49,'lethargy-resisted','Sword of Lethargy','mists and resistance','weapon',[32,168,192,16],1,
+        {normal:null,line:{rows:[mistLine]},mists:{rows:[mistLine,enemyLine]},resisted:{rows:[resistedLine]}},
+        [['normal',24],['line',1],['mists',53],['normal',11],['resisted',17]],'normal'),
+      clip(8,'reinforcement-b','Reinforcements','Troglodyte-B appears','summon',fieldBox,2,
+        {normal:first,joined:pair},[['normal',1]],'joined'),
+      clip(8,'reinforcement-c','Reinforcements','Troglodyte-C appears','summon',fieldBox,2,
+        {normal:second,joined:pair},[['normal',1]],'joined'),
+      clip(126,'transform-ragnar','Transform','Ragnar’s double','transformation',[104,88,48,56],4,
+        {normal:impostor,cloudSmall:{...impostor,cloud:cloud(4,16,24,2,2)},
+          cloudMedium:{...impostor,cloud:cloud(8,8,16,4,4)},cloudLarge:{...impostor,cloud:cloud(24,8,16,4,4)},
+          hidden:null,double,sparks:{...double,cloud:cloud(40,0,8,2,2,40,true)},
+          fading:{...double,cloud:cloud(41,0,8,2,2,40,true)}},
+        [['normal',1],['cloudSmall',3],['cloudMedium',3],['cloudLarge',3],['hidden',5],
+          ['double',1],['sparks',3],['fading',11]],'double')
+    ];
+  }
   return Object.freeze([
   {"id":"monster-26-hit-blink","label":"Diverat — damage blink","monster":26,"w":32,"h":40,"pad":0,"cols":2,"states":[{"key":"normal","mode":"normal"},{"key":"hidden","mode":"hidden"}],"timeline":[{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3}]},
   {"id":"monster-27-hit-blink","label":"Liclick — damage blink","monster":27,"w":40,"h":45,"pad":0,"cols":2,"states":[{"key":"normal","mode":"normal"},{"key":"hidden","mode":"hidden"}],"timeline":[{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3}]},
@@ -483,5 +529,5 @@ const ForgeDW4RemainingMotion=(() => {
   kind: 'native-flee-event', actionName: 'Flee', nativeActionKind: 'escape',
   states: [{key: 'normal', mode: 'normal'}, {key: 'hidden', mode: 'hidden'}],
   timeline: [{key: 'normal', durationFrames: 1}], finalFrame: 'hidden'
-}))));
+})), battleOutcomes()));
 })();

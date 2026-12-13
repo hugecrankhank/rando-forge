@@ -193,11 +193,61 @@ const ForgeDW4Art=(()=>{
     }
     return transformationLayout(r,d.paletteOffsets,layout,d,mask,oam);
   }
+  // The source is a local, revision-checked cartridge. Screen coordinates in
+  // the outcome catalog are relative to the observed crop, including blanks.
+  function outcomeFrame(r,clip,state){
+    check(r);
+    const {w,h}=clip,rgba=new Uint8ClampedArray(w*h*4);
+    function stamp(image,x,y){
+      if(x<0||y<0||x+image.w>w||y+image.h>h)throw Error('Battle outcome placement outside crop');
+      for(let row=0;row<image.h;row++)for(let col=0;col<image.w;col++){
+        const from=(row*image.w+col)*4;
+        if(image.rgba[from+3])rgba.set(image.rgba.subarray(from,from+4),((row+y)*w+x+col)*4);
+      }
+    }
+    function paint(indices,x,y,palette,scale=1){
+      const size=8*scale,pixels=new Uint8ClampedArray(size*size*4);
+      for(let row=0;row<size;row++)for(let col=0;col<size;col++){
+        const index=indices[Math.floor(row/scale)*8+Math.floor(col/scale)];
+        if(index)pixels.set([...ForgeCore.rgb(ForgeCore.NES[palette[index]]),255],(row*size+col)*4);
+      }
+      stamp({w:size,h:size,rgba:pixels},x,y);
+    }
+    if(state.rows){
+      const palette=[63,r[0x49926]];
+      state.rows.forEach((row,y)=>row.forEach((glyph,x)=>{
+        if(!Number.isInteger(glyph)||glyph<0||glyph>=128)throw Error('Invalid battle glyph');
+        if(!glyph)return;
+        const start=0x63835+glyph*8,planes=new Uint8Array(16);
+        planes.set(r.subarray(start,start+8));
+        paint(ForgeExplorerCore.tile(planes,0,'Nes2'),8*x,8*y,palette);
+      }));
+    }
+    if(state.enemies){
+      const pose=enemy(r,clip.monster);
+      for(const [x,y] of state.enemies)stamp(pose,x,y);
+    }
+    if(state.double){
+      // Four character tiles expanded 2x by the native battle renderer.
+      for(let i=0;i<4;i++)paint(ForgeExplorerCore.tile(r,0x37c14+i*16,'Nes2'),
+        8+(i%2)*16,16+Math.floor(i/2)*16,[63,48,37,19],2);
+    }
+    if(state.cloud){
+      // OAM tile IDs 4..41 are successive 2bpp records in one native strip.
+      const {tile,x,y,cols,rows,spacing=8,repeat=false}=state.cloud;
+      for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+        const index=tile+(repeat?0:row*cols+col);
+        paint(ForgeExplorerCore.tile(r,0x52191+(index-4)*16,'Nes2'),
+          x+col*spacing,y+row*spacing,[63,48,60,44]);
+      }
+    }
+    return {w,h,rgba};
+  }
   function add(r,register){
     check(r);const bosses=new Set([143,144,146,147,170,171,172,174,175,176,177,178,179,180,181,188,190,192,193]);
     ForgeDW4MonsterLayouts.forEach(([name],id)=>register(id===173?'Characters':bosses.has(id)?'Bosses':'Enemies',name,()=>enemy(r,id),id));
     ForgeDW4NecroLayouts.forEach(([name],i)=>register('Bosses',name,()=>transformation(r,i+1),`necro-${i+1}`));
     for(const e of items(r))register('Item labels',e.name,e.render,e.id);
   }
-  return Object.freeze({items,enemy,transformation,transformationFrame,add});
+  return Object.freeze({items,enemy,transformation,transformationFrame,outcomeFrame,add});
 })();

@@ -23,7 +23,7 @@ def main():
     ap.add_argument("--core", type=Path, required=True)
     ap.add_argument("--rom", type=Path, required=True)
     ap.add_argument("--spell-flashes", action="store_true",
-                    help="Replay verified DWIV player casts, enemy cast flashes, damage shakes and escapes")
+                    help="Replay verified DWIV player casts, enemy cast flashes, damage shakes, escapes and battle outcomes")
     args = ap.parse_args()
     rom = args.rom.read_bytes()
     assert len(rom) == 524304 and rom[:4] == b"NES\x1a", "Expected USA iNES cartridge"

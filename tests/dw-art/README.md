@@ -306,3 +306,19 @@ For the 21 damage reactions, the native action message, actual damage value and 
 **Remaining observations.** Poison Lizard's poison gas, Bebanbar's sweet breath, Necrodain's Sword of Lethargy, called reinforcements and Impostor's post-Transform appearance are examples with native battle text but without a verified separate animation for the outcome in this pass. The full enemy action and outcome matrix remains open.
 
 Cartridge regressions matched 2,134 IV combat-frame hashes, eight acquisition hashes, all 590 timed sheets, and the existing settled Necrosaro references. The full ROM Explorer regression exported all 590 IV combat clips exactly once across 97 ZIP ranges and compared their sheets, frames and timing metadata. Chromium exercised Hero's Thordain, Mara's Blaze, Demonite's Explodet, Roric's Boomerang and King Metal fleeing through ROM Explorer. The downloaded native and 8× PNGs and timing JSON for those five clips matched the fixtures.
+
+## Enemy battle outcomes in development 2.1.32
+
+Nine clips cover five enemy actions on the US NES cartridge. In ROM Explorer, open Dragon Warrior IV and select **Combat animations**. Each exported animation records the origin of its crop in the 256 × 240 battle display, its NTSC frame durations and its final pose.
+
+| Enemy action | Clips | Observed result |
+|---|---:|---|
+| Poison Lizard’s poison gas | 2 | On success the status line changes to PO and holds after the message clears. A dodge displays the two-line breath message. |
+| Bebanbar’s sweet breath | 2 | The status line shows SL for 32 frames, then returns to its original display as Ragnar wakes. A separate replay shows the dodge message. |
+| Necrodain’s Sword of Lethargy | 2 | One use puts Ragnar to sleep. The resisted use displays the mist message, clears it and displays the resistance message. |
+| Troglodyte reinforcements | 2 | B appears to the right of the caller. In a later round B calls C into the vacant position on the left. The caller stays visible through each arrival. |
+| Impostor’s Transform | 1 | After the cast flash, the cloud expands in three steps. The enemy field clears for five frames. Ragnar’s double appears, four sparks fade, and the double holds. This replay covers Ragnar as the target. |
+
+The native replay command with `--spell-flashes` checks 152 cases. The nine new cases replay the original battle routines and match the message and every video frame in each exported crop, followed by a final-pose check. The status and resistance cases also check that the enemy field stays still. The Transform replay checks the battle record change from `0x7e` to `0xf6`. Forge reads the font, enemy art, cloud tiles and enlarged character pose from the supplied cartridge. The references contain hashes, screen positions and timing.
+
+Real-cartridge regressions matched 2,162 combat-frame references and all 599 timed Dragon Warrior IV sheets. All nine new clips played in Chromium, and the downloaded sheets, individual frames at 1× and 8×, and timing JSON matched their references.
