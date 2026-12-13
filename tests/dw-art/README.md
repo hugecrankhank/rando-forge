@@ -469,3 +469,21 @@ Mystic Doll’s Chaos changes Ragnar’s HUD to CF. Three further clips show sub
 Bomb Crag’s Sacrifice fills the screen with NES palette index `$2A` for eight alternating frames. The status clip shows the HUD turning red (`$26`), its HP counter updating from 900 to zero and its status changing to DE one frame later. In this controlled replay the HP fixture stops at frame 3748, before the flash or cast. The verifier reads zero HP from the party record at frame 3790, the HUD updates at frames 3827 and 3828, and the death message appears in full at frame 3879. The source glyphs and native timings are preserved in the export.
 
 The 22 new clips bring Dragon Warrior IV to 746 combat/event entries and 1,094 named entries. The native verifier and the ROM Explorer export tests include every new clip.
+
+## Enemy spell outcomes in development 2.1.41
+
+The US cartridge produced 38 additional caster-specific clips across seven spells. Each clip begins when the full cast announcement appears. Its replay checks the caster and result in the live battle text, the encounter selector, the pixels in every frame of the exported region, and the stationary enemy field.
+
+| Spell | Observed outcomes | Clips |
+|---|---|---:|
+| Beat | Two lethal casts and three resisted casts | 5 |
+| Defeat | Three lethal casts and three resisted casts | 6 |
+| Sleep | Two sleep status changes and three resisted casts | 5 |
+| Sleepmore | Three sleep status changes and two resisted casts | 5 |
+| Surround | Four mirage status changes and two resisted casts | 6 |
+| Chaos | Chaos Hopper confusion and four resisted casts | 5 |
+| StopSpell | Six resisted casts | 6 |
+
+Resisted casts preserve the result message at its observed position below the caster announcement, including the two-line death-spell message. Successful status clips show Ragnar’s SL, SR or CF status. In the five lethal casts, the HUD turns red four NTSC frames after the announcement, shows zero HP 49 frames later, and switches to DE on the following frame. The timed HP support for the controlled encounter ends before the cast. The replay independently checks zero HP in the party record when the result message appears and when the HUD reaches DE.
+
+These clips bring the Dragon Warrior IV catalog to 784 combat/event entries and 1,132 named entries.

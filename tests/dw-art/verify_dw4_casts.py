@@ -181,6 +181,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs.update(json.loads(Path(__file__).with_name('dw4-double-and-breath-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-staff-and-wave-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-status-attack-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-enemy-spell-outcome-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
@@ -192,7 +193,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False), replay.get('hpSupportEnd', -1))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 299
+    assert sum(map(len, trials.values())) == 337
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -278,4 +279,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 for msg in messages.get(t, ()):
                     text = cast_message(rom, symbols)
                     assert (' ' + msg + ' ') in (' ' + text + ' '), (selector, t, msg, text)
-    print('Verified 299 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 337 player and enemy replays, battle messages, native timings and display pixels.')

@@ -197,13 +197,28 @@ const ForgeDW4RemainingMotion=(() => {
           [['normal',35],['fall',53],['normal',11],['damageLine',1]],'damage',[32,176,192,16],1)
       ];
     }
-    function sacrificeStatus(){
-      const hp900=[44,10,1,1],hp0=[44,0,0,1],mp0=[49,0,0,1],dead=[55,113,40,41];
+    const hp27=[44,0,3,8],hp900=[44,10,1,1];
+    function deathStatus(monster,selector,spell,id,hpRow,redDelay,hpDelay){
+      const hp0=[44,0,0,1],mp0=[49,0,0,1],dead=[55,113,40,41];
       const hud=(hp,status,deathInk=false)=>({rows:[hp,[],mp0,[],status],deathInk});
-      const entry=clip(74,'sacrifice-status','Sacrifice','zero HP and death','spell',[32,32,32,40],4,
-        {normal:hud(hp900,level[0]),red:hud(hp900,level[0],true),zeroHP:hud(hp0,level[0],true),dead:hud(hp0,dead,true)},
-        [['normal',5],['red',35],['zeroHP',1]],'dead');
-      return {...entry,encounterSelector:120};
+      const entry=clip(monster,id,spell,'zero HP and death','spell',[32,32,32,40],4,
+        {normal:hud(hpRow,level[0]),red:hud(hpRow,level[0],true),zeroHP:hud(hp0,level[0],true),dead:hud(hp0,dead,true)},
+        [['normal',redDelay],['red',hpDelay],['zeroHP',1]],'dead');
+      return {...entry,encounterSelector:selector};
+    }
+    function resistedSpell(monster,selector,spell,y){
+      const deathSpell=spell==='Beat'||spell==='Defeat';
+      const rows=deathSpell?[[54,11,17,24,11,28,0,14,25,15,29,24,107,30,0,26,11,29,29],[11,33,11,35,110]]:[resistedLine];
+      const steps=deathSpell?[[0,35],[1,1],[2,17]]:[[0,34],[1,17]];
+      return {...textOutcome(monster,spell.toLowerCase()+'-resisted',spell,'resisted','spell',rows.length,rows,steps,y),
+        encounterSelector:selector};
+    }
+    const spellStatusRows={asleep:sleep,confused:[[55,113,39,42]],mirages:[[55,113,55,54]]};
+    function spellStatus(monster,selector,spell,result,delay){
+      const id=spell.toLowerCase()+'-status-'+(result==='asleep'?'sleep':result);
+      const entry=clip(monster,id,spell,result,'spell',statusBox,2,
+        {normal:{rows:level},[result]:{rows:spellStatusRows[result]}},[['normal',delay]],result);
+      return {...entry,encounterSelector:selector};
     }
     function breathStatus(monster,action,delay){
       const poisoned=action==='Poison gas',result=poisoned?'poisoned':'asleep';
@@ -216,7 +231,45 @@ const ForgeDW4RemainingMotion=(() => {
     }
     return [
       ...chaosOutcomes(),
-      sacrificeStatus(),
+      deathStatus(74,120,'Sacrifice','sacrifice-status',hp900,5,35),
+      resistedSpell(161,127,'Beat',160),
+      resistedSpell(84,100,'Beat',168),
+      resistedSpell(110,133,'Beat',160),
+      deathStatus(110,133,'Beat','beat-death-status',hp900,4,49),
+      deathStatus(138,166,'Beat','beat-death-status',hp27,4,49),
+      resistedSpell(151,75,'Chaos',168),
+      resistedSpell(81,88,'Chaos',160),
+      resistedSpell(115,135,'Chaos',168),
+      resistedSpell(99,158,'Chaos',168),
+      spellStatus(115,135,'Chaos','confused',36),
+      resistedSpell(35,145,'Defeat',160),
+      resistedSpell(80,98,'Defeat',160),
+      resistedSpell(97,143,'Defeat',168),
+      deathStatus(80,98,'Defeat','defeat-death-status',hp27,4,49),
+      deathStatus(97,143,'Defeat','defeat-death-status',hp27,4,49),
+      deathStatus(35,145,'Defeat','defeat-death-status',hp900,4,49),
+      resistedSpell(58,66,'Sleep',160),
+      resistedSpell(156,114,'Sleep',160),
+      resistedSpell(103,115,'Sleep',160),
+      spellStatus(14,38,'Sleep','asleep',28),
+      spellStatus(156,114,'Sleep','asleep',29),
+      resistedSpell(35,145,'Sleepmore',168),
+      resistedSpell(142,170,'Sleepmore',168),
+      spellStatus(33,49,'Sleepmore','asleep',28),
+      spellStatus(63,93,'Sleepmore','asleep',28),
+      spellStatus(35,145,'Sleepmore','asleep',28),
+      resistedSpell(57,51,'StopSpell',168),
+      resistedSpell(72,74,'StopSpell',168),
+      resistedSpell(90,104,'StopSpell',160),
+      resistedSpell(159,125,'StopSpell',168),
+      resistedSpell(142,170,'StopSpell',168),
+      resistedSpell(138,166,'StopSpell',168),
+      resistedSpell(27,45,'Surround',160),
+      resistedSpell(136,161,'Surround',168),
+      spellStatus(13,37,'Surround','mirages',36),
+      spellStatus(164,53,'Surround','mirages',36),
+      spellStatus(27,45,'Surround','mirages',36),
+      spellStatus(136,161,'Surround','mirages',36),
       {...castFlash('monster',74,'Sacrifice',0x2a),encounterSelector:120},
       statusAttack(17,33,'asleep',9,32),
       statusAttack(18,21,'poisoned',10),
