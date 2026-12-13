@@ -61,7 +61,7 @@ const ForgeDW3Art=(()=>{
       const raw=[15,...r.subarray(pp+1+i*3,pp+4+i*3)];if(raw.some(c=>c>63))throw Error('Invalid NES palette');return raw.map(c=>ForgeCore.NES[c]);
     });return {tiles,palettes};
   }
-  function enemy(r,id){
+  function enemy(r,id,visibleParts){
     check(r);if(!Number.isInteger(id)||id<0||id>=139)throw Error('Invalid monster record ID');
     const [bank,layout]=ForgeDW3MonsterLayouts[id],{tiles,palettes}=graphics(r,id,bank);
     const parts=layout.map(([x,y,t,p,f,behind])=>{
@@ -69,6 +69,7 @@ const ForgeDW3Art=(()=>{
       return {x,y,indices:tiles[t],palette:palettes[p],fx:!!(f&1),fy:!!(f&2),transparent:true};
     });
     const w=Math.ceil(Math.max(...parts.map(p=>p.x+8))/8)*8,h=Math.ceil(Math.max(...parts.map(p=>p.y+8))/8)*8;
+    if(visibleParts!==undefined)return ForgeDWEventArt.composeVisibleParts(parts,w,h,visibleParts);
     return ForgeNESBossCore.crop(ForgeExplorerCore.compose(parts,w,h),{x:0,y:0,w,h},{trim:true});
   }
   function add(r,register){

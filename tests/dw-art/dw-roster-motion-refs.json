@@ -1,0 +1,6198 @@
+{
+  "dw1": {
+    "monster-1-hit-flash": {
+      "label": "Red Slime \u2014 damage flash",
+      "monsterId": 1,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 19,
+          "h": 18,
+          "sha256": "5833026e4402642f6bde884ea0abc0c95bb509d65c9c83222f00625c01fb8b5d",
+          "nativeOpaquePixels": 179,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            128,
+            112
+          ]
+        },
+        "flash": {
+          "w": 19,
+          "h": 18,
+          "sha256": "95faea63a41dc7270e4abc6482ce72ef2b9fa7025f927b241f6e45c0395e722b",
+          "nativeOpaquePixels": 179,
+          "framebufferMismatches": 0,
+          "observedFrame": 28,
+          "origin": [
+            128,
+            112
+          ]
+        }
+      },
+      "sheet": {
+        "w": 38,
+        "h": 18,
+        "sha256": "f4b9cdae7403395d155b4a06f383d746f2eb30ae2fd4847288844ed2f20d1a86",
+        "nativeOpaquePixels": 358,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 28,
+        "observedStableFrame": 50
+      }
+    },
+    "monster-2-hit-flash": {
+      "label": "Drakee \u2014 damage flash",
+      "monsterId": 2,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 33,
+          "sha256": "e9640efc4e84bd4b0d8d558f187c0258f83c986db057cd0791d2797a403d9800",
+          "nativeOpaquePixels": 282,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            124,
+            100
+          ]
+        },
+        "flash": {
+          "w": 24,
+          "h": 33,
+          "sha256": "07dd7cfdff17a81270081178762011ec859722a9744a15490dd8dfcaeb1983e2",
+          "nativeOpaquePixels": 282,
+          "framebufferMismatches": 0,
+          "observedFrame": 393,
+          "origin": [
+            124,
+            100
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 33,
+        "sha256": "688b89f8e5dc0130dc2321f2b5141c88295ffd07a48b2e728d36d497f60b39c0",
+        "nativeOpaquePixels": 564,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 393,
+        "observedStableFrame": 415
+      }
+    },
+    "monster-3-hit-flash": {
+      "label": "Ghost \u2014 damage flash",
+      "monsterId": 3,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 43,
+          "sha256": "f2cc18d2b548100af683e718176a749ffdce8bfdb8367804ab370e20aa0394f4",
+          "nativeOpaquePixels": 552,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            124,
+            94
+          ]
+        },
+        "flash": {
+          "w": 24,
+          "h": 43,
+          "sha256": "603c7206ce5d1b422228cbf82d9744082ca9147d946e5ebea2cf228fc057f1e1",
+          "nativeOpaquePixels": 552,
+          "framebufferMismatches": 0,
+          "observedFrame": 68,
+          "origin": [
+            124,
+            94
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 43,
+        "sha256": "4e7365e4120edb814984a139f03b4f8cc5bf148dfed3608a582dcd7671679090",
+        "nativeOpaquePixels": 1104,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 68,
+        "observedStableFrame": 90
+      }
+    },
+    "monster-5-hit-flash": {
+      "label": "Magidrakee \u2014 damage flash",
+      "monsterId": 5,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 33,
+          "sha256": "a1186736123f407e2f547e9ec84756cae9dd3566ea04373671e4db6f16f30023",
+          "nativeOpaquePixels": 282,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            124,
+            100
+          ]
+        },
+        "flash": {
+          "w": 24,
+          "h": 33,
+          "sha256": "07dd7cfdff17a81270081178762011ec859722a9744a15490dd8dfcaeb1983e2",
+          "nativeOpaquePixels": 282,
+          "framebufferMismatches": 0,
+          "observedFrame": 393,
+          "origin": [
+            124,
+            100
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 33,
+        "sha256": "ab8a87a1a8b80f9237958673147f4f51c1c6045bd8a911660b19d7482f8f4101",
+        "nativeOpaquePixels": 564,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 393,
+        "observedStableFrame": 415
+      }
+    },
+    "monster-7-hit-flash": {
+      "label": "Druin \u2014 damage flash",
+      "monsterId": 7,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 36,
+          "h": 29,
+          "sha256": "2eb5ad66ad256b443373416ff41eecb73d4e7d37ae417455d82ac86537df5e0b",
+          "nativeOpaquePixels": 496,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            120,
+            93
+          ]
+        },
+        "flash": {
+          "w": 36,
+          "h": 29,
+          "sha256": "149f0cca0a3fb6e7f83043d60b2c6ba03e6f8e0d160025a50f6eb6dffa878473",
+          "nativeOpaquePixels": 496,
+          "framebufferMismatches": 0,
+          "observedFrame": 68,
+          "origin": [
+            120,
+            93
+          ]
+        }
+      },
+      "sheet": {
+        "w": 72,
+        "h": 29,
+        "sha256": "d453d5a3328823622d535983254c87194a63a3e015379cafa979959888ef8670",
+        "nativeOpaquePixels": 992,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 68,
+        "observedStableFrame": 90
+      }
+    },
+    "monster-8-hit-flash": {
+      "label": "Poltergeist \u2014 damage flash",
+      "monsterId": 8,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 43,
+          "sha256": "0eb6a0b05fb2c909d5be6d81b536ed5e1d785654e0b120d73491f92fbbf969e2",
+          "nativeOpaquePixels": 552,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            124,
+            94
+          ]
+        },
+        "flash": {
+          "w": 24,
+          "h": 43,
+          "sha256": "603c7206ce5d1b422228cbf82d9744082ca9147d946e5ebea2cf228fc057f1e1",
+          "nativeOpaquePixels": 552,
+          "framebufferMismatches": 0,
+          "observedFrame": 393,
+          "origin": [
+            124,
+            94
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 43,
+        "sha256": "47c409581d104a6592573a9084137ecf5c60690096e24f19469e7226b801158e",
+        "nativeOpaquePixels": 1104,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 393,
+        "observedStableFrame": 415
+      }
+    },
+    "monster-9-hit-flash": {
+      "label": "Droll \u2014 damage flash",
+      "monsterId": 9,
+      "effect": "flash",
+      "frames": {
+        "normal": {
+          "w": 32,
+          "h": 36,
+          "sha256": "8fd2517ea167b56c59ab3833c4ae41d220a4c6cae6f1e80a0e99c7b7415d35ae",
+          "nativeOpaquePixels": 706,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            120,
+            95
+          ]
+        },
+        "flash": {
+          "w": 32,
+          "h": 36,
+          "sha256": "ba5578d57ebed50d8c0c1e59f6fea4732d4b23f97bc5244cd3026ab3a91c62bf",
+          "nativeOpaquePixels": 706,
+          "framebufferMismatches": 0,
+          "observedFrame": 68,
+          "origin": [
+            120,
+            95
+          ]
+        }
+      },
+      "sheet": {
+        "w": 64,
+        "h": 36,
+        "sha256": "429f76f8a2bb7be20fdf45e1998890d1ea1141dbb38a72d587691228c6359599",
+        "nativeOpaquePixels": 1412,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 68,
+        "observedStableFrame": 90
+      }
+    }
+  },
+  "dw2": {
+    "monster-2-screen-shake": {
+      "label": "Big Slug \u2014 enemy attack screen shake",
+      "monsterId": 2,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 31,
+          "h": 31,
+          "sha256": "1074e8a0024b1106f745dacca1bb20810b8575bd5f95c52d3b175c30ebe76cc8",
+          "nativeOpaquePixels": 292,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            113,
+            105
+          ]
+        },
+        "up": {
+          "w": 31,
+          "h": 31,
+          "sha256": "da7067a6a5ac91f5561d06f566d938307d2d5c4609a7abeaf7a38ff274ad86e7",
+          "nativeOpaquePixels": 292,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            113,
+            105
+          ]
+        },
+        "left": {
+          "w": 31,
+          "h": 31,
+          "sha256": "c4c15527f6dbe7f7550db6633465d59feae0e33ef52d383f1195b9802ca01835",
+          "nativeOpaquePixels": 292,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            113,
+            105
+          ]
+        }
+      },
+      "sheet": {
+        "w": 93,
+        "h": 31,
+        "sha256": "adc7cf599798b7bc364070edfd97a97f7afe2ac89de9e6db74545dfc84ced8d9",
+        "nativeOpaquePixels": 876,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-2-hit-blink": {
+      "label": "Big Slug \u2014 damage blink",
+      "monsterId": 2,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 29,
+          "h": 29,
+          "sha256": "5fd94939b47265e24528b7b68181ffc22f728ac36163734236ce761954889a84",
+          "nativeOpaquePixels": 292,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            115,
+            107
+          ]
+        },
+        "transition-1": {
+          "w": 29,
+          "h": 29,
+          "sha256": "33fa545223ae9c2094f75d4686c21bf2a4ffa1f0d871a81a7443e528f2d27f69",
+          "nativeOpaquePixels": 14,
+          "framebufferMismatches": 0,
+          "observedFrame": 280,
+          "origin": [
+            115,
+            107
+          ]
+        },
+        "hidden": {
+          "w": 29,
+          "h": 29,
+          "sha256": "a530c25580b53d5f8293f57ca4bf9604e00e5603b2f856892f6395600b9cbc7e",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 281,
+          "origin": [
+            115,
+            107
+          ]
+        },
+        "transition-3": {
+          "w": 29,
+          "h": 29,
+          "sha256": "a52f74a5ad2ec90905331136f0f366fc2db8e218c8284472a1d26c6a14fafbed",
+          "nativeOpaquePixels": 278,
+          "framebufferMismatches": 0,
+          "observedFrame": 283,
+          "origin": [
+            115,
+            107
+          ]
+        }
+      },
+      "sheet": {
+        "w": 116,
+        "h": 29,
+        "sha256": "2c83e1aac445f06cb4a64c490d5bb2fed15dc0083c40b50ca708e1eac3a60912",
+        "nativeOpaquePixels": 584,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 280,
+        "observedStableFrame": 302
+      }
+    },
+    "monster-3-screen-shake": {
+      "label": "Iron Ant \u2014 enemy attack screen shake",
+      "monsterId": 3,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 29,
+          "h": 24,
+          "sha256": "ed50b9c8e2fd31b9ffa655a24e6afc8d62c23b70f36afe58e3c5f7001349b7c8",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            115,
+            111
+          ]
+        },
+        "up": {
+          "w": 29,
+          "h": 24,
+          "sha256": "e538a194c2dd25b449dfeaabb70156c4950bd8829a59cdd076a5feca6f287cc6",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            115,
+            111
+          ]
+        },
+        "left": {
+          "w": 29,
+          "h": 24,
+          "sha256": "bfc8c8eb62008c1fc3b78e0b39a5ce10276e498e342f9222b721e1c57a4a01c7",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            115,
+            111
+          ]
+        }
+      },
+      "sheet": {
+        "w": 87,
+        "h": 24,
+        "sha256": "fbaa66ef8e7ba3e76994d01b113430a8f9c471d99c02c31da56c35845bb00309",
+        "nativeOpaquePixels": 561,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-3-hit-blink": {
+      "label": "Iron Ant \u2014 damage blink",
+      "monsterId": 3,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 27,
+          "h": 22,
+          "sha256": "c5923e50e148362c4746037a7650f04cfd56086cb0a5e739ef6acef41799cd14",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            117,
+            113
+          ]
+        },
+        "transition-1": {
+          "w": 27,
+          "h": 22,
+          "sha256": "2832c18a52edcea754f06d70c9a7219b1ec2011e9b8739e22124e4fbea60c598",
+          "nativeOpaquePixels": 28,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            117,
+            113
+          ]
+        },
+        "hidden": {
+          "w": 27,
+          "h": 22,
+          "sha256": "d438c0a8d50f8aea3c536d70b6adc13ea658c293f0ae0adcb3f09fe02455b326",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 280,
+          "origin": [
+            117,
+            113
+          ]
+        },
+        "transition-3": {
+          "w": 27,
+          "h": 22,
+          "sha256": "288133d105b16ee557cd6a99b63a4e3a97a501c950c1ef9ff47b9551b43c9f00",
+          "nativeOpaquePixels": 159,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            117,
+            113
+          ]
+        }
+      },
+      "sheet": {
+        "w": 108,
+        "h": 22,
+        "sha256": "13fcda0b3b7fbd58944630f0a51520a98085ff758e60e15dafe8367579fc7c88",
+        "nativeOpaquePixels": 374,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 301
+      }
+    },
+    "monster-4-screen-shake": {
+      "label": "Drakee \u2014 enemy attack screen shake",
+      "monsterId": 4,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 26,
+          "h": 19,
+          "sha256": "48e250e6869b534801d5aafb0c3867deff00d0a8a2eb139d94dabe71792e3472",
+          "nativeOpaquePixels": 218,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            94
+          ]
+        },
+        "up": {
+          "w": 26,
+          "h": 19,
+          "sha256": "cce4f99770ad0524ab45bf846aaa422fd68e114929cc8c52e2692d7593ac3cb2",
+          "nativeOpaquePixels": 218,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            110,
+            94
+          ]
+        },
+        "left": {
+          "w": 26,
+          "h": 19,
+          "sha256": "f89d6678f821183ffa0f1dbfec72bad704ff676d083257a9f6474870d2b8b579",
+          "nativeOpaquePixels": 218,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            110,
+            94
+          ]
+        }
+      },
+      "sheet": {
+        "w": 78,
+        "h": 19,
+        "sha256": "fecfab0719234572b39b22a35d7f017bddfba21f6f95652f5d8092268dde44e4",
+        "nativeOpaquePixels": 654,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-4-hit-blink": {
+      "label": "Drakee \u2014 damage blink",
+      "monsterId": 4,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 17,
+          "sha256": "320b1bf090149baa12a9c8df3270ef4dcfb81fad858588f61428da8dd6d850db",
+          "nativeOpaquePixels": 218,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            96
+          ]
+        },
+        "hidden": {
+          "w": 24,
+          "h": 17,
+          "sha256": "235a7f4dd8af8a77a032c72b99f4537ecb4c1e30067f1ef4c5308689279cb137",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            112,
+            96
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 17,
+        "sha256": "9ed040e28b3959ea0dea8155b0f3e92e389542f057d2c8a2827617e84abc7ebc",
+        "nativeOpaquePixels": 218,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 300
+      }
+    },
+    "monster-5-screen-shake": {
+      "label": "Wild Mouse \u2014 enemy attack screen shake",
+      "monsterId": 5,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 34,
+          "h": 28,
+          "sha256": "5dc32e992134da513bb2aa1a1ae857827aa9e1a94507deda8895c8b4120525a2",
+          "nativeOpaquePixels": 457,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            105
+          ]
+        },
+        "up": {
+          "w": 34,
+          "h": 28,
+          "sha256": "5326157cfbfcace1b2173b03699683d5114cdc30f65d7ca5ad2bac2484ad80a7",
+          "nativeOpaquePixels": 457,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            110,
+            105
+          ]
+        },
+        "left": {
+          "w": 34,
+          "h": 28,
+          "sha256": "74b22dabf2ad3fba3338588674b152de11334b775077cf12d956830aaedd777a",
+          "nativeOpaquePixels": 457,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            110,
+            105
+          ]
+        }
+      },
+      "sheet": {
+        "w": 102,
+        "h": 28,
+        "sha256": "a8a51d2bbe163d8b5b5a21014f1239a342f53d4bc33e85417b3bd3db373fe81f",
+        "nativeOpaquePixels": 1371,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-5-hit-blink": {
+      "label": "Wild Mouse \u2014 damage blink",
+      "monsterId": 5,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 32,
+          "h": 26,
+          "sha256": "4979c6b0e8d5f30e1fb7eabe980adac865039172e41f4f47b29434bdf7a1fb3f",
+          "nativeOpaquePixels": 457,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            107
+          ]
+        },
+        "hidden": {
+          "w": 32,
+          "h": 26,
+          "sha256": "6bb4877dfebc6d4f819999f0f8b65d06aa540746bc63b7c1261282636efcaa15",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            112,
+            107
+          ]
+        }
+      },
+      "sheet": {
+        "w": 64,
+        "h": 26,
+        "sha256": "95e16a0f2c44c4bdc458385a3c29ba20b9d1b346916a62a7e82fb117a1cb082a",
+        "nativeOpaquePixels": 457,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 300
+      }
+    },
+    "monster-6-screen-shake": {
+      "label": "Healer \u2014 enemy attack screen shake",
+      "monsterId": 6,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 18,
+          "h": 25,
+          "sha256": "67c84ad9ca8c013e9e24d4fe91af680fc95c47e06a75519d1cfe544cef595a8e",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            118,
+            102
+          ]
+        },
+        "up": {
+          "w": 18,
+          "h": 25,
+          "sha256": "ac6be2e100bbbe3f39dd80584f7a8a5a89c40b097d56a6382128cb775dbcd299",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            118,
+            102
+          ]
+        },
+        "left": {
+          "w": 18,
+          "h": 25,
+          "sha256": "ed504f3530f5b3078fa1a2192d9b0d7ca34ec69f66c5da610513b44d5efe3cb4",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            118,
+            102
+          ]
+        }
+      },
+      "sheet": {
+        "w": 54,
+        "h": 25,
+        "sha256": "2ec9ee0dbc668dd6af955c8af16b084fbbe248cb192291eac18cd9556add8068",
+        "nativeOpaquePixels": 558,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-6-hit-blink": {
+      "label": "Healer \u2014 damage blink",
+      "monsterId": 6,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 16,
+          "h": 23,
+          "sha256": "576998bdf2d2886b3f6d166191b17270efff1616fcbdd2af3ec60015efab2d47",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            120,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 16,
+          "h": 23,
+          "sha256": "9232cc04ab27b5a912314608cd84190ca7954206063f2706b393f80d0e74ff3f",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            120,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 32,
+        "h": 23,
+        "sha256": "110c2896d11c8b3172159d3cafec7286dba756a89a1933d9467dbef610fa6796",
+        "nativeOpaquePixels": 186,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 300
+      }
+    },
+    "monster-7-screen-shake": {
+      "label": "Ghost Mouse \u2014 enemy attack screen shake",
+      "monsterId": 7,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 30,
+          "h": 34,
+          "sha256": "9e4efa823fbcad0c79663e7824e2fd92210590f28d407a46ba530828773ca9e2",
+          "nativeOpaquePixels": 444,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            111,
+            86
+          ]
+        },
+        "up": {
+          "w": 30,
+          "h": 34,
+          "sha256": "baa3bb9955945b0be223182b358a84426a70d81b5be99b5426e6960130378b86",
+          "nativeOpaquePixels": 444,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            111,
+            86
+          ]
+        },
+        "left": {
+          "w": 30,
+          "h": 34,
+          "sha256": "ff51543347b8a3631e60ddd7d0303e878c5baaa3e5b851b8979550c8eb1c80a8",
+          "nativeOpaquePixels": 444,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            111,
+            86
+          ]
+        }
+      },
+      "sheet": {
+        "w": 90,
+        "h": 34,
+        "sha256": "52092286742361d16ecdec70ae7004b5503cc1f5170a772a7c6f446487955410",
+        "nativeOpaquePixels": 1332,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-7-hit-blink": {
+      "label": "Ghost Mouse \u2014 damage blink",
+      "monsterId": 7,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 28,
+          "h": 32,
+          "sha256": "1fd20d8064b3325d6ed1f21a98ce64053536ba1b6bd56dae9fb98db58670fedc",
+          "nativeOpaquePixels": 444,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            113,
+            88
+          ]
+        },
+        "transition-1": {
+          "w": 28,
+          "h": 32,
+          "sha256": "d4f4e7a57df24d67cab45eb650b4aad002a358f64ea4d9392ad29253a5206ac9",
+          "nativeOpaquePixels": 2,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            113,
+            88
+          ]
+        },
+        "hidden": {
+          "w": 28,
+          "h": 32,
+          "sha256": "6cf1b57d59e7111bc218dfb01dda93ac0f776715599a1c69f89035bd20c16a10",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 280,
+          "origin": [
+            113,
+            88
+          ]
+        },
+        "transition-3": {
+          "w": 28,
+          "h": 32,
+          "sha256": "ddf95aba250953a701a284fbb2a0de0d7a8deb80dcd5a126bddf97aef14838d0",
+          "nativeOpaquePixels": 442,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            113,
+            88
+          ]
+        }
+      },
+      "sheet": {
+        "w": 112,
+        "h": 32,
+        "sha256": "08a35df9f94f4d0ce01e4834d2c992a78531a18a08d65f8f6188b7eff79bde66",
+        "nativeOpaquePixels": 888,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 301
+      }
+    },
+    "monster-8-screen-shake": {
+      "label": "Babble \u2014 enemy attack screen shake",
+      "monsterId": 8,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 26,
+          "h": 18,
+          "sha256": "fede66c3ec411f533d469aae50d358ca850c45fe4437e92c668001d5727724ff",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            118
+          ]
+        },
+        "up": {
+          "w": 26,
+          "h": 18,
+          "sha256": "60827cba70be6a6f967e199855f22d7ca808c603c2af8b5b35be7f9f6153947a",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            110,
+            118
+          ]
+        },
+        "left": {
+          "w": 26,
+          "h": 18,
+          "sha256": "6a3b80f23f796eb798aab31f602ed00d9f986024412306e9ccbede74bd30bf27",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            110,
+            118
+          ]
+        }
+      },
+      "sheet": {
+        "w": 78,
+        "h": 18,
+        "sha256": "5bddbb51cfdeb84fb5aaff5c81b5ee07c193d7837acfa14187e5c4b969e7d3f6",
+        "nativeOpaquePixels": 459,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-9-screen-shake": {
+      "label": "Army Ant \u2014 enemy attack screen shake",
+      "monsterId": 9,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 29,
+          "h": 24,
+          "sha256": "91b4f058694acfa297f9341604aa99f351f122c5950ee57da6115d72222499cc",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            115,
+            111
+          ]
+        },
+        "up": {
+          "w": 29,
+          "h": 24,
+          "sha256": "dcbad5d7fe3a09f8a509786671b6b24f93d56e9344cc5c45247f47cce0617046",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            115,
+            111
+          ]
+        },
+        "left": {
+          "w": 29,
+          "h": 24,
+          "sha256": "458bd6f540c02f5410e01675b25e322200d8283cb23e4ca737bcc419f7a24d64",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            115,
+            111
+          ]
+        }
+      },
+      "sheet": {
+        "w": 87,
+        "h": 24,
+        "sha256": "58c2b151f43891e6c6a2490368ebe85454e2c8fa1f9752f4c318f3936985245b",
+        "nativeOpaquePixels": 561,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-9-hit-blink": {
+      "label": "Army Ant \u2014 damage blink",
+      "monsterId": 9,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 27,
+          "h": 22,
+          "sha256": "4c5839aa16f1cf0485bf14b16eaa940bcc3ed84785d0af1539da7fc367749ee3",
+          "nativeOpaquePixels": 187,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            117,
+            113
+          ]
+        },
+        "transition-1": {
+          "w": 27,
+          "h": 22,
+          "sha256": "30ddf76810f8b07da1ee26bc90b33a7fd8cf6874418bb7d8a2abe06060c00077",
+          "nativeOpaquePixels": 28,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            117,
+            113
+          ]
+        },
+        "hidden": {
+          "w": 27,
+          "h": 22,
+          "sha256": "d438c0a8d50f8aea3c536d70b6adc13ea658c293f0ae0adcb3f09fe02455b326",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 280,
+          "origin": [
+            117,
+            113
+          ]
+        },
+        "transition-3": {
+          "w": 27,
+          "h": 22,
+          "sha256": "9934d9a1b8864d83062cfc5a3f85323d95f450af5ac6b0246315ad53ce359028",
+          "nativeOpaquePixels": 159,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            117,
+            113
+          ]
+        }
+      },
+      "sheet": {
+        "w": 108,
+        "h": 22,
+        "sha256": "af560bbe227eb2dcc9cceea62caf099d07f17f03c2bafb9b526effcf01759d6b",
+        "nativeOpaquePixels": 374,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 301
+      }
+    },
+    "monster-10-screen-shake": {
+      "label": "Magician \u2014 enemy attack screen shake",
+      "monsterId": 10,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 44,
+          "h": 37,
+          "sha256": "e99a39a1edca65aeca179bb047eb877836fb681dd70aa4bf0505d16fd29a8770",
+          "nativeOpaquePixels": 869,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            102,
+            99
+          ]
+        },
+        "up": {
+          "w": 44,
+          "h": 37,
+          "sha256": "d811382855faf100e2d7a2d5d760052df434acdc7c2840ef2bfd233ddf9ad520",
+          "nativeOpaquePixels": 869,
+          "framebufferMismatches": 0,
+          "observedFrame": 138,
+          "origin": [
+            102,
+            99
+          ]
+        },
+        "left": {
+          "w": 44,
+          "h": 37,
+          "sha256": "e289068b1c96396dea553c55fe0f7628bd8efeb1268369e79f6b59ad9df94292",
+          "nativeOpaquePixels": 869,
+          "framebufferMismatches": 0,
+          "observedFrame": 142,
+          "origin": [
+            102,
+            99
+          ]
+        }
+      },
+      "sheet": {
+        "w": 132,
+        "h": 37,
+        "sha256": "452401823d5b3a32709489509316cd1e731b891c4198478615990c5909628501",
+        "nativeOpaquePixels": 2607,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      }
+    },
+    "monster-10-hit-blink": {
+      "label": "Magician \u2014 damage blink",
+      "monsterId": 10,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 42,
+          "h": 35,
+          "sha256": "7e6ff42b37f99aa50901eb0f07d13243cbac1635d235be2ab62a721b84261a47",
+          "nativeOpaquePixels": 869,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            104,
+            101
+          ]
+        },
+        "transition-1": {
+          "w": 42,
+          "h": 35,
+          "sha256": "4da38ee842a5add7aefba04e042326c64c255713ccbf8b4a19c855b8198baa90",
+          "nativeOpaquePixels": 79,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            104,
+            101
+          ]
+        },
+        "hidden": {
+          "w": 42,
+          "h": 35,
+          "sha256": "f245942364afb415ea6ad18219deb50faf117504c6e6a0bde047d23b12ff6431",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 280,
+          "origin": [
+            104,
+            101
+          ]
+        },
+        "transition-3": {
+          "w": 42,
+          "h": 35,
+          "sha256": "1fbfde8ed7007f31465cad24dbba6af6b5a29606b29bd639ac38401884af4e1e",
+          "nativeOpaquePixels": 790,
+          "framebufferMismatches": 0,
+          "observedFrame": 283,
+          "origin": [
+            104,
+            101
+          ]
+        }
+      },
+      "sheet": {
+        "w": 168,
+        "h": 35,
+        "sha256": "291f2c01114785b49346a2e295189523eed86998108baee05f3b128a495c8b06",
+        "nativeOpaquePixels": 1738,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 279,
+        "observedStableFrame": 305
+      }
+    }
+  },
+  "dw3": {
+    "monster-1-screen-shake": {
+      "label": "Black Raven \u2014 enemy attack screen shake",
+      "monsterId": 1,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 30,
+          "h": 41,
+          "sha256": "3f274b32bb15c3e329b5fbd54f429349f8d4cd49f3679f37ea68f727fdf03957",
+          "nativeOpaquePixels": 522,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            102
+          ]
+        },
+        "up": {
+          "w": 30,
+          "h": 41,
+          "sha256": "0c3d6055f0c381cc2ccc2e8aec7733b4bf674f5154a306706177684968eedad2",
+          "nativeOpaquePixels": 522,
+          "framebufferMismatches": 0,
+          "observedFrame": 129,
+          "origin": [
+            110,
+            102
+          ]
+        },
+        "left": {
+          "w": 30,
+          "h": 41,
+          "sha256": "8182fe52f91dcdd045f136af3d634c1ed45dd340ac7b8de7bafa05cfdf764b7e",
+          "nativeOpaquePixels": 522,
+          "framebufferMismatches": 0,
+          "observedFrame": 133,
+          "origin": [
+            110,
+            102
+          ]
+        }
+      },
+      "sheet": {
+        "w": 90,
+        "h": 41,
+        "sha256": "ed3793e18f72a8760cf42a9e285f7420a6b97511f25eaf6c6ff0ffb616704e4e",
+        "nativeOpaquePixels": 1566,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 129,
+        "observedStableFrame": 151
+      }
+    },
+    "monster-1-hit-blink": {
+      "label": "Black Raven \u2014 damage blink",
+      "monsterId": 1,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 28,
+          "h": 39,
+          "sha256": "1576ff630c6ff9d3be77f72ef9ba6476d4f492b03931968ad7ab54857b57d29f",
+          "nativeOpaquePixels": 522,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            104
+          ]
+        },
+        "transition-1": {
+          "w": 28,
+          "h": 39,
+          "sha256": "a2c7c5403e5d2dabcfa1b196482cc9f89f361231537b0aa224a7547f71a6b8df",
+          "nativeOpaquePixels": 478,
+          "framebufferMismatches": 0,
+          "observedFrame": 276,
+          "origin": [
+            112,
+            104
+          ]
+        },
+        "transition-2": {
+          "w": 28,
+          "h": 39,
+          "sha256": "62ea1d44846ebdb95bc4cb7a7ced02cd814321d8e8d411adb1b73dca201518a1",
+          "nativeOpaquePixels": 403,
+          "framebufferMismatches": 0,
+          "observedFrame": 278,
+          "origin": [
+            112,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 28,
+          "h": 39,
+          "sha256": "38524cb9192507b901bbaab7dff36ba1b82dfa077185bb74064e8223d7610adc",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            112,
+            104
+          ]
+        },
+        "transition-4": {
+          "w": 28,
+          "h": 39,
+          "sha256": "75e4ed3816f4612c11ca8bd7e1b7d913d0503b3423d8075f16444210aa4e81a2",
+          "nativeOpaquePixels": 44,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            112,
+            104
+          ]
+        },
+        "transition-5": {
+          "w": 28,
+          "h": 39,
+          "sha256": "ce81954b97bb70463afda3cb572670746058b189ac11cc821dfa38c92394b3d0",
+          "nativeOpaquePixels": 119,
+          "framebufferMismatches": 0,
+          "observedFrame": 283,
+          "origin": [
+            112,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 168,
+        "h": 39,
+        "sha256": "582707a9fc810f3a02f349d21d22956afde12db1c1f83c9d0e47ff3e36602b5e",
+        "nativeOpaquePixels": 1566,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 276,
+        "observedStableFrame": 311
+      }
+    },
+    "monster-2-screen-shake": {
+      "label": "Horned Rabbit \u2014 enemy attack screen shake",
+      "monsterId": 2,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 39,
+          "h": 33,
+          "sha256": "181575085f4b4ef713bac6fac43bdbbc026e6731a40471fe6b511aec1ce5b684",
+          "nativeOpaquePixels": 479,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            103,
+            102
+          ]
+        },
+        "up": {
+          "w": 39,
+          "h": 33,
+          "sha256": "eddf4d3c929cf5366c575c9e3797e2defcae904e0bda91c1a8ac47d95e627ebc",
+          "nativeOpaquePixels": 479,
+          "framebufferMismatches": 0,
+          "observedFrame": 129,
+          "origin": [
+            103,
+            102
+          ]
+        },
+        "left": {
+          "w": 39,
+          "h": 33,
+          "sha256": "bf1b54db5d390b2c268fac3a31e7e62b7e127887ff16be2402bcced7cc4afdf9",
+          "nativeOpaquePixels": 479,
+          "framebufferMismatches": 0,
+          "observedFrame": 133,
+          "origin": [
+            103,
+            102
+          ]
+        }
+      },
+      "sheet": {
+        "w": 117,
+        "h": 33,
+        "sha256": "e24452fd76de58b7f9636338f943aa591a0bb4d0e9e8e1e974ed6fd3a712026c",
+        "nativeOpaquePixels": 1437,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 129,
+        "observedStableFrame": 151
+      }
+    },
+    "monster-2-hit-blink": {
+      "label": "Horned Rabbit \u2014 damage blink",
+      "monsterId": 2,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 37,
+          "h": 31,
+          "sha256": "782ebc30a2f96158c4d090513c7b59ba5d1f17aa85a967033300fd2c77847f73",
+          "nativeOpaquePixels": 479,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            105,
+            104
+          ]
+        },
+        "transition-1": {
+          "w": 37,
+          "h": 31,
+          "sha256": "8aac8a8278ab5f75f214a45d41fa77721c27d2361ec5be5b89f59a1a88f03fd7",
+          "nativeOpaquePixels": 475,
+          "framebufferMismatches": 0,
+          "observedFrame": 277,
+          "origin": [
+            105,
+            104
+          ]
+        },
+        "transition-2": {
+          "w": 37,
+          "h": 31,
+          "sha256": "4390ef420667cea52a2febd57ba5ae8232d79ccbb9b6bb6da201e2ddd1036e40",
+          "nativeOpaquePixels": 435,
+          "framebufferMismatches": 0,
+          "observedFrame": 278,
+          "origin": [
+            105,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 37,
+          "h": 31,
+          "sha256": "4c73327f7020aca4413776f739a4adb71ae61440bbcf8eaea27763c889441a91",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            105,
+            104
+          ]
+        },
+        "transition-4": {
+          "w": 37,
+          "h": 31,
+          "sha256": "219fd734287daed2777accb772667e6c9d717818d8bb9cd6f66cadaac9d50741",
+          "nativeOpaquePixels": 4,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            105,
+            104
+          ]
+        },
+        "transition-5": {
+          "w": 37,
+          "h": 31,
+          "sha256": "7d10fa75739b7fa801d7298310eb930c5b0a6f95c11123adf102a72de1b39f10",
+          "nativeOpaquePixels": 44,
+          "framebufferMismatches": 0,
+          "observedFrame": 283,
+          "origin": [
+            105,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 222,
+        "h": 31,
+        "sha256": "6c8ce88b65237b64793425c1879831ece38e185a44532f2ce5f060732edbcb68",
+        "nativeOpaquePixels": 1437,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 277,
+        "observedStableFrame": 311
+      }
+    },
+    "monster-3-screen-shake": {
+      "label": "Giant Anteater \u2014 enemy attack screen shake",
+      "monsterId": 3,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 38,
+          "h": 33,
+          "sha256": "9c5998cab8253469ad7894d9d796b0b4bb156817def5dcd0e01b1f72d85e744c",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            106,
+            102
+          ]
+        },
+        "up": {
+          "w": 38,
+          "h": 33,
+          "sha256": "27db3164bf600d953659e8bd2e442a4e7ab86fb86dcfaf1e8363d243b42591f7",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 129,
+          "origin": [
+            106,
+            102
+          ]
+        },
+        "left": {
+          "w": 38,
+          "h": 33,
+          "sha256": "f68abf2b7a480c05e8b941bfa145ff166da90e53940373f05bf9cf991968db9b",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 133,
+          "origin": [
+            106,
+            102
+          ]
+        }
+      },
+      "sheet": {
+        "w": 114,
+        "h": 33,
+        "sha256": "03e2e077aed8849dad0e3ce498f9adc261bed5a18cc9dfbb65f084ca58d824fb",
+        "nativeOpaquePixels": 1524,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 129,
+        "observedStableFrame": 151
+      }
+    },
+    "monster-3-hit-blink": {
+      "label": "Giant Anteater \u2014 damage blink",
+      "monsterId": 3,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 36,
+          "h": 31,
+          "sha256": "c06f3c27dcbad85f2a4faa18ea0b6b2837adf77b6de026dd637f56f02628ea3f",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-1": {
+          "w": 36,
+          "h": 31,
+          "sha256": "419527b2157fd6207501a6504d4421b64ad4df2172ca5998001dd25ac9795902",
+          "nativeOpaquePixels": 465,
+          "framebufferMismatches": 0,
+          "observedFrame": 276,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-2": {
+          "w": 36,
+          "h": 31,
+          "sha256": "2a291b69f4887327690d7ec32263c26e883c333d8b39e14eab8659fc0fc23c50",
+          "nativeOpaquePixels": 391,
+          "framebufferMismatches": 0,
+          "observedFrame": 278,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 36,
+          "h": 31,
+          "sha256": "298d45b23b606d929696600c20c8df74ba91e3500473f460aa4be1bdd2cdfa13",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-4": {
+          "w": 36,
+          "h": 31,
+          "sha256": "69da2941384ea0a13105137efe03f3cb5f1e7557a4cfd9a9c2459ac377db2843",
+          "nativeOpaquePixels": 43,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-5": {
+          "w": 36,
+          "h": 31,
+          "sha256": "3271b7676e13c47b902a2d10e0cb6329f3c3a9d414811e091ced9c4a623be375",
+          "nativeOpaquePixels": 117,
+          "framebufferMismatches": 0,
+          "observedFrame": 283,
+          "origin": [
+            108,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 216,
+        "h": 31,
+        "sha256": "32658989c7b5c6797d92bf13d3df1a470238d7e0328dac0bb12d34f125b27a2e",
+        "nativeOpaquePixels": 1524,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 276,
+        "observedStableFrame": 311
+      }
+    },
+    "monster-5-screen-shake": {
+      "label": "Froggore \u2014 enemy attack screen shake",
+      "monsterId": 5,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 38,
+          "h": 43,
+          "sha256": "8b6772c42a9f2306a34711637d000f253d65fc37b5e3cfaed5308c2e346b43a9",
+          "nativeOpaquePixels": 647,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            106,
+            98
+          ]
+        },
+        "up": {
+          "w": 38,
+          "h": 43,
+          "sha256": "3d2fdf43a75381646e5dc45d88225e00d1255c0d5c7353877b7aebd7d333010d",
+          "nativeOpaquePixels": 647,
+          "framebufferMismatches": 0,
+          "observedFrame": 128,
+          "origin": [
+            106,
+            98
+          ]
+        },
+        "left": {
+          "w": 38,
+          "h": 43,
+          "sha256": "aa465358865ac683e0d755eb0209c1efd7bfe54735c58c805be1a3b0df3c8966",
+          "nativeOpaquePixels": 647,
+          "framebufferMismatches": 0,
+          "observedFrame": 132,
+          "origin": [
+            106,
+            98
+          ]
+        }
+      },
+      "sheet": {
+        "w": 114,
+        "h": 43,
+        "sha256": "9cfd122565ed517de3c6d0183c54e6aadd41b0f0985d4a44921b567d4e32ea30",
+        "nativeOpaquePixels": 1941,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 128,
+        "observedStableFrame": 150
+      }
+    },
+    "monster-5-hit-blink": {
+      "label": "Froggore \u2014 damage blink",
+      "monsterId": 5,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 36,
+          "h": 41,
+          "sha256": "b9e18fbed2c40cbf995f9ba13693a93e177de7a507db3fac3b808a9a465d671d",
+          "nativeOpaquePixels": 647,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            108,
+            100
+          ]
+        },
+        "transition-1": {
+          "w": 36,
+          "h": 41,
+          "sha256": "898397535d6b82f229dbab7052206adc32ebf15e55b5392dd2b155886674675a",
+          "nativeOpaquePixels": 604,
+          "framebufferMismatches": 0,
+          "observedFrame": 276,
+          "origin": [
+            108,
+            100
+          ]
+        },
+        "transition-2": {
+          "w": 36,
+          "h": 41,
+          "sha256": "e9b235155d52da62ad511201d0b23c9d5fb2bd75b5dde4de0a9b6b9e25935515",
+          "nativeOpaquePixels": 541,
+          "framebufferMismatches": 0,
+          "observedFrame": 277,
+          "origin": [
+            108,
+            100
+          ]
+        },
+        "hidden": {
+          "w": 36,
+          "h": 41,
+          "sha256": "0fcc16380db3f20c6cfe62b8ac5cc8c84b34a14a65cb33ab712207c41c6bf48a",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 278,
+          "origin": [
+            108,
+            100
+          ]
+        },
+        "transition-4": {
+          "w": 36,
+          "h": 41,
+          "sha256": "e997d328c0999b10be8f857db902a170f6e8c93afcc707f4d9ef8b57d5af7409",
+          "nativeOpaquePixels": 43,
+          "framebufferMismatches": 0,
+          "observedFrame": 281,
+          "origin": [
+            108,
+            100
+          ]
+        },
+        "transition-5": {
+          "w": 36,
+          "h": 41,
+          "sha256": "4687d4b71a6fcdc5f68728f9b66cdd0f9a4ac468346a409678a2387a5488e1bc",
+          "nativeOpaquePixels": 106,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            108,
+            100
+          ]
+        }
+      },
+      "sheet": {
+        "w": 216,
+        "h": 41,
+        "sha256": "00d05880b1915663e8751364f8eec72dedc0db4834fabc3fd97579d09210c433",
+        "nativeOpaquePixels": 1941,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 276,
+        "observedStableFrame": 310
+      }
+    },
+    "monster-6-screen-shake": {
+      "label": "Babble \u2014 enemy attack screen shake",
+      "monsterId": 6,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 26,
+          "h": 18,
+          "sha256": "9f12a7e7b29175a98bc6b09442cb9d2249acd35670f3591c01c92fa5366cf190",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            118
+          ]
+        },
+        "up": {
+          "w": 26,
+          "h": 18,
+          "sha256": "984266376afda0de04f8428e5631e6b1e3e048bc000c6adb99e1a988ef790bbe",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 128,
+          "origin": [
+            110,
+            118
+          ]
+        },
+        "left": {
+          "w": 26,
+          "h": 18,
+          "sha256": "c4132209fc5d400bb6b39ff53d8063a8d953cb4204cc31b64fc75c10fe89a762",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 132,
+          "origin": [
+            110,
+            118
+          ]
+        }
+      },
+      "sheet": {
+        "w": 78,
+        "h": 18,
+        "sha256": "b7a0edb1c9bc2b1312df1c20b90d8919c0aafbac6bf645443c4fea9a5e6aeb01",
+        "nativeOpaquePixels": 459,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 128,
+        "observedStableFrame": 150
+      }
+    },
+    "monster-6-hit-blink": {
+      "label": "Babble \u2014 damage blink",
+      "monsterId": 6,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 16,
+          "sha256": "ece6713f59109013e01b248a9a86f873870576a5bf0b0a64539ec584dd0f534b",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            120
+          ]
+        },
+        "hidden": {
+          "w": 24,
+          "h": 16,
+          "sha256": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 277,
+          "origin": [
+            112,
+            120
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 16,
+        "sha256": "9f51f51635d2db8de051cfaf5e52bbabae5cdddc99d7f8b1fd1d25d48ef817d7",
+        "nativeOpaquePixels": 153,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          }
+        ],
+        "observedStart": 277,
+        "observedStableFrame": 302
+      }
+    },
+    "monster-7-screen-shake": {
+      "label": "Magician \u2014 enemy attack screen shake",
+      "monsterId": 7,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 50,
+          "h": 42,
+          "sha256": "5402543d04e5382504607dec005f7223a28d068ee74233d454c2b3773c2af2f9",
+          "nativeOpaquePixels": 904,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            102,
+            94
+          ]
+        },
+        "up": {
+          "w": 50,
+          "h": 42,
+          "sha256": "d620a98025417ba768abe239048c95767cfefc3af59c16e0046218ec15138bde",
+          "nativeOpaquePixels": 904,
+          "framebufferMismatches": 0,
+          "observedFrame": 144,
+          "origin": [
+            102,
+            94
+          ]
+        },
+        "left": {
+          "w": 50,
+          "h": 42,
+          "sha256": "09a1754b4a254b641d9a351b01d59cec0725c20955417c42d00b2a89d681821f",
+          "nativeOpaquePixels": 904,
+          "framebufferMismatches": 0,
+          "observedFrame": 148,
+          "origin": [
+            102,
+            94
+          ]
+        }
+      },
+      "sheet": {
+        "w": 150,
+        "h": 42,
+        "sha256": "bfedbee3cb45eeb851ec159df4af2fd546f347b74bb512d6f3791bf47a5ea4dd",
+        "nativeOpaquePixels": 2712,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 144,
+        "observedStableFrame": 166
+      }
+    },
+    "monster-7-hit-blink": {
+      "label": "Magician \u2014 damage blink",
+      "monsterId": 7,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 48,
+          "h": 40,
+          "sha256": "f704f4b950aa623d34b622c8a262057b74d0b648f1e45230c3d47fd5539f4ea3",
+          "nativeOpaquePixels": 904,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            104,
+            96
+          ]
+        },
+        "transition-1": {
+          "w": 48,
+          "h": 40,
+          "sha256": "b43174a555b2f7e37ad294de315fe6c3bf680f80b6e5175453f10755d70e7d7e",
+          "nativeOpaquePixels": 880,
+          "framebufferMismatches": 0,
+          "observedFrame": 290,
+          "origin": [
+            104,
+            96
+          ]
+        },
+        "transition-2": {
+          "w": 48,
+          "h": 40,
+          "sha256": "34d134ba86ddaf949b8b0f47afdda42715aaaeb168f171af9dd84474730c3f48",
+          "nativeOpaquePixels": 602,
+          "framebufferMismatches": 0,
+          "observedFrame": 292,
+          "origin": [
+            104,
+            96
+          ]
+        },
+        "hidden": {
+          "w": 48,
+          "h": 40,
+          "sha256": "f6e28ad1753237d42be72be187a88f09a269097eeda24bcf12908db6bd361246",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 293,
+          "origin": [
+            104,
+            96
+          ]
+        },
+        "transition-4": {
+          "w": 48,
+          "h": 40,
+          "sha256": "59d11ba134df45bbed5e6556ab672472b007b461e67bd8e170eb5a98356c0a9e",
+          "nativeOpaquePixels": 24,
+          "framebufferMismatches": 0,
+          "observedFrame": 296,
+          "origin": [
+            104,
+            96
+          ]
+        },
+        "transition-5": {
+          "w": 48,
+          "h": 40,
+          "sha256": "44ac5e54bf5d21c5f3f04c134dbebc5870608ede7aeccfd7afe422ead1e6c014",
+          "nativeOpaquePixels": 302,
+          "framebufferMismatches": 0,
+          "observedFrame": 297,
+          "origin": [
+            104,
+            96
+          ]
+        }
+      },
+      "sheet": {
+        "w": 288,
+        "h": 40,
+        "sha256": "87c5a02e91d87c27d35c5c0e385aeb2792f72f332338001a17f6dd08d10f09f1",
+        "nativeOpaquePixels": 2712,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 290,
+        "observedStableFrame": 325
+      }
+    },
+    "monster-9-screen-shake": {
+      "label": "Healer \u2014 enemy attack screen shake",
+      "monsterId": 9,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 18,
+          "h": 25,
+          "sha256": "67c84ad9ca8c013e9e24d4fe91af680fc95c47e06a75519d1cfe544cef595a8e",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            118,
+            102
+          ]
+        },
+        "up": {
+          "w": 18,
+          "h": 25,
+          "sha256": "ac6be2e100bbbe3f39dd80584f7a8a5a89c40b097d56a6382128cb775dbcd299",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 128,
+          "origin": [
+            118,
+            102
+          ]
+        },
+        "left": {
+          "w": 18,
+          "h": 25,
+          "sha256": "ed504f3530f5b3078fa1a2192d9b0d7ca34ec69f66c5da610513b44d5efe3cb4",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 132,
+          "origin": [
+            118,
+            102
+          ]
+        }
+      },
+      "sheet": {
+        "w": 54,
+        "h": 25,
+        "sha256": "2ec9ee0dbc668dd6af955c8af16b084fbbe248cb192291eac18cd9556add8068",
+        "nativeOpaquePixels": 558,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 128,
+        "observedStableFrame": 150
+      }
+    },
+    "monster-9-hit-blink": {
+      "label": "Healer \u2014 damage blink",
+      "monsterId": 9,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 16,
+          "h": 23,
+          "sha256": "576998bdf2d2886b3f6d166191b17270efff1616fcbdd2af3ec60015efab2d47",
+          "nativeOpaquePixels": 186,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            120,
+            104
+          ]
+        },
+        "transition-1": {
+          "w": 16,
+          "h": 23,
+          "sha256": "e552ee884c11512382673d12f2da2f4606dfc7811129b69d6b9c256965fad427",
+          "nativeOpaquePixels": 104,
+          "framebufferMismatches": 0,
+          "observedFrame": 275,
+          "origin": [
+            120,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 16,
+          "h": 23,
+          "sha256": "9232cc04ab27b5a912314608cd84190ca7954206063f2706b393f80d0e74ff3f",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 276,
+          "origin": [
+            120,
+            104
+          ]
+        },
+        "transition-3": {
+          "w": 16,
+          "h": 23,
+          "sha256": "16a4f360835939d8dba4f2122544c0238e7873d302d4b3c7efd739a4ad633be5",
+          "nativeOpaquePixels": 82,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            120,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 64,
+        "h": 23,
+        "sha256": "3fee6cdfb78aad33f8dd66cce0b015ab96582cbdda13d77efc9519267bead11c",
+        "nativeOpaquePixels": 372,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-3",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 275,
+        "observedStableFrame": 301
+      }
+    },
+    "monster-10-screen-shake": {
+      "label": "Demon Anteater \u2014 enemy attack screen shake",
+      "monsterId": 10,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 38,
+          "h": 33,
+          "sha256": "ca12161b97f8af43d13103b35f5ec8fbb3020ae0932c12a22daf2da877aa51ba",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            106,
+            102
+          ]
+        },
+        "up": {
+          "w": 38,
+          "h": 33,
+          "sha256": "2b30ccb40fed69a828e6bcfd4f76bded6544ee8a7e39ca2391a4920c116c4646",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 129,
+          "origin": [
+            106,
+            102
+          ]
+        },
+        "left": {
+          "w": 38,
+          "h": 33,
+          "sha256": "e02a534ea964c1393967199bcc09eb92758f9fabffccf2b7cb3defb895e6ff5c",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 133,
+          "origin": [
+            106,
+            102
+          ]
+        }
+      },
+      "sheet": {
+        "w": 114,
+        "h": 33,
+        "sha256": "708506bf482bd0ad557b75dcb4e85c442bc1f239129d90fc989c8a33dbf6f714",
+        "nativeOpaquePixels": 1524,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 129,
+        "observedStableFrame": 151
+      }
+    },
+    "monster-10-hit-blink": {
+      "label": "Demon Anteater \u2014 damage blink",
+      "monsterId": 10,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 36,
+          "h": 31,
+          "sha256": "5f8251849676eae346a74aa690f76ac972464b1208055146fde8ab91028e9633",
+          "nativeOpaquePixels": 508,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-1": {
+          "w": 36,
+          "h": 31,
+          "sha256": "db53e3c2c185bd331b75a7895bc5d57cc3d794e25d91e1704abe5196b18afe3f",
+          "nativeOpaquePixels": 465,
+          "framebufferMismatches": 0,
+          "observedFrame": 276,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-2": {
+          "w": 36,
+          "h": 31,
+          "sha256": "c645a9e7015cb9a20c116b9c99bf4639c91ddc6192808809b3ba253e688ed48e",
+          "nativeOpaquePixels": 391,
+          "framebufferMismatches": 0,
+          "observedFrame": 278,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 36,
+          "h": 31,
+          "sha256": "298d45b23b606d929696600c20c8df74ba91e3500473f460aa4be1bdd2cdfa13",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 279,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-4": {
+          "w": 36,
+          "h": 31,
+          "sha256": "b44af01f93d8c2661216dd4f8c46e3eb681ff9ebd1b420006b863ebee55a9e22",
+          "nativeOpaquePixels": 43,
+          "framebufferMismatches": 0,
+          "observedFrame": 282,
+          "origin": [
+            108,
+            104
+          ]
+        },
+        "transition-5": {
+          "w": 36,
+          "h": 31,
+          "sha256": "5215d443e851df63e3ee7bb0996067ddb3ecbc83f1a5884fb39ad5963c7df99c",
+          "nativeOpaquePixels": 117,
+          "framebufferMismatches": 0,
+          "observedFrame": 283,
+          "origin": [
+            108,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 216,
+        "h": 31,
+        "sha256": "1908e171acd8482cde736ddac552438eb21fabe71408a5c426f4d2e43c841a59",
+        "nativeOpaquePixels": 1524,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          },
+          {
+            "key": "normal",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-1",
+            "durationFrames": 2
+          },
+          {
+            "key": "transition-2",
+            "durationFrames": 1
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "transition-4",
+            "durationFrames": 1
+          },
+          {
+            "key": "transition-5",
+            "durationFrames": 1
+          }
+        ],
+        "observedStart": 276,
+        "observedStableFrame": 311
+      }
+    },
+    "monster-136-screen-shake": {
+      "label": "Kandar \u2014 enemy attack screen shake",
+      "monsterId": 136,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 65,
+          "h": 45,
+          "sha256": "22777141112ec1244d5de552672fe22fa56b4eb09719f5cdf47b639f7e4e220e",
+          "nativeOpaquePixels": 1275,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            94,
+            91
+          ]
+        },
+        "up": {
+          "w": 65,
+          "h": 45,
+          "sha256": "b80f57e181c3adc29566352ceda41041e841e8ddc94b85272ce41eb9a6dcbddf",
+          "nativeOpaquePixels": 1275,
+          "framebufferMismatches": 0,
+          "observedFrame": 130,
+          "origin": [
+            94,
+            91
+          ]
+        },
+        "left": {
+          "w": 65,
+          "h": 45,
+          "sha256": "602332649250e995159b0425986d89e30e9da7db2fee5faa51b8d5cbb0bc7444",
+          "nativeOpaquePixels": 1275,
+          "framebufferMismatches": 0,
+          "observedFrame": 134,
+          "origin": [
+            94,
+            91
+          ]
+        }
+      },
+      "sheet": {
+        "w": 195,
+        "h": 45,
+        "sha256": "545c67decb847736807f39ef0a8d3d990102ff01a5a8b1f977de778e22938d7c",
+        "nativeOpaquePixels": 3825,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 130,
+        "observedStableFrame": 152
+      }
+    },
+    "monster-138-screen-shake": {
+      "label": "Kandar Henchman \u2014 enemy attack screen shake",
+      "monsterId": 138,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 42,
+          "h": 43,
+          "sha256": "76004f5dfb196682fee0f84e171b7de7120953e8b610550095bf04cbed92cb27",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            102,
+            93
+          ]
+        },
+        "up": {
+          "w": 42,
+          "h": 43,
+          "sha256": "ab4e32085073cf4bc6f5136e8315a3ea61a516c29c472324c0c80f0a22caf5da",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 132,
+          "origin": [
+            102,
+            93
+          ]
+        },
+        "left": {
+          "w": 42,
+          "h": 43,
+          "sha256": "de3ea2d6bc81b796547c157f397f71a5554e8f10dc60479f91f54591bafe9d3b",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 136,
+          "origin": [
+            102,
+            93
+          ]
+        }
+      },
+      "sheet": {
+        "w": 126,
+        "h": 43,
+        "sha256": "11fea2956c296d893c07f7cf43a3dd5af32b1bf3ee9783d11a32bd10688972c5",
+        "nativeOpaquePixels": 2283,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 132,
+        "observedStableFrame": 154
+      }
+    }
+  },
+  "dw4": {
+    "monster-1-screen-shake": {
+      "label": "Kaskos Hopper \u2014 enemy attack screen shake",
+      "monsterId": 1,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 26,
+          "h": 41,
+          "sha256": "539c72402f4299af82cfcfe51d19f1c9930f4be23e5f4fb9b0cf6ade6753ebd7",
+          "nativeOpaquePixels": 219,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            118,
+            95
+          ]
+        },
+        "up": {
+          "w": 26,
+          "h": 41,
+          "sha256": "7e5cbbccd64d4f0075da96a432b1887b932515fec43efc7a6c858fceeff6692d",
+          "nativeOpaquePixels": 219,
+          "framebufferMismatches": 0,
+          "observedFrame": 107,
+          "origin": [
+            118,
+            95
+          ]
+        },
+        "left": {
+          "w": 26,
+          "h": 41,
+          "sha256": "92bc719c388acc1bb998f3d671efecc68b528ee12399250b07587722a487b6d9",
+          "nativeOpaquePixels": 219,
+          "framebufferMismatches": 0,
+          "observedFrame": 113,
+          "origin": [
+            118,
+            95
+          ]
+        }
+      },
+      "sheet": {
+        "w": 78,
+        "h": 41,
+        "sha256": "cf8f6e9888ec4be93077a2ec0930d4391d7f67bd8e8b9fecea9a3273f9965420",
+        "nativeOpaquePixels": 657,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 107,
+        "observedStableFrame": 140
+      }
+    },
+    "monster-1-hit-blink": {
+      "label": "Kaskos Hopper \u2014 damage blink",
+      "monsterId": 1,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 39,
+          "sha256": "6f56643c58cd78a6d37ee7b3d358090372bdcf65cf58a1264cf88030c3d59097",
+          "nativeOpaquePixels": 219,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            120,
+            97
+          ]
+        },
+        "hidden": {
+          "w": 24,
+          "h": 39,
+          "sha256": "72ec3570721e1cd0ad873a1c8c7ed33ce0e5e849551dfb84aa781082657160e9",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 209,
+          "origin": [
+            120,
+            97
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 39,
+        "sha256": "df2a0effb6974d40fc414379cac4b510e36ead6f34fb64b72dca0fd5f8c9a5bb",
+        "nativeOpaquePixels": 219,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 209,
+        "observedStableFrame": 230
+      }
+    },
+    "monster-2-hit-blink": {
+      "label": "Prank Gopher \u2014 damage blink",
+      "monsterId": 2,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 28,
+          "h": 35,
+          "sha256": "3a9aec58ba3fa92e239f75d23c7847446aaa777b74c3d294a5832eb3cd0164a5",
+          "nativeOpaquePixels": 397,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            116,
+            101
+          ]
+        },
+        "hidden": {
+          "w": 28,
+          "h": 35,
+          "sha256": "68759c7aeaec08736341a86049846fad33738a8fe44bda6057f5f5d4a9730901",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 105,
+          "origin": [
+            116,
+            101
+          ]
+        }
+      },
+      "sheet": {
+        "w": 56,
+        "h": 35,
+        "sha256": "6538627f507ab103b2ec909a6e666c02f14f536c230dd436eef92f79eb043bc2",
+        "nativeOpaquePixels": 397,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 105,
+        "observedStableFrame": 126
+      }
+    },
+    "monster-3-hit-blink": {
+      "label": "Giant Worm \u2014 damage blink",
+      "monsterId": 3,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 33,
+          "h": 32,
+          "sha256": "3b5518e9f085fb7f10537a46dced4625e4074415b53ed0a4a9280ce35e072493",
+          "nativeOpaquePixels": 383,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            111,
+            104
+          ]
+        },
+        "hidden": {
+          "w": 33,
+          "h": 32,
+          "sha256": "0d71643bfaa0cd6f10b638daa12819f01a0f6a53a07835eb11532b45ed90a244",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 133,
+          "origin": [
+            111,
+            104
+          ]
+        }
+      },
+      "sheet": {
+        "w": 66,
+        "h": 32,
+        "sha256": "1997080db07fe7ef48ce8862d5cae9b125f9354c745daaf0f90c195a798363e1",
+        "nativeOpaquePixels": 383,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 133,
+        "observedStableFrame": 154
+      }
+    },
+    "monster-4-hit-blink": {
+      "label": "Stag Beetle \u2014 damage blink",
+      "monsterId": 4,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 30,
+          "h": 23,
+          "sha256": "189f1e5824716941eebe028b584bc1e6689d1d4a6c4f218537f566d253373190",
+          "nativeOpaquePixels": 258,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            113,
+            113
+          ]
+        },
+        "hidden": {
+          "w": 30,
+          "h": 23,
+          "sha256": "bae555aea679ad7e524d27af3cc2e2e9d4b74b5bcb821244afe80bb9037aeb87",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 105,
+          "origin": [
+            113,
+            113
+          ]
+        }
+      },
+      "sheet": {
+        "w": 60,
+        "h": 23,
+        "sha256": "d890ecf867f35d8acda1436bbf2c95b9e2123a3d5ca2d3a452a6d508b6d11e65",
+        "nativeOpaquePixels": 258,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 105,
+        "observedStableFrame": 126
+      }
+    },
+    "monster-5-screen-shake": {
+      "label": "Elerat \u2014 enemy attack screen shake",
+      "monsterId": 5,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 34,
+          "h": 42,
+          "sha256": "80a9ad2e511c41918022db790d19af54de7a0453e7fe9eac6f74b833b7f0dc58",
+          "nativeOpaquePixels": 446,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            82
+          ]
+        },
+        "up": {
+          "w": 34,
+          "h": 42,
+          "sha256": "c563d34b607ac3f193d1ae29ebceb7cb6dc0fea8e6f713148b06b49c46fb3628",
+          "nativeOpaquePixels": 446,
+          "framebufferMismatches": 0,
+          "observedFrame": 107,
+          "origin": [
+            110,
+            82
+          ]
+        },
+        "left": {
+          "w": 34,
+          "h": 42,
+          "sha256": "3ddd2a41272bfbed70d3809e4afea473b65ddf85afe8419034fc023491c8885f",
+          "nativeOpaquePixels": 446,
+          "framebufferMismatches": 0,
+          "observedFrame": 113,
+          "origin": [
+            110,
+            82
+          ]
+        }
+      },
+      "sheet": {
+        "w": 102,
+        "h": 42,
+        "sha256": "a4c8a202a204c4371a84ab15b264767597f417a6d767cefeaf09902bb7bd19c9",
+        "nativeOpaquePixels": 1338,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 107,
+        "observedStableFrame": 140
+      }
+    },
+    "monster-5-hit-blink": {
+      "label": "Elerat \u2014 damage blink",
+      "monsterId": 5,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 32,
+          "h": 40,
+          "sha256": "6478c9919249d202efdf5c77bff12c30ec726d629405cfd3f861e160bf464748",
+          "nativeOpaquePixels": 446,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            84
+          ]
+        },
+        "hidden": {
+          "w": 32,
+          "h": 40,
+          "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 209,
+          "origin": [
+            112,
+            84
+          ]
+        }
+      },
+      "sheet": {
+        "w": 64,
+        "h": 40,
+        "sha256": "9ead9f0d3b0b1d3fa916518599a50a131fe5e7dbee481b9f61cba472b34bf4a0",
+        "nativeOpaquePixels": 446,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 209,
+        "observedStableFrame": 230
+      }
+    },
+    "monster-6-screen-shake": {
+      "label": "Ducksbill \u2014 enemy attack screen shake",
+      "monsterId": 6,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 48,
+          "h": 41,
+          "sha256": "f648f92c8e5820dd941530023d434cbdcdff91b642194d22c3e7769371bf2618",
+          "nativeOpaquePixels": 655,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            103,
+            95
+          ]
+        },
+        "up": {
+          "w": 48,
+          "h": 41,
+          "sha256": "0eccbece2718f5c9e709ee8d07b4b252adcd115b4383b1649b2bceab492ca88e",
+          "nativeOpaquePixels": 655,
+          "framebufferMismatches": 0,
+          "observedFrame": 107,
+          "origin": [
+            103,
+            95
+          ]
+        },
+        "left": {
+          "w": 48,
+          "h": 41,
+          "sha256": "3226bc159b2262e7b75bca775654e2f35c70c5c57c2bb2e74566b66fcf63ccc9",
+          "nativeOpaquePixels": 655,
+          "framebufferMismatches": 0,
+          "observedFrame": 113,
+          "origin": [
+            103,
+            95
+          ]
+        }
+      },
+      "sheet": {
+        "w": 144,
+        "h": 41,
+        "sha256": "efbfaecc89b84eaa30b62083161452a5e9db23d384da5a6bcfc76a1149eb2caa",
+        "nativeOpaquePixels": 1965,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 107,
+        "observedStableFrame": 140
+      }
+    },
+    "monster-6-hit-blink": {
+      "label": "Ducksbill \u2014 damage blink",
+      "monsterId": 6,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 46,
+          "h": 39,
+          "sha256": "90e1fae80cac70fb6c1fe84b745d390ecfd58803786431d6af3c0f52059d2e52",
+          "nativeOpaquePixels": 655,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            105,
+            97
+          ]
+        },
+        "hidden": {
+          "w": 46,
+          "h": 39,
+          "sha256": "165ca75fca58a80c0267ba8b091fd3acffac21765032b201bfc4c29b663b7351",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 209,
+          "origin": [
+            105,
+            97
+          ]
+        }
+      },
+      "sheet": {
+        "w": 92,
+        "h": 39,
+        "sha256": "60bfcfc444707a5b810a7f85c0bbdc1887e78b17d4c4c00b92a0b548e3eedef2",
+        "nativeOpaquePixels": 655,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 209,
+        "observedStableFrame": 230
+      }
+    },
+    "monster-7-screen-shake": {
+      "label": "Babble \u2014 enemy attack screen shake",
+      "monsterId": 7,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 26,
+          "h": 18,
+          "sha256": "9f12a7e7b29175a98bc6b09442cb9d2249acd35670f3591c01c92fa5366cf190",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            118,
+            118
+          ]
+        },
+        "up": {
+          "w": 26,
+          "h": 18,
+          "sha256": "984266376afda0de04f8428e5631e6b1e3e048bc000c6adb99e1a988ef790bbe",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 198,
+          "origin": [
+            118,
+            118
+          ]
+        },
+        "left": {
+          "w": 26,
+          "h": 18,
+          "sha256": "c4132209fc5d400bb6b39ff53d8063a8d953cb4204cc31b64fc75c10fe89a762",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 204,
+          "origin": [
+            118,
+            118
+          ]
+        }
+      },
+      "sheet": {
+        "w": 78,
+        "h": 18,
+        "sha256": "b7a0edb1c9bc2b1312df1c20b90d8919c0aafbac6bf645443c4fea9a5e6aeb01",
+        "nativeOpaquePixels": 459,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 198,
+        "observedStableFrame": 231
+      }
+    },
+    "monster-7-hit-blink": {
+      "label": "Babble \u2014 damage blink",
+      "monsterId": 7,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 24,
+          "h": 16,
+          "sha256": "ece6713f59109013e01b248a9a86f873870576a5bf0b0a64539ec584dd0f534b",
+          "nativeOpaquePixels": 153,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            120,
+            120
+          ]
+        },
+        "hidden": {
+          "w": 24,
+          "h": 16,
+          "sha256": "80422bc3d307b4a25bdafcc84ac7fb01cb55a09810e8b0f37bb12e0edb5c48ca",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 105,
+          "origin": [
+            120,
+            120
+          ]
+        }
+      },
+      "sheet": {
+        "w": 48,
+        "h": 16,
+        "sha256": "9f51f51635d2db8de051cfaf5e52bbabae5cdddc99d7f8b1fd1d25d48ef817d7",
+        "nativeOpaquePixels": 153,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 105,
+        "observedStableFrame": 126
+      }
+    },
+    "monster-8-screen-shake": {
+      "label": "Troglodyte \u2014 enemy attack screen shake",
+      "monsterId": 8,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 42,
+          "h": 47,
+          "sha256": "1ca2f315d96333276fa8a6077af7d46cdafec33bcc4101fd63b665e0570a691b",
+          "nativeOpaquePixels": 657,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            89
+          ]
+        },
+        "up": {
+          "w": 42,
+          "h": 47,
+          "sha256": "b8eaeb0a2f41598bba76fe407ea4dc2e93de589fb74c76542916d80b4aedd6c8",
+          "nativeOpaquePixels": 657,
+          "framebufferMismatches": 0,
+          "observedFrame": 472,
+          "origin": [
+            110,
+            89
+          ]
+        },
+        "left": {
+          "w": 42,
+          "h": 47,
+          "sha256": "4f94e466e59f6122465de7be2232521c68ac1f26a3d7689dcfd7957e4c97e6f6",
+          "nativeOpaquePixels": 657,
+          "framebufferMismatches": 0,
+          "observedFrame": 478,
+          "origin": [
+            110,
+            89
+          ]
+        }
+      },
+      "sheet": {
+        "w": 126,
+        "h": 47,
+        "sha256": "e61438eebbdef126038561e6181b4f2c95e3438ccf5a8343abebd0db0f7822fe",
+        "nativeOpaquePixels": 1971,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 472,
+        "observedStableFrame": 505
+      }
+    },
+    "monster-8-hit-blink": {
+      "label": "Troglodyte \u2014 damage blink",
+      "monsterId": 8,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 40,
+          "h": 45,
+          "sha256": "35b8f1ef3e5ec45e42fc3665505b39448e3e7bf1a2acc844af7fde0d6485bc0c",
+          "nativeOpaquePixels": 657,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            91
+          ]
+        },
+        "hidden": {
+          "w": 40,
+          "h": 45,
+          "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 168,
+          "origin": [
+            112,
+            91
+          ]
+        }
+      },
+      "sheet": {
+        "w": 80,
+        "h": 45,
+        "sha256": "0f01f9fe6b674599b8123705ca23557b313f1177cddbf381d32f537c6132dd8b",
+        "nativeOpaquePixels": 657,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          }
+        ],
+        "observedStart": 168,
+        "observedStableFrame": 190
+      }
+    },
+    "monster-9-screen-shake": {
+      "label": "Lilypa \u2014 enemy attack screen shake",
+      "monsterId": 9,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 36,
+          "h": 39,
+          "sha256": "698608a8d789d4aa28045e5572e932a77f5bda4c79183833d2c32aa60b218d06",
+          "nativeOpaquePixels": 524,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            107,
+            97
+          ]
+        },
+        "up": {
+          "w": 36,
+          "h": 39,
+          "sha256": "4aa22d05c8a2d707e08a5daea2d6d2f0f4baafc92378a8814ae5323c99453c9f",
+          "nativeOpaquePixels": 524,
+          "framebufferMismatches": 0,
+          "observedFrame": 468,
+          "origin": [
+            107,
+            97
+          ]
+        },
+        "left": {
+          "w": 36,
+          "h": 39,
+          "sha256": "20a02333f60f6960f25301caf9d48f891b9af7b844316ca501117f3d99697d74",
+          "nativeOpaquePixels": 524,
+          "framebufferMismatches": 0,
+          "observedFrame": 474,
+          "origin": [
+            107,
+            97
+          ]
+        }
+      },
+      "sheet": {
+        "w": 108,
+        "h": 39,
+        "sha256": "77eacc4564b6467d2ff6caf08aacce72401633f5bdc3f23d0697b343a70f1b70",
+        "nativeOpaquePixels": 1572,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 468,
+        "observedStableFrame": 501
+      }
+    },
+    "monster-10-screen-shake": {
+      "label": "Sizarmage \u2014 enemy attack screen shake",
+      "monsterId": 10,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 32,
+          "h": 53,
+          "sha256": "e53ca7e9f5f07cdde31af17d38b2046505bd6a38ddfb712814722ca32b4cfcf9",
+          "nativeOpaquePixels": 609,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            111,
+            79
+          ]
+        },
+        "up": {
+          "w": 32,
+          "h": 53,
+          "sha256": "03f4a55117ccff674391f0ded1e72cb45e2d6f164f5d65a0ea6b33a7ea5a5dfc",
+          "nativeOpaquePixels": 609,
+          "framebufferMismatches": 0,
+          "observedFrame": 109,
+          "origin": [
+            111,
+            79
+          ]
+        },
+        "left": {
+          "w": 32,
+          "h": 53,
+          "sha256": "22d94520f968a4def563b607e1514944210362f65939713275a61784992149a5",
+          "nativeOpaquePixels": 609,
+          "framebufferMismatches": 0,
+          "observedFrame": 115,
+          "origin": [
+            111,
+            79
+          ]
+        }
+      },
+      "sheet": {
+        "w": 96,
+        "h": 53,
+        "sha256": "6c5f5846c8687c6d764ce135a7e1a7198c4a43fda55dac630bced7d9f9325f0e",
+        "nativeOpaquePixels": 1827,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 109,
+        "observedStableFrame": 142
+      }
+    },
+    "monster-10-hit-blink": {
+      "label": "Sizarmage \u2014 damage blink",
+      "monsterId": 10,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 30,
+          "h": 51,
+          "sha256": "117a1b472afe46e652553239d3f20338dcdaaf321fcf9e47b262ad325bdb1ec7",
+          "nativeOpaquePixels": 609,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            113,
+            81
+          ]
+        },
+        "hidden": {
+          "w": 30,
+          "h": 51,
+          "sha256": "cd3a16ac228e0766ebc1db8b4bb91b59117f1e0612961bff706fb3550e916083",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 211,
+          "origin": [
+            113,
+            81
+          ]
+        }
+      },
+      "sheet": {
+        "w": 60,
+        "h": 51,
+        "sha256": "90a3c6c0f2af870f62e0f767241b8e7cd62a37f2f161bc300a409fe18ecb43cd",
+        "nativeOpaquePixels": 609,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 211,
+        "observedStableFrame": 232
+      }
+    },
+    "monster-179-screen-shake": {
+      "label": "Saro's Shadow \u2014 enemy attack screen shake",
+      "monsterId": 179,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 34,
+          "h": 54,
+          "sha256": "ebaf438acdd988d23d8b66cf76b88d3b763aba65bee74472be5fd2c742454685",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            110,
+            86
+          ]
+        },
+        "up": {
+          "w": 34,
+          "h": 54,
+          "sha256": "ddd4ac71bd368a25c409b58c0bd8a8946ba6fa961f25fe91c4700bceda516101",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 108,
+          "origin": [
+            110,
+            86
+          ]
+        },
+        "left": {
+          "w": 34,
+          "h": 54,
+          "sha256": "89b420ef941fd11131d975037aee440c8474e5d83cf289218080ed07c3ae929a",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 114,
+          "origin": [
+            110,
+            86
+          ]
+        }
+      },
+      "sheet": {
+        "w": 102,
+        "h": 54,
+        "sha256": "308de21f5cd726f237c0a7e9109f83073e2af5388bccd93e05471f6be2f1c467",
+        "nativeOpaquePixels": 2283,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 108,
+        "observedStableFrame": 141
+      }
+    },
+    "monster-179-hit-blink": {
+      "label": "Saro's Shadow \u2014 damage blink",
+      "monsterId": 179,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 32,
+          "h": 52,
+          "sha256": "58b47193490ebcea8f7f42085fcdc2f9bd033a724b2f85d876c3fdadb925683a",
+          "nativeOpaquePixels": 761,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            112,
+            88
+          ]
+        },
+        "hidden": {
+          "w": 32,
+          "h": 52,
+          "sha256": "16cc39e093d21650607a4fe4ccbbb56b1219575378edea7fbe80a96e9096033f",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 210,
+          "origin": [
+            112,
+            88
+          ]
+        }
+      },
+      "sheet": {
+        "w": 64,
+        "h": 52,
+        "sha256": "fcb36c0058fd271fe8f21674677e68c751f9a80888a7d01d3183974d26837b51",
+        "nativeOpaquePixels": 761,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 210,
+        "observedStableFrame": 231
+      }
+    },
+    "monster-190-screen-shake": {
+      "label": "Lighthouse Bengal \u2014 enemy attack screen shake",
+      "monsterId": 190,
+      "effect": "shake",
+      "frames": {
+        "normal": {
+          "w": 56,
+          "h": 46,
+          "sha256": "00a5c28e0b487ce8f2ed1f473f4e816bdcc02e06a1826e39c6b8139f21868c46",
+          "nativeOpaquePixels": 1025,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            103,
+            90
+          ]
+        },
+        "up": {
+          "w": 56,
+          "h": 46,
+          "sha256": "6d4da9e528f3acd96138f1f98aaa5101caf3245569c6ef110c1f94f86659c4e0",
+          "nativeOpaquePixels": 1025,
+          "framebufferMismatches": 0,
+          "observedFrame": 470,
+          "origin": [
+            103,
+            90
+          ]
+        },
+        "left": {
+          "w": 56,
+          "h": 46,
+          "sha256": "3e1b26c7ef8f63740ccbf1ddec747d055c93d53df985c34883938b6b45758047",
+          "nativeOpaquePixels": 1025,
+          "framebufferMismatches": 0,
+          "observedFrame": 476,
+          "origin": [
+            103,
+            90
+          ]
+        }
+      },
+      "sheet": {
+        "w": 168,
+        "h": 46,
+        "sha256": "77fe567510e8fea3feaf8f49b0f3a02d8ded46ae4c19de0dd8d2d0dfebbf7bd2",
+        "nativeOpaquePixels": 3075,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "up",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "left",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 470,
+        "observedStableFrame": 503
+      }
+    },
+    "monster-190-hit-blink": {
+      "label": "Lighthouse Bengal \u2014 damage blink",
+      "monsterId": 190,
+      "effect": "blink",
+      "frames": {
+        "normal": {
+          "w": 54,
+          "h": 44,
+          "sha256": "16adef9a49b11beedff722366973fa26e6d87af1eb3d9c524e2b30ce09d80949",
+          "nativeOpaquePixels": 1025,
+          "framebufferMismatches": 0,
+          "observedFrame": 0,
+          "origin": [
+            105,
+            92
+          ]
+        },
+        "hidden": {
+          "w": 54,
+          "h": 44,
+          "sha256": "73aa3708808ee4b9fb9c7f1fe2b24e6bf654494303354eb6605f4080341cd52f",
+          "nativeOpaquePixels": 0,
+          "framebufferMismatches": 0,
+          "observedFrame": 195,
+          "origin": [
+            105,
+            92
+          ]
+        }
+      },
+      "sheet": {
+        "w": 108,
+        "h": 44,
+        "sha256": "6fbab30fcdf53baa2d698e75f2a596bc3b1c3f59757ed24fbe09a75419c4ccd8",
+        "nativeOpaquePixels": 1025,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 195,
+        "observedStableFrame": 216
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {runInThisContext} from 'node:vm';
 import {join} from 'node:path';
-for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-event-art','hub-rom-art'])runInThisContext(readFileSync(new URL(n+'.js',import.meta.url),'utf8'));
+for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-combat-layouts','dw-event-art','hub-rom-art'])runInThisContext(readFileSync(new URL(n+'.js',import.meta.url),'utf8'));
 const refs=name=>JSON.parse(readFileSync(new URL('../tests/dw-art/'+name+'.json',import.meta.url),'utf8'));
 const monsters=refs('dw1-refs'),labels=refs('dw1-items-refs');
 const sha=b=>createHash('sha256').update(b).digest('hex');
@@ -24,7 +24,7 @@ function compare(q,ref){assert.equal(q.w,ref.w,ref.name);assert.equal(q.h,ref.h,
 for(let i=0;i<40;i++)compare(ForgeDW1Art.enemy(src.r,i),monsters[i]);
 const items=ForgeDW1Art.items(src.r);assert.equal(items.length,36);
 for(const e of items){assert.equal(e.name,labels[e.id].name);compare(e.render(),labels[e.id]);}
-const entries=await ForgeHubROMArt.assets(src);assert.equal(entries.length,92);assert.equal(new Set(entries.map(e=>e.id)).size,entries.length);
+const entries=await ForgeHubROMArt.assets(src);assert.equal(entries.length,100);assert.equal(new Set(entries.map(e=>e.id)).size,entries.length);
 assert.equal(entries.filter(e=>e.group==='Item labels').length,36);
 assert.equal(entries.filter(e=>e.group==='Bosses').length,5);
 assert.equal(entries.filter(e=>e.group==='Enemies').length,35);
@@ -33,23 +33,23 @@ const corrupted=src.r.slice();corrupted[0x59e4]=0;corrupted[0x59e5]=0;
 assert.throws(()=>ForgeDW1Art.enemy(corrupted,0),/pointer/);
 await assert.rejects(ForgeHubROMArt.assets({...src,r:corrupted}),/revision/);
 assert.equal(sha(input),before);
-console.log('DW1: all 40 native enemy IDs (including boss forms), 36 menu-name records, 92 integrated entries, revision rejection and input immutability passed.');
+console.log('DW1: all 40 native enemy IDs (including boss forms), 36 menu-name records, 100 integrated entries, revision rejection and input immutability passed.');
 
 const in2=new Uint8Array(readFileSync(join(process.argv[arg+1],'dw2.nes'))),hash2=sha(in2),src2=await ForgeHubROMArt.identify(in2);
 assert.equal(src2?.game,'dw2');
 for(let i=1;i<=82;i++)compare(ForgeDW2Art.enemy(src2.r,i),dw2monsters[i]);
 const item2=ForgeDW2Art.items(src2.r);assert.equal(item2.length,61);
 for(const e of item2){assert.equal(e.name,dw2labels[e.id].name);compare(e.render(),dw2labels[e.id]);}
-const all2=await ForgeHubROMArt.assets(src2);assert.equal(all2.length,162);assert.equal(new Set(all2.map(e=>e.id)).size,all2.length);
+const all2=await ForgeHubROMArt.assets(src2);assert.equal(all2.length,181);assert.equal(new Set(all2.map(e=>e.id)).size,all2.length);
 assert.equal(all2.filter(e=>e.group==='Item labels').length,61);assert.equal(all2.filter(e=>e.group==='Bosses').length,5);
 assert.equal(all2.filter(e=>e.group==='Enemies').length,77);
 ForgeDW2Art.add(src2.r,(group,label,render,id)=>{if(group!=='Item labels')assert.equal(label,dw2monsters[id].name);});
 assert.throws(()=>ForgeDW2Art.enemy(src2.r,0),/ID/);assert.throws(()=>ForgeDW2Art.enemy(src2.r,83),/ID/);
 const corrupt2=src2.r.slice();corrupt2[0x11101]=0;assert.throws(()=>ForgeDW2Art.enemy(corrupt2,1),/descriptor/);
 await assert.rejects(ForgeHubROMArt.assets({...src2,r:corrupt2}),/revision/);assert.equal(sha(in2),hash2);
-console.log('DW2: all 82 native monster IDs, 61 named item records, 162 integrated entries, revision rejection and input immutability passed.');
+console.log('DW2: all 82 native monster IDs, 61 named item records, 181 integrated entries, revision rejection and input immutability passed.');
 
-for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,281],['dw4',ForgeDW4Art,126,345]]){
+for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,301],['dw4',ForgeDW4Art,126,366]]){
   const expected=refs(game+'-items-refs');assert.equal(Object.keys(expected).length,count);
   const file=new Uint8Array(readFileSync(join(process.argv[arg+1],game+'.nes'))),original=sha(file),source=await ForgeHubROMArt.identify(file);
   assert.equal(source?.game,game);const records=art.items(source.r);assert.equal(records.length,count);

@@ -100,8 +100,12 @@ async function load(file,game){
  $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
-let namedSource=null, namedAssets=[], namedGroup=[];
+let namedSource=null, namedAssets=[], namedGroup=[], namedPlayback=0, namedPlaying=false;
+function cancelNamedPlayback(){
+ namedPlayback++;namedPlaying=false;$("native-play").textContent="Play effect";
+}
 function clearNamed(){
+ cancelNamedPlayback();$("native-play").hidden=$("native-sheet").hidden=true;
  namedSource=null;namedAssets=[];namedGroup=[];
  $("native-asset").replaceChildren();$("native-group").replaceChildren();
  $("native-art").hidden=$("native-results").hidden=true;
@@ -109,7 +113,9 @@ function clearNamed(){
 }
 function selectedNamed(){return namedGroup[Number($("native-asset").value)]}
 function previewNamed(){
+ cancelNamedPlayback();
  const asset=selectedNamed(), p=asset.render();
+ $("native-play").hidden=$("native-sheet").hidden=!asset.animation;
  if(!p)throw Error("Could not decode "+asset.label);
  draw($("native-preview"),p);
  $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
@@ -150,6 +156,31 @@ if(typeof ForgeHubROMArt!=="undefined"){
    }catch(e){if(token===loadToken){$("native-message").textContent=e.message;$("native-read").disabled=false}}
  });
  on("native-page",chooseNamedPage,"change");on("native-group",chooseNamedGroup,"change");on("native-asset",previewNamed,"change");
+ on("native-sheet",previewNamed);
+ function animationFrame(image,f){
+   const rgba=new Uint8ClampedArray(f.w*f.h*4);
+   for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
+   return {w:f.w,h:f.h,rgba};
+ }
+ on("native-play",async()=>{
+   if(namedPlaying){previewNamed();return;}
+   const asset=selectedNamed(),a=asset?.animation;if(!a)return;
+   const image=asset.render(),frames=new Map(a.frames.map(f=>[f.key,animationFrame(image,f)]));
+   const token=++namedPlayback;namedPlaying=true;$("native-play").textContent="Stop effect";
+   // Browser playback approximates NTSC video timing; exported counts remain exact.
+   // The stable final pose is not assigned an invented duration.
+   try{
+     for(const step of a.timeline){
+       if(token!==namedPlayback)return;
+       draw($("native-preview"),frames.get(step.key));
+       $("native-message").textContent=asset.label+" · playing native effect";
+       await new Promise(resolve=>setTimeout(resolve,step.durationFrames*1000/60.0988));
+     }
+     if(token!==namedPlayback)return;
+     draw($("native-preview"),frames.get(a.finalFrame));
+     $("native-message").textContent=asset.label+" · effect complete; Show sheet returns to the aligned export";
+   }finally{if(token===namedPlayback){namedPlaying=false;$("native-play").textContent="Play effect";}}
+ });
  for(const [id,z] of [["native-png",1],["native-png8",8]])on(id,async()=>{
    const asset=selectedNamed(),name=namedSource.game+"-"+asset.id;
    download(name+"-"+z+"x.png",await png(asset.render(),z));
@@ -174,10 +205,9 @@ if(typeof ForgeHubROMArt!=="undefined"){
        if(asset.animation){
          const base=game+"/animations/"+asset.id+"/",a=asset.animation;
          for(const f of a.frames){
-           const rgba=new Uint8ClampedArray(f.w*f.h*4);
-           for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
+           const frame=animationFrame(image,f);
            for(const z of [1,8]){
-             const blob=await png({w:f.w,h:f.h,rgba},z);
+             const blob=await png(frame,z);
              if(token!==loadToken)return;
              files.push({path:base+z+"x/"+f.key+".png",bytes:new Uint8Array(await blob.arrayBuffer())});
            }

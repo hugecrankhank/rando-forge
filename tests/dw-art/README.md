@@ -69,3 +69,36 @@ Regression commands:
 - Running without cartridge paths checks metadata and synthetic regressions only.
 
 **Scope:** Slime is the independently verified ordinary combat enemy for this first timing pass. This is not complete monster, boss, spell, attack, or item-acquisition event coverage. Earlier individual monster and item-name coverage remains available. Existing Necrosaro transformation art remains under Bosses. Acquired items represented by text in the original game have not been given fabricated pickup sprites. No ROM or game artwork ships with this patch; commercial distribution of Forge is separate from any rights to game artwork.
+
+## Expanded enemy and boss combat roster — development 2.1.25
+
+This pass adds **68 named artwork entries** (62 timed combat clips and six acquisition-message crops) beyond 2.1.24. The combined catalog now has **948 entries** across the pinned four USA NES cartridges. There are 67 combat clips covering 42 monster IDs (including the four original Slime IDs), and 20 acquisition-art entries (18 verified event crops and two original treasure chest map tiles).
+
+| Cartridge | Added enemy IDs with verified combat effects | Added clips | Added acquisition artwork | Total named entries |
+|---|---:|---:|---|---:|
+| I | 7 | 7 | Magic Key treasure | 100 |
+| II | 9 | 17 | Medical Herb, Antidote Herb purchases | 181 |
+| III | 10 | 18 | Cypress Stick, Clothes purchases | 301 |
+| IV | 12 | 20 | Club weapon shop purchase | 366 |
+
+`dw-roster-motion-refs.json` contains 188 additional independently measured, aligned frame reference records and 62 corresponding sheet/timing references. A frame can be a whole enemy, a native shifted pose, a partial layer state or an intentional transparent blank; this is a count of observed frame records, not 188 distinct new sprite designs.
+
+### Native observations and verification methodology
+
+- Controlled encounters were initialized from normally booted, initialized private game checkpoints, using the same revision-bound encounter-selection technique as the earlier Slime pass. In I the native battle entry selected the monster ID; II selected the native group record; III selected the native battle group; IV used a local CPU-read hook on encounter setup to select the requested monster record, then restored the handler. ROM contents were never modified.
+- Actual native combat ran with ordinary A-button selections. Each encounter was observed for up to 520 video frames. References preserve measured frame counts and stop at the first stable normal post-effect state. Unverified, interrupted or ambiguous cycles were excluded rather than extrapolated.
+- Normal enemy bounds and palette/alpha hashes were independently reconstructed from native active CHR, background nametable, OAM, attributes and palette RAM, and checked against the previous verified enemy reference. Native framebuffer RGB was checked for the normal and effect frames, including the surrounding transparent backdrop for viewport translations. Observed sprite and background placement removals and restorations in II/III were matched to exact original placement IDs, so intermediate frames include native layer changes rather than a synthetic opacity fade. For example, larger monsters may retain only their sprite layer while background tiles disappear, then restore one background row at a time. A partial frame remains anchored to the original full enemy bounds.
+- The larger IV Troglodyte encounter spawned a reinforcement during observation; the reference isolates the original targeted monster at its verified anchor. The other monster is not included in the extracted target clip.
+- Boss sampling now includes Kandar and Kandar Henchman (III, attack-shake clips), Saro's Shadow and Lighthouse Bengal (IV, damage-blink and attack-shake clips). Several other attempted higher-level encounters did not produce a complete verified effect cycle with the opening party and are deliberately excluded. This is not a complete animation roster or every attack/spell.
+- All six new acquisitions were completed with normal controller input, not forced transactions: I's Magic Key came from the third opening chest; II's Midenhall tool shop purchase replays reduced 50 gold to 35 and 42; III's weapon/armor shop reduced 50 to 45 and 40; IV's natural weapon shop visit reduced 50 to 20. The recorded item text was visible in the native confirmation after the gold changed (the chest reward was confirmed through the native acquisition message). No fabricated icon is generated.
+
+### Workflow and tests
+
+The Combat Animations category supports **Play effect** (approximate browser playback at the NTSC video rate) and **Show sheet**. Download/export timing remains the measured integer video-frame sequence; the browser preview is not an emulator-cycle timing measurement. A new ROM or selection cancels the current preview. Existing PNG, category ZIP and Bigger Art handoffs continue to export the aligned sheet. Each animation ZIP contains its separately addressable frame images, including fully transparent and partial frames.
+
+- `node v2/test-dw-event-art.mjs --rom-dir /path/to/local/roms`: 198 combat-state hashes, 20 acquisition-art hashes, 67 sheet hashes and measured timelines, frame alignment, malformed placement rejection, exact revision rejection, source immutability.
+- `node v2/test-dw-art.mjs --rom-dir /path/to/local/roms`: unchanged 808 original enemy/item/transformation reference hashes.
+- `node v2/test-hub-rom-art.mjs /path/to/dw1.nes /path/to/dw2.nes /path/to/dw3.nes /path/to/dw4.nes`: all 948 named entries rendered, valid unique IDs and source revision checks.
+- `node v2/test-explorer-ui.mjs --rom-dir /path/to/local/roms --games dw1,dw2,dw3,dw4`: simulated UI playback, sheet restoration, 1x/8x PNG, all new category ZIP frame hashes and timing metadata, Bigger Art handoff. The actual browser's refresh scheduling is not asserted by the simulated UI.
+
+No cartridge files, native captured screenshots, save states, game art, third-party renderer source or reference emulator binaries are included. The original Forge renderers continue to decode local ROM data; only original code, placement IDs, effect timings and normalized verification hashes ship. Commercial distribution of Forge is separate from authorization to distribute game assets.

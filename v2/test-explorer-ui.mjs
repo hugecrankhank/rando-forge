@@ -52,7 +52,7 @@ const Option=class extends El{constructor(text,value){super("option");this.textC
 let imported=null,downloaded,namedEditor=null;
 const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]},ForgeScaleEditor:{start:async(meta,base)=>{namedEditor={meta,base}}}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-event-art.js","hub-rom-art.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,fn=>queueMicrotask(fn));
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw-event-art.js","hub-rom-art.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,fn=>queueMicrotask(fn));
 const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;fileBytes.set([0,24,60,126,126,60,24,0],16464);
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
@@ -96,24 +96,25 @@ if(romDir!==-1){
   window.jsnes=require("./emu/jsnes/jsnes.min.js");
   window.Snes9xCore={...core,create:()=>core.create(wasm)};
   const cases=[["mmx","mmx.smc",16,"Bosses","Boomer Kuwanger stage-intro pose"],["mmx3","mmx3.smc",26,"Bosses","Tunnel Rhino stage-intro pose"],["mm7","mm7.smc",28,"Bosses","Shirokumachine GTV attack pose with effect"],["mmx2","mmx2.smc",16,"Characters","X"],["ct","ct.sfc",103,"Characters","Crono"],["smw","smw.sfc",12,"Bosses","Wendy pipe pose"]];
-  cases.push(...[["cvdx","cvdx.smc",18,"Characters","Richter airborne whip extension"],["terra","terra.smc",20,"Characters","Elle walking"],["mm1","mm1.nes",12,"Enemies","Helmet rotor robot"],["mm2","mm2.nes",22,"Enemies","Wood Man stage bat robot"],["mm3","mm3.nes",20,"Bosses","Top Man stage-intro pose"],["mm4","mm4.nes",21,"Bosses","Bright Man stage-intro pose"],["mm5","mm5.nes",19,"Bosses","Napalm Man stage-intro pose"],["mm6","mm6.nes",19,"Bosses","Tomahawk Man stage-intro pose"],["bm","bm.nes",10,"Enemies","Cavern creature"],["cv1","cv1.nes",11,"Enemies","Stage 1 zombie walking"],["cv2","cv2.nes",27,"Characters","Simon rear-facing pose"],["cv3","cv3.nes",10,"Characters","Trevor kneeling"],["glr","glr.nes",26,"Enemies","Red corridor drone"],["crys","crys.nes",10,"Characters","Hero front-facing"],["dw1","dw1.nes",92,"Characters","Tantegel guard (side pose)"],["dw2","dw2.nes",162,"Characters","Moonbrooke soldier (front pose)"],["dw3","dw3.nes",281,"Characters","Hero\u2019s mother (side pose)"],["ff1","ff1.nes",148,"Enemies","Imp"],["dw4","dw4.nes",345,"Characters","Royal guard (front pose)"]]);
+  cases.push(...[["cvdx","cvdx.smc",18,"Characters","Richter airborne whip extension"],["terra","terra.smc",20,"Characters","Elle walking"],["mm1","mm1.nes",12,"Enemies","Helmet rotor robot"],["mm2","mm2.nes",22,"Enemies","Wood Man stage bat robot"],["mm3","mm3.nes",20,"Bosses","Top Man stage-intro pose"],["mm4","mm4.nes",21,"Bosses","Bright Man stage-intro pose"],["mm5","mm5.nes",19,"Bosses","Napalm Man stage-intro pose"],["mm6","mm6.nes",19,"Bosses","Tomahawk Man stage-intro pose"],["bm","bm.nes",10,"Enemies","Cavern creature"],["cv1","cv1.nes",11,"Enemies","Stage 1 zombie walking"],["cv2","cv2.nes",27,"Characters","Simon rear-facing pose"],["cv3","cv3.nes",10,"Characters","Trevor kneeling"],["glr","glr.nes",26,"Enemies","Red corridor drone"],["crys","crys.nes",10,"Characters","Hero front-facing"],["dw1","dw1.nes",100,"Characters","Tantegel guard (side pose)"],["dw2","dw2.nes",181,"Characters","Moonbrooke soldier (front pose)"],["dw3","dw3.nes",301,"Characters","Hero\u2019s mother (side pose)"],["ff1","ff1.nes",148,"Enemies","Imp"],["dw4","dw4.nes",366,"Characters","Royal guard (front pose)"]]);
   cases.push(["ff1","ff1.nes",148,"Bosses","CHAOS"]);
-  for(const [game,count,group,refFile,id] of [["dw1",92,"Bosses","dw1-refs",39],["dw1",92,"Item labels","dw1-items-refs",0],["dw2",162,"Bosses","dw2-refs",82],["dw2",162,"Item labels","dw2-items-refs",1],["dw3",281,"Item labels","dw3-items-refs",0],["dw3",281,"Bosses","dw3-monster-refs",133],["dw4",345,"Item labels","dw4-items-refs",14],["dw4",345,"Bosses","dw4-monster-refs",174]]){
+  for(const [game,count,group,refFile,id] of [["dw1",100,"Bosses","dw1-refs",39],["dw1",100,"Item labels","dw1-items-refs",0],["dw2",181,"Bosses","dw2-refs",82],["dw2",181,"Item labels","dw2-items-refs",1],["dw3",301,"Item labels","dw3-items-refs",0],["dw3",301,"Bosses","dw3-monster-refs",133],["dw4",366,"Item labels","dw4-items-refs",14],["dw4",366,"Bosses","dw4-monster-refs",174]]){
     const ref=JSON.parse(read("../tests/dw-art/"+refFile+".json"))[id];refs[[game,group,ref.name].join("/")]=ref;
     cases.push([game,game+".nes",count,group,ref.name]);
   }
   for(const [id,ref] of Object.entries(JSON.parse(read("../tests/dw-art/dw4-necrosaro-refs.json")))){
     refs[["dw4","Bosses",ref.name].join("/")]=ref;
-    cases.push(["dw4","dw4.nes",345,"Bosses",ref.name]);
+    cases.push(["dw4","dw4.nes",366,"Bosses",ref.name]);
   }
   const eventRefs=JSON.parse(read("../tests/dw-art/dw-event-refs.json"));
+  const rosterRefs=JSON.parse(read("../tests/dw-art/dw-roster-motion-refs.json"));
   const eventLabels={
-    dw1:[["torch","Torch — treasure acquisition"],["gold","120 gold — treasure acquisition"],["treasure-chest","Treasure chest — native map tile"]],
-    dw2:[["copper-sword","Copper Sword — treasure acquisition"],["gold","50 gold — treasure acquisition"],["treasure-chest","Treasure chest — native map tile"]],
-    dw3:[["gold","Royal starting funds — acquisition"],["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"],["wing-of-wyvern","Wing of Wyvern — shop acquisition"]],
-    dw4:[["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"],["fairy-water","Fairy Water — shop acquisition"],["wing-of-wyvern","Wing of Wyvern — shop acquisition"]]
+    dw1:[["torch","Torch — treasure acquisition"],["gold","120 gold — treasure acquisition"],["treasure-chest","Treasure chest — native map tile"],["magic-key","Magic Key — treasure acquisition"]],
+    dw2:[["copper-sword","Copper Sword — treasure acquisition"],["gold","50 gold — treasure acquisition"],["treasure-chest","Treasure chest — native map tile"],["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"]],
+    dw3:[["gold","Royal starting funds — acquisition"],["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"],["wing-of-wyvern","Wing of Wyvern — shop acquisition"],["cypress-stick","Cypress Stick — shop acquisition"],["clothes","Clothes — shop acquisition"]],
+    dw4:[["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"],["fairy-water","Fairy Water — shop acquisition"],["wing-of-wyvern","Wing of Wyvern — shop acquisition"],["club","Club — weapon shop acquisition"]]
   };
-  const eventCounts={dw1:92,dw2:162,dw3:281,dw4:345};
+  const eventCounts={dw1:100,dw2:181,dw3:301,dw4:366};
   for(const [game,labels] of Object.entries(eventLabels)){
     for(const [id,label] of labels){
       refs[[game,"Item acquisition",label].join("/")]=eventRefs[game].acquisition[id];
@@ -124,6 +125,11 @@ if(romDir!==-1){
       refs[[game,"Combat animations",label].join("/")]=ref;
       cases.push([game,game+".nes",eventCounts[game],"Combat animations",label]);
     }
+    // Select one additional clip per cartridge in the UI (most complex first).
+    // The category ZIP below independently checks all of the remaining clips.
+    const representative=Object.values(rosterRefs[game]).sort((a,b)=>Object.keys(b.frames).length-Object.keys(a.frames).length)[0];
+    refs[[game,"Combat animations",representative.label].join("/")]=representative.sheet;
+    cases.push([game,game+".nes",eventCounts[game],"Combat animations",representative.label]);
   }
   const selector=process.argv.indexOf("--games"),games=selector<0?null:new Set((process.argv[selector+1]||"").split(","));
   if(games)for(const game of games)assert.ok(cases.some(c=>c[0]===game),"Unknown UI fixture game: "+game);
@@ -138,6 +144,15 @@ if(romDir!==-1){
     const selected=rx("native-asset").children.find(o=>o.textContent===label);
     assert.ok(selected);rx("native-asset").value=selected.value;await rx("native-asset").fire("change");
     const ref=refs[[game,group,label].join("/")];assert.equal(sha(rx("native-preview").data),ref.sha256);
+    assert.equal(rx("native-play").hidden,group!=="Combat animations");
+    assert.equal(rx("native-sheet").hidden,group!=="Combat animations");
+    if(group==="Combat animations"){
+      const c=Object.values(rosterRefs[game]).find(c=>c.label===label);
+      const finalRef=c?c.frames.normal:eventRefs[game].combat.normal;
+      await rx("native-play").fire("click");assert.equal(sha(rx("native-preview").data),finalRef.sha256);
+      assert.ok(rx("native-message").textContent.includes("effect complete"));
+      await rx("native-sheet").fire("click");assert.equal(sha(rx("native-preview").data),ref.sha256);
+    }
     await rx("native-png").fire("click");assert.equal(sha(encoded.rgba),ref.sha256);assert.equal(encoded.width,ref.w);
     await rx("native-png8").fire("click");assert.equal(encoded.width,ref.w*8);assert.equal(encoded.height,ref.h*8);
     const sampled=new Uint8ClampedArray(ref.w*ref.h*4);
@@ -155,13 +170,16 @@ if(romDir!==-1){
         entryMap.set(path,new Uint8Array(zip,start,size));at=start+size;
       }
       let expected=rx("native-asset").children.length*2;
-      for(const [key,sheet] of Object.entries(eventRefs[game].sheets)){
-        const path=[...entryMap.keys()].find(p=>p.endsWith("-"+key+"/animation.json"));
-        assert.ok(path);const a=JSON.parse(decoder.decode(entryMap.get(path))),base=path.slice(0,-"animation.json".length);
+      const oldClips=Object.entries(eventRefs[game].sheets).map(([key,sheet])=>({key,sheet,frames:eventRefs[game].combat,label:"Slime — "+({"hit-flash":"damage flash","screen-shake":"enemy attack screen shake","hit-blink":"damage blink"}[key])}));
+      const newClips=Object.entries(rosterRefs[game]).map(([key,c])=>({key,...c}));
+      for(const {key,sheet,frames,label} of [...oldClips,...newClips]){
+        const slug=label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+        const path=game+"/animations/combat-animations-"+slug+"-"+key+"/animation.json";
+        assert.ok(entryMap.has(path),path);const a=JSON.parse(decoder.decode(entryMap.get(path))),base=path.slice(0,-"animation.json".length);
         assert.deepEqual(a.timeline,sheet.timeline);assert.equal(a.finalFrame,"normal");
         for(const f of a.frames){
           const native=entryMap.get(base+"1x/"+f.key+".png"),scaled=entryMap.get(base+"8x/"+f.key+".png");
-          assert.equal(sha(native),eventRefs[game].combat[f.key].sha256);assert.equal(scaled.length,native.length*64);
+          assert.equal(sha(native),frames[f.key].sha256);assert.equal(scaled.length,native.length*64);
         }
         expected+=a.frames.length*2+1;
       }

@@ -71,6 +71,57 @@ const ForgeDWEventArt=(()=>{
     }
     return {w:d.w,h:d.h,rgba};
   }
+  // Preserve the full native enemy anchor while background and sprite placements
+  // are erased/restored separately. A partial image must not be independently
+  // trimmed, or its apparent position changes. Only ROM-derived tiles are drawn.
+  function composeVisibleParts(parts,w,h,visibleParts){
+    if(!Array.isArray(visibleParts)||visibleParts.some(i=>!Number.isInteger(i)||i<0||i>=parts.length)||new Set(visibleParts).size!==visibleParts.length)throw Error('Invalid visible monster placements');
+    const full=ForgeExplorerCore.compose(parts,w,h),selected=new Set(visibleParts);
+    let left=w,top=h,right=-1,bottom=-1;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(full.rgba[(y*w+x)*4+3]){
+      left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x);bottom=Math.max(bottom,y);
+    }
+    if(right<left)throw Error('Empty monster anchor');
+    const pw=right-left+1,ph=bottom-top+1,rgba=new Uint8ClampedArray(pw*ph*4);
+    const image=ForgeExplorerCore.compose(parts.filter((_,i)=>selected.has(i)),w,h);
+    for(let y=0;y<ph;y++)rgba.set(image.rgba.subarray(((top+y)*w+left)*4,((top+y)*w+left+pw)*4),y*pw*4);
+    return {w:pw,h:ph,rgba};
+  }
+  function rosterFrame(game,r,clip,key){
+    const d=config(game,r),state=clip.states.find(s=>s.key===key);
+    if(!state)throw Error('Unknown roster combat frame');
+    const rgba=new Uint8ClampedArray(clip.w*clip.h*4);
+    if(state.mode==='hidden')return {w:clip.w,h:clip.h,rgba};
+    const p=d.art().enemy(r,clip.monster,state.mode==='parts'?state.parts:undefined);
+    const x=clip.pad-(state.mode==='left'?2:0),y=clip.pad-(state.mode==='up'?2:0);
+    if(x<0||y<0||p.w+clip.pad!==clip.w||p.h+clip.pad!==clip.h)throw Error('Invalid roster combat frame bounds');
+    let color=null;
+    if(state.mode==='flash'){
+      const code=r[0x1a7f];
+      if(game!=='dw1'||code>63||r.subarray(0x1a7f,0x1a8b).some(v=>v!==code))throw Error('Invalid native damage flash palette');
+      color=ForgeCore.rgb(ForgeCore.NES[code]);
+    }
+    for(let j=0;j<p.h;j++)for(let i=0;i<p.w;i++){
+      const at=(j*p.w+i)*4,to=((j+y)*clip.w+x+i)*4;
+      if(p.rgba[at+3])rgba.set(color?[...color,255]:p.rgba.subarray(at,at+4),to);
+    }
+    return {w:clip.w,h:clip.h,rgba};
+  }
+  function rosterClips(game,r){
+    config(game,r);
+    return ForgeDWCombatLayouts[game].map(clip=>{
+      const {id,label,w,h,states,timeline}=clip;
+      const animation={schema:1,kind:'native-combat-effect',timingUnit:'NTSC video frames',loop:false,monsterId:clip.monster,
+        frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:i*w,y:0,w,h,visible:s.mode!=='hidden'})),
+        timeline:timeline.map(f=>({...f})),finalFrame:'normal'};
+      const frame=key=>rosterFrame(game,r,clip,key);
+      return {id,label,animation,frame,render:()=>{
+        const width=w*states.length,rgba=new Uint8ClampedArray(width*h*4);
+        states.forEach((s,i)=>{const p=frame(s.key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*w*4,(y+1)*w*4),(y*width+i*w)*4);});
+        return {w:width,h,rgba};
+      }};
+    });
+  }
   function clips(game,r){
     const d=config(game,r);
     return d.clips.map(([id,label,keys,timeline])=>{
@@ -83,11 +134,11 @@ const ForgeDWEventArt=(()=>{
         keys.forEach((key,i)=>{const p=frame(game,r,key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*d.w*4,(y+1)*d.w*4),(y*w+i*d.w)*4);});
         return {w,h,rgba};
       }};
-    });
+    }).concat(rosterClips(game,r));
   }
   function add(game,r,register){
     for(const [id,label] of ForgeDWEventLayouts[game])register('Item acquisition',label,()=>acquisition(game,r,id),id);
     for(const c of clips(game,r))register('Combat animations',c.label,c.render,c.id,{animation:c.animation});
   }
-  return Object.freeze({supports,acquisition,frame,clips,add});
+  return Object.freeze({supports,acquisition,frame,clips,rosterClips,composeVisibleParts,add});
 })();

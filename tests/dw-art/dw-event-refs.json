@@ -62,6 +62,18 @@
         ],
         "nativeOpaquePixels": 256,
         "framebufferMismatches": 0
+      },
+      "magic-key": {
+        "w": 152,
+        "h": 16,
+        "sha256": "f9ce85986847ca06bf70c44007a556a5ced77122fdceb387c2c016417ad6d52d",
+        "frame": "key-route-complete",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 622,
+        "framebufferMismatches": 0
       }
     },
     "sheets": {
@@ -200,6 +212,30 @@
           112
         ],
         "nativeOpaquePixels": 256,
+        "framebufferMismatches": 0
+      },
+      "medical-herb": {
+        "w": 176,
+        "h": 16,
+        "sha256": "932161b2d79045642b8d613971c5e130e0298c5c239f959cf86be01daad3fa74",
+        "frame": "shop-talk-6",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 719,
+        "framebufferMismatches": 0
+      },
+      "antidote-herb": {
+        "w": 152,
+        "h": 16,
+        "sha256": "5e75d5f44df936d176ea4c9ad7cebe1442d49eb1cea71bf7cea9f2fffb85f986",
+        "frame": "antidote-purchase-6",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 744,
         "framebufferMismatches": 0
       }
     },
@@ -375,6 +411,30 @@
         ],
         "nativeOpaquePixels": 587,
         "framebufferMismatches": 0
+      },
+      "cypress-stick": {
+        "w": 168,
+        "h": 16,
+        "sha256": "f9726ea0f63c6e89cb1fc60fe95177474a36b99d56bcad131b0d66e31620f29d",
+        "frame": "weapon-buy-0-0",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 571,
+        "framebufferMismatches": 0
+      },
+      "clothes": {
+        "w": 176,
+        "h": 8,
+        "sha256": "18a791c91ce8f49eccf16d863f96f89baf71ca63eefeaa7f4e6456425f332332",
+        "frame": "weapon-buy-3-0",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 454,
+        "framebufferMismatches": 0
       }
     },
     "sheets": {
@@ -493,6 +553,18 @@
           176
         ],
         "nativeOpaquePixels": 737,
+        "framebufferMismatches": 0
+      },
+      "club": {
+        "w": 168,
+        "h": 8,
+        "sha256": "05cc38688bce83b655c3d4d5df4dccf104fcd193d45d99930a037f902dc41be5",
+        "frame": "weapon-third-5",
+        "origin": [
+          40,
+          184
+        ],
+        "nativeOpaquePixels": 408,
         "framebufferMismatches": 0
       }
     },

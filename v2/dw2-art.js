@@ -48,12 +48,18 @@ const ForgeDW2Art=(()=>{
     const w=Math.ceil(Math.max(...parts.map(p=>p.x+8))/8)*8,h=Math.ceil(Math.max(...parts.map(p=>p.y+8))/8)*8;
     return ForgeNESBossCore.crop(ForgeExplorerCore.compose(parts,w,h),{x:0,y:0,w,h},{trim:true});
   }
-  function enemy(r,id){
+  function enemy(r,id,visibleParts){
     const {tiles,palettes}=graphics(r,id),layout=ForgeDW2Layouts[id-1];
-    return compose(layout.map(([x,y,t,p,f,behind])=>{
+    const parts=layout.map(([x,y,t,p,f,behind])=>{
       if(!tiles[t]||!palettes[p]||behind)throw Error('Invalid observed monster layout');
       return {x,y,indices:tiles[t],palette:palettes[p],fx:!!(f&1),fy:!!(f&2),transparent:true};
-    }));
+    });
+    if(visibleParts===undefined)return compose(parts);
+    return partial(parts,visibleParts);
+  }
+  function partial(parts,visibleParts){
+    const w=Math.ceil(Math.max(...parts.map(p=>p.x+8))/8)*8,h=Math.ceil(Math.max(...parts.map(p=>p.y+8))/8)*8;
+    return ForgeDWEventArt.composeVisibleParts(parts,w,h,visibleParts);
   }
   function items(r){
     check(r);const records=names(r,[0xd1,0xd2,0xd8,0xd9],[32,31]),palette=[...r.subarray(0xfc91,0xfc95)].map(c=>ForgeCore.NES[c]);
