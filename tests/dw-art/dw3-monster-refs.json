@@ -1,0 +1,1253 @@
+{
+  "0": {
+    "w": 15,
+    "h": 16,
+    "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Slime",
+    "reference": "monster-fixture-0",
+    "nativeNameMatched": true
+  },
+  "1": {
+    "w": 28,
+    "h": 39,
+    "sha256": "1576ff630c6ff9d3be77f72ef9ba6476d4f492b03931968ad7ab54857b57d29f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Black Raven",
+    "reference": "monster-fixture-1",
+    "nativeNameMatched": true
+  },
+  "2": {
+    "w": 37,
+    "h": 31,
+    "sha256": "782ebc30a2f96158c4d090513c7b59ba5d1f17aa85a967033300fd2c77847f73",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Horned Rabbit",
+    "reference": "monster-fixture-2",
+    "nativeNameMatched": true
+  },
+  "3": {
+    "w": 36,
+    "h": 31,
+    "sha256": "c06f3c27dcbad85f2a4faa18ea0b6b2837adf77b6de026dd637f56f02628ea3f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Giant Anteater",
+    "reference": "monster-fixture-3",
+    "nativeNameMatched": true
+  },
+  "4": {
+    "w": 32,
+    "h": 24,
+    "sha256": "b8a517ba9d9ca6eec5bd73c6fa41c242dd94a615f8639d68a538159b3b187cb5",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Masked Moth",
+    "reference": "monster-fixture-4",
+    "nativeNameMatched": true
+  },
+  "5": {
+    "w": 36,
+    "h": 41,
+    "sha256": "b9e18fbed2c40cbf995f9ba13693a93e177de7a507db3fac3b808a9a465d671d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Froggore",
+    "reference": "monster-fixture-5",
+    "nativeNameMatched": true
+  },
+  "6": {
+    "w": 24,
+    "h": 16,
+    "sha256": "ece6713f59109013e01b248a9a86f873870576a5bf0b0a64539ec584dd0f534b",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Babble",
+    "reference": "monster-fixture-6",
+    "nativeNameMatched": true
+  },
+  "7": {
+    "w": 48,
+    "h": 40,
+    "sha256": "f704f4b950aa623d34b622c8a262057b74d0b648f1e45230c3d47fd5539f4ea3",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Magician",
+    "reference": "monster-fixture-7",
+    "nativeNameMatched": true
+  },
+  "8": {
+    "w": 32,
+    "h": 37,
+    "sha256": "428f3413b2a297cf39e44f53bb971da90506dda32e164fd8803cd14912e989d9",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Scorpion Wasp",
+    "reference": "monster-fixture-8",
+    "nativeNameMatched": true
+  },
+  "9": {
+    "w": 16,
+    "h": 23,
+    "sha256": "576998bdf2d2886b3f6d166191b17270efff1616fcbdd2af3ec60015efab2d47",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Healer",
+    "reference": "monster-fixture-9",
+    "nativeNameMatched": true
+  },
+  "10": {
+    "w": 36,
+    "h": 31,
+    "sha256": "5f8251849676eae346a74aa690f76ac972464b1208055146fde8ab91028e9633",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Demon Anteater",
+    "reference": "monster-fixture-10",
+    "nativeNameMatched": true
+  },
+  "11": {
+    "w": 37,
+    "h": 31,
+    "sha256": "df9d0717de6c4f15fad0ab8e8cc0f1475bfebc7e76f05f6837296968a498ae5f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Spiked Hare",
+    "reference": "monster-fixture-11",
+    "nativeNameMatched": true
+  },
+  "12": {
+    "w": 36,
+    "h": 41,
+    "sha256": "fa97813a69f16c9df9d6089df995618bd9e1a4caf31378d694271d271c72907a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Poison Toad",
+    "reference": "monster-fixture-12",
+    "nativeNameMatched": true
+  },
+  "13": {
+    "w": 40,
+    "h": 31,
+    "sha256": "5ebb12bae816068e772fb108c369fcf20a26607b87d63cc4b986abc9b4691e7a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Caterpillar",
+    "reference": "monster-fixture-13",
+    "nativeNameMatched": true
+  },
+  "14": {
+    "w": 48,
+    "h": 41,
+    "sha256": "c3d0e94d9658f4fe9df77cd3786fbfe447f617e244179df4f8ea9c0c0f00f897",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Humanabat",
+    "reference": "monster-fixture-14",
+    "nativeNameMatched": true
+  },
+  "15": {
+    "w": 40,
+    "h": 32,
+    "sha256": "486f2dae861236754615cb8ea0f5fca3f5930e57a606aa3d81034355b5b7d2ae",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Putrepup",
+    "reference": "monster-fixture-15",
+    "nativeNameMatched": true
+  },
+  "16": {
+    "w": 32,
+    "h": 37,
+    "sha256": "1b29746a57a1c9875ed00b6b7eb14141b69ea93bc63e30181f2f78644431d572",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Killer Bee",
+    "reference": "monster-fixture-16",
+    "nativeNameMatched": true
+  },
+  "17": {
+    "w": 48,
+    "h": 32,
+    "sha256": "e1ad502e4cc9dc0b2fc8290335653aab80b89b5c7a02c952c64136508373eccd",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Army Crab",
+    "reference": "monster-fixture-17",
+    "nativeNameMatched": true
+  },
+  "18": {
+    "w": 32,
+    "h": 30,
+    "sha256": "07415ee10bbf9dd86194789767db3a39c6a5e111604df0f776519f8ce1a81225",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Gas Cloud",
+    "reference": "monster-fixture-18",
+    "nativeNameMatched": true
+  },
+  "19": {
+    "w": 31,
+    "h": 37,
+    "sha256": "aa01ffeeee03f001ac11babd6f28253de257eedd5a237ad3e6a2c6ef1674facb",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Demon Toadstool",
+    "reference": "monster-fixture-19",
+    "nativeNameMatched": false
+  },
+  "20": {
+    "w": 40,
+    "h": 31,
+    "sha256": "bd96556d70f9ca6ccabcdcd52ecf51abcfe2780ce5de2960b69c1948efa10c73",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Poison Silkworm",
+    "reference": "monster-fixture-20",
+    "nativeNameMatched": true
+  },
+  "21": {
+    "w": 28,
+    "h": 39,
+    "sha256": "5de872f33213c3662aecfea4af55339d08078ddcfe162ac906b253c84f648487",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Avenger Raven",
+    "reference": "monster-fixture-21",
+    "nativeNameMatched": true
+  },
+  "22": {
+    "w": 40,
+    "h": 32,
+    "sha256": "b8346ec49ee8bd3b6dcdf3694d66fb6d7f4dd24d58cd762535b42b0ef499f106",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Madhound",
+    "reference": "monster-fixture-22",
+    "nativeNameMatched": true
+  },
+  "23": {
+    "w": 31,
+    "h": 37,
+    "sha256": "edb4428731057de103ab1d14166a2859aea5fada1276ac884c9e262dd6dedaf5",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Deadly Toadstool",
+    "reference": "monster-fixture-23",
+    "nativeNameMatched": true
+  },
+  "24": {
+    "w": 48,
+    "h": 51,
+    "sha256": "c2e53827c34e3cec06cde6d1a98d61ba7f9c85cf1cece8b0b8b469e012444556",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Shadow",
+    "reference": "monster-fixture-24",
+    "nativeNameMatched": false
+  },
+  "25": {
+    "w": 48,
+    "h": 41,
+    "sha256": "eaee3adee5dbf49377ed1de83113011131e0dac4180ccec8a53732769ede4bbc",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Vampire",
+    "reference": "monster-fixture-25",
+    "nativeNameMatched": true
+  },
+  "26": {
+    "w": 32,
+    "h": 24,
+    "sha256": "5e3eadcebfd60b2297a6ac50d61cb963d76737b542cead343609315fd7761f96",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Man-Eater Moth",
+    "reference": "monster-fixture-26",
+    "nativeNameMatched": true
+  },
+  "27": {
+    "w": 40,
+    "h": 41,
+    "sha256": "9c8579b9a457f4fbc91a42dbc00ccddbff33e42326db480fb02b88309e5e7de2",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Rogue Knight",
+    "reference": "monster-fixture-27",
+    "nativeNameMatched": true
+  },
+  "28": {
+    "w": 46,
+    "h": 48,
+    "sha256": "cb0360320ecb04ee6667b7d976c7a9b4162d9126c237e2b446d34e2c04a1f4e9",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Vampire Cat",
+    "reference": "monster-fixture-28",
+    "nativeNameMatched": true
+  },
+  "29": {
+    "w": 36,
+    "h": 41,
+    "sha256": "92c5ce5d927456460c715292cc03c256b3e161dedf20d1591e3d441ca825e3cf",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "King Froggore",
+    "reference": "monster-fixture-29",
+    "nativeNameMatched": true
+  },
+  "30": {
+    "w": 53,
+    "h": 56,
+    "sha256": "6c6b52e2239f6ffbbcc5304f349715c19d9b097df68587487d3f27bdbd1c9748",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Wild Ape",
+    "reference": "monster-fixture-30",
+    "nativeNameMatched": true
+  },
+  "31": {
+    "w": 31,
+    "h": 30,
+    "sha256": "4dfbe9644454b70c9a6d6cd1be1b2886a9e3f32574e1e209e013d941d11fa25e",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Trick Bag",
+    "reference": "monster-fixture-31",
+    "nativeNameMatched": true
+  },
+  "32": {
+    "w": 40,
+    "h": 45,
+    "sha256": "22f5b4492973c74861d2d2611cb62f9418671e095ef459bdae3171b68a4e8c12",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Mummy Man",
+    "reference": "monster-fixture-32",
+    "nativeNameMatched": true
+  },
+  "33": {
+    "w": 48,
+    "h": 32,
+    "sha256": "bc7e5cef16b2718d154defddc193417fd0feb806dd3b7f34dd6e7d2d11a02809",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Infernus Crab",
+    "reference": "monster-fixture-33",
+    "nativeNameMatched": true
+  },
+  "34": {
+    "w": 44,
+    "h": 40,
+    "sha256": "b206506ce2faecb01d6b057362423a17ceed53ed8fe3c579de71c31f209fe0da",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Lumpus",
+    "reference": "monster-fixture-34",
+    "nativeNameMatched": true
+  },
+  "35": {
+    "w": 40,
+    "h": 31,
+    "sha256": "4fc966fe8d7446e73177b3bb403b70008861bdbc9078b9c67ac745a8d82f0e5f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Flamapede",
+    "reference": "monster-fixture-35",
+    "nativeNameMatched": true
+  },
+  "36": {
+    "w": 40,
+    "h": 45,
+    "sha256": "0e7a9437aca3833fea2c81a773a4c92cd012b2952d24dc010681bcc9410e6067",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Mummy",
+    "reference": "monster-fixture-36",
+    "nativeNameMatched": true
+  },
+  "37": {
+    "w": 31,
+    "h": 37,
+    "sha256": "361194688eec4dd680689534764d0cd83c57f6725dd36bc87b5b56e8a9c726df",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Mage Toadstool",
+    "reference": "monster-fixture-37",
+    "nativeNameMatched": true
+  },
+  "38": {
+    "w": 32,
+    "h": 37,
+    "sha256": "140974d13ba648b0a59fa7895e6c28a42721801474b794242c04a331b1dcd485",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Hunter Fly",
+    "reference": "monster-fixture-38",
+    "nativeNameMatched": true
+  },
+  "39": {
+    "w": 40,
+    "h": 32,
+    "sha256": "a9cd90579e53e5852d690e639499870433b5a3d33a13719302b3c4ea40ab75cc",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Avenger Jackal",
+    "reference": "monster-fixture-39",
+    "nativeNameMatched": true
+  },
+  "40": {
+    "w": 44,
+    "h": 40,
+    "sha256": "728279daa60fd50b72af4a7b96d3ed5c2b5ff8cdc545857760e61279d4c6b065",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Nev",
+    "reference": "monster-fixture-40",
+    "nativeNameMatched": true
+  },
+  "41": {
+    "w": 32,
+    "h": 30,
+    "sha256": "9b17b268f9d6a08ff872f07ba1a94c67385bd2fc7bc017f03e4ade023fc090ae",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Heat Cloud",
+    "reference": "monster-fixture-41",
+    "nativeNameMatched": true
+  },
+  "42": {
+    "w": 36,
+    "h": 31,
+    "sha256": "f0f35eb4525c0718e3fc70697c19e9a449baa779a814ad5cbdc4ac8f8489c1d4",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Tonguebear",
+    "reference": "monster-fixture-42",
+    "nativeNameMatched": true
+  },
+  "43": {
+    "w": 16,
+    "h": 23,
+    "sha256": "4953fa1f3b5b2738d3141a0a227f068b6c11106bccb2283216031c87a5f2d5fa",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Curer",
+    "reference": "monster-fixture-43",
+    "nativeNameMatched": true
+  },
+  "44": {
+    "w": 44,
+    "h": 44,
+    "sha256": "85e11fd842b32b7c03a45375e485c12e4ba03648ace25f2250112559b32023b7",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Rammore",
+    "reference": "monster-fixture-44",
+    "nativeNameMatched": true
+  },
+  "45": {
+    "w": 46,
+    "h": 48,
+    "sha256": "0753d10a347edd796ca9a609d124bea08049fb55eee4ca08ce2d5f7bda15bd9a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Catula",
+    "reference": "monster-fixture-45",
+    "nativeNameMatched": true
+  },
+  "46": {
+    "w": 48,
+    "h": 40,
+    "sha256": "f0e83a68ab9e572a5f3129efc18d195173a3580332c2f279cfd1382441554b00",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Evil Mage",
+    "reference": "monster-fixture-46",
+    "nativeNameMatched": true
+  },
+  "47": {
+    "w": 53,
+    "h": 56,
+    "sha256": "9b1da388c6f2b1d146c0b0e73aefa5c2e1119650691a11b4892332c4ca69649a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Simiac",
+    "reference": "monster-fixture-47",
+    "nativeNameMatched": true
+  },
+  "48": {
+    "w": 48,
+    "h": 52,
+    "sha256": "ae1daeacb34c29453214050fc966e371ee99f55707b16a3f88d052053c9c875b",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Garuda",
+    "reference": "monster-fixture-48",
+    "nativeNameMatched": true
+  },
+  "49": {
+    "w": 15,
+    "h": 16,
+    "sha256": "965197d0fff87183facc8f6b879f2d3fdfe43b241f270d2b2ee841989bf9b11a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Metal Slime",
+    "reference": "monster-fixture-49",
+    "nativeNameMatched": true
+  },
+  "50": {
+    "w": 44,
+    "h": 44,
+    "sha256": "3b5636f3e962e6140cdc35835f5bf5bda41a12a4647f666ec49dc63e9cb9d27f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Goategon",
+    "reference": "monster-fixture-50",
+    "nativeNameMatched": true
+  },
+  "51": {
+    "w": 63,
+    "h": 43,
+    "sha256": "985a695817182da93ad4c65437dd1977db0b295b1b2c85e16e26a3ded3218785",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Executioner",
+    "reference": "monster-fixture-51",
+    "nativeNameMatched": true
+  },
+  "52": {
+    "w": 40,
+    "h": 38,
+    "sha256": "928c1440636dd4ab5e9b46759051930c537d53c2e290013c28c33da7ac5d797d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Demonite",
+    "reference": "monster-fixture-52",
+    "nativeNameMatched": true
+  },
+  "53": {
+    "w": 44,
+    "h": 40,
+    "sha256": "07526cf81c982d8489c9b32baf4a214960f97ec2fc6c90c5826d77c08d16ffb6",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Deranger",
+    "reference": "monster-fixture-53",
+    "nativeNameMatched": true
+  },
+  "54": {
+    "w": 31,
+    "h": 36,
+    "sha256": "a6039eff33b4b9f1de49d2642fadb131b5648c05b7ae50225917e8530b17ec56",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Man-Eater Chest",
+    "reference": "monster-fixture-54",
+    "nativeNameMatched": true
+  },
+  "55": {
+    "w": 63,
+    "h": 43,
+    "sha256": "40ddbe0715fbcecae3e9f9ac65e781afc115b9e9ffbd5631507aa36941912c64",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Eliminator",
+    "reference": "monster-fixture-55",
+    "nativeNameMatched": true
+  },
+  "56": {
+    "w": 36,
+    "h": 56,
+    "sha256": "634981e21a3f5ab42cfce6ed441c50dc45217cd0823682ed378a7f60e4496c70",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Great Beak",
+    "reference": "monster-fixture-56",
+    "nativeNameMatched": true
+  },
+  "57": {
+    "w": 21,
+    "h": 19,
+    "sha256": "0eadc2090ac9ed22a5f71c942ae0b50efd52521338b6b77dd2ac81a810f7bf0d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Slime Snaii",
+    "reference": "monster-fixture-57",
+    "nativeNameMatched": true
+  },
+  "58": {
+    "w": 51,
+    "h": 56,
+    "sha256": "972f86911224c5f870d11731dc07d0fb35a440c563243f3cb2e225440136468d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Sky Dragon",
+    "reference": "monster-fixture-58",
+    "nativeNameMatched": true
+  },
+  "59": {
+    "w": 48,
+    "h": 41,
+    "sha256": "fd4abe6cbb6a013587c02eb78dfbdee94b1f4ff7c0390319717602914bd3aa33",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Barnabas",
+    "reference": "monster-fixture-59",
+    "nativeNameMatched": true
+  },
+  "60": {
+    "w": 55,
+    "h": 39,
+    "sha256": "f8344fd3e0f30bd72e772ec145e27faedf907627ae17526210ccd46b9e099115",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Witch",
+    "reference": "monster-fixture-60",
+    "nativeNameMatched": true
+  },
+  "61": {
+    "w": 36,
+    "h": 56,
+    "sha256": "ab0f2dafcb4d065ea48adbb283b7a7e7f9f24631d8c044ea6aa1e177cebff90d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Avenger Beak",
+    "reference": "monster-fixture-61",
+    "nativeNameMatched": true
+  },
+  "62": {
+    "w": 40,
+    "h": 41,
+    "sha256": "18b91adccf3e26b0d183aaa9931f01bd0a512c0858208f9125f907dd765741f7",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Infernus Knight",
+    "reference": "monster-fixture-62",
+    "nativeNameMatched": true
+  },
+  "63": {
+    "w": 21,
+    "h": 19,
+    "sha256": "413dc6cdd2c88f01305041c840ce3e47676bafa5c310dd0ff2759808b6c92b87",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Marine Slime",
+    "reference": "monster-fixture-63",
+    "nativeNameMatched": true
+  },
+  "64": {
+    "w": 16,
+    "h": 23,
+    "sha256": "bbea53eef1664110e57336db9704df9695713883c25828a1cf2b1971f9f3fc58",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Man O' War",
+    "reference": "monster-fixture-64",
+    "nativeNameMatched": true
+  },
+  "65": {
+    "w": 62,
+    "h": 39,
+    "sha256": "20fcdaaaeff0d208a74369c1efbbd6d68e0592b9cffa29dc07964a7b71efaf9b",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Merzon",
+    "reference": "monster-fixture-65",
+    "nativeNameMatched": true
+  },
+  "66": {
+    "w": 52,
+    "h": 47,
+    "sha256": "8c28d511839e3f9f32ba19577d26e47e716f514a13fc14a5e8118f678176f8cd",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "King Squid",
+    "reference": "monster-fixture-66",
+    "nativeNameMatched": true
+  },
+  "67": {
+    "w": 48,
+    "h": 32,
+    "sha256": "68002c61130139c5152c091fc71c1c263945eb1a7345a5e4275844ec8a16f7cd",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Crabus",
+    "reference": "monster-fixture-67",
+    "nativeNameMatched": true
+  },
+  "68": {
+    "w": 62,
+    "h": 39,
+    "sha256": "7a59aa05b6234ffc8e32d841d3685f7b6a80412d1164017b91c5721f155fcd36",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Merzoncian",
+    "reference": "monster-fixture-68",
+    "nativeNameMatched": true
+  },
+  "69": {
+    "w": 48,
+    "h": 52,
+    "sha256": "31c5fde92495d34bcf43d2c4fcc4cb7ab763f00672df7d88fa3b604be52658c5",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Hades' Condor",
+    "reference": "monster-fixture-69",
+    "nativeNameMatched": true
+  },
+  "70": {
+    "w": 64,
+    "h": 56,
+    "sha256": "d524da8c50d393c81ef3fa23acf63bab03cd13288d588a3db98b14ec9efa27d1",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Fierce Bear",
+    "reference": "monster-fixture-70",
+    "nativeNameMatched": true
+  },
+  "71": {
+    "w": 35,
+    "h": 47,
+    "sha256": "74723447af83a3fb973a6d46bcf285030a806079121d093cb8d231208c3d0eaf",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Hork",
+    "reference": "monster-fixture-71",
+    "nativeNameMatched": true
+  },
+  "72": {
+    "w": 44,
+    "h": 44,
+    "sha256": "f947959baf89932a5216c37709786bb31f3c39b6e077a73c86c775d2b22acb32",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Bighorn",
+    "reference": "monster-fixture-72",
+    "nativeNameMatched": true
+  },
+  "73": {
+    "w": 32,
+    "h": 24,
+    "sha256": "e2a5dba3c236b1d2f4c90256be85b8f3d57578a19ee7ef610e839c2b81d831a9",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Stingwing",
+    "reference": "monster-fixture-73",
+    "nativeNameMatched": true
+  },
+  "74": {
+    "w": 35,
+    "h": 47,
+    "sha256": "be1edc62eb6b8f9acb894fb42c4ef19b9fbfeb4ea510d47daa46eeed75d9cc51",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Venom Zombie",
+    "reference": "monster-fixture-74",
+    "nativeNameMatched": true
+  },
+  "75": {
+    "w": 36,
+    "h": 56,
+    "sha256": "a4b6736a42757f9a15b8ebcc7bfcc88534a4350a8647c4989aff033c9a297615",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Blue Beak",
+    "reference": "monster-fixture-75",
+    "nativeNameMatched": true
+  },
+  "76": {
+    "w": 40,
+    "h": 41,
+    "sha256": "670ea1994a7000a5bf21e1c72d28bd3f01f6f0cf51ed0d3502fdbfb231fd34f4",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Lethal Armor",
+    "reference": "monster-fixture-76",
+    "nativeNameMatched": true
+  },
+  "77": {
+    "w": 63,
+    "h": 43,
+    "sha256": "4848f20cd83f5cdb4d01cb8e50f02920cc58d415830274cc337a2cded73733df",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Avenger",
+    "reference": "monster-fixture-77",
+    "nativeNameMatched": true
+  },
+  "78": {
+    "w": 56,
+    "h": 38,
+    "sha256": "55d7948fabe0062eca9b74f31735649908900214bea8cb4f0fda640d4e29cc3c",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Lava Basher",
+    "reference": "monster-fixture-78",
+    "nativeNameMatched": true
+  },
+  "79": {
+    "w": 39,
+    "h": 55,
+    "sha256": "887520938fa175fad3eab2e9eb193cd72046f54d8ee6d161b1f9262e51818767",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Witch Doctor",
+    "reference": "monster-fixture-79",
+    "nativeNameMatched": true
+  },
+  "80": {
+    "w": 55,
+    "h": 39,
+    "sha256": "e17dd3edea482aa5a9ba84fae047ad5f61abe6cb165af746d80d1f62c2b4ae01",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Old Hag",
+    "reference": "monster-fixture-80",
+    "nativeNameMatched": true
+  },
+  "81": {
+    "w": 48,
+    "h": 51,
+    "sha256": "b21bece51868d6910a26cc2fd62ccd1966c2fafcc57df10d987e21e774c860dc",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Terror Shadow",
+    "reference": "monster-fixture-81",
+    "nativeNameMatched": true
+  },
+  "82": {
+    "w": 56,
+    "h": 38,
+    "sha256": "cd945f1e7c3ddbef3875b0a3795eb1c6219b3383e12f91fb3e88f148e7228fbe",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Glacier Basher",
+    "reference": "monster-fixture-82",
+    "nativeNameMatched": true
+  },
+  "83": {
+    "w": 37,
+    "h": 34,
+    "sha256": "2f5a0aea8e6ad5dbd14c232a2bbc311fa693370463238fbdb229f0e5b38a1db3",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Wyvern",
+    "reference": "monster-fixture-83",
+    "nativeNameMatched": true
+  },
+  "84": {
+    "w": 53,
+    "h": 56,
+    "sha256": "c793468a3b656bd992b081aa9b61185f139e4696c0392f0669f8cbf575ad77e4",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Kong",
+    "reference": "monster-fixture-84",
+    "nativeNameMatched": true
+  },
+  "85": {
+    "w": 46,
+    "h": 42,
+    "sha256": "97ea91a51c897a3c1fe6d72376701d4758f255cfb5675ef7301698faa9de1949",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Tortragon",
+    "reference": "monster-fixture-85",
+    "nativeNameMatched": true
+  },
+  "86": {
+    "w": 48,
+    "h": 52,
+    "sha256": "17392c348556f55324289dd4f4d38e7efde768c9252609d006395b3d068d2ba9",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Elysium Bird",
+    "reference": "monster-fixture-86",
+    "nativeNameMatched": true
+  },
+  "87": {
+    "w": 33,
+    "h": 34,
+    "sha256": "78db35b7170909e459038f15b74c994c0ead4207797923e3f9ec38bb86cec796",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Bomb Crag",
+    "reference": "monster-fixture-87",
+    "nativeNameMatched": true
+  },
+  "88": {
+    "w": 64,
+    "h": 56,
+    "sha256": "762a8dafdd7b97e331b4af6f6e9d112e790939ebc980ad0129dc48190ed97c5d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Grizzly",
+    "reference": "monster-fixture-88",
+    "nativeNameMatched": true
+  },
+  "89": {
+    "w": 44,
+    "h": 68,
+    "sha256": "895362225d88cae7ac65493a2fff0453f6fdc3b5b8b997bbf51c4ecc5d6de84d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Voodoo Shaman",
+    "reference": "monster-fixture-89",
+    "nativeNameMatched": true
+  },
+  "90": {
+    "w": 46,
+    "h": 42,
+    "sha256": "751aa8856444e1a692ade5fefb5d99c3238042782861ed4bc0e7dfbaf4c86949",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "King Tortragon",
+    "reference": "monster-fixture-90",
+    "nativeNameMatched": true
+  },
+  "91": {
+    "w": 52,
+    "h": 69,
+    "sha256": "85f5eb9cd15dc4399e05e4a34e060b54cbf8895b774d790186979d2f3fbad246",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Snow Dragon",
+    "reference": "monster-fixture-91",
+    "nativeNameMatched": true
+  },
+  "92": {
+    "w": 64,
+    "h": 59,
+    "sha256": "358829715b33e32f4a54b62e99b74e9c24fe170ca601c5a5967a70efbc52d7b4",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Troll",
+    "reference": "monster-fixture-92",
+    "nativeNameMatched": true
+  },
+  "93": {
+    "w": 32,
+    "h": 30,
+    "sha256": "5298f2273c36a1b0863fef405de656b79eb9b1c9f82b6054bdf7bf789bf9cff7",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Frost Cloud",
+    "reference": "monster-fixture-93",
+    "nativeNameMatched": true
+  },
+  "94": {
+    "w": 46,
+    "h": 46,
+    "sha256": "6ca434a3cb4dc46defa56864cdb96277eed3877ce9ad8bb7fb8629ca7c266f1a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Dancing Jewel",
+    "reference": "monster-fixture-94",
+    "nativeNameMatched": true
+  },
+  "95": {
+    "w": 40,
+    "h": 38,
+    "sha256": "c29ee5336431e618312997bd6ca7ec1ca26ce163ab19a72140eff344dbdea3e4",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Minidemon",
+    "reference": "monster-fixture-95",
+    "nativeNameMatched": true
+  },
+  "96": {
+    "w": 52,
+    "h": 47,
+    "sha256": "3e34458399f00206bb190890bdda9a952b5c44d23322d5775b05d15adc2c4c69",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Tentacles",
+    "reference": "monster-fixture-96",
+    "nativeNameMatched": true
+  },
+  "97": {
+    "w": 64,
+    "h": 53,
+    "sha256": "32e5845e579a19230705e8d748c041f735c535fe33093acb6ee2497f177e37fe",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Skeleton",
+    "reference": "monster-fixture-97",
+    "nativeNameMatched": true
+  },
+  "98": {
+    "w": 31,
+    "h": 36,
+    "sha256": "ba683527addc966d087da39f70479897f18dafe8eb8ae65449e6166506dc4910",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Mimic",
+    "reference": "monster-fixture-98",
+    "nativeNameMatched": true
+  },
+  "99": {
+    "w": 64,
+    "h": 53,
+    "sha256": "6750ee09cd36bfae4f939e5f93c62c3d8938938b124ae11335990aa2cf439fe1",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Marauder",
+    "reference": "monster-fixture-99",
+    "nativeNameMatched": true
+  },
+  "100": {
+    "w": 48,
+    "h": 51,
+    "sha256": "f81ae1d8b9d62464ca8bbc6e8f2a06df70ccd3e83f0c4e6969fbd5d9c1eb1f0c",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Hologhost",
+    "reference": "monster-fixture-100",
+    "nativeNameMatched": true
+  },
+  "101": {
+    "w": 64,
+    "h": 64,
+    "sha256": "cd4a258d2b9c0bacac64da7fd142433b5ec6add48c701975256faa97176626f7",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Orochi",
+    "reference": "monster-fixture-101",
+    "nativeNameMatched": true
+  },
+  "102": {
+    "w": 58,
+    "h": 72,
+    "sha256": "199d4304afac6289a9c004d4859e6ea82e2eac0e12b8787bd290c23bc0074376",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Stone Hulk",
+    "reference": "monster-fixture-102",
+    "nativeNameMatched": true
+  },
+  "103": {
+    "w": 52,
+    "h": 69,
+    "sha256": "a041c5ddf44aa6c3ed906c34972d8acd092fbe5bcae5f8779ae329f6141c0d1a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Salamander",
+    "reference": "monster-fixture-103",
+    "nativeNameMatched": true
+  },
+  "104": {
+    "w": 15,
+    "h": 16,
+    "sha256": "93511037e5dcb7c68362d269aa4aa0254463d43441282b7b245fdcabbb6e3e1d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Red Slime",
+    "reference": "monster-fixture-104",
+    "nativeNameMatched": true
+  },
+  "105": {
+    "w": 24,
+    "h": 29,
+    "sha256": "2dcaae2b8ac0af1e5d989be1b76599eda46321724c61ee33e642c9ab683d5ea2",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Goopi",
+    "reference": "monster-fixture-105",
+    "nativeNameMatched": true
+  },
+  "106": {
+    "w": 48,
+    "h": 51,
+    "sha256": "23618ef0e75d82cb77ed98f690c2881055b8a7d3fc40a8db172b86ed9e00c035",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Vile Shadow",
+    "reference": "monster-fixture-106",
+    "nativeNameMatched": true
+  },
+  "107": {
+    "w": 44,
+    "h": 68,
+    "sha256": "80c359a1c1f36a0e69a3b2330813432b52c682091f18f069cfea974a66ab3f1f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Voodoo Warlock",
+    "reference": "monster-fixture-107",
+    "nativeNameMatched": true
+  },
+  "108": {
+    "w": 24,
+    "h": 16,
+    "sha256": "6f5754220098df681e699e456ccf320614264509f1e459deda9f88de3b62a89c",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Metal Babble",
+    "reference": "monster-fixture-108",
+    "nativeNameMatched": true
+  },
+  "109": {
+    "w": 35,
+    "h": 47,
+    "sha256": "8bf8bd9b6f4a6392bdff027d91cd36bea7481909d2b700a081b1204acee542c8",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Ghoul",
+    "reference": "monster-fixture-109",
+    "nativeNameMatched": true
+  },
+  "110": {
+    "w": 56,
+    "h": 52,
+    "sha256": "7796135da96a2c2ff7f838447cde8cd629b53682b450855cb2c6faf0a5498d0d",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Lionhead",
+    "reference": "monster-fixture-110",
+    "nativeNameMatched": true
+  },
+  "111": {
+    "w": 77,
+    "h": 65,
+    "sha256": "daf499ac266252c5604a80e3a756b0e3b574cb38d9298838de4f02316936094f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Boss Troll",
+    "reference": "monster-fixture-111",
+    "nativeNameMatched": true
+  },
+  "112": {
+    "w": 56,
+    "h": 38,
+    "sha256": "b4bd007ad9224c31c82500d7a6b54aef516351bb44efa1910e571ac522310147",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Gold Basher",
+    "reference": "monster-fixture-112",
+    "nativeNameMatched": true
+  },
+  "113": {
+    "w": 64,
+    "h": 60,
+    "sha256": "0fbd89828bb61d96289ba5814c40e8468b3b2efc75c2b0f981a2326d0d6079eb",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Scalgon",
+    "reference": "monster-fixture-113",
+    "nativeNameMatched": true
+  },
+  "114": {
+    "w": 62,
+    "h": 39,
+    "sha256": "f9ffca8d7c331e3f86ab2e2e41bb32e6b177f649f4ad0b73f60477e1acdb02c9",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "King Merzon",
+    "reference": "monster-fixture-114",
+    "nativeNameMatched": true
+  },
+  "115": {
+    "w": 52,
+    "h": 47,
+    "sha256": "ee8fa19a0d7d1f4759a3e044d8b1ff0dfa69231d5889a5c85183f080bc217613",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Kragacles",
+    "reference": "monster-fixture-115",
+    "nativeNameMatched": true
+  },
+  "116": {
+    "w": 64,
+    "h": 56,
+    "sha256": "5e3ec66626714d981934970d1171b1328378b5565814128ea2d6a8bb2647d8cd",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Darthbear",
+    "reference": "monster-fixture-116",
+    "nativeNameMatched": true
+  },
+  "117": {
+    "w": 58,
+    "h": 72,
+    "sha256": "2ef5c39d4f2beaf00ae05205030fcfe8c59752e5f046dae5a174ec642de5ec3f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Granite Titan",
+    "reference": "monster-fixture-117",
+    "nativeNameMatched": true
+  },
+  "118": {
+    "w": 56,
+    "h": 52,
+    "sha256": "841287e360b604cb2fb98476bcb9676f8268e0984af63b47f19d4bbaeaafc0bf",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Leona",
+    "reference": "monster-fixture-118",
+    "nativeNameMatched": true
+  },
+  "119": {
+    "w": 48,
+    "h": 40,
+    "sha256": "c703b04dcda2a98f8f57e3ee9f7cfe477d26c8ae34fd6011cd7ee442a1af9d9b",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Archmage",
+    "reference": "monster-fixture-119",
+    "nativeNameMatched": true
+  },
+  "120": {
+    "w": 37,
+    "h": 34,
+    "sha256": "43330658af5c3b4cdef5c85df62261fc7e034d0774d2b4a38754781e8a5910b0",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Magiwyvern",
+    "reference": "monster-fixture-120",
+    "nativeNameMatched": true
+  },
+  "121": {
+    "w": 53,
+    "h": 48,
+    "sha256": "58b683540d20d4b02874fa50551c7bd73d54f4cb11661d96e53589debec31c58",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Winged Demon",
+    "reference": "monster-fixture-121",
+    "nativeNameMatched": true
+  },
+  "122": {
+    "w": 64,
+    "h": 64,
+    "sha256": "7d79eec18869ee3949d1cdf7ca0e1c03c316e76d266d6546d1c36304a98f8c8e",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Hydra",
+    "reference": "monster-fixture-122",
+    "nativeNameMatched": true
+  },
+  "123": {
+    "w": 77,
+    "h": 65,
+    "sha256": "5da141daed1a776eeb89d17d4adc971a056bb62e7f395a769b22aaad64f6621f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Troll King",
+    "reference": "monster-fixture-123",
+    "nativeNameMatched": true
+  },
+  "124": {
+    "w": 47,
+    "h": 37,
+    "sha256": "dd67a200327841170199ffb8ddd75905650334e5bd57b311eff21324ddbf1e34",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Green Dragon",
+    "reference": "monster-fixture-124",
+    "nativeNameMatched": true
+  },
+  "125": {
+    "w": 53,
+    "h": 48,
+    "sha256": "ee5e039618a6965bb4dbb5c70e1f3824ca1cca143a06016487da975376d08e7a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Barog",
+    "reference": "monster-fixture-125",
+    "nativeNameMatched": true
+  },
+  "126": {
+    "w": 64,
+    "h": 60,
+    "sha256": "7ee4e0e98a6590def7b11e8bc530e57d2b7e301571dd8a68cbc291a216595ebc",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Putregon",
+    "reference": "monster-fixture-126",
+    "nativeNameMatched": true
+  },
+  "127": {
+    "w": 56,
+    "h": 52,
+    "sha256": "aa4763e15965cb86f6f3fcff84bdaee1f349d7e0d55b28372f22436778ed3a8f",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Lionroar",
+    "reference": "monster-fixture-127",
+    "nativeNameMatched": true
+  },
+  "128": {
+    "w": 64,
+    "h": 53,
+    "sha256": "8e968745df031f18b6b86b545a7a42162b5d592745daa05c9e442114bb5eb46b",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Swordoid",
+    "reference": "monster-fixture-128",
+    "nativeNameMatched": true
+  },
+  "129": {
+    "w": 64,
+    "h": 64,
+    "sha256": "eed8ee663516312490ff45616a42a179e21700558b65aef6f12cfea08bd84729",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "King Hydra",
+    "reference": "monster-fixture-129",
+    "nativeNameMatched": true
+  },
+  "130": {
+    "w": 77,
+    "h": 64,
+    "sha256": "022b79cc52ce9867b681a4a7c5ee7667043d114b88ba224e35f40f828d20a6c7",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Baramos Bomus",
+    "reference": "monster-fixture-130",
+    "nativeNameMatched": true
+  },
+  "131": {
+    "w": 64,
+    "h": 60,
+    "sha256": "b88f57d7cb736e39f5ce1a7b9b20b7fe8edfbed19141cb390c9466db2de456fa",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Baramos Gonus",
+    "reference": "monster-fixture-131",
+    "nativeNameMatched": true
+  },
+  "132": {
+    "w": 77,
+    "h": 64,
+    "sha256": "c95232944808fa4759376b31d82d82f1841dbeb20a4849d43e8d4ff8599edba2",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Baramos",
+    "reference": "monster-fixture-132",
+    "nativeNameMatched": true
+  },
+  "133": {
+    "w": 75,
+    "h": 80,
+    "sha256": "87a9bfa27e88ee2971dc25f6fd435c282b8fb71e345b097d9737b2ec3185d57a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Zoma",
+    "reference": "monster-fixture-133",
+    "nativeNameMatched": true
+  },
+  "134": {
+    "w": 75,
+    "h": 80,
+    "sha256": "74265cb14ef1a3600c607bed693d0e9a9233abfed94ad669f8adf19182f1ac27",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Zoma",
+    "reference": "monster-fixture-134",
+    "nativeNameMatched": true
+  },
+  "135": {
+    "w": 45,
+    "h": 53,
+    "sha256": "867c48f4c75963f9e3c30b96945764ff754996816e3e97f8231fd00b3aa6e45a",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Ortega",
+    "reference": "monster-fixture-135",
+    "nativeNameMatched": true
+  },
+  "136": {
+    "w": 63,
+    "h": 43,
+    "sha256": "5a99d9a4f7c1940975ab851a08e9ef9cadd522dc90ccfbcd8ebdda8382b7b94b",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Kandar",
+    "reference": "monster-fixture-136",
+    "nativeNameMatched": true
+  },
+  "137": {
+    "w": 63,
+    "h": 43,
+    "sha256": "4848f20cd83f5cdb4d01cb8e50f02920cc58d415830274cc337a2cded73733df",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Kandar",
+    "reference": "monster-fixture-137",
+    "nativeNameMatched": true
+  },
+  "138": {
+    "w": 40,
+    "h": 41,
+    "sha256": "9ef5bb4020fc96b3c51b5c4dc5df5e2943084ce06fa8f9b7273364377382bbfc",
+    "method": "native FCEUmm battle PPU/OAM tiles and palette matched to compressed ROM record",
+    "name": "Kandar Henchman",
+    "reference": "monster-fixture-138",
+    "nativeNameMatched": true
+  }
+}

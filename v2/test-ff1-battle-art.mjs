@@ -6,7 +6,7 @@ import {createHash} from "node:crypto";
 import {createRequire} from "node:module";
 import {runInThisContext} from "node:vm";
 import {join,resolve} from "node:path";
-for(const n of ["core","cross","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","dw1-art","dw2-layouts","dw2-art","dw3-art","dw4-item-layouts","dw4-monster-layouts","dw4-art","hub-rom-art"])
+for(const n of ["core","cross","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","dw1-art","dw2-layouts","dw2-art","dw3-monster-layouts","dw3-art","dw4-item-layouts","dw4-monster-layouts","dw4-art","hub-rom-art"])
   runInThisContext(readFileSync(new URL(n+".js",import.meta.url),"utf8"));
 const A=ForgeFF1BattleArt,refs=JSON.parse(readFileSync(new URL("../tests/ff1-battle-art/observed-reference-hashes.json",import.meta.url)));
 const sha=b=>createHash("sha256").update(b).digest("hex");

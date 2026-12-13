@@ -6,13 +6,13 @@ import { runInThisContext } from "node:vm";
 const require = createRequire(import.meta.url);
 const read = (name) => readFileSync(new URL(name, import.meta.url));
 for (const module of ["core", "cross", "explorer-core", "nes-boss-core", "nes-discovery-core",
-  "smrpg-art", "inventory-captures", "nes-layouts", "scene-captures", "snes-art-layouts", "snes-art-expansion", "nes-art-layouts", "nes-art-expansion", "ff1-battle-art", "dw1-art", "dw2-layouts", "dw2-art", "dw3-art", "dw4-item-layouts", "dw4-monster-layouts", "dw4-art", "hub-rom-art"]) {
+  "smrpg-art", "inventory-captures", "nes-layouts", "scene-captures", "snes-art-layouts", "snes-art-expansion", "nes-art-layouts", "nes-art-expansion", "ff1-battle-art", "dw1-art", "dw2-layouts", "dw2-art", "dw3-monster-layouts","dw3-art", "dw4-item-layouts", "dw4-monster-layouts", "dw4-art", "hub-rom-art"]) {
   runInThisContext(read(module + ".js").toString());
 }
 const counts = {
   tq:29, ff4:14, ff5:109, ff6:642, ffmq:64, ct:103, som:90, smrpg:38,
   smw:12, iog:36, sb:64, terra:20, eb:213, cvdx:18, mm7:28, mmx:16, mmx2:16, mmx3:26,
-  ff1:148, glr:26, bm:10, crys:10, dw1:88, dw2:157, dw3:137, dw4:333, cv1:11, cv2:27,
+  ff1:148, glr:26, bm:10, crys:10, dw1:88, dw2:157, dw3:276, dw4:333, cv1:11, cv2:27,
   cv3:10, mm1:12, mm2:22, mm3:20, mm4:21, mm5:19, mm6:19
 };
 assert.deepEqual(Object.keys(counts).sort(), ForgeCross.ids.filter(g=>!ForgeCross.crossIds.includes(g)).sort());

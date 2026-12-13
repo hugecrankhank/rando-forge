@@ -46,7 +46,7 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Crystalis | Hero |
 | Dragon Warrior | All 40 native monster records, including both Dragonlord forms; 36 native menu-name records; existing character art |
 | Dragon Warrior II | All 82 native monster IDs, including Hargon and Malroth; 61 nonblank native item-name records; existing character art |
-| Dragon Warrior III | 123 nonblank native item-name records; existing character art (full monster art pending) |
+| Dragon Warrior III | All 139 native battle graphics records, including Zoma and Baramos variants; 123 native item labels; existing character art |
 | Dragon Warrior IV | All 194 native battle graphics records (including special encounters and initial Necrosaro), 126 native item labels; existing character art |
 | Castlevania | Simon Belmont and a brazier |
 | Castlevania II: Simon’s Quest | 21 inventory icons |
