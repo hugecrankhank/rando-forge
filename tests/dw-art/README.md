@@ -143,3 +143,48 @@ Long animations now use aligned multi-row sheets within the existing Bigger Art 
 - `node v2/test-explorer-ui.mjs --rom-dir /path/to/local/roms --games dw1,dw2,dw3,dw4`: simulated selection, timing playback/restore, PNG exports, Bigger Art handoff and exhaustive multi-range ZIP checks for every clip and both frame scales. Actual browser scheduling is not a measured native timing assertion.
 
 No ROMs, captured screenshots, save states, game art, reference emulator binaries or third-party renderer code are distributed. This branch-only version increment is for development cache separation. Commercial distribution of Forge remains separate from the rights to distribute the extracted game art.
+
+## Remaining combat roster, named native spells, critical hits and transformation motion — development 2.1.27
+
+This branch-only pass adds 557 named timed event clips; the four-game catalog now has 1,677 named entries and 788 combat/event clips. Every ordinary battle record across the four cartridges has at least one independently observed combat effect or flee event. This is coverage of the battle roster, **not** a claim that each possible attack, spell, critical-hit variation or boss transformation is complete.
+
+| Cartridge | Battle records with an observed event | Boss-classified records | Combat/event clips | Combat frame references | Acquisition art | All named entries |
+|---|---:|---:|---:|---:|---:|---:|
+| I | 40/40 | 5/5 | 40 | 80 | 4 | 132 |
+| II | 82/82 | 5/5 | 152 | 473 | 5 | 314 |
+| III | 138/139 | 11/11 | 242 | 1,097 | 11 | 529 |
+| IV | 193/194 | 19/19 | 354 | 984 | 8 | 702 |
+| Total | 453/455 | 40/40 | 788 | 2,634 | 28 | 1,677 |
+
+III's Ortega (135) and IV's special shopkeeper record (173) remain verified static artwork, but were not treated as ordinary opponents. II Metal Babble (66) and III Metal Slime (49) were observed fleeing, not returning to a stable damage pose; their native visible-to-transparent transition is preserved with a one-video-frame boundary and a transparent terminal state. No hit animation is substituted for those two enemies.
+
+### Native reference method and newly identified spell/critical events
+
+- All previously untested ordinary battle records in II–IV were exercised on revision-pinned private ROMs using the native encounter initialization and stronger-party RAM-only fixtures described in earlier passes. The native battle engine ran with normal controller inputs for up to 800 video frames per replay; retries used different controller delays and party stats. Cartridge bytes were never edited. Full normal poses were matched against the earlier independent static-art SHA-256 records. Partial-layer, translated, hidden and grayscale frames were checked against native PPU/OAM/palette state and actual RGB framebuffer pixels; HUD and battle dialogue are excluded from the artwork crop.
+- Additional III spells confirmed by the native cast messages: Blazemost, Bounce, Chaos, Defeat, Defence, Explodet, Firebal, Firebane, IceBolt, Increase, Infermost, RobMagic, Sleep, Slow, Snowblast, Snowstorm and StopSpell. IV: Blaze, Blazemore, Blazemost, Blizzard, Chaos, Defeat, Defence, Explodet, Firebal, Firebane, Firevolt, Healall, Healus, Healusall, IceBolt, Increase, Infermore, Infermost, Sleep, StopSpell, Transform and the Staff of Thunder item-use effect. These flash events are distinct named observations, not assertions of unique spell designs. III uses the verified immediate palette operand; IV adds the observed native palette indices 0x12, 0x14, 0x20, 0x26 and 0x28 alongside 0x10. The native reference replay checked the uniform 256×240 framebuffer on every on-state and checked the sampled palette RAM pattern; measured eight single-frame pulses are exported as overlay swatches rather than fabricated projectiles or game screenshots. Eleven additional II grayscale clips preserve the PPU grayscale mask; individual named spells were not attributed without a corresponding native message.
+- II Green Dragon and IV Esturk critical-hit clips were identified from actual battle text in independently replayed controller-delay trials. The associated native damage-blink sequence was then matched to the original ROM-derived isolated enemy, including the partial layer states in II. These are verified critical-hit contexts, not evidence of a distinct critical-only visual routine. III critical-hit playback remains unverified; controller-delay trials did not produce a confirmed native critical message.
+- This is a controlled native FCEUmm reference session, not a natural start-to-credits playthrough or a REA UI session. Metadata stores ROM source locations, placement selectors, palette references, frame durations and hashes; no screenshots, raw tile bytes, saves, ROMs or reference-emulator binaries are shipped.
+
+### Necrosaro timed transformations
+
+All seven native transformation routines were independently invoked on the initialized cartridge checkpoint, and their unique changing video states were captured until the original routine returned. Existing seven settled artwork references remain unchanged. A new renderer reuses the original cartridge stream reader, including the uniquely matched native transitional palette at payload 0x504d3, and maintains a common per-phase anchor. Only exact source-matched frames in consecutive native ranges are exported; phases with unknown intermediate CHR writes are explicitly partial. No interpolated pixels, timing or gaps are fabricated.
+
+| Native phase | Unique sampled video states | Unique states in exported segments | Segment count | Native routine return (video frames) | Coverage |
+|---|---:|---:|---:|---:|---|
+| 1 | 65 | 0 | 0 | 77 | Settled artwork only |
+| 2 | 65 | 0 | 0 | 78 | Settled artwork only |
+| 3 | 64 | 3 | 1 | 79 | Partial |
+| 4 | 28 | 28 | 2 | 941 | Complete visible-state timeline |
+| 5 | 161 | 31 | 3 | 694 | Partial |
+| 6 | 338 | 52 | 7 | 1,078 | Partial |
+| 7 | 74 | 74 | 10 | 808 | Complete visible-state timeline |
+
+The 23 bounded segments contain 201 aligned frame references, counting repeated boundary frames needed to join consecutive segments. The exported JSON identifies phase, segment, observed start/end and native return, and whether the complete phase is available. Final settled state holds are not assigned invented durations. The Forge preview explicitly identifies partial phases. The segment sheets fit the existing 320×320 limit and preserve native alpha, background and sprite layering.
+
+### Regression scope
+
+- node v2/test-dw-event-art.mjs --rom-dir /path/to/local/roms: 2,634 native combat frame hashes, 28 acquisition hashes, 788 sheets and their recorded timelines; all ordinary battle records covered; contiguous phase 4/7 segment boundaries, native source checks, exact revision rejection and ROM immutability.
+- node v2/test-dw-art.mjs --rom-dir /path/to/local/roms: unchanged 808 earlier static native enemy, item-label and settled transformation reference hashes.
+- node v2/test-hub-rom-art.mjs /path/to/dw1.nes /path/to/dw2.nes /path/to/dw3.nes /path/to/dw4.nes: render 1,677 integrated assets, unique IDs, exact revision rejection and cartridge input immutability.
+- node v2/test-explorer-ui.mjs --rom-dir /path/to/local/roms --games dw2,dw3,dw4 --animation-only: independent simulated 1x/8x frame and sheet ZIP checks across every animation range; no real-browser scheduling assertion. Omit --animation-only to also exercise native selection, sheet playback/restoration, individual PNG export and Bigger Art handoff.
+- Existing ROM and artwork workflows remain separate; unrecognized revisions still use manual exploration. No production change, merge, publish, or art bundle is implied by this development version.

@@ -59,8 +59,12 @@ const ForgeDW4Art=(()=>{
     if(!Number.isInteger(id)||id<0||id>ForgeDW4NecroLayouts.length)throw Error('Invalid Necrosaro transformation ID');
     if(id===0)return enemy(r,174);
     const [,offsets,layout]=ForgeDW4NecroLayouts[id-1];
+    return transformationLayout(r,offsets,layout);
+  }
+  function transformationLayout(r,offsets,layout,canvas=null){
+    check(r);
     const palettes=offsets.map(at=>{
-      if(!Number.isInteger(at)||!((at>=0x53ca0&&at+3<=0x53cac)||(at>=0x52650&&at+3<=0x5265f)))throw Error('Invalid transformation palette pointer');
+      if(!Number.isInteger(at)||!((at>=0x53ca0&&at+3<=0x53cac)||(at>=0x52650&&at+3<=0x5265f)||at===0x504d3))throw Error('Invalid transformation palette pointer');
       const raw=[63,...r.subarray(at,at+3)];if(raw.some(c=>c>63))throw Error('Invalid transformation palette');
       return raw.map(c=>ForgeCore.NES[c]);
     });
@@ -102,7 +106,7 @@ const ForgeDW4Art=(()=>{
       }
       const t=streams.get(source)[index];if(!t)throw Error('Invalid animation tile index');return t;
     }
-    const w=Math.ceil(Math.max(...layout.map(p=>p[0]+8))/8)*8,h=Math.ceil(Math.max(...layout.map(p=>p[1]+8))/8)*8;
+    const w=canvas?canvas.width:Math.ceil(Math.max(...layout.map(p=>p[0]+8))/8)*8,h=canvas?canvas.height:Math.ceil(Math.max(...layout.map(p=>p[1]+8))/8)*8;
     if(w<8||h<8||w>256||h>240)throw Error('Invalid transformation dimensions');
     const rgba=new Uint8ClampedArray(w*h*4),bg=new Uint8Array(w*h);
     for(const [x,y,source,index,p,f,layer] of layout){
@@ -119,7 +123,19 @@ const ForgeDW4Art=(()=>{
         const color=palette[c];rgba.set([color>>16&255,color>>8&255,color&255,255],at);
       }
     }
+    if(canvas){
+      const [x,y,cw,ch]=canvas.crop;
+      if(![x,y,cw,ch].every(Number.isInteger)||x<0||y<0||cw<1||ch<1||x+cw>w||y+ch>h)throw Error("Invalid transformation crop");
+      return ForgeNESBossCore.crop({w,h,rgba},{x,y,w:cw,h:ch});
+    }
     return ForgeNESBossCore.crop({w,h,rgba},{x:0,y:0,w,h},{trim:true});
+  }
+  // Reconstruct an independently observed frame without trimming its anchor.
+  function transformationFrame(r,phase,id){
+    check(r);
+    const d=ForgeDW4NecroMotion[phase],state=d?.states[id];
+    if(!state||!Number.isInteger(id)||state.some(i=>!Number.isInteger(i)||!d.parts[i]))throw Error("Invalid transformation frame ID");
+    return transformationLayout(r,d.paletteOffsets,state.map(i=>d.parts[i]),d);
   }
   function add(r,register){
     check(r);const bosses=new Set([143,144,146,147,170,171,172,174,175,176,177,178,179,180,181,188,190,192,193]);
@@ -127,5 +143,5 @@ const ForgeDW4Art=(()=>{
     ForgeDW4NecroLayouts.forEach(([name],i)=>register('Bosses',name,()=>transformation(r,i+1),`necro-${i+1}`));
     for(const e of items(r))register('Item labels',e.name,e.render,e.id);
   }
-  return Object.freeze({items,enemy,transformation,add});
+  return Object.freeze({items,enemy,transformation,transformationFrame,add});
 })();

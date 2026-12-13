@@ -121,7 +121,9 @@ function previewNamed(){
  $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
    (asset.animation?" · "+asset.animation.frames.length+" aligned frames; ZIP includes timing and individual PNGs":"")+
    (asset.animation?.kind==="native-screen-overlay"?" · palette swatch for full 256×240 viewport":"")+
-   (asset.animation?.viewport?.mode==="nes-grayscale-mask"?" · viewport grayscale effect":"");
+   (asset.animation?.viewport?.mode==="nes-grayscale-mask"?" · viewport grayscale effect":"")+
+   (asset.animation?.continuation?" · native frames "+asset.animation.continuation.observedStart+"–"+asset.animation.continuation.observedEnd+
+     (asset.animation.continuation.completePhase?" · complete phase available in segments":" · partial phase; unverified gaps omitted"):"");
 }
 function namedRange(){
  const start=Number($("native-page").value)||0;
@@ -202,7 +204,7 @@ if(typeof ForgeHubROMArt!=="undefined"){
      }
      if(token!==namedPlayback)return;
      draw($("native-preview"),frames.get(a.finalFrame));
-     $("native-message").textContent=asset.label+" · effect complete; Show sheet returns to the aligned export";
+     $("native-message").textContent=asset.label+" · effect complete"+(a.continuation&&!a.continuation.completePhase?" (verified segment only)":"")+"; Show sheet returns to the aligned export";
    }finally{if(token===namedPlayback){namedPlaying=false;$("native-play").textContent="Play effect";}}
  });
  for(const [id,z] of [["native-png",1],["native-png8",8]])on(id,async()=>{

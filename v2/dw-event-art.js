@@ -93,7 +93,7 @@ const ForgeDWEventArt=(()=>{
     const rgba=new Uint8ClampedArray(clip.w*clip.h*4);
     if(state.mode==='hidden')return {w:clip.w,h:clip.h,rgba};
     if(state.mode==='overlay'){
-      if(clip.kind!=='native-screen-overlay'||![0x10].includes(clip.paletteCode))throw Error('Invalid native screen overlay');
+      if(clip.kind!=='native-screen-overlay'||!(game==='dw3'?[0x10]:[0x10,0x12,0x14,0x20,0x26,0x28]).includes(clip.paletteCode))throw Error('Invalid native screen overlay');
       const code=clip.paletteOffset===null?clip.paletteCode:r[clip.paletteOffset];
       // III's native palette fill has an immediate color operand. IV passes
       // the observed palette color in Y to its native fill routine.
@@ -126,13 +126,14 @@ const ForgeDWEventArt=(()=>{
   }
   function rosterClips(game,r){
     config(game,r);
-    return ForgeDWCombatLayouts[game].map(clip=>{
+    const extra={dw1:[],dw2:ForgeDW2RemainingMotion,dw3:ForgeDW3RemainingMotion,dw4:ForgeDW4RemainingMotion};
+    return ForgeDWCombatLayouts[game].concat(extra[game]).map(clip=>{
       const {id,label,w,h,states,timeline}=clip,cols=clip.cols||states.length,
         width=w*cols,height=h*Math.ceil(states.length/cols);
       if(width>320||height>320)throw Error('Native combat sheet exceeds editor bounds');
       const animation={schema:1,kind:clip.kind||'native-combat-effect',timingUnit:'NTSC video frames',loop:false,monsterId:clip.monster,
         frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
-        timeline:timeline.map(f=>({...f})),finalFrame:'normal'};
+        timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
       if(clip.kind==='native-screen-overlay')animation.viewport={w:256,h:240,mode:'solid-color-overlay',paletteIndex:clip.paletteCode};
       if(states.some(s=>s.mode==='gray'))animation.viewport={w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:0x30};
       const frame=key=>rosterFrame(game,r,clip,key);
@@ -142,6 +143,25 @@ const ForgeDWEventArt=(()=>{
         return {w:width,h:height,rgba};
       }};
     });
+  }
+  function transformationClips(r){
+    config('dw4',r);
+    return Object.entries(ForgeDW4NecroMotion).flatMap(([phase,d])=>d.clips.map(clip=>{
+      const [, ,w,h]=d.crop,cols=clip.cols,width=w*cols,height=h*Math.ceil(clip.states.length/cols);
+      if(width>320||height>320||!clip.states.includes(Number(clip.finalFrame)))throw Error('Invalid transformation sheet');
+      const frame=key=>{
+        if(!clip.states.includes(Number(key))||String(Number(key))!==key)throw Error('Unknown transformation frame');
+        return ForgeDW4Art.transformationFrame(r,phase,Number(key));
+      };
+      const animation={schema:1,kind:'native-boss-transformation',timingUnit:'NTSC video frames',loop:false,monsterId:174,
+        frameWidth:w,frameHeight:h,frames:clip.states.map((id,i)=>({key:String(id),x:i%cols*w,y:Math.floor(i/cols)*h,w,h,visible:true})),
+        timeline:clip.timeline.map(f=>({...f})),finalFrame:clip.finalFrame,continuation:{...clip.continuation}};
+      return {id:clip.id,label:clip.label,animation,frame,render:()=>{
+        const rgba=new Uint8ClampedArray(width*height*4);
+        for(const f of animation.frames){const p=frame(f.key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*w*4,(y+1)*w*4),((f.y+y)*width+f.x)*4);}
+        return {w:width,h:height,rgba};
+      }};
+    }));
   }
   function clips(game,r){
     const d=config(game,r);
@@ -155,7 +175,7 @@ const ForgeDWEventArt=(()=>{
         keys.forEach((key,i)=>{const p=frame(game,r,key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*d.w*4,(y+1)*d.w*4),(y*w+i*d.w)*4);});
         return {w,h,rgba};
       }};
-    }).concat(rosterClips(game,r));
+    }).concat(rosterClips(game,r),game==='dw4'?transformationClips(r):[]);
   }
   function add(game,r,register){
     for(const [id,label] of ForgeDWEventLayouts[game])register('Item acquisition',label,()=>acquisition(game,r,id),id);

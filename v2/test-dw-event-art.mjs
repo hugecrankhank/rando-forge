@@ -6,12 +6,16 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {runInThisContext} from 'node:vm';
 import {join} from 'node:path';
-for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-combat-layouts','dw-event-art','hub-rom-art'])
+for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-combat-layouts','dw2-remaining-motion','dw3-remaining-motion','dw4-remaining-motion','dw4-necro-motion','dw-event-art','hub-rom-art'])
   runInThisContext(readFileSync(new URL(n+'.js',import.meta.url),'utf8'));
 const refs=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-event-refs.json',import.meta.url),'utf8'));
 const roster=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-roster-motion-refs.json',import.meta.url),'utf8'));
 const higher=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-higher-motion-refs.json',import.meta.url),'utf8'));
-for(const game of Object.keys(roster))Object.assign(roster[game],higher[game]);
+for(const game of Object.keys(roster)){
+  Object.assign(roster[game],higher[game]);
+  if(game!=='dw1')Object.assign(roster[game],JSON.parse(readFileSync(new URL('../tests/dw-art/'+game+'-remaining-motion-refs.json',import.meta.url),'utf8')));
+}
+Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-necro-motion-refs.json',import.meta.url),'utf8')));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 let count=0;
 for(const [game,r] of Object.entries(refs)){
@@ -30,10 +34,25 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,226);assert.equal(rosterFrames,703);
+assert.equal(rosterSheets,783);assert.equal(rosterFrames,2624);
+// All native combat records are covered, excluding noncombat special records.
+for(const [game,start,end,exclude] of [['dw2',1,82,[]],['dw3',0,138,[135]],['dw4',0,193,[173]]]){
+  const covered=new Set([start,...Object.values(roster[game]).map(c=>c.monsterId)]);
+  assert.deepEqual([...covered].sort((a,b)=>a-b),Array.from({length:end-start+1},(_,i)=>i+start).filter(id=>!exclude.includes(id)));
+}
+const stages=Object.values(roster.dw4).filter(c=>c.continuation);
+for(const phase of [4,7]){
+  const segments=stages.filter(c=>c.continuation.phase===phase);
+  assert.ok(segments.every(c=>c.continuation.completePhase));assert.equal(segments[0].continuation.observedStart,0);
+  for(let i=1;i<segments.length;i++){
+    assert.equal(segments[i-1].continuation.observedEnd,segments[i].continuation.observedStart);
+    assert.equal(segments[i-1].frames[segments[i-1].finalFrame].sha256,segments[i].frames[segments[i].sheet.timeline[0].key].sha256);
+  }
+}
+for(const phase of [3,5,6])assert.ok(stages.filter(c=>c.continuation.phase===phase).every(c=>!c.continuation.completePhase));
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('38 original/acquisition event references, five original sheets, 703 roster combat frames and 226 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('38 original/acquisition event references, five original sheets, 2624 roster combat frames and 783 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);
@@ -49,12 +68,13 @@ for(const [game,expected] of Object.entries(refs)){
   for(const clip of ForgeDWEventArt.clips(game,source.r)){
     const rr=roster[game][clip.id],e=rr?.sheet||expected.sheets[clip.id],sheet=clip.render(),a=clip.animation;
     if(rr){assert.equal(a.monsterId,rr.monsterId);assert.equal(clip.label,rr.label);assert.throws(()=>clip.frame('invalid'),/frame/);}
-    compare(sheet,e);assert.equal(a.loop,false);assert.equal(a.finalFrame,'normal');
+    compare(sheet,e);assert.equal(a.loop,false);assert.equal(a.finalFrame,rr?.finalFrame||'normal');
+    if(rr?.continuation){assert.deepEqual(a.continuation,rr.continuation);assert.equal(a.timeline.reduce((n,f)=>n+f.durationFrames,0),a.continuation.observedEnd-a.continuation.observedStart);}
     assert.deepEqual(a.timeline,e.timeline);
     assert.equal(a.frames.length,new Set(a.frames.map(f=>f.key)).size);
     assert.ok(a.frames.every(f=>f.x>=0&&f.y>=0&&f.x+f.w<=sheet.w&&f.y+f.h<=sheet.h&&f.w===a.frameWidth&&f.h===a.frameHeight));
     for(const [i,f] of a.frames.entries())for(const e of a.frames.slice(i+1))assert.ok(f.x+f.w<=e.x||e.x+e.w<=f.x||f.y+f.h<=e.y||e.y+e.h<=f.y);
-    if(rr?.effect==='overlay')assert.deepEqual(a.viewport,{w:256,h:240,mode:'solid-color-overlay',paletteIndex:16});
+    if(rr?.effect==='overlay')assert.deepEqual(a.viewport,{w:256,h:240,mode:'solid-color-overlay',paletteIndex:rr.paletteCode??16});
     if(rr?.effect==='gray')assert.deepEqual(a.viewport,{w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:48});
     for(const f of a.frames){
       const rgba=new Uint8ClampedArray(f.w*f.h*4);
