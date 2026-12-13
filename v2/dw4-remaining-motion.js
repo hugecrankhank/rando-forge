@@ -35,7 +35,7 @@ const ForgeDW4RemainingMotion=(() => {
     const enemyLine=[15,24,15,23,35,110];
     const resistedLine=[40,25,15,29,24,107,30,0,33,25,28,21,0,25,24,0,54,11,17,24,11,28,110];
     const first={enemies:[[0,3]]},second={enemies:[[48,3]]},pair={enemies:[[0,3],[48,3]]};
-    const impostor={enemies:[[8,0]]},double={double:true};
+    const impostor={enemies:[[8,0]]};
     const cloud=(tile,x,y,cols,rows,spacing=8,repeat=false)=>({tile,x,y,cols,rows,spacing,repeat});
     function clip(monster,id,actionName,outcome,nativeActionKind,box,cols,poses,timing,finalFrame){
       const [x,y,w,h]=box;
@@ -43,6 +43,16 @@ const ForgeDW4RemainingMotion=(() => {
         monster,actionName,nativeActionKind,kind:'native-battle-outcome',screenOrigin:[x,y],w,h,cols,
         states:Object.entries(poses).map(([key,pose])=>({key,mode:pose?'outcome':'hidden',...pose})),
         timeline:timing.map(([key,durationFrames])=>({key,durationFrames})),finalFrame};
+    }
+    function transform(id,label,tileOffset,palette,{mirrorTop=false,largeFrames=3}={}){
+      const double={double:{tileOffset,palette:[63,...palette],mirrorTop}};
+      return clip(126,'transform-'+id,'Transform',label,'transformation',[104,88,48,56],4,
+        {normal:impostor,cloudSmall:{...impostor,cloud:cloud(4,16,24,2,2)},
+          cloudMedium:{...impostor,cloud:cloud(8,8,16,4,4)},cloudLarge:{...impostor,cloud:cloud(24,8,16,4,4)},
+          hidden:null,double,sparks:{...double,cloud:cloud(40,0,8,2,2,40,true)},
+          fading:{...double,cloud:cloud(41,0,8,2,2,40,true)}},
+        [['normal',1],['cloudSmall',3],['cloudMedium',3],['cloudLarge',largeFrames],['hidden',5],
+          ['double',1],['sparks',3],['fading',11]],'double');
     }
     const statusBox=[32,64,32,8],dodgeBox=[32,168,144,16],fieldBox=[112,88,88,48];
     const dodge={normal:null,line:{rows:[dodgeLine]},dodged:{rows:[dodgeLine,breathLine]}};
@@ -64,13 +74,15 @@ const ForgeDW4RemainingMotion=(() => {
         {normal:first,joined:pair},[['normal',1]],'joined'),
       clip(8,'reinforcement-c','Reinforcements','Troglodyte-C appears','summon',fieldBox,2,
         {normal:second,joined:pair},[['normal',1]],'joined'),
-      clip(126,'transform-ragnar','Transform','Ragnar’s double','transformation',[104,88,48,56],4,
-        {normal:impostor,cloudSmall:{...impostor,cloud:cloud(4,16,24,2,2)},
-          cloudMedium:{...impostor,cloud:cloud(8,8,16,4,4)},cloudLarge:{...impostor,cloud:cloud(24,8,16,4,4)},
-          hidden:null,double,sparks:{...double,cloud:cloud(40,0,8,2,2,40,true)},
-          fading:{...double,cloud:cloud(41,0,8,2,2,40,true)}},
-        [['normal',1],['cloudSmall',3],['cloudMedium',3],['cloudLarge',3],['hidden',5],
-          ['double',1],['sparks',3],['fading',11]],'double')
+      transform('ragnar','Ragnar’s double',0x37c14,[48,37,19]),
+      transform('hero-male','Hero’s double, male',0x373e4,[48,18,27]),
+      transform('hero-female','Hero’s double, female',0x38177,[48,18,27]),
+      transform('cristo','Cristo’s double',0x37574,[48,18,27]),
+      transform('nara','Nara’s double',0x376e4,[48,37,19]),
+      transform('mara','Mara’s double',0x37854,[48,37,19],{largeFrames:4}),
+      transform('brey','Brey’s double',0x37984,[48,6,39]),
+      transform('taloon','Taloon’s double',0x37af4,[48,37,19],{mirrorTop:true}),
+      transform('alena','Alena’s double',0x37dc4,[48,6,39],{mirrorTop:true})
     ];
   }
   return Object.freeze([

@@ -205,10 +205,11 @@ const ForgeDW4Art=(()=>{
         if(image.rgba[from+3])rgba.set(image.rgba.subarray(from,from+4),((row+y)*w+x+col)*4);
       }
     }
-    function paint(indices,x,y,palette,scale=1){
+    function paint(indices,x,y,palette,scale=1,flipX=false){
       const size=8*scale,pixels=new Uint8ClampedArray(size*size*4);
       for(let row=0;row<size;row++)for(let col=0;col<size;col++){
-        const index=indices[Math.floor(row/scale)*8+Math.floor(col/scale)];
+        const sourceX=Math.floor(col/scale);
+        const index=indices[Math.floor(row/scale)*8+(flipX?7-sourceX:sourceX)];
         if(index)pixels.set([...ForgeCore.rgb(ForgeCore.NES[palette[index]]),255],(row*size+col)*4);
       }
       stamp({w:size,h:size,rgba:pixels},x,y);
@@ -228,9 +229,13 @@ const ForgeDW4Art=(()=>{
       for(const [x,y] of state.enemies)stamp(pose,x,y);
     }
     if(state.double){
-      // Four character tiles expanded 2x by the native battle renderer.
-      for(let i=0;i<4;i++)paint(ForgeExplorerCore.tile(r,0x37c14+i*16,'Nes2'),
-        8+(i%2)*16,16+Math.floor(i/2)*16,[63,48,37,19],2);
+      const {tileOffset,palette,mirrorTop}=state.double;
+      // Taloon and Alena reuse the first tile, mirrored, for the upper right.
+      const order=mirrorTop?[0,0,1,2]:[0,1,2,3];
+      for(const [i,tile] of order.entries()){
+        const indices=ForgeExplorerCore.tile(r,tileOffset+tile*16,'Nes2');
+        paint(indices,8+(i%2)*16,16+Math.floor(i/2)*16,palette,2,mirrorTop&&i===1);
+      }
     }
     if(state.cloud){
       // OAM tile IDs 4..41 are successive 2bpp records in one native strip.

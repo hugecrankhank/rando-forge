@@ -20,12 +20,18 @@ def cast_message(rom, symbols):
     return b' '.join(words).decode('ascii')
 
 
+def select_party_member(sram, member):
+    """Put the chosen party member into Ragnar's opening battle fixture."""
+    stats = sram + 30 * member
+    C.memmove(stats + 1, sram + 0xb5, 30)
+    C.c_uint8.from_address(sram + 0x16a).value = 0x80 + member
+    C.c_uint8.from_address(sram + 0xb5).value = 0
+    return stats
+
+
 def prepare_caster(sram, caster, slot):
     """Use the original character record and just one learned battle spell."""
-    stats = sram + 30 * caster
-    C.memmove(stats + 1, sram + 0xb5, 30)
-    C.c_uint8.from_address(sram + 0x16a).value = 0x80 + caster
-    C.c_uint8.from_address(sram + 0xb5).value = 0
+    stats = select_party_member(sram, caster)
     for offset, value in ((2, 500), (4, 200), (13, 999), (15, 200)):
         C.c_uint16.from_address(stats + offset).value = value
     C.c_uint8.from_address(stats + 8).value = 240
@@ -88,9 +94,10 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
         replay = record.get('replay')
         if replay:
             caster = record.get('caster', {}).get('id', -1)
-            trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0))
+            trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
+                     replay.get('transformTarget', -1), replay.get('femaleHero', False))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 152
+    assert sum(map(len, trials.values())) == 160
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -102,10 +109,17 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     old = {addr: read_table[addr] for addr in (first, second)}
     handlers = {addr: read_type(ptr) for addr, ptr in old.items()}
 
-    for (selector, caster, slot, shift), records in sorted(trials.items()):
+    for (selector, caster, slot, shift, target, female_hero), records in sorted(trials.items()):
         assert lib.retro_unserialize(initial, size)
         if caster >= 0:
             prepare_caster(sram, caster, slot)
+        hp_offset = 0xb6
+        if target >= 0:
+            hp_offset = select_party_member(sram, target) - sram + 2
+            if female_hero:
+                assert target == 0
+                # Hero appearance option written by the original new-quest menu.
+                C.c_uint8.from_address(sram + 0x15c).value = 1
         seen = False
 
         @read_type
@@ -155,7 +169,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
 
             for t in range(max(max(samples), max(messages), max(enemy_records, default=0)) + 1):
                 if caster < 0 and t % 30 == 0:
-                    for offset in (0xb6, 0x1248):
+                    for offset in (hp_offset, 0x1248):
                         C.c_uint16.from_address(sram + offset).value = 900
                 button = player_input(t) if caster >= 0 else ('A' if (t+shift) % 19 < 2 else 'WAIT')
                 run(1, button)
@@ -173,4 +187,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
         finally:
             for addr, ptr in old.items():
                 read_table[addr] = ptr
-    print('Verified 152 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 160 player and enemy replays, battle messages, native timings and display pixels.')

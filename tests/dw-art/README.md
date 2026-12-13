@@ -322,3 +322,23 @@ Nine clips cover five enemy actions on the US NES cartridge. In ROM Explorer, op
 The native replay command with `--spell-flashes` checks 152 cases. The nine new cases replay the original battle routines and match the message and every video frame in each exported crop, followed by a final-pose check. The status and resistance cases also check that the enemy field stays still. The Transform replay checks the battle record change from `0x7e` to `0xf6`. Forge reads the font, enemy art, cloud tiles and enlarged character pose from the supplied cartridge. The references contain hashes, screen positions and timing.
 
 Real-cartridge regressions matched 2,162 combat-frame references and all 599 timed Dragon Warrior IV sheets. All nine new clips played in Chromium, and the downloaded sheets, individual frames at 1× and 8×, and timing JSON matched their references.
+
+## Impostor’s party doubles in development 2.1.33
+
+Dragon Warrior IV has 607 combat clips and 955 named entries. In **ROM Explorer → Combat animations**, select an **Impostor — Transform** outcome to see the cloud expand, the original enemy disappear and the copied character settle. The existing Ragnar clip keeps its export ID and pixels.
+
+| Target | Enemy battle record | Artwork used by the double |
+|---|---|---|
+| Hero, male | `0xf0` | Male Hero pose |
+| Cristo | `0xf1` | Cristo pose |
+| Nara | `0xf2` | Nara pose |
+| Mara | `0xf3` | Mara pose |
+| Brey | `0xf4` | Brey pose |
+| Taloon | `0xf5` | Taloon pose, mirrored upper-right tile |
+| Ragnar | `0xf6` | Ragnar pose |
+| Alena | `0xf7` | Alena pose, mirrored upper-right tile |
+| Hero, female | `0xf8` | Female Hero pose |
+
+The native replay fixture places one target in the active party and selects the Impostor encounter. The Hero is named A in both trials. The female Hero fixture uses the appearance flag observed after selecting Female on the original new-quest screen. The ROM chooses when to cast Transform and draws the result. In all eight added trials the verifier checks the shape-change message, the new enemy record, each frame in the 48 × 56 crop, a 25-frame settled hold, and the later battle message naming the double.
+
+The battle renderer doubles both dimensions of the character tiles. Mara’s observed large-cloud stage lasts four frames. The other eight observed versions last three. Timing and palette come from each replay. Coverage here is for the permanent party.
