@@ -141,19 +141,40 @@ const ForgeNESArtLayouts = {
   "dw1": [
     {"group":"Characters","label":"Tantegel guard (side pose)","colors":[[15,53,48,0]],"parts":[[75504,8,8,0,0],[75488,0,8,0,0],[75392,8,0,64,0],[75728,0,0,0,0]]},
     {"group":"Characters","label":"Tantegel guard front pose","colors":[[15,53,48,0]],"parts":[[75440,8,8,0,0],[75424,0,8,0,0],[75408,8,0,0,0],[75392,0,0,0,0]]},
-    {"group":"Characters","label":"Tantegel guard rear pose","colors":[[15,53,48,0]],"parts":[[75472,8,8,0,0],[75456,0,8,0,0],[75200,8,0,0,0],[75392,0,0,0,0]]}
+    {"group":"Characters","label":"Tantegel guard rear pose","colors":[[15,53,48,0]],"parts":[[75472,8,8,0,0],[75456,0,8,0,0],[75200,8,0,0,0],[75392,0,0,0,0]]},
+    {"group":"Characters","label":"Hero left-facing movement","colors":[[15,53,48,18]],"parts":[[74368,8,8,64,0],[74384,0,8,64,0],[74336,8,0,64,0],[74352,0,0,64,0]]},
+    {"group":"Characters","label":"Hero right-facing movement","colors":[[15,53,48,18]],"parts":[[74384,8,8,0,0],[74368,0,8,0,0],[74352,8,0,0,0],[74336,0,0,0,0]]},
+    {"group":"Characters","label":"Hero standing pose","colors":[[15,53,48,18]],"parts":[[74608,8,8,0,0],[74592,0,8,0,0],[74576,8,0,0,0],[74560,0,0,0,0]]},
+    {"group":"Characters","label":"Hero front-facing alternate","colors":[[15,53,48,18]],"parts":[[74592,8,8,64,0],[74608,0,8,64,0],[74560,8,0,64,0],[74576,0,0,64,0]]},
+    {"group":"Characters","label":"Hero rear-facing pose","colors":[[15,53,48,18]],"parts":[[74304,8,8,64,0],[74320,0,8,64,0],[74240,8,0,64,0],[74256,0,0,64,0]]},
+    {"group":"Characters","label":"Hero alternate side pose","colors":[[15,53,48,18]],"parts":[[74544,8,8,0,0],[74528,0,8,0,0],[74512,8,0,0,0],[74496,0,0,0,0]]}
   ],
   "dw2": [
     {"group":"Characters","label":"Moonbrooke soldier (front pose)","colors":[[15,54,48,23]],"parts":[[11267,8,8,0,0],[11235,0,8,0,0],[11283,8,0,0,0],[11251,0,0,0,0]]},
     {"group":"Characters","label":"Moonbrooke soldier (back pose)","colors":[[15,54,48,23]],"parts":[[11379,8,8,0,0],[11347,0,8,0,0],[11395,8,0,0,0],[11363,0,0,0,0]]},
     {"group":"Characters","label":"Moonbrooke princess front pose","colors":[[15,54,48,19]],"parts":[[9763,8,8,0,0],[9731,0,8,0,0],[9779,8,0,0,0],[9683,0,0,0,0]]},
     {"group":"Characters","label":"Moonbrooke king side pose","colors":[[15,54,48,23]],"parts":[[2641,8,8,0,0],[2609,0,8,0,0],[2593,8,0,0,0],[2561,0,0,0,0]]},
-    {"group":"Characters","label":"Moonbrooke guard side pose","colors":[[15,54,48,23]],"parts":[[11555,8,8,0,0],[11523,0,8,0,0],[11571,8,0,0,0],[11539,0,0,0,0]]}
+    {"group":"Characters","label":"Moonbrooke guard side pose","colors":[[15,54,48,23]],"parts":[[11555,8,8,0,0],[11523,0,8,0,0],[11571,8,0,0,0],[11539,0,0,0,0]]},
+    {"group":"Characters","label":"Prince of Midenhall side pose","colors":[[15,54,48,17]],"parts":[[12275,8,8,0,0],[12243,0,8,0,0],[12291,8,0,0,0],[12259,0,0,0,0]]},
+    {"group":"Characters","label":"Prince of Midenhall side stride","colors":[[15,54,48,17]],"parts":[[12211,8,8,0,0],[12179,0,8,0,0],[12227,8,0,0,0],[12195,0,0,0,0]]},
+    {"group":"Characters","label":"Prince of Midenhall walking pose","colors":[[15,54,48,17]],"parts":[[8547,8,8,0,0],[8515,0,8,0,0],[8563,8,0,0,0],[8531,0,0,0,0]]},
+    {"group":"Characters","label":"Prince of Midenhall rear pose","colors":[[15,54,48,17]],"parts":[[8675,8,8,0,0],[8643,0,8,0,0],[8691,8,0,0,0],[8659,0,0,0,0]]},
+    {"group":"Characters","label":"King of Midenhall","colors":[[15,54,48,17]],"parts":[[8355,8,8,0,0],[8323,0,8,0,0],[8371,8,0,0,0],[8339,0,0,0,0]]},
+    {"group":"Characters","label":"Midenhall palace king alternate","colors":[[15,54,48,17]],"parts":[[12083,8,8,0,0],[12051,0,8,0,0],[12099,8,0,0,0],[12067,0,0,0,0]]}
   ],
   "dw3": [
     {"group":"Characters","label":"Hero\u2019s mother (side pose)","colors":[[0,54,21,3]],"parts":[[137440,8,8,0,0],[137424,0,8,0,0],[137408,8,0,0,0],[137392,0,0,0,0]]},
     {"group":"Characters","label":"Hero\u2019s mother (front pose)","colors":[[0,54,21,3]],"parts":[[137520,8,8,64,0],[137536,0,8,64,0],[137504,8,0,0,0],[137488,0,0,0,0]]},
-    {"group":"Characters","label":"Hero\u2019s grandfather (alternate pose)","colors":[[0,54,48,27]],"parts":[[137936,8,8,0,0],[137920,0,8,0,0],[137856,8,0,0,0],[137904,0,0,0,0]]}
+    {"group":"Characters","label":"Hero\u2019s grandfather (alternate pose)","colors":[[0,54,48,27]],"parts":[[137936,8,8,0,0],[137920,0,8,0,0],[137856,8,0,0,0],[137904,0,0,0,0]]},
+    {"group":"Characters","label":"Hero movement pose 1","colors":[[0,54,48,17]],"parts":[[131312,8,8,0,0],[131296,0,8,0,0],[131280,8,0,0,0],[131264,0,0,0,0]]},
+    {"group":"Characters","label":"Hero movement pose 2","colors":[[0,54,48,17]],"parts":[[131488,8,8,0,0],[131472,0,8,0,0],[131456,8,0,0,0],[131408,0,0,64,0]]},
+    {"group":"Characters","label":"Hero movement pose 3","colors":[[0,54,48,17]],"parts":[[131248,8,8,0,0],[131232,0,8,0,0],[131216,8,0,0,0],[131200,0,0,0,0]]},
+    {"group":"Characters","label":"Hero movement pose 4","colors":[[0,54,48,17]],"parts":[[131184,8,8,0,0],[131168,0,8,0,0],[131152,8,0,0,0],[131136,0,0,0,0]]},
+    {"group":"Characters","label":"Hero movement pose 5","colors":[[0,54,48,17]],"parts":[[131376,8,8,0,0],[131360,0,8,0,0],[131344,8,0,0,0],[131328,0,0,0,0]]},
+    {"group":"Characters","label":"Hero movement pose 6","colors":[[0,54,48,17]],"parts":[[131536,8,8,0,0],[131520,0,8,0,0],[131408,8,0,0,0],[131504,0,0,0,0]]},
+    {"group":"Characters","label":"Hero\u2019s grandfather second seated pose","colors":[[0,54,48,27]],"parts":[[137888,8,8,0,0],[137872,0,8,0,0],[137856,8,0,0,0],[137840,0,0,0,0]]},
+    {"group":"Characters","label":"Hero\u2019s grandfather side pose","colors":[[0,54,48,27]],"parts":[[138128,8,8,0,0],[138064,0,8,0,0],[137984,8,0,0,0],[137952,0,0,0,0]]},
+    {"group":"Characters","label":"Hero\u2019s mother walking","colors":[[0,54,21,3]],"parts":[[137424,8,8,64,0],[137440,0,8,64,0],[137392,8,0,64,0],[137376,0,0,0,0]]}
   ],
   "ff1": [
     {"group":"Characters","label":"Thief (party selection)","colors":[[15,40,24,33]],"parts":[[152144,8,16,0,0],[152128,0,16,0,0],[152112,8,8,0,0],[152096,0,8,0,0],[152080,8,0,0,0],[152064,0,0,0,0]]},
@@ -167,6 +188,14 @@ const ForgeNESArtLayouts = {
   ],
   "dw4": [
     {"group":"Characters","label":"Royal guard (front pose)","colors":[[0,48,38,4]],"parts":[[231815,8,8,0,0],[231799,0,8,0,0],[231783,8,0,64,0],[231783,0,0,0,0]]},
-    {"group":"Characters","label":"Royal court soldier","colors":[[0,48,18,25]],"parts":[[231591,8,8,0,0],[231575,0,8,0,0],[231559,8,0,64,0],[231559,0,0,0,0]]}
+    {"group":"Characters","label":"Royal court soldier","colors":[[0,48,18,25]],"parts":[[231591,8,8,0,0],[231575,0,8,0,0],[231559,8,0,64,0],[231559,0,0,0,0]]},
+    {"group":"Characters","label":"Ragnar front pose","colors":[[0,48,36,19]],"parts":[[228420,8,8,0,0],[228404,0,8,0,0],[228388,8,0,0,0],[228372,0,0,0,0]]},
+    {"group":"Characters","label":"Ragnar walking pose","colors":[[0,48,36,19]],"parts":[[228308,8,8,0,0],[228292,0,8,0,0],[228276,8,0,0,0],[228260,0,0,0,0]]},
+    {"group":"Characters","label":"Ragnar doorway pose","colors":[[0,48,36,19]],"parts":[[228484,8,8,0,0],[228468,0,8,0,0],[228452,8,0,0,0],[228436,0,0,0,0]]},
+    {"group":"Characters","label":"Ragnar side pose","colors":[[0,48,36,19]],"parts":[[228548,8,8,0,0],[228532,0,8,0,0],[228260,8,0,64,0],[228324,0,0,64,0]]},
+    {"group":"Characters","label":"Ragnar side stride","colors":[[0,48,36,19]],"parts":[[228356,8,8,0,0],[228340,0,8,0,0],[228324,8,0,0,0],[228260,0,0,0,0]]},
+    {"group":"Characters","label":"Burland green resident side pose","colors":[[0,48,18,25]],"parts":[[233015,8,8,64,0],[233031,0,8,64,0],[232983,8,0,64,0],[232999,0,0,64,0]]},
+    {"group":"Characters","label":"Burland green resident front pose","colors":[[0,48,18,25]],"parts":[[233095,8,8,64,0],[233111,0,8,64,0],[233079,8,0,64,0],[233079,0,0,0,0]]},
+    {"group":"Characters","label":"Burland guard walking pose","colors":[[0,48,18,25]],"parts":[[233255,8,8,0,0],[233239,0,8,0,0],[233223,8,0,0,0],[233207,0,0,0,0]]}
   ]
 };

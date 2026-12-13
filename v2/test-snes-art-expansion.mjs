@@ -4,7 +4,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {runInThisContext} from 'node:vm';
-for(const n of ["core","cross","native","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","hub-rom-art"])
+for(const n of ["core","cross","native","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","hub-rom-art"])
   runInThisContext(readFileSync(new URL(n+".js",import.meta.url),"utf8"));
 const A=ForgeSNESArt, b=(...xs)=>Uint8Array.of(...xs), eq=(a,o)=>assert.deepEqual(Array.from(a),o);
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -52,7 +52,7 @@ for (const game of Object.keys(pinned)){
 }
 assert.deepEqual(ForgeCross.crossIds.slice().sort(),["alttp","m1","sm","z1","z2"]);
 const html=readFileSync(new URL("index.html",import.meta.url),"utf8"),sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");
-const scripts=["snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","hub-rom-art.js"];
+const scripts=["snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","hub-rom-art.js"];
 assert.ok(scripts.every(name=>html.includes('./'+name)&&sw.includes('/v2/'+name)));
 assert.ok(scripts.every((name,i)=>i===0||html.indexOf("./"+scripts[i-1])<html.indexOf("./"+name)));
 console.log("Synthetic decompression, pointer, revision rejection and original five-game routing checks passed.");

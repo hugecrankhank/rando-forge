@@ -942,5 +942,208 @@
     "sha256": "451e54842b6fbbf0e825e7d8042ebdd172d85ea14f758fcd57a2dafd60f2c8cb",
     "reference": "corner-dr-11 OAM group 0",
     "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Hero left-facing movement": {
+    "w": 12,
+    "h": 16,
+    "sha256": "9d91c5340ee3dab60cd84a12ceba2b0183e4205fb2bcbbfdd48364820648a829",
+    "reference": "walk-4 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Hero right-facing movement": {
+    "w": 12,
+    "h": 16,
+    "sha256": "6b026a801fb5b616ef92d75cefae95fe00fe7e4eade6c58481d221ec429a3f77",
+    "reference": "walk-10 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Hero standing pose": {
+    "w": 14,
+    "h": 16,
+    "sha256": "30efa54c7b84e8136e143c5712925f88ca92bec5ac924585e94bef19d7ba93ce",
+    "reference": "collect-1 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Hero front-facing alternate": {
+    "w": 14,
+    "h": 16,
+    "sha256": "f634ddcbe5485082ed4bb0fa8f476d2e034ecc1191f85033111e79a7de02ede2",
+    "reference": "collect-2 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Prince of Midenhall side pose": {
+    "w": 12,
+    "h": 16,
+    "sha256": "d70d52f62b2976ded5b53fe18b33b5ac73ff74575afe45b663ce14063af701f2",
+    "reference": "prologue-52 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Prince of Midenhall side stride": {
+    "w": 12,
+    "h": 16,
+    "sha256": "32f4bc4089636e0b9786e471d8e122111863d986bbbf519a025141a15ddd2348",
+    "reference": "prologue-54 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Prince of Midenhall walking pose": {
+    "w": 14,
+    "h": 16,
+    "sha256": "7979c9afd8b07d18c368251c27bb9c8600e85756238b06c51499c010f50e1128",
+    "reference": "palace-4 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Prince of Midenhall rear pose": {
+    "w": 14,
+    "h": 16,
+    "sha256": "4b0e984a649026a0c860274770685ec5b1eebf212ad6ac4a128beccc4f26d5f4",
+    "reference": "palace-6 OAM group 2",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/King of Midenhall": {
+    "w": 16,
+    "h": 16,
+    "sha256": "2b041aa989e850acacf0d5e506301d28c26cd53f94acbe5fd863c6b98bcc9baf",
+    "reference": "prologue-20 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw2/Characters/Midenhall palace king alternate": {
+    "w": 15,
+    "h": 16,
+    "sha256": "d1f402848641a97b04eb3b6379eff65007c1cbf9e843e7f3d2c8cbdf597bea5a",
+    "reference": "palace-6 OAM group 0",
+    "core": "JSNES 1.2.1"
+  },
+  "dw3/Characters/Hero movement pose 1": {
+    "w": 16,
+    "h": 16,
+    "sha256": "f26f0951dbab42a4740d99eae286f0cca4e51d2ad2f0e934218107af4908cc4c",
+    "reference": "village-3 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero movement pose 2": {
+    "w": 14,
+    "h": 16,
+    "sha256": "3899827fd340af79091f90fbac60fe9a45c6df5d11084175b7e8033d3cb09102",
+    "reference": "village-5 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero movement pose 3": {
+    "w": 16,
+    "h": 16,
+    "sha256": "2516f2212b2d3d443b433aaddab3c5152eb6327bb3abc2d8bf51697624531ab2",
+    "reference": "village-7 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero movement pose 4": {
+    "w": 15,
+    "h": 16,
+    "sha256": "ff94cb6152f1533bb9680b728261de9e6bf8f27a5b9a9410e5d29a94c702b6d4",
+    "reference": "village-8 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero movement pose 5": {
+    "w": 12,
+    "h": 16,
+    "sha256": "6c10f3d681851586c5979482e04cf7f3fa85056ec2c28a18b2c79c9f1e91bb83",
+    "reference": "leave-3 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero movement pose 6": {
+    "w": 16,
+    "h": 16,
+    "sha256": "ba065246b50e32d918343b40612a48f29a73230218091baf69ad7823d9d93e00",
+    "reference": "leave-7 OAM group 1",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Ragnar front pose": {
+    "w": 16,
+    "h": 16,
+    "sha256": "60d8c8f546f01c619e5df1795b59c8d3dae19c487d144c44e738fa7cf25c282a",
+    "reference": "release-41 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Ragnar walking pose": {
+    "w": 15,
+    "h": 16,
+    "sha256": "a0de20f4668c116754822884cd3e059fb4c1121d696446b6857c2540e10be90c",
+    "reference": "release-43 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Ragnar doorway pose": {
+    "w": 16,
+    "h": 16,
+    "sha256": "dd81d2375af1ed0055a58c8550579a6b81720a4c2433e9bf23ede7cdd08c094e",
+    "reference": "leave-3 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Ragnar side pose": {
+    "w": 15,
+    "h": 16,
+    "sha256": "381b3d1ed0170b0aad2a1a93e8cd694705127277362cf1a71dfab7354dc8735a",
+    "reference": "leave-7 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Ragnar side stride": {
+    "w": 15,
+    "h": 16,
+    "sha256": "1bccd4655cf9d6cf415774358568e3b59508f05b576c9d4963c5f2fd42444ced",
+    "reference": "field-6 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Burland green resident side pose": {
+    "w": 11,
+    "h": 16,
+    "sha256": "b813c158199d7368ad6ec9a2d08968fe05637003a92220d9a9b4ea60c337111a",
+    "reference": "field-10 OAM group 2",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Burland green resident front pose": {
+    "w": 16,
+    "h": 16,
+    "sha256": "544e4930bf2fd6c76e36bb638886139d1f094fde1c069d74ce6c651d8c41b55b",
+    "reference": "field-10 OAM group 3",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw4/Characters/Burland guard walking pose": {
+    "w": 14,
+    "h": 16,
+    "sha256": "fe03b61de839e0d5a2c320c4b337f15a8573b7489827ab9cab3565887cb3452b",
+    "reference": "field-11 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw1/Characters/Hero rear-facing pose": {
+    "w": 14,
+    "h": 16,
+    "sha256": "1d660f9084762b58322f025ce9d913397325babfe8ba185c495c3c336e6aef06",
+    "reference": "collect-4 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw1/Characters/Hero alternate side pose": {
+    "w": 11,
+    "h": 16,
+    "sha256": "952f0b96c62e35e6cc20a080dcb267ab8adc7069ac98296ff0ce611965ff2e63",
+    "reference": "collect-8 OAM group 1",
+    "core": "JSNES 1.2.1"
+  },
+  "dw3/Characters/Hero\u2019s grandfather side pose": {
+    "w": 15,
+    "h": 15,
+    "sha256": "fa5232c81bdaa028d0b420cf8378ee5319820a1a426bb5cc0f1b98a35713594a",
+    "reference": "village-4 OAM group 0",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero\u2019s mother walking": {
+    "w": 12,
+    "h": 16,
+    "sha256": "059abeaf07c330c3902384f0d4484c25e878952eb7f97e63fa599599b1f58b3c",
+    "reference": "village-1 OAM group 2",
+    "core": "FCEUmm fb919fb"
+  },
+  "dw3/Characters/Hero\u2019s grandfather second seated pose": {
+    "w": 15,
+    "h": 15,
+    "sha256": "911d8eda5fefd81493b30638544f434d8e379cb6d4e8e6cf438072c4766dfdb6",
+    "reference": "village-1 OAM group 0",
+    "core": "FCEUmm fb919fb"
   }
 }
