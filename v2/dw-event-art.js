@@ -92,13 +92,30 @@ const ForgeDWEventArt=(()=>{
     if(!state)throw Error('Unknown roster combat frame');
     const rgba=new Uint8ClampedArray(clip.w*clip.h*4);
     if(state.mode==='hidden')return {w:clip.w,h:clip.h,rgba};
-    const p=d.art().enemy(r,clip.monster,state.mode==='parts'?state.parts:undefined);
+    if(state.mode==='overlay'){
+      if(clip.kind!=='native-screen-overlay'||![0x10].includes(clip.paletteCode))throw Error('Invalid native screen overlay');
+      const code=clip.paletteOffset===null?clip.paletteCode:r[clip.paletteOffset];
+      // III's native palette fill has an immediate color operand. IV passes
+      // the observed palette color in Y to its native fill routine.
+      if(code!==clip.paletteCode||(game==='dw3'&&r[clip.paletteOffset-1]!==0xa9)||
+         (game==='dw4'&&(r[0x5042c]!==0x98||r[0x5042e]!==0x9d)))throw Error('Invalid screen flash palette source');
+      const color=[...ForgeCore.rgb(ForgeCore.NES[code]),255];
+      for(let i=0;i<rgba.length;i+=4)rgba.set(color,i);
+      return {w:clip.w,h:clip.h,rgba};
+    }
+    const p=d.art().enemy(r,clip.monster,state.mode==='parts'?state.parts:undefined,state.mode==='gray'?'gray':undefined);
     const x=clip.pad-(state.mode==='left'?2:0),y=clip.pad-(state.mode==='up'?2:0);
     if(x<0||y<0||p.w+clip.pad!==clip.w||p.h+clip.pad!==clip.h)throw Error('Invalid roster combat frame bounds');
     let color=null;
     if(state.mode==='flash'){
       const code=r[0x1a7f];
       if(game!=='dw1'||code>63||r.subarray(0x1a7f,0x1a8b).some(v=>v!==code))throw Error('Invalid native damage flash palette');
+      color=ForgeCore.rgb(ForgeCore.NES[code]);
+    }else if(state.mode==='white'){
+      // Malroth's native hit routine fills both palettes with its immediate
+      // white operand (bank 4, CPU $90c5), not ordinary enemy visibility blink.
+      const code=r[0x110c5];
+      if(game!=='dw2'||r[0x110c4]!==0xa9||code!==0x30)throw Error('Invalid native white flash palette');
       color=ForgeCore.rgb(ForgeCore.NES[code]);
     }
     for(let j=0;j<p.h;j++)for(let i=0;i<p.w;i++){
@@ -110,15 +127,19 @@ const ForgeDWEventArt=(()=>{
   function rosterClips(game,r){
     config(game,r);
     return ForgeDWCombatLayouts[game].map(clip=>{
-      const {id,label,w,h,states,timeline}=clip;
-      const animation={schema:1,kind:'native-combat-effect',timingUnit:'NTSC video frames',loop:false,monsterId:clip.monster,
-        frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:i*w,y:0,w,h,visible:s.mode!=='hidden'})),
+      const {id,label,w,h,states,timeline}=clip,cols=clip.cols||states.length,
+        width=w*cols,height=h*Math.ceil(states.length/cols);
+      if(width>320||height>320)throw Error('Native combat sheet exceeds editor bounds');
+      const animation={schema:1,kind:clip.kind||'native-combat-effect',timingUnit:'NTSC video frames',loop:false,monsterId:clip.monster,
+        frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
         timeline:timeline.map(f=>({...f})),finalFrame:'normal'};
+      if(clip.kind==='native-screen-overlay')animation.viewport={w:256,h:240,mode:'solid-color-overlay',paletteIndex:clip.paletteCode};
+      if(states.some(s=>s.mode==='gray'))animation.viewport={w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:0x30};
       const frame=key=>rosterFrame(game,r,clip,key);
       return {id,label,animation,frame,render:()=>{
-        const width=w*states.length,rgba=new Uint8ClampedArray(width*h*4);
-        states.forEach((s,i)=>{const p=frame(s.key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*w*4,(y+1)*w*4),(y*width+i*w)*4);});
-        return {w:width,h,rgba};
+        const rgba=new Uint8ClampedArray(width*height*4);
+        animation.frames.forEach(f=>{const p=frame(f.key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*w*4,(y+1)*w*4),((f.y+y)*width+f.x)*4);});
+        return {w:width,h:height,rgba};
       }};
     });
   }

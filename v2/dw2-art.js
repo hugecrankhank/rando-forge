@@ -21,8 +21,8 @@ const ForgeDW2Art=(()=>{
     if(c>=36&&c<=61)return String.fromCharCode(65+c-36);
     if(c===64||c===103)return "'";if(c===95)return ' ';if(c<10)return String(c);throw Error('Unknown menu character');
   }).join('');}
-  function graphics(r,id){
-    check(r);if(!Number.isInteger(id)||id<1||id>82)throw Error('Invalid monster ID');
+  function graphics(r,id,paletteMode){
+    check(r);if(![undefined,"gray"].includes(paletteMode))throw Error("Invalid native palette mode");if(!Number.isInteger(id)||id<1||id>82)throw Error('Invalid monster ID');
     const at=0x110fc+id*5,n=r[at],ptr=word(r,at+1),pp=word(r,at+3);
     if(!n||n>100||ptr<0x8000||ptr>=0xc000||pp<0x8000||pp>=0xc000)throw Error('Invalid monster descriptor');
     let pos=ptr-0x4000;const read=()=>{if(pos>=0x8000)throw Error('Truncated monster stream');return r[pos++];};
@@ -40,7 +40,7 @@ const ForgeDW2Art=(()=>{
     const pa=pp+0x8000,palCount=(r[pa]&15)+(r[pa]>>>4);
     if(!palCount||palCount>8||pa+1+3*palCount>0x14000)throw Error('Invalid monster palette descriptor');
     const palettes=Array.from({length:palCount},(_,j)=>{
-      const v=[15,...r.subarray(pa+1+j*3,pa+4+j*3)];if(v.some(c=>c>63))throw Error('Invalid NES palette');return v.map(c=>ForgeCore.NES[c]);
+      const v=[15,...r.subarray(pa+1+j*3,pa+4+j*3)];if(v.some(c=>c>63))throw Error('Invalid NES palette');return v.map(c=>ForgeCore.NES[paletteMode==="gray"?(c&0x30):c]);
     });return {tiles,palettes};
   }
   function compose(parts){
@@ -48,8 +48,8 @@ const ForgeDW2Art=(()=>{
     const w=Math.ceil(Math.max(...parts.map(p=>p.x+8))/8)*8,h=Math.ceil(Math.max(...parts.map(p=>p.y+8))/8)*8;
     return ForgeNESBossCore.crop(ForgeExplorerCore.compose(parts,w,h),{x:0,y:0,w,h},{trim:true});
   }
-  function enemy(r,id,visibleParts){
-    const {tiles,palettes}=graphics(r,id),layout=ForgeDW2Layouts[id-1];
+  function enemy(r,id,visibleParts,paletteMode){
+    const {tiles,palettes}=graphics(r,id,paletteMode),layout=ForgeDW2Layouts[id-1];
     const parts=layout.map(([x,y,t,p,f,behind])=>{
       if(!tiles[t]||!palettes[p]||behind)throw Error('Invalid observed monster layout');
       return {x,y,indices:tiles[t],palette:palettes[p],fx:!!(f&1),fy:!!(f&2),transparent:true};

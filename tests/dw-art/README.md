@@ -102,3 +102,44 @@ The Combat Animations category supports **Play effect** (approximate browser pla
 - `node v2/test-explorer-ui.mjs --rom-dir /path/to/local/roms --games dw1,dw2,dw3,dw4`: simulated UI playback, sheet restoration, 1x/8x PNG, all new category ZIP frame hashes and timing metadata, Bigger Art handoff. The actual browser's refresh scheduling is not asserted by the simulated UI.
 
 No cartridge files, native captured screenshots, save states, game art, third-party renderer source or reference emulator binaries are included. The original Forge renderers continue to decode local ROM data; only original code, placement IDs, effect timings and normalized verification hashes ship. Commercial distribution of Forge is separate from authorization to distribute game assets.
+
+## Higher-level enemies, boss records, and native spell effects — development 2.1.26
+
+This pass adds **172 named assets**: 164 timed combat clips and eight native purchase confirmation crops. The combined four-game catalog now contains **1,120 named entries**, 231 combat clips across 163 monster IDs, and 28 acquisition-art entries. The new independent reference file covers 515 aligned combat frame records and 164 corresponding sheet/timing records. These are reference records, not 515 entirely new enemy designs.
+
+| Cartridge | Monster IDs with a verified combat effect | Boss-classified native records with an effect | Total combat clips | Acquisition art | All named entries |
+|---|---:|---:|---:|---:|---:|
+| I | 40/40 | 5/5 | 40 | 4 | 132 |
+| II | 41/82 | 5/5 | 69 | 5 | 231 |
+| III | 37/139 | 11/11 | 52 | 11 | 339 |
+| IV | 45/194 | 19/19 | 70 | 8 | 418 |
+
+**Scope:** Every ROM battle-graphics record classified as a boss in the existing Forge catalog now has at least one independently verified combat-effect clip. This does not assert complete boss attack, spell, critical-hit, or transformation timing coverage. DW1's ordinary damage-color flash is verified for all 40 monster IDs. Other titles still have untested ordinary enemy records; the shopkeeper/special records are not counted as ordinary monsters. The previous seven Necrosaro transformation-stage artwork records remain intact; native combat playback coverage for Necrosaro currently covers the initial form rather than a complete timed transformation sequence.
+
+### Controlled native tests
+
+Native FCEUmm reference sessions used the four original revision-pinned cartridge payloads. Higher-level fights were initialized by the same native encounter-selection mechanisms documented above. Opening characters were insufficient for many high-level encounters, so the local emulator's party stats were raised before battle (current/max HP and combat stats); the original enemy and battle code executed the selected attacks and visual effects. Initial-party and stronger-party reference observations are kept distinct. This was a controlled emulator fixture, not natural full-game progression. The three remaining DW1 monsters needed a second set of higher-attack fixture inputs; all three then produced the native complete red damage pulse.
+
+Native CHR/nametable, OAM and palette observations establish each full monster's exact anchor, opaque mask and palette. The recorded normal state is checked against the previous verified monster record, and each effect is compared to actual native framebuffer RGB for all opaque target pixels. Background/transparent pixels are checked where the screen is not occupied by a native status or dialogue window. Native interface borders are not part of the extracted artwork. For large DW2/DW3 monsters, background and OAM placements are checked independently against native captured states and used to reconstruct the actual cleared/restored parts. Multiple actors in the same encounter are not silently merged into the isolated monster. A cycle is accepted only if it reaches a verified stable normal pose again. No additional clip is published for a failed or ambiguous observation. Repeated monster names such as Zoma and Balzack are distinguished by their original ROM record IDs.
+
+### Additional native effects
+
+- DW1 final Dragonlord: native red damage palette across both background and sprite art, while retaining the true silhouette.
+- DW2 Malroth: native white on-hit palette, traced to the original bank-4 immediate operand at payload `0x110c5`; distinct from ordinary damage blink. Native palette writes and framebuffer pixels confirm the white silhouette and exact pulse timings.
+- DW2 grayscale spells: ten verified monster-associated grayscale effect clips, including Hargon's actual native Explodet. The original NES palette indices are masked with the native PPU grayscale bit behavior (`index & 0x30`). The animation describes the viewport-wide effect and preserves isolated enemy transparency; other game/UI pixels are not shipped.
+- DW3 Surround (Masked Moth) and DW4 Upper (Lilypa): real native 256×240 frame is uniformly color index `0x10` for each flash, with eight one-video-frame pulses alternating with the normal screen. Every pixel of the uniform native framebuffer and the palette state was checked. III's palette-fill immediate is read from payload `0x9809`; IV accepts the observed Y-register palette code and checks the pinned native fill routine signature. Forge exports a small color swatch and a transparent off-state with explicit viewport dimensions, **not** a fictional spell projectile or a screenshot of the original game. The existing preview displays the swatch in the artwork area; it does not flash the whole app.
+
+### Additional acquisitions
+
+The eight new purchase records were completed using actual native shop UI from the previous verified town visits. Local fixture starting gold was set to 1,000 before opening the shops to make the higher-priced equipment affordable; the original shop purchase code and controller confirmation then completed each independent transaction. III: Club (970 remaining), Copper Sword (900), Wayfarer's Clothes (930), Leather Armor (850), Leather Shield (910). IV: Copper Sword (900), Thorn Whip (800), Chain Sickle (450). These are native item-acquisition message crops, not fabricated pickup icons or quest-progression claims.
+
+### Export and regression scope
+
+Long animations now use aligned multi-row sheets within the existing Bigger Art 320×320 base limit, with explicit per-frame x/y rectangles. Other sheets preserve their original layout. Animation groups page by conservative 1x/8x raw pixel budget and ZIP entry count instead of assuming a 250-asset range is always safe. Each range retains PNG sheets, per-frame PNGs (including partial and transparent frames) and precise timing JSON. Ordinary named-art groups keep the old 250-asset paging. The simulated canvas test compresses large mock image payloads to avoid mistaking uncompressed test RGBA for actual PNG file sizes; native image hashes and decoded mock bytes remain independently checked.
+
+- `node v2/test-dw-event-art.mjs --rom-dir /path/to/local/roms`: 713 observed combat-frame hashes, 28 acquisition-art hashes, all 231 sheet hashes and frame timings, anchored multi-row/partial frames, palette-source and malformed-input regression, revision rejection and ROM immutability.
+- `node v2/test-dw-art.mjs --rom-dir /path/to/local/roms`: unchanged 808 earlier enemy, item label and Necrosaro-stage references.
+- `node v2/test-hub-rom-art.mjs /path/to/dw1.nes /path/to/dw2.nes /path/to/dw3.nes /path/to/dw4.nes`: all 1,120 named entries rendered, unique valid IDs and exact input-revision checks.
+- `node v2/test-explorer-ui.mjs --rom-dir /path/to/local/roms --games dw1,dw2,dw3,dw4`: simulated selection, timing playback/restore, PNG exports, Bigger Art handoff and exhaustive multi-range ZIP checks for every clip and both frame scales. Actual browser scheduling is not a measured native timing assertion.
+
+No ROMs, captured screenshots, save states, game art, reference emulator binaries or third-party renderer code are distributed. This branch-only version increment is for development cache separation. Commercial distribution of Forge remains separate from the rights to distribute the extracted game art.

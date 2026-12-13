@@ -44,10 +44,10 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
 | Blaster Master | SOPHIA III and the power gauge |
 | Crystalis | Hero |
-| Dragon Warrior | All 40 native monster records, including both Dragonlord forms; 36 native menu-name records; 8 verified combat clips covering Slime and seven other enemies; opening chest acquisition artwork including Magic Key; existing character art |
-| Dragon Warrior II | All 82 native monster IDs, including Hargon and Malroth; 61 nonblank native item-name records; 19 verified combat clips covering ten enemies; opening chest and two native shop acquisitions; existing character art |
-| Dragon Warrior III | All 139 native battle graphics records, including Zoma and Baramos variants; 123 native item labels; 19 verified combat clips covering eleven enemies including Kandar and a henchman; starting funds and five shop acquisitions; existing character art |
-| Dragon Warrior IV | All 194 native battle graphics records, seven additional Necrosaro transformation stages, 126 native item labels; 21 verified combat clips covering thirteen enemies including two bosses; five shop acquisitions; existing character art |
+| Dragon Warrior | All 40 native monster records, including both Dragonlord forms; 36 native menu-name records; 40 verified combat clips covering all 40 native monster IDs (including both Dragonlord forms); opening chest acquisition artwork including Magic Key; existing character art |
+| Dragon Warrior II | All 82 native monster IDs, including Hargon and Malroth; 61 nonblank native item-name records; 69 verified combat clips covering 41 monster IDs and all five boss records, including grayscale and white-flash effects; opening chest and native shop acquisitions; existing character art |
+| Dragon Warrior III | All 139 native battle graphics records, including Zoma and Baramos variants; 123 native item labels; 52 verified combat clips covering 37 monster IDs and all 11 boss records; full-viewport Surround flash; starting funds and ten shop acquisitions; existing character art |
+| Dragon Warrior IV | All 194 native battle graphics records, seven additional Necrosaro transformation stages, 126 native item labels; 70 verified combat clips covering 45 monster IDs and all 19 boss records; Upper screen flash; eight shop acquisitions; existing character art |
 | Castlevania | Simon Belmont and a brazier |
 | Castlevania II: Simon’s Quest | 21 inventory icons |
 | Castlevania III: Dracula’s Curse | Trevor Belmont and a brazier |
@@ -56,7 +56,7 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 
 The expanded Chrono Trigger, Super Mario World, and four SNES Mega Man profiles use original, revision-bound direct ROM readers, without emulator execution. See [validation and commercial distribution notes](tests/snes-art-expansion/README.md).
 
-Dragon Warrior combat animation previews play the observed non-looping effects; ZIPs include aligned 1×/8× frames, including genuine transparent blink frames, and observed non-looping timing JSON. Item acquisition artwork includes native chest tiles and verified acquisition-message crops. Dragon Warrior validation details and scope: [native cartridge evidence](tests/dw-art/README.md).
+Dragon Warrior combat animation previews play the observed non-looping effects; paged ZIPs include aligned 1×/8× frames, including genuine transparent blink frames, and observed non-looping timing JSON. Item acquisition artwork includes native chest tiles and verified acquisition-message crops. Dragon Warrior validation details and scope: [native cartridge evidence](tests/dw-art/README.md).
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 

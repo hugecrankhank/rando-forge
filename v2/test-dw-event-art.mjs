@@ -10,6 +10,8 @@ for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-co
   runInThisContext(readFileSync(new URL(n+'.js',import.meta.url),'utf8'));
 const refs=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-event-refs.json',import.meta.url),'utf8'));
 const roster=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-roster-motion-refs.json',import.meta.url),'utf8'));
+const higher=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-higher-motion-refs.json',import.meta.url),'utf8'));
+for(const game of Object.keys(roster))Object.assign(roster[game],higher[game]);
 const sha=b=>createHash('sha256').update(b).digest('hex');
 let count=0;
 for(const [game,r] of Object.entries(refs)){
@@ -19,7 +21,7 @@ for(const [game,r] of Object.entries(refs)){
   }
   assert.ok(ForgeDWEventArt.supports(game));
 }
-assert.equal(count,30);
+assert.equal(count,38);
 let rosterFrames=0,rosterSheets=0;
 for(const entries of Object.values(roster))for(const clip of Object.values(entries)){
   rosterSheets++;
@@ -28,10 +30,10 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,62);assert.equal(rosterFrames,188);
+assert.equal(rosterSheets,226);assert.equal(rosterFrames,703);
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('30 original/acquisition event references, five original sheets, 188 new combat frames and 62 new sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('38 original/acquisition event references, five original sheets, 703 roster combat frames and 226 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);
@@ -50,14 +52,17 @@ for(const [game,expected] of Object.entries(refs)){
     compare(sheet,e);assert.equal(a.loop,false);assert.equal(a.finalFrame,'normal');
     assert.deepEqual(a.timeline,e.timeline);
     assert.equal(a.frames.length,new Set(a.frames.map(f=>f.key)).size);
-    assert.equal(a.frames.length*a.frameWidth,sheet.w);assert.equal(a.frameHeight,sheet.h);
+    assert.ok(a.frames.every(f=>f.x>=0&&f.y>=0&&f.x+f.w<=sheet.w&&f.y+f.h<=sheet.h&&f.w===a.frameWidth&&f.h===a.frameHeight));
+    for(const [i,f] of a.frames.entries())for(const e of a.frames.slice(i+1))assert.ok(f.x+f.w<=e.x||e.x+e.w<=f.x||f.y+f.h<=e.y||e.y+e.h<=f.y);
+    if(rr?.effect==='overlay')assert.deepEqual(a.viewport,{w:256,h:240,mode:'solid-color-overlay',paletteIndex:16});
+    if(rr?.effect==='gray')assert.deepEqual(a.viewport,{w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:48});
     for(const f of a.frames){
       const rgba=new Uint8ClampedArray(f.w*f.h*4);
-      for(let y=0;y<f.h;y++)rgba.set(sheet.rgba.subarray((y*sheet.w+f.x)*4,(y*sheet.w+f.x+f.w)*4),y*f.w*4);
+      for(let y=0;y<f.h;y++)rgba.set(sheet.rgba.subarray(((f.y+y)*sheet.w+f.x)*4,((f.y+y)*sheet.w+f.x+f.w)*4),y*f.w*4);
       const frameRef=rr?rr.frames[f.key]:expected.combat[f.key];
       compare({w:f.w,h:f.h,rgba},frameRef);
       if(rr)compare(clip.frame(f.key),frameRef);
-      assert.equal(f.visible,f.key!=='hidden');
+      assert.equal(f.visible,frameRef.nativeOpaquePixels>0);
     }
     assert.ok(a.timeline.every(f=>a.frames.some(p=>p.key===f.key)&&Number.isInteger(f.durationFrames)&&f.durationFrames>0));
     const registered=animations.find(x=>x.label===clip.label);assert.deepEqual(registered.animation,a);compare(registered.render(),e);
@@ -68,6 +73,15 @@ for(const [game,expected] of Object.entries(refs)){
     assert.throws(()=>art.enemy(source.r,id,[0,0]),/placements/);
     const blank=art.enemy(source.r,id,[]),full=art.enemy(source.r,id);
     assert.equal(blank.w,full.w);assert.equal(blank.h,full.h);assert.ok(blank.rgba.every(v=>v===0));
+  }
+  if(game==='dw2'){
+    assert.throws(()=>ForgeDW2Art.enemy(source.r,82,undefined,'invalid'),/palette mode/);
+    const wrong=source.r.slice();wrong[0x110c5]=0;
+    assert.throws(()=>ForgeDWEventArt.rosterClips(game,wrong).find(c=>c.id==='monster-82-white-flash').frame('white'),/white flash/);
+  }
+  if(game==='dw3'){
+    const wrong=source.r.slice();wrong[0x9809]=0;
+    assert.throws(()=>ForgeDWEventArt.rosterClips(game,wrong).find(c=>c.id==='monster-4-viewport-flash').frame('overlay'),/palette source/);
   }
   const changed=source.r.slice();changed[0]^=1;
   await assert.rejects(ForgeHubROMArt.assets({...source,r:changed}),/revision/);

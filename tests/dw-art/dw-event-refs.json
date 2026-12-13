@@ -435,6 +435,66 @@
         ],
         "nativeOpaquePixels": 454,
         "framebufferMismatches": 0
+      },
+      "club": {
+        "w": 152,
+        "h": 8,
+        "sha256": "f43566367d767463e8199a6124d039922f4fa1f799c76ef11186a42b5be321b3",
+        "frame": "higher-buy-1-3",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 376,
+        "framebufferMismatches": 0
+      },
+      "copper-sword": {
+        "w": 160,
+        "h": 16,
+        "sha256": "fcb6fe6c0f93eea81b807a38f21ffd3e42b035c6253fc86a588d20c4aace6a81",
+        "frame": "higher-buy-2-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 553,
+        "framebufferMismatches": 0
+      },
+      "wayfarers-clothes": {
+        "w": 160,
+        "h": 16,
+        "sha256": "f05b988f0924fd00f34a929bb2f42f48fe5a110c388a776b0462331e4af9f122",
+        "frame": "higher-buy-4-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 685,
+        "framebufferMismatches": 0
+      },
+      "leather-armor": {
+        "w": 168,
+        "h": 16,
+        "sha256": "8163a739bb0299892edc5d7d0a5b891c3fb554b1d81c08b41acfccaf28a87561",
+        "frame": "higher-buy-5-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 584,
+        "framebufferMismatches": 0
+      },
+      "leather-shield": {
+        "w": 168,
+        "h": 16,
+        "sha256": "b600f2cb64a5caa2740aae982ac28c067a5e7a23f47dd520aea213952280e93d",
+        "frame": "higher-buy-6-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 601,
+        "framebufferMismatches": 0
       }
     },
     "sheets": {
@@ -565,6 +625,42 @@
           184
         ],
         "nativeOpaquePixels": 408,
+        "framebufferMismatches": 0
+      },
+      "copper-sword": {
+        "w": 144,
+        "h": 16,
+        "sha256": "f57406b5fc81dc103400379bc4beeb973b3355f1d92977c9ec26e45830dfa6eb",
+        "frame": "higher-buy-1-3",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 585,
+        "framebufferMismatches": 0
+      },
+      "thorn-whip": {
+        "w": 176,
+        "h": 16,
+        "sha256": "cc56697273173b832ed67610b051e8da41815d8f3ef4e8b6e5c0b00bfc0691aa",
+        "frame": "higher-buy-2-3",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 543,
+        "framebufferMismatches": 0
+      },
+      "chain-sickle": {
+        "w": 144,
+        "h": 16,
+        "sha256": "18fb958122b8b41789910c1c5f9c99d149cb7100ab195c529365512bbddc42a5",
+        "frame": "higher-buy-3-3",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 581,
         "framebufferMismatches": 0
       }
     },

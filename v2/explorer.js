@@ -100,13 +100,13 @@ async function load(file,game){
  $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
-let namedSource=null, namedAssets=[], namedGroup=[], namedPlayback=0, namedPlaying=false;
+let namedSource=null, namedAssets=[], namedGroup=[], namedRanges=[], namedPlayback=0, namedPlaying=false;
 function cancelNamedPlayback(){
  namedPlayback++;namedPlaying=false;$("native-play").textContent="Play effect";
 }
 function clearNamed(){
  cancelNamedPlayback();$("native-play").hidden=$("native-sheet").hidden=true;
- namedSource=null;namedAssets=[];namedGroup=[];
+ namedSource=null;namedAssets=[];namedGroup=[];namedRanges=[];
  $("native-asset").replaceChildren();$("native-group").replaceChildren();
  $("native-art").hidden=$("native-results").hidden=true;
  $("native-read").disabled=false;$("native-message").textContent="";
@@ -119,20 +119,44 @@ function previewNamed(){
  if(!p)throw Error("Could not decode "+asset.label);
  draw($("native-preview"),p);
  $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
-   (asset.animation?" · "+asset.animation.frames.length+" aligned frames; category ZIP includes timing and individual PNGs":"");
+   (asset.animation?" · "+asset.animation.frames.length+" aligned frames; ZIP includes timing and individual PNGs":"")+
+   (asset.animation?.kind==="native-screen-overlay"?" · palette swatch for full 256×240 viewport":"")+
+   (asset.animation?.viewport?.mode==="nes-grayscale-mask"?" · viewport grayscale effect":"");
+}
+function namedRange(){
+ const start=Number($("native-page").value)||0;
+ return namedRanges.find(p=>p.start===start)||namedRanges[0];
 }
 function chooseNamedPage(){
- const start=Number($("native-page").value)||0;
- const page=namedGroup.slice(start,start+250);
+ const {start,end}=namedRange();
+ const page=namedGroup.slice(start,end);
  $("native-asset").replaceChildren(...page.map((a,i)=>new Option(a.label,String(start+i))));
  previewNamed();
 }
 function chooseNamedGroup(){
  namedGroup=namedAssets.filter(a=>a.group===$("native-group").value);
- const pages=[];
- for(let i=0;i<namedGroup.length;i+=250)pages.push(new Option((i+1)+"–"+Math.min(i+250,namedGroup.length),String(i)));
+ namedRanges=[];
+ if(namedGroup[0]?.animation){
+   // A combat ZIP has sheets, two scales per frame and timing JSON. Fixed
+   // 250-asset pages would exceed the existing ZIP writer limits as the
+   // roster grows. Bound by both file count and conservative pixel budget.
+   let start=0,bytes=0,files=0;
+   const budget=64*1024*1024,maxFiles=480;
+   for(let i=0;i<namedGroup.length;i++){
+     const a=namedGroup[i].animation;
+     const sw=Math.max(...a.frames.map(f=>f.x+f.w)),sh=Math.max(...a.frames.map(f=>f.y+f.h));
+     const pixelBytes=(sw*sh+a.frames.reduce((n,f)=>n+f.w*f.h,0))*4*65;
+     const fileCount=3+a.frames.length*2;
+     if(i>start&&(bytes+pixelBytes>budget||files+fileCount>maxFiles)){
+       namedRanges.push({start,end:i});start=i;bytes=files=0;
+     }
+     bytes+=pixelBytes;files+=fileCount;
+   }
+   if(start<namedGroup.length)namedRanges.push({start,end:namedGroup.length});
+ }else for(let i=0;i<namedGroup.length;i+=250)namedRanges.push({start:i,end:Math.min(i+250,namedGroup.length)});
+ const pages=namedRanges.map(({start,end})=>new Option((start+1)+"–"+end,String(start)));
  $("native-page").replaceChildren(...pages);$("native-page-label").hidden=pages.length===1;
- $("native-zip").textContent=namedGroup[0]?.animation?"Download animation ZIP":pages.length===1?"Download category ZIP":"Download selected range ZIP";
+ $("native-zip").textContent=namedGroup[0]?.animation?(pages.length===1?"Download animation ZIP":"Download animation range ZIP"):pages.length===1?"Download category ZIP":"Download selected range ZIP";
  chooseNamedPage();
 }
 if(typeof ForgeHubROMArt!=="undefined"){
@@ -192,10 +216,10 @@ if(typeof ForgeHubROMArt!=="undefined"){
  on("native-zip",async()=>{
    const group=namedGroup.slice(),game=namedSource.game,token=loadToken;
    // Each ZIP stays within the existing artist import file-count limit.
-   const start=Number($("native-page").value)||0;
+   const {start,end}=namedRange(),pageIndex=namedRanges.findIndex(p=>p.start===start),pageCount=namedRanges.length;
    {
      const files=[];
-     for(const asset of group.slice(start,start+250)){
+     for(const asset of group.slice(start,end)){
        const image=asset.render();
        for(const z of [1,8]){
          const blob=await png(image,z);
@@ -215,7 +239,7 @@ if(typeof ForgeHubROMArt!=="undefined"){
          files.push({path:base+"animation.json",bytes:new TextEncoder().encode(JSON.stringify({...a,game,asset:asset.id},null,2)+"\n")});
        }
      }
-     const suffix=group.length>250?"-"+(1+start/250):"";
+     const suffix=pageCount>1?"-"+(1+pageIndex):"";
      download(game+"-"+slug(group[0].group)+suffix+".zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));
    }
  });
