@@ -1,0 +1,362 @@
+{
+  "0": {
+    "w": 19,
+    "h": 18,
+    "sha256": "84a3863c482bd503d2d383af4d649cb11bce8f6935b34be0f43f0875a1758546",
+    "name": "Slime",
+    "reference": "battle-fixture-0",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 7
+  },
+  "1": {
+    "w": 19,
+    "h": 18,
+    "sha256": "5833026e4402642f6bde884ea0abc0c95bb509d65c9c83222f00625c01fb8b5d",
+    "name": "Red Slime",
+    "reference": "battle-fixture-1",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 7
+  },
+  "2": {
+    "w": 24,
+    "h": 33,
+    "sha256": "e9640efc4e84bd4b0d8d558f187c0258f83c986db057cd0791d2797a403d9800",
+    "name": "Drakee",
+    "reference": "battle-fixture-2",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 9
+  },
+  "3": {
+    "w": 24,
+    "h": 43,
+    "sha256": "f2cc18d2b548100af683e718176a749ffdce8bfdb8367804ab370e20aa0394f4",
+    "name": "Ghost",
+    "reference": "battle-fixture-3",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 14
+  },
+  "4": {
+    "w": 36,
+    "h": 35,
+    "sha256": "174a3194bca3097265f18f4867cf942883c10d9252d4a2a9a3e48cfc9c127d66",
+    "name": "Magician",
+    "reference": "battle-fixture-4",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 18
+  },
+  "5": {
+    "w": 24,
+    "h": 33,
+    "sha256": "a1186736123f407e2f547e9ec84756cae9dd3566ea04373671e4db6f16f30023",
+    "name": "Magidrakee",
+    "reference": "battle-fixture-5",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 9
+  },
+  "6": {
+    "w": 41,
+    "h": 32,
+    "sha256": "c14599560a8e9bb2c7361f4afc696d006f0827c717e0521f7ac65229e7d89752",
+    "name": "Scorpion",
+    "reference": "battle-fixture-6",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 16
+  },
+  "7": {
+    "w": 36,
+    "h": 29,
+    "sha256": "2eb5ad66ad256b443373416ff41eecb73d4e7d37ae417455d82ac86537df5e0b",
+    "name": "Druin",
+    "reference": "battle-fixture-7",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 15
+  },
+  "8": {
+    "w": 24,
+    "h": 43,
+    "sha256": "0eb6a0b05fb2c909d5be6d81b536ed5e1d785654e0b120d73491f92fbbf969e2",
+    "name": "Poltergeist",
+    "reference": "battle-fixture-8",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 14
+  },
+  "9": {
+    "w": 32,
+    "h": 36,
+    "sha256": "8fd2517ea167b56c59ab3833c4ae41d220a4c6cae6f1e80a0e99c7b7415d35ae",
+    "name": "Droll",
+    "reference": "battle-fixture-9",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 20
+  },
+  "10": {
+    "w": 24,
+    "h": 33,
+    "sha256": "2edac1cc83660f2e9f0ae36844c2eac96c0d32a0f9fd415ae566fefaf23e31e5",
+    "name": "Drakeema",
+    "reference": "battle-fixture-10",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 9
+  },
+  "11": {
+    "w": 32,
+    "h": 47,
+    "sha256": "5d7a20a59471ddf718b7b22a505852987cf1bfe2964577886c15bf6dd28a5acc",
+    "name": "Skeleton",
+    "reference": "battle-fixture-11",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 24
+  },
+  "12": {
+    "w": 36,
+    "h": 37,
+    "sha256": "06890dbb723b9599678c1e08793959749eea205bad293418fde719622c9dfc76",
+    "name": "Warlock",
+    "reference": "battle-fixture-12",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 22
+  },
+  "13": {
+    "w": 41,
+    "h": 32,
+    "sha256": "c980de22c06f5b8350d33692c190417c864a8a34f06cc4ac4d60e894c38ff7cf",
+    "name": "Metal Scorpion",
+    "reference": "battle-fixture-13",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 16
+  },
+  "14": {
+    "w": 44,
+    "h": 42,
+    "sha256": "16cde71b3f9148f4c7e2bde6238d7bec1764c81f893767145916c9456f4f422f",
+    "name": "Wolf",
+    "reference": "battle-fixture-14",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 30
+  },
+  "15": {
+    "w": 32,
+    "h": 47,
+    "sha256": "01b4a31ee023d819e3ffc5e57c13fb0b7379fe5c38fee57d02cc902af57a900c",
+    "name": "Wraith",
+    "reference": "battle-fixture-15",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 24
+  },
+  "16": {
+    "w": 19,
+    "h": 18,
+    "sha256": "33500b35ab1c4ef4549796ad07ec1116dcfe52e8f4e43a334e46c8d95cd89a02",
+    "name": "Metal Slime",
+    "reference": "battle-fixture-16",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 7
+  },
+  "17": {
+    "w": 24,
+    "h": 43,
+    "sha256": "b0c5c3a53c8ddd3284604b88cad3887c117ae6f1697aba15fb3bef423c8a6d33",
+    "name": "Specter",
+    "reference": "battle-fixture-17",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 14
+  },
+  "18": {
+    "w": 44,
+    "h": 42,
+    "sha256": "2c8c47a4454ac232a2fcfb821c3ed5f4b28b0a9d1889ba327f29ee3d4d099d14",
+    "name": "Wolflord",
+    "reference": "battle-fixture-18",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 30
+  },
+  "19": {
+    "w": 36,
+    "h": 29,
+    "sha256": "528e09f73b98ede6c817588a5801cc4810acab4d1d942ab6d98f2ac5eadc0dff",
+    "name": "Druinlord",
+    "reference": "battle-fixture-19",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 15
+  },
+  "20": {
+    "w": 32,
+    "h": 36,
+    "sha256": "6780af9e2e65aa5ad6d4c160f9549018be0d5e3329a8a5234188915d8a857a83",
+    "name": "Drollmagi",
+    "reference": "battle-fixture-20",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 20
+  },
+  "21": {
+    "w": 37,
+    "h": 50,
+    "sha256": "cd963027b8bc03db5ca058de4100850d22a0f55f263748467102baa9d165fc73",
+    "name": "Wyvern",
+    "reference": "battle-fixture-21",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 21
+  },
+  "22": {
+    "w": 41,
+    "h": 32,
+    "sha256": "915e3ed2cafaea56414cf9bcb3a76b8ab71bf733783b01f56492ae47ed73ee57",
+    "name": "Rogue Scorpion",
+    "reference": "battle-fixture-22",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 16
+  },
+  "23": {
+    "w": 34,
+    "h": 47,
+    "sha256": "2266deb75034f9ed297e039b95e73f10db351c30e7e271741a07c44bbd7220e0",
+    "name": "Wraith Knight",
+    "reference": "battle-fixture-23",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 28
+  },
+  "24": {
+    "w": 47,
+    "h": 47,
+    "sha256": "33bffeae0bea64de967fc19454946e5b84027ff31a048ae7eec4b6a15286f2e7",
+    "name": "Golem",
+    "reference": "battle-fixture-24",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 32
+  },
+  "25": {
+    "w": 47,
+    "h": 47,
+    "sha256": "ba35f5ad8b91b9dbbe70d02efad0c10d9fd1fee899bf7bdbf9464d54e03a4798",
+    "name": "Goldman",
+    "reference": "battle-fixture-25",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 32
+  },
+  "26": {
+    "w": 48,
+    "h": 46,
+    "sha256": "564401f3f67eb512cf75524e946940f510de96aec9edad80900ffcffee6c55ef",
+    "name": "Knight",
+    "reference": "battle-fixture-26",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 30
+  },
+  "27": {
+    "w": 37,
+    "h": 50,
+    "sha256": "d05a5be7640a7394e9b32f7c4fa436dca0bd8360c40a666a77a2bfab3b4f1177",
+    "name": "Magiwyvern",
+    "reference": "battle-fixture-27",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 21
+  },
+  "28": {
+    "w": 34,
+    "h": 47,
+    "sha256": "30faab81a2b43de4fcfd1d707ee1ed1afe471d8abc7223cccecd0b020671f600",
+    "name": "Demon Knight",
+    "reference": "battle-fixture-28",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 28
+  },
+  "29": {
+    "w": 44,
+    "h": 42,
+    "sha256": "4ae0fa4897b36dc049a5928d534235943afaed4bc40a18f80bd41b7e5426ba5d",
+    "name": "Werewolf",
+    "reference": "battle-fixture-29",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 30
+  },
+  "30": {
+    "w": 47,
+    "h": 38,
+    "sha256": "6226b2919f7bae68e2b4f7edb48ad2d0ad08cf84e9fcbea4b8fd311d1e1b2db3",
+    "name": "Green Dragon",
+    "reference": "battle-fixture-30",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 25
+  },
+  "31": {
+    "w": 37,
+    "h": 50,
+    "sha256": "72fed1a5491b7aa35ea350464e5d5a6104ada99de8d8772ed5d82818fae13e77",
+    "name": "Starwyvern",
+    "reference": "battle-fixture-31",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 21
+  },
+  "32": {
+    "w": 36,
+    "h": 37,
+    "sha256": "e4d96a5652cbacd502bf477808d01bb0e623c0b04d0de4c25e8451a087c6f17b",
+    "name": "Wizard",
+    "reference": "battle-fixture-32",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 22
+  },
+  "33": {
+    "w": 50,
+    "h": 52,
+    "sha256": "c635a387a44bfe5809188744b578f5fa494bf8164dff0fa86e643ba7b63c1af6",
+    "name": "Axe Knight",
+    "reference": "battle-fixture-33",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 36
+  },
+  "34": {
+    "w": 60,
+    "h": 41,
+    "sha256": "f67fbbc13f2cc89600724eb8cac289070b54a5d8b265b46e28ad9f314d5de6bd",
+    "name": "Blue Dragon",
+    "reference": "battle-fixture-34",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 27
+  },
+  "35": {
+    "w": 47,
+    "h": 47,
+    "sha256": "312a42d58c8d10e23069b96a4e05ab53a1faa8e2014f1bd671aa16d636ac8714",
+    "name": "Stoneman",
+    "reference": "battle-fixture-35",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 32
+  },
+  "36": {
+    "w": 50,
+    "h": 52,
+    "sha256": "3c31365f112004f03a5240e3411d1121268135060dba418b2eecd607bb3f7483",
+    "name": "Armored Knight",
+    "reference": "battle-fixture-36",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 40
+  },
+  "37": {
+    "w": 60,
+    "h": 41,
+    "sha256": "df0443deb96956467a85c723f66ab8df2c08babfb4b64d27a2e940076e29495a",
+    "name": "Red Dragon",
+    "reference": "battle-fixture-37",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 27
+  },
+  "38": {
+    "w": 27,
+    "h": 38,
+    "sha256": "90832b6cadb883c11909f657406bcaf549e621dc908f431477ebd5f6be9981ce",
+    "name": "Dragonlord (first form)",
+    "reference": "battle-fixture-38",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 22
+  },
+  "39": {
+    "w": 74,
+    "h": 92,
+    "sha256": "35c050e85931e633424fccafb2f65ac72a7b8e84496bcb89978ab0bbcbd93c7b",
+    "name": "Dragonlord (final form)",
+    "reference": "battle-fixture-39",
+    "method": "native OAM and original CHR / palettes plus native BG for final form",
+    "spriteCount": 64
+  }
+}

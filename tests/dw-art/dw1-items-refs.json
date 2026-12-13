@@ -1,0 +1,290 @@
+{
+  "0": {
+    "w": 87,
+    "h": 7,
+    "sha256": "7053b06bde993702548b9db9aa23453e7b9ad492b59fe75c97d9ebe117f93135",
+    "name": "Bamboo Pole",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "1": {
+    "w": 31,
+    "h": 7,
+    "sha256": "68fd7127a964a5927513612d42e60c8d59519f6974e408ccffd09bda57822de1",
+    "name": "Club",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "2": {
+    "w": 95,
+    "h": 8,
+    "sha256": "d3da2ba0647e55d9cbaa55a3f3d0948da3fb22f8335321a0fe50cd4b11f06401",
+    "name": "Copper Sword",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "3": {
+    "w": 63,
+    "h": 7,
+    "sha256": "70a1975c85896a36c31cd6f4a30f398d4cc5df146e65e1e5ab4e64435c47a227",
+    "name": "Hand Axe",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "4": {
+    "w": 87,
+    "h": 7,
+    "sha256": "9c711f1b87f7362fd6113dea65264eda3024ac8e0692ce8478c0990ffb369543",
+    "name": "Broad Sword",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "5": {
+    "w": 87,
+    "h": 7,
+    "sha256": "a3083e755ec71703afcc5f5a954c6f52f388b88b35b91b52ffb97ca7e44b5459",
+    "name": "Flame Sword",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "6": {
+    "w": 119,
+    "h": 7,
+    "sha256": "05f563322232b9fa4d5ead1a41a2fb8469bef9f6bea7cc6f6750e5e19c0917fe",
+    "name": "Erdrick's Sword",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "7": {
+    "w": 55,
+    "h": 7,
+    "sha256": "cb1ab8724912f8201968384b131279216b5018ecc455500b3a049c243cbadeca",
+    "name": "Clothes",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "8": {
+    "w": 103,
+    "h": 7,
+    "sha256": "6ffe9b9568dc9f43e6e9f4c623b3106bea5e3b557f76738939a006f4a48b1564",
+    "name": "Leather Armor",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "9": {
+    "w": 77,
+    "h": 7,
+    "sha256": "035650939f8320bd469b738b0ae1824ab0268e5d6fe60ba36be7ebfc83100466",
+    "name": "Chain Mail",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "10": {
+    "w": 79,
+    "h": 7,
+    "sha256": "56df866f5fbb4e3206cfe384e64ffb29c6534122e98e2ff694bd3d020fd38b73",
+    "name": "Half Plate",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "11": {
+    "w": 79,
+    "h": 7,
+    "sha256": "4cc835e3552b7ae9967624d3006a794fabde5769ba090b4b4d8cd7a2e108a3b4",
+    "name": "Full Plate",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "12": {
+    "w": 87,
+    "h": 8,
+    "sha256": "7755a7ff7ef61a3ef523a5415515fae656730d06da646ac7283b0a5c9c2f123a",
+    "name": "Magic Armor",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "13": {
+    "w": 119,
+    "h": 7,
+    "sha256": "e7c8202f04746c53bdbfc676edf4e8b346ef9af19fc14cb1b89146f99c4864e0",
+    "name": "Erdrick's Armor",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "14": {
+    "w": 95,
+    "h": 7,
+    "sha256": "523ffa5b640bcd51d2cfa26fd98780a4d62848e9de3e5d4237c25ee32c9336d6",
+    "name": "Small Shield",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "15": {
+    "w": 95,
+    "h": 8,
+    "sha256": "bb6011ac0695a665e0dbce4b83f1f79ddf1b8b86164ac187426ff9b924da85c0",
+    "name": "Large Shield",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "16": {
+    "w": 103,
+    "h": 7,
+    "sha256": "d9e5bf5bc15d09c8e2545c70d9418b70adcc2670c337806452bc8a901e4c28f7",
+    "name": "Silver Shield",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "17": {
+    "w": 31,
+    "h": 7,
+    "sha256": "43d580827ff5957510ac1c8699270bfc3cb2fc0b55a17d34dcfab95e71a21f17",
+    "name": "Herb",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "18": {
+    "w": 39,
+    "h": 7,
+    "sha256": "5073c84b470945b5b29417bbe6a31c2ac6228daa24e4d15dd8c2cf1ef3c6a702",
+    "name": "Torch",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "19": {
+    "w": 111,
+    "h": 8,
+    "sha256": "087c5aaece00b4ff57a5ea1a7d3214ac8853349d469ac1536e091a35250c51f3",
+    "name": "Dragon's Scale",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "20": {
+    "w": 39,
+    "h": 8,
+    "sha256": "d533f0f7b0ead639ee53a5fa2c607cfe1f3c6db80a00b38e9c3fdacda14a4e89",
+    "name": "Wings",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "21": {
+    "w": 71,
+    "h": 8,
+    "sha256": "be9439b97befa7ced16ebd489f83b5fee32040aae5a1cd8a67b40b39c1c82311",
+    "name": "Magic Key",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "22": {
+    "w": 87,
+    "h": 7,
+    "sha256": "46184f469bf5426d892a743956e500cf145ebf1dccca3219708fb3effa765220",
+    "name": "Fairy Water",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "23": {
+    "w": 103,
+    "h": 8,
+    "sha256": "32a47a0bcb5643b78a94099e23c9e94b3ed085d493f469b4582c379a4d64a142",
+    "name": "Ball of Light",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "24": {
+    "w": 47,
+    "h": 7,
+    "sha256": "4d3c18faac8fdde923b7e2c2c9ed6e056ddc980db4a48d118f854eac56b67a14",
+    "name": "Tablet",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "25": {
+    "w": 87,
+    "h": 7,
+    "sha256": "7a098073e0604c55acc17458f9b50bda7ea479563c846ab1680974116c7418c8",
+    "name": "Fairy Flute",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "26": {
+    "w": 87,
+    "h": 8,
+    "sha256": "e96260d94ab4efbd6f661082cccbd09237a776ca4e2da478625add099c5bf1e0",
+    "name": "Silver Harp",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "27": {
+    "w": 103,
+    "h": 7,
+    "sha256": "fe0a3400b7506c5673a1a4a7c695a547fdd03c916e656394c01a1d109717c408",
+    "name": "Staff of Rain",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "28": {
+    "w": 71,
+    "h": 16,
+    "sha256": "62a23a34830fa37b63bbf969f760a22e922ebe36b062a6129484b16858c3e0f1",
+    "name": "Stones of Sunlight",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "29": {
+    "w": 111,
+    "h": 7,
+    "sha256": "a5e03b5f01b2edb59c643c52bc323b32ed24def556e1306ab8efd0fae1e77585",
+    "name": "Gwaelin's Love",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "30": {
+    "w": 95,
+    "h": 8,
+    "sha256": "7718dedb3a6734ac47bde945764d76e5926081e3c23b3e2634a7858420ede9d3",
+    "name": "Rainbow Drop",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "31": {
+    "w": 87,
+    "h": 7,
+    "sha256": "29f0ede5dc65e8e8d574b236e73c822f8bf356bb6bdfff650d720f18939a719d",
+    "name": "Cursed Belt",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "32": {
+    "w": 111,
+    "h": 7,
+    "sha256": "43476e67440cc8141902d81f870c9bd1d58b7ea59a49428ef282b82d69142baf",
+    "name": "Death Necklace",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "33": {
+    "w": 111,
+    "h": 8,
+    "sha256": "0bb73dc12448e490defd1ca427cd603f587e50a5cc44270ce80e9722b111fe6b",
+    "name": "Fighter's Ring",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "34": {
+    "w": 119,
+    "h": 7,
+    "sha256": "f7b2bffeea52e4bbfd385eba55a6769836e8ee2e323149a407213254b7b17ff6",
+    "name": "Erdrick's Token",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  },
+  "35": {
+    "w": 111,
+    "h": 8,
+    "sha256": "79da6a104ba2eba0c358566449d27e875efb8ad2144b603b5ca16cdadf2ed0ae",
+    "name": "Secret Passage",
+    "reference": "take-6 native menu font and palette",
+    "method": "native cartridge item-name records and live menu font tiles"
+  }
+}
