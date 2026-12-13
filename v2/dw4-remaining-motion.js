@@ -111,12 +111,15 @@ const ForgeDW4RemainingMotion=(() => {
       }
       return segments;
     }
+    function hitTiming(){
+      const directions=['up','normal','left','normal'];
+      return [['normal',1],...Array.from({length:11},(_,i)=>[directions[i%4],3])];
+    }
     function damageOutcome(monster,id,action,outcome,kind,box,cols,enemies){
       const shifted=(dx,dy)=>({enemies:enemies.map(([x,y])=>[x+dx,y+dy])});
-      const shakes=['up','normal','left','normal'];
       return clip(monster,id,action,outcome,kind,box,cols,
         {normal:shifted(0,0),up:shifted(0,-2),left:shifted(-2,0)},
-        [['normal',1],...Array.from({length:11},(_,i)=>[shakes[i%4],3])],'normal');
+        hitTiming(),'normal');
     }
     function failedCall(caller,delay,hold){
       const message=[38,31,30,0,24,25,30,18,19,24,17,0,18,11,26,26,15,24,29,110];
@@ -124,8 +127,22 @@ const ForgeDW4RemainingMotion=(() => {
         [32,168,160,8],1,{normal:null,message:{rows:[message]}},
         [['normal',delay],['message',hold]],'normal');
     }
-    function transform(id,label,tileOffset,palette,{mirrorTop=false,largeFrames=3}={}){
-      const double={double:{tileOffset,palette:[63,...palette],mirrorTop}};
+    function form(name,tileOffset,colors,mirrorTop=false){
+      return {name,tileOffset,palette:[63,...colors],mirrorTop};
+    }
+    const doubles={
+      ragnar:form('Ragnar',0x37c14,[48,37,19]),
+      'hero-male':form('Hero',0x373e4,[48,18,27]),
+      'hero-female':form('Hero',0x38177,[48,18,27]),
+      cristo:form('Cristo',0x37574,[48,18,27]),
+      nara:form('Nara',0x376e4,[48,37,19]),
+      mara:form('Mara',0x37854,[48,37,19]),
+      brey:form('Brey',0x37984,[48,6,39]),
+      taloon:form('Taloon',0x37af4,[48,37,19],true),
+      alena:form('Alena',0x37dc4,[48,6,39],true)
+    };
+    function transform(id,label,largeFrames=3){
+      const double={double:doubles[id]};
       return clip(126,'transform-'+id,'Transform',label,'transformation',[104,88,48,56],4,
         {normal:impostor,cloudSmall:{...impostor,cloud:cloud(4,16,24,2,2)},
           cloudMedium:{...impostor,cloud:cloud(8,8,16,4,4)},cloudLarge:{...impostor,cloud:cloud(24,8,16,4,4)},
@@ -134,9 +151,22 @@ const ForgeDW4RemainingMotion=(() => {
         [['normal',1],['cloudSmall',3],['cloudMedium',3],['cloudLarge',largeFrames],['hidden',5],
           ['double',1],['sparks',3],['fading',11]],'double');
     }
-    const ragnarDouble={tileOffset:0x37c14,palette:[63,48,37,19]};
+    function doubleHit(formId,clipId,outcome='damage shake'){
+      const actor=doubles[formId],pose=(x,y)=>({double:{...actor,x,y}});
+      return clip(126,clipId,actor.name+'’s Double attacks',outcome,'attack',[108,100,36,36],3,
+        {normal:pose(4,4),up:pose(4,2),left:pose(2,4)},hitTiming(),'normal');
+    }
     const statusBox=[32,64,32,8],dodgeBox=[32,168,144,16],fieldBox=[112,88,88,48];
     const dodge={normal:null,line:{rows:[dodgeLine]},dodged:{rows:[dodgeLine,breathLine]}};
+    function breathStatus(monster,action,delay){
+      const poisoned=action==='Poison gas',result=poisoned?'poisoned':'asleep';
+      return clip(monster,(poisoned?'poison-gas':'sweet-breath')+'-status',action,result,'breath',statusBox,2,
+        {normal:{rows:level},[result]:{rows:poisoned?poison:sleep}},[['normal',delay]],result);
+    }
+    function breathDodge(monster,action,delay){
+      return clip(monster,(action==='Poison gas'?'poison-gas':'sweet-breath')+'-dodge',
+        action,'dodged','breath',dodgeBox,1,dodge,[['normal',delay],['line',1],['dodged',17]],'normal');
+    }
     return [
       ...linguars(),
       damageOutcome(64,'party-blaze','Raging blaze','party damage shake','special',
@@ -188,18 +218,33 @@ const ForgeDW4RemainingMotion=(() => {
         [54,11,17,24,11,28,107,29,0,40,25,31,12,22,15,0,11,30,30,11,13,21,29,110],
         [54,11,17,24,11,28,0,15,22,31,14,15,29,0,24,19,23,12,22,35,110]
       ], [[0,1],[1,22],[2,17]]),
-      clip(126,'double-hit','Ragnar’s Double attacks','damage shake','attack',[108,100,36,36],3,
-        {normal:{double:{...ragnarDouble,x:4,y:4}},up:{double:{...ragnarDouble,x:4,y:2}},
-          left:{double:{...ragnarDouble,x:2,y:4}}},
-        [['normal',1],...Array.from({length:11},(_,i)=>[['up','normal','left','normal'][i%4],3])],'normal'),
-      clip(39,'poison-gas-status','Poison gas','poisoned','breath',statusBox,2,
-        {normal:{rows:level},poisoned:{rows:poison}},[['normal',27]],'poisoned'),
-      clip(39,'poison-gas-dodge','Poison gas','dodged','breath',dodgeBox,1,dodge,
-        [['normal',32],['line',1],['dodged',17]],'normal'),
+      doubleHit('ragnar','double-hit'),
+      doubleHit('hero-male','hit-hero-male','male, damage shake'),
+      doubleHit('hero-female','hit-hero-female','female, damage shake'),
+      doubleHit('cristo','double-hit-cristo'),
+      doubleHit('nara','double-hit-nara'),
+      doubleHit('mara','double-hit-mara'),
+      doubleHit('brey','double-hit-brey'),
+      doubleHit('taloon','double-hit-taloon'),
+      doubleHit('alena','double-hit-alena'),
+      breathDodge(47,'Sweet breath',40),
+      breathStatus(47,'Sweet breath',30),
+      breathDodge(87,'Poison gas',39),
+      breathStatus(87,'Poison gas',30),
+      breathDodge(99,'Sweet breath',39),
+      breathStatus(99,'Sweet breath',29),
+      breathDodge(109,'Poison gas',39),
+      breathDodge(109,'Sweet breath',39),
+      breathStatus(109,'Sweet breath',30),
+      breathStatus(121,'Poison gas',30),
+      breathDodge(125,'Sweet breath',39),
+      breathDodge(139,'Sweet breath',39),
+      breathStatus(139,'Sweet breath',29),
+      breathStatus(39,'Poison gas',27),
+      breathDodge(39,'Poison gas',32),
       clip(105,'sweet-breath-status','Sweet breath','asleep and awake','breath',statusBox,2,
         {normal:{rows:level},asleep:{rows:sleep}},[['normal',20],['asleep',32]],'normal'),
-      clip(105,'sweet-breath-dodge','Sweet breath','dodged','breath',dodgeBox,1,dodge,
-        [['normal',36],['line',1],['dodged',17]],'normal'),
+      breathDodge(105,'Sweet breath',36),
       clip(49,'lethargy-sleep','Sword of Lethargy','asleep','weapon',statusBox,2,
         {normal:{rows:level},asleep:{rows:sleep}},[['normal',92]],'asleep'),
       clip(49,'lethargy-resisted','Sword of Lethargy','mists and resistance','weapon',[32,168,192,16],1,
@@ -257,15 +302,15 @@ const ForgeDW4RemainingMotion=(() => {
       failedCall(48,34,17),
       failedCall(152,40,17),
       failedCall(132,34,17),
-      transform('ragnar','Ragnar’s double',ragnarDouble.tileOffset,ragnarDouble.palette.slice(1)),
-      transform('hero-male','Hero’s double, male',0x373e4,[48,18,27]),
-      transform('hero-female','Hero’s double, female',0x38177,[48,18,27]),
-      transform('cristo','Cristo’s double',0x37574,[48,18,27]),
-      transform('nara','Nara’s double',0x376e4,[48,37,19]),
-      transform('mara','Mara’s double',0x37854,[48,37,19],{largeFrames:4}),
-      transform('brey','Brey’s double',0x37984,[48,6,39]),
-      transform('taloon','Taloon’s double',0x37af4,[48,37,19],{mirrorTop:true}),
-      transform('alena','Alena’s double',0x37dc4,[48,6,39],{mirrorTop:true})
+      transform('ragnar','Ragnar’s double'),
+      transform('hero-male','Hero’s double, male'),
+      transform('hero-female','Hero’s double, female'),
+      transform('cristo','Cristo’s double'),
+      transform('nara','Nara’s double'),
+      transform('mara','Mara’s double',4),
+      transform('brey','Brey’s double'),
+      transform('taloon','Taloon’s double'),
+      transform('alena','Alena’s double')
     ];
   }
   return Object.freeze([

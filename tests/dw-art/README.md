@@ -418,3 +418,17 @@ In **ROM Explorer → Combat animations**, open **Linguar — Split (part 1)** a
 The Esturk references preserve 348 opaque black pixels identified in the native pattern tables and palettes. These pixels share the framebuffer color of the transparent backdrop.
 
 The local-cartridge replay checks every displayed split frame against the battle field and each new action against its observed crop. The UI test checks all split frames and their timing in full-phase playback. Run it with `node v2/test-explorer-ui.mjs --rom-dir <rom-directory> --games dw4 --phase-only --phase-zip linguar-split`. Dragon Warrior IV has 699 combat/event entries and 1,047 named entries in this development build.
+
+## Impostor attacks after Transform and breath outcomes in development 2.1.38
+
+Eight new Impostor clips follow the native battle from the Transform announcement to a later attack by the double. Together with Ragnar, the damage shakes cover both Hero appearances, Cristo, Nara, Mara, Brey, Taloon and Alena. Transform and the later attack now read the same character tiles and palettes from the local cartridge. The replay verifies the transformed record, attack message, damage message and display crop on every shake frame. The Hero’s save-file name in the test is A.
+
+| Enemy | Poison gas | Sweet breath |
+|---|---|---|
+| Savnuck | Poisoned and dodged | |
+| Green Dragon | Poisoned | |
+| Fury Face | Dodged | Asleep and dodged |
+| Fairy Dragon, Guardian and Man-Eater Chest | | Asleep and dodged for each enemy |
+| Noctabat | | Dodged |
+
+The thirteen breath clips start at the attacker’s announcement. Each checks the observed delay to the HUD status change or two-line dodge message and the stationary enemy field. Two additional encounters announced Alchemist and Guardsman while selecting graphics records cataloged as Rogue Knight and Shopkeeper. Those encounters are excluded from these counts. Dragon Warrior IV now has 720 combat/event entries and 1,068 named entries.
