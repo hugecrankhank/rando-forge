@@ -104,7 +104,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 218
+    assert sum(map(len, trials.values())) == 227
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -200,4 +200,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
         finally:
             for addr, ptr in old.items():
                 read_table[addr] = ptr
-    print('Verified 218 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 227 player and enemy replays, battle messages, native timings and display pixels.')

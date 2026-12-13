@@ -231,12 +231,12 @@ const ForgeDW4Art=(()=>{
       for(const [x,y] of state.enemies)stamp(pose,x,y);
     }
     if(state.double){
-      const {tileOffset,palette,mirrorTop}=state.double;
+      const {tileOffset,palette,mirrorTop,x=8,y=16}=state.double;
       // Taloon and Alena reuse the first tile, mirrored, for the upper right.
       const order=mirrorTop?[0,0,1,2]:[0,1,2,3];
       for(const [i,tile] of order.entries()){
         const indices=ForgeExplorerCore.tile(r,tileOffset+tile*16,'Nes2');
-        paint(indices,8+(i%2)*16,16+Math.floor(i/2)*16,palette,2,mirrorTop&&i===1);
+        paint(indices,x+(i%2)*16,y+Math.floor(i/2)*16,palette,2,mirrorTop&&i===1);
       }
     }
     if(state.cloud){

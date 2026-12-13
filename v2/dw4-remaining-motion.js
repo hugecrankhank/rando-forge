@@ -59,6 +59,25 @@ const ForgeDW4RemainingMotion=(() => {
       result.arrivingMonsterId=ally;
       return result;
     }
+    // Each step selects the visible rows on the current battle-text page.
+    // Glyph indices refer to the checked cartridge's font. Zero rows clears the page.
+    function textOutcome(monster,id,action,outcome,kind,heightInRows,rows,steps){
+      const poses={normal:null},timing=[],pageKeys=new Map();
+      for(const [count,duration,first=0] of steps){
+        let key='normal';
+        if(count){
+          const page=first+','+count;
+          key=pageKeys.get(page);
+          if(!key){
+            key='text-'+(pageKeys.size+1);
+            pageKeys.set(page,key);
+            poses[key]={rows:rows.slice(first,first+count)};
+          }
+        }
+        timing.push([key,duration]);
+      }
+      return clip(monster,id,action,outcome,kind,[32,152,192,heightInRows*8],1,poses,timing,'normal');
+    }
     function failedCall(caller,delay,hold){
       const message=[38,31,30,0,24,25,30,18,19,24,17,0,18,11,26,26,15,24,29,110];
       return clip(caller,'call-no-arrival','Reinforcements','no ally arrives','summon',
@@ -75,9 +94,55 @@ const ForgeDW4RemainingMotion=(() => {
         [['normal',1],['cloudSmall',3],['cloudMedium',3],['cloudLarge',largeFrames],['hidden',5],
           ['double',1],['sparks',3],['fading',11]],'double');
     }
+    const ragnarDouble={tileOffset:0x37c14,palette:[63,48,37,19]};
     const statusBox=[32,64,32,8],dodgeBox=[32,168,144,16],fieldBox=[112,88,88,48];
     const dodge={normal:null,line:{rows:[dodgeLine]},dodged:{rows:[dodgeLine,breathLine]}};
     return [
+      textOutcome(142,"group-mist","Mysterious mists","group summons","special",4, [
+        [56,25,17,15,30,18,15,28,119],
+        [55,26,19,30,15,0,55,26,19,28,19,30,101,38,107,29,0,52,11,28,30,35],
+        [29,31,23,23,25,24,29,0,23,35,29,30,15,28,19,25,31,29],
+        [23,19,29,30,29,110]
+      ], [[0,1],[1,1],[2,1],[3,1],[4,17]]),
+      textOutcome(125,"eerie-mist","Eerie mists","engulfs the area","special",3, [
+        [41,15,28,19,15,0,23,19,29,30,29,0,29,30,28,15,11,23,0,25,31,30],
+        [25,16,0,50,25,13,30,11,12,11,30,0,11,24,14,0,15,24,17,31,22,16],
+        [30,18,15,0,11,28,15,11,110]
+      ], [[0,1],[1,2],[2,1],[3,77]]),
+      textOutcome(142,"roar-fear","Shrieking roar","Ragnar freezes in fear","special",3, [
+        [55,26,19,30,15,0,55,26,19,28,19,30,101,37,0,17,19,32,15,29,0,11],
+        [18,19,14,15,25,31,29,119,29,18,28,19,15,21,19,24,17,0,28,25,11,28,110],
+        [54,11,17,24,11,28,0,13,25,33,15,28,29,110],
+        [54,11,17,24,11,28,0,16,28,15,15,36,15,29,0,19,24,0,16,15,11,28,110]
+      ], [[0,1],[1,2],[2,54],[3,17],[0,12],[1,53,3]]),
+      textOutcome(147,"roar-resist","Shrieking roar","resisted","special",4, [
+        [45,24,16,31,28,24,31,29,0,55,18,11,14,25,33,0,17,19,32,15,29,0,11],
+        [18,19,14,15,25,31,29,119,29,18,28,19,15,21,19,24,17,0,28,25,11,28,110],
+        [45,30,0,14,25,15,29,24,107,30,0,33,25,28,21,0,25,24],
+        [54,11,17,24,11,28,110]
+      ], [[0,1],[1,2],[2,54],[3,1],[4,17]]),
+      textOutcome(192,"sphere-resist","Sphere of Silence","resisted","item",4, [
+        [55,11,28,25,21,24,19,17,18,30,0,18,25,22,14,29,0,30,18,15],
+        [55,26,18,15,28,15,0,25,16,0,55,19,22,15,24,13,15],
+        [25,32,15,28,18,15,11,14,110],
+        [40,25,15,29,24,107,30,0,33,25,28,21,0,25,24,0,54,11,17,24,11,28,110]
+      ], [[0,1],[1,1],[2,1],[3,34],[4,17]]),
+      textOutcome(76,"deep-breath","Deep breath","preparation","special",2, [
+        [38,19,29,25,24,12,15,11,28,0,30,11,21,15,29,0,11,0,14,15,15,26],
+        [12,28,15,11,30,18,110]
+      ], [[0,1],[1,1],[2,17]]),
+      textOutcome(106,"build-power","Build up power","preparation","special",2, [
+        [48,15,11,25,24,11,28,0,19,29,0,12,31,19,22,14,19,24,17,0,31,26],
+        [26,25,33,15,28,120]
+      ], [[0,1],[1,1],[2,17]]),
+      textOutcome(126,"double-evade","Ragnar’s Double attacks","evaded","attack",2, [
+        [54,11,17,24,11,28,107,29,0,40,25,31,12,22,15,0,11,30,30,11,13,21,29,110],
+        [54,11,17,24,11,28,0,15,22,31,14,15,29,0,24,19,23,12,22,35,110]
+      ], [[0,1],[1,22],[2,17]]),
+      clip(126,'double-hit','Ragnar’s Double attacks','damage shake','attack',[108,100,36,36],3,
+        {normal:{double:{...ragnarDouble,x:4,y:4}},up:{double:{...ragnarDouble,x:4,y:2}},
+          left:{double:{...ragnarDouble,x:2,y:4}}},
+        [['normal',1],...Array.from({length:11},(_,i)=>[['up','normal','left','normal'][i%4],3])],'normal'),
       clip(39,'poison-gas-status','Poison gas','poisoned','breath',statusBox,2,
         {normal:{rows:level},poisoned:{rows:poison}},[['normal',27]],'poisoned'),
       clip(39,'poison-gas-dodge','Poison gas','dodged','breath',dodgeBox,1,dodge,
@@ -143,7 +208,7 @@ const ForgeDW4RemainingMotion=(() => {
       failedCall(48,34,17),
       failedCall(152,40,17),
       failedCall(132,34,17),
-      transform('ragnar','Ragnar’s double',0x37c14,[48,37,19]),
+      transform('ragnar','Ragnar’s double',ragnarDouble.tileOffset,ragnarDouble.palette.slice(1)),
       transform('hero-male','Hero’s double, male',0x373e4,[48,18,27]),
       transform('hero-female','Hero’s double, female',0x38177,[48,18,27]),
       transform('cristo','Cristo’s double',0x37574,[48,18,27]),

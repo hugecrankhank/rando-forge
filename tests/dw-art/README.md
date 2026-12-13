@@ -389,3 +389,18 @@ The US NES replay starts with calling Slime record 169. After eight are on scree
 The phase takes 263 video frames and has 138 distinct visible states. The last 37 frames hold the settled King Slime. The renderer decodes the normal, jumping and compressed poses and the spark tiles from the cartridge. It preserves the native sprite order and eight-sprite scanline limit while the actors overlap.
 
 The native replay checks every frame against both the segment crop and the full battle area. The full-phase UI test checks the displayed pixels and delays across segment boundaries. To repeat it with a local cartridge, run `node v2/test-explorer-ui.mjs --rom-dir <rom-directory> --games dw4 --phase-only --phase-zip king-slime`. The native replay is included in the existing `--spell-flashes` command. Dragon Warrior IV now has 665 combat/event entries and 1,013 named entries.
+
+## Mist, fear and post-Transform actions in development 2.1.36
+
+Nine new clips bring Dragon Warrior IV to 674 combat/event entries and 1,022 named entries. The US cartridge replay checks each frame of each clip and its battle message.
+
+| Enemy | Verified outcome |
+|---|---|
+| Spite Spirit | The party summons mysterious mists. A separate roar makes Ragnar cower and then freeze in fear. |
+| Noctabat | Eerie mists engulf the area. |
+| Infurnus Shadow | Ragnar resists the shrieking roar. |
+| Saroknight | The Sphere of Silence has no effect on Ragnar. |
+| Bisonbear and Leaonar | Bisonbear takes a deep breath. Leaonar builds up power. Each has its own preparation clip. |
+| Impostor | After Transform, Ragnar’s Double lands a six-point hit in one turn and Ragnar evades an attack in another. |
+
+The eight battle-text clips read their glyphs from the local ROM and preserve the native line timing. The enemy field stays still during those eight sequences. For the hit, the replay follows the encounter from Impostor to the transformed enemy record and checks the double’s two-pixel shake, including each three-frame hold. The six damage points belong to this replay. The normal test commands above include all nine clips.
