@@ -34,25 +34,31 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,783);assert.equal(rosterFrames,2624);
+assert.equal(rosterSheets,840);assert.equal(rosterFrames,3400);
 // All native combat records are covered, excluding noncombat special records.
 for(const [game,start,end,exclude] of [['dw2',1,82,[]],['dw3',0,138,[135]],['dw4',0,193,[173]]]){
   const covered=new Set([start,...Object.values(roster[game]).map(c=>c.monsterId)]);
   assert.deepEqual([...covered].sort((a,b)=>a-b),Array.from({length:end-start+1},(_,i)=>i+start).filter(id=>!exclude.includes(id)));
 }
 const stages=Object.values(roster.dw4).filter(c=>c.continuation);
-for(const phase of [4,7]){
+for(const phase of [1,2,3,4,5,6,7]){
   const segments=stages.filter(c=>c.continuation.phase===phase);
   assert.ok(segments.every(c=>c.continuation.completePhase));assert.equal(segments[0].continuation.observedStart,0);
+  const terminal=segments.at(-1).continuation;assert.equal(terminal.finalSegment,true);assert.equal(terminal.observedEnd+terminal.terminalHoldFrames,terminal.nativeReturnFrame);
+  assert.ok(segments.slice(0,-1).every(c=>!c.continuation.finalSegment));
+  const d=ForgeDW4NecroMotion[phase];assert.ok(d.maskTracks.every(t=>t.positions.length===64&&new Set(t.positions).size===64));
+  assert.equal(new Set(segments.flatMap(c=>Object.keys(c.frames))).size,d.states.length);
   for(let i=1;i<segments.length;i++){
     assert.equal(segments[i-1].continuation.observedEnd,segments[i].continuation.observedStart);
     assert.equal(segments[i-1].frames[segments[i-1].finalFrame].sha256,segments[i].frames[segments[i].sheet.timeline[0].key].sha256);
   }
 }
-for(const phase of [3,5,6])assert.ok(stages.filter(c=>c.continuation.phase===phase).every(c=>!c.continuation.completePhase));
+assert.equal(stages.length,79);assert.deepEqual(Object.values(ForgeDW4NecroMotion).map(d=>d.states.length),[65,65,64,28,167,430,79]);
+assert.equal(Object.values(ForgeDW4NecroMotion).reduce((n,d)=>n+d.maskTracks.length,0),11);
+assert.equal(Object.values(roster.dw3).filter(c=>c.nativeCriticalMessage&&c.monsterId===124).length,1);
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('38 original/acquisition event references, five original sheets, 2624 roster combat frames and 783 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('38 original/acquisition event references, five original sheets, 3400 roster combat frames and 840 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);
@@ -86,6 +92,16 @@ for(const [game,expected] of Object.entries(refs)){
     }
     assert.ok(a.timeline.every(f=>a.frames.some(p=>p.key===f.key)&&Number.isInteger(f.durationFrames)&&f.durationFrames>0));
     const registered=animations.find(x=>x.label===clip.label);assert.deepEqual(registered.animation,a);compare(registered.render(),e);
+  }
+  if(game==='dw4'){
+    // A video frame can keep identical RGB while the PPU changes alpha.
+    // Every phase must finish on the same exact settled artwork as before.
+    for(const [phase,d] of Object.entries(ForgeDW4NecroMotion)){
+      const terminal=d.clips.at(-1);
+      const frame=ForgeDW4Art.transformationFrame(source.r,phase,Number(terminal.finalFrame));
+      const trimmed=ForgeNESBossCore.crop(frame,{x:0,y:0,w:frame.w,h:frame.h},{trim:true}),settled=ForgeDW4Art.transformation(source.r,Number(phase));
+      assert.equal(trimmed.w,settled.w);assert.equal(trimmed.h,settled.h);assert.equal(sha(trimmed.rgba),sha(settled.rgba));
+    }
   }
   if(game==='dw2'||game==='dw3'){
     const art=game==='dw2'?ForgeDW2Art:ForgeDW3Art,id=game==='dw2'?2:1;

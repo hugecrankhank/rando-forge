@@ -61,7 +61,7 @@ const ForgeDW4Art=(()=>{
     const [,offsets,layout]=ForgeDW4NecroLayouts[id-1];
     return transformationLayout(r,offsets,layout);
   }
-  function transformationLayout(r,offsets,layout,canvas=null){
+  function transformationLayout(r,offsets,layout,canvas=null,mask=null,oamRows=null){
     check(r);
     const palettes=offsets.map(at=>{
       if(!Number.isInteger(at)||!((at>=0x53ca0&&at+3<=0x53cac)||(at>=0x52650&&at+3<=0x5265f)||at===0x504d3))throw Error('Invalid transformation palette pointer');
@@ -108,13 +108,40 @@ const ForgeDW4Art=(()=>{
     }
     const w=canvas?canvas.width:Math.ceil(Math.max(...layout.map(p=>p[0]+8))/8)*8,h=canvas?canvas.height:Math.ceil(Math.max(...layout.map(p=>p[1]+8))/8)*8;
     if(w<8||h<8||w>256||h>240)throw Error('Invalid transformation dimensions');
-    const rgba=new Uint8ClampedArray(w*h*4),bg=new Uint8Array(w*h);
-    for(const [x,y,source,index,p,f,layer] of layout){
+    const rgba=new Uint8ClampedArray(w*h*4),bg=new Uint8Array(w*h),spriteSeen=new Uint8Array(w*h);
+    // The native PPU evaluates the first eight OAM entries on each scanline,
+    // regardless of X coordinate or transparent tile pixels. Lower-numbered
+    // opaque sprites also block lower-priority sprites even when behind BG.
+    let eligible=null;
+    if(oamRows){
+      if(oamRows.length!==64||oamRows.some(v=>!Number.isInteger(v)||v<0||v>255)||
+        !Array.isArray(canvas.origin)||canvas.origin.length!==2||canvas.origin.some(v=>!Number.isInteger(v)||v<0||v>255))throw Error('Invalid transformation OAM metadata');
+      eligible=Array.from({length:h},(_,dy)=>{
+        const y=canvas.origin[1]+dy,slots=new Set();
+        for(let i=0;i<64&&slots.size<8;i++)if(y>=oamRows[i]+1&&y<oamRows[i]+9)slots.add(i);
+        return slots;
+      });
+    }
+    for(const [x,y,source,index,p,f,layer,maskMode=0,maskFlip=0,slot=-1] of layout){
       if(![x,y,p,f,layer].every(Number.isInteger)||x<0||y<0||x+8>w||y+8>h||!palettes[p]||f<0||f>3||layer<0||layer>2)throw Error('Invalid transformation placement');
+      if(![0,1,2].includes(maskMode)||!Number.isInteger(maskFlip)||maskFlip<0||maskFlip>3||(maskMode&&!mask))throw Error('Invalid transformation mask placement');
+      if(eligible&&(layer===0?slot!==-1:!Number.isInteger(slot)||slot<0||slot>=64||oamRows[slot]+1!==canvas.origin[1]+y))throw Error('Invalid transformation sprite slot');
       const indices=tile(source,index),palette=palettes[p];
       for(let dy=0;dy<8;dy++)for(let dx=0;dx<8;dx++){
         const c=indices[(f&2?7-dy:dy)*8+(f&1?7-dx:dx)];if(!c)continue;
-        const pos=(y+dy)*w+x+dx;if(layer===0)bg[pos]=1;
+        // The effect writes an accumulating 8x8 mask into CHR-RAM and
+        // ANDs either it or its complement with both planes of source tiles.
+        // Apply it in native CHR coordinates (before the OAM flip).
+        if(maskMode){
+          const bit=mask[(maskFlip&2?7-dy:dy)*8+(maskFlip&1?7-dx:dx)];
+          if((maskMode===1&&!bit)||(maskMode===2&&bit))continue;
+        }
+        const pos=(y+dy)*w+x+dx;
+        if(layer===0)bg[pos]=1;
+        else if(eligible){
+          if(!eligible[y+dy].has(slot)||spriteSeen[pos])continue;
+          spriteSeen[pos]=1;
+        }
         if(layer===2&&bg[pos])continue;
         const at=pos*4;
         // A native solid mask removes an erased arm/head. It must not become
@@ -130,12 +157,41 @@ const ForgeDW4Art=(()=>{
     }
     return ForgeNESBossCore.crop({w,h,rgba},{x:0,y:0,w,h},{trim:true});
   }
+  // Generate the native mask from observed position order, not pixel bytes.
+  // Each track starts full or empty, then toggles each of the 64 positions
+  // exactly once. The timeline chooses a prefix of this order.
+  function effectMask(d,ref){
+    if(ref===null)return null;
+    if(!Array.isArray(ref)||ref.length!==2||!ref.every(Number.isInteger))throw Error('Invalid transformation mask reference');
+    const [track,step]=ref,mask=new Uint8Array(64);
+    if(track===-1){
+      if(step!==0&&step!==64)throw Error('Invalid constant transformation mask');
+      return mask.fill(step===64?1:0);
+    }
+    const t=d.maskTracks[track],order=t?.positions;
+    if(!t||typeof t.initialFull!=='boolean'||!Array.isArray(order)||order.length!==64||new Set(order).size!==64||
+      order.some(v=>!Number.isInteger(v)||v<0||v>=64)||step<0||step>64)throw Error('Invalid transformation mask track');
+    mask.fill(t.initialFull?1:0);
+    for(let i=0;i<step;i++){
+      const bit=order[i];mask[(bit>>3)*8+7-(bit&7)]^=1;
+    }
+    return mask;
+  }
   // Reconstruct an independently observed frame without trimming its anchor.
   function transformationFrame(r,phase,id){
     check(r);
     const d=ForgeDW4NecroMotion[phase],state=d?.states[id];
     if(!state||!Number.isInteger(id)||state.some(i=>!Number.isInteger(i)||!d.parts[i]))throw Error("Invalid transformation frame ID");
-    return transformationLayout(r,d.paletteOffsets,state.map(i=>d.parts[i]),d);
+    const mask=effectMask(d,d.stateMasks[id]),oam=d.oamTracks[d.stateOam[id]];
+    if(!oam)throw Error('Invalid transformation OAM frame');
+    const layout=state.map(i=>d.parts[i]);
+    // The data lists background placements first, then ascending OAM slots.
+    let last=-1,sprites=false;
+    for(const p of layout){
+      if(p[6]===0){if(sprites)throw Error('Invalid transformation placement order');}
+      else{sprites=true;if(p[9]<=last)throw Error('Invalid transformation sprite order');last=p[9];}
+    }
+    return transformationLayout(r,d.paletteOffsets,layout,d,mask,oam);
   }
   function add(r,register){
     check(r);const bosses=new Set([143,144,146,147,170,171,172,174,175,176,177,178,179,180,181,188,190,192,193]);

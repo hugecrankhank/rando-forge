@@ -188,3 +188,44 @@ The 23 bounded segments contain 201 aligned frame references, counting repeated 
 - node v2/test-hub-rom-art.mjs /path/to/dw1.nes /path/to/dw2.nes /path/to/dw3.nes /path/to/dw4.nes: render 1,677 integrated assets, unique IDs, exact revision rejection and cartridge input immutability.
 - node v2/test-explorer-ui.mjs --rom-dir /path/to/local/roms --games dw2,dw3,dw4 --animation-only: independent simulated 1x/8x frame and sheet ZIP checks across every animation range; no real-browser scheduling assertion. Omit --animation-only to also exercise native selection, sheet playback/restoration, individual PNG export and Bigger Art handoff.
 - Existing ROM and artwork workflows remain separate; unrecognized revisions still use manual exploration. No production change, merge, publish, or art bundle is implied by this development version.
+
+## Complete Necrosaro transformation phases and III critical-hit replay — development 2.1.28
+
+This pass completes the seven separately invoked Necrosaro native transformation-effect timelines and adds a message-confirmed III critical-hit clip. The total catalog is **1,734 named assets, 845 combat/event clips, 3,410 frame references, and 28 item-acquisition references**. The 453 ordinary battle records and 40 boss records remain covered; the two special noncombat records retain their static artwork.
+
+| Cartridge | Combat/event clips | Combat-state references | All named entries |
+|---|---:|---:|---:|
+| I | 40 | 80 | 132 |
+| II | 152 | 473 | 314 |
+| III | 243 | 1,104 | 530 |
+| IV | 410 | 1,753 | 758 |
+| Total | 845 | 3,410 | 1,734 |
+
+### Native mask, sprite-priority and alpha verification
+
+The previously unresolved tiles were not additional undocumented sprite drawings. Native CHR-RAM observations established that the transformation routine uses a changing 8×8 mask, applying either the mask or its complement to both bitplanes of a ROM-sourced tile. All changed tiles were matched to an independently observed unmasked/exact source in the **same CHR slot**, with source placement/flip metadata. Eleven native cycles each toggle 64 positions, observed frame by frame. Forge now reconstructs those masks from the observed position order and step count; no image pixel bytes or captured game assets are stored. The runtime preserves correct source orientation, background transparency, and OAM priority, evaluates the first eight sprites per NES scanline (including transparent or offscreen-X entries), and respects a higher-priority sprite behind the background. This corrects the first reveal of phase 5, where the mask sprite sometimes lies beyond the eighth sprite on its scanline.
+
+The cartridge routines were replayed from the same initialized reference checkpoint. Native return frames and all earlier visually changing RGB states matched the original independent FCEUmm capture. A second pass sampled changing PPU state as well as framebuffer RGB. This matters because an opaque black pixel can be indistinguishable from the black backdrop in an RGB screenshot; the actual PPU can still change the exported alpha. All **974 unique per-phase PPU states** were matched against original source tiles, the native framebuffer, palette and sprite evaluation. Deduplication of anchored RGBA instead of RGB alone retains 103 additional transparent/opaque state changes; all 898 unique per-phase artwork states are now included. The final trimmed RGBA of every phase independently matches the corresponding previously verified settled-stage hash, including phase 6's last mask update at native return.
+
+| Native phase | Unique RGB states | Unique checked PPU states | Unique anchored RGBA states | Segments | Native return (video frames) |
+|---|---:|---:|---:|---:|---:|
+| 1 | 65 | 71 | 65 | 6 | 77 |
+| 2 | 65 | 72 | 65 | 6 | 78 |
+| 3 | 64 | 69 | 64 | 4 | 79 |
+| 4 | 28 | 38 | 28 | 2 | 941 |
+| 5 | 161 | 185 | 167 | 12 | 694 |
+| 6 | 338 | 449 | 430 | 39 | 1,078 |
+| 7 | 74 | 90 | 79 | 10 | 808 |
+
+All phases are complete within the controlled native routine; this is not an uninterrupted natural boss fight with intervening battle-turn timings. The 79 bounded sheets include 970 frame-reference records (including repeated boundary/overlapping frames). Exports include the native screen-coordinate origin, phase/segment, observed start and end, complete phase flag, terminal segment flag, and the independently measured final hold through native return. No hold downstream of the routine return is inferred. A **Play full phase** control plays all contiguous segments in order, with the measured terminal hold, while preserving the existing sheet, individual effect playback, ROM Explorer ZIP, and Bigger Art workflows. Browser playback is approximate; the integer frame counts in exported JSON are exact to the tested native replay.
+
+### Dragon Warrior III critical-hit confirmation
+
+A longer normal-controller replay from the original Green Dragon encounter (record 124) produced the native critical-hit message at video frame 972. A reinforcement was visible to the right; the extracted clip isolates the previously verified Green Dragon bounds. Its actual partial-layer blink began at 1037 and returned to its visible normal state at 1071. Seven aligned frame references and the measured non-looping timeline were verified. The controlled private fixture periodically restored test-party HP to keep replaying rounds; original combat and enemy logic, ROM revision and source artwork were unmodified. This establishes critical-hit contexts for II, III and IV, not an exhaustive list of separate attack variants, nor evidence that critical hits have unique artwork in every game.
+
+### Regression
+
+- Run test-dw-event-art.mjs with --rom-dir against all four private NES cartridges: 3,410 native combat-frame hashes; 845 sheet/timeline hashes; 28 acquisition hashes; all seven phases' segment continuity, final settled-state hashes, mask tracks, exact revision rejection and ROM immutability.
+- Run test-dw-art.mjs and test-hub-rom-art.mjs against the same cartridges: 808 unchanged static native reference hashes and all 1,734 integrated assets, unique validated IDs and cartridge integrity.
+- Run test-explorer-ui.mjs with --rom-dir and --games dw4 --phase-only: all seven full-phase simulated playbacks, exact scheduled native durations, terminal artwork and sheet restoration; use --animation-only --phase-zip 1,2,3,4,5,6,7 to exhaustively verify the transformation-range ZIPs and their 1x/8x artwork, timeline and coordinate metadata. The normal exhaustive animation-range test remains available.
+- Existing five-game routing/native regression, Zelda enemy pose, Metroid enemy/boss and Super Metroid boss tests remain independent. No production site, main branch, ROM, artwork library, or release was modified. Reference work ran in FCEUmm with private ROMs and controlled native checkpoints, not in REA's UI. No reference emulator code, ROMs, game-art bytes, saves or images are shipped.

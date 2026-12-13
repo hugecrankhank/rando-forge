@@ -102,20 +102,33 @@ async function load(file,game){
 }
 let namedSource=null, namedAssets=[], namedGroup=[], namedRanges=[], namedPlayback=0, namedPlaying=false;
 function cancelNamedPlayback(){
- namedPlayback++;namedPlaying=false;$("native-play").textContent="Play effect";
+ namedPlayback++;namedPlaying=false;$("native-play").textContent="Play effect";$("native-phase-play").textContent="Play full phase";
 }
 function clearNamed(){
- cancelNamedPlayback();$("native-play").hidden=$("native-sheet").hidden=true;
+ cancelNamedPlayback();$("native-play").hidden=$("native-phase-play").hidden=$("native-sheet").hidden=true;
  namedSource=null;namedAssets=[];namedGroup=[];namedRanges=[];
  $("native-asset").replaceChildren();$("native-group").replaceChildren();
  $("native-art").hidden=$("native-results").hidden=true;
  $("native-read").disabled=false;$("native-message").textContent="";
 }
 function selectedNamed(){return namedGroup[Number($("native-asset").value)]}
+function phaseSegments(asset){
+ const phase=asset?.animation?.continuation;
+ if(!phase?.completePhase)return [];
+ const clips=namedAssets.filter(a=>a.animation?.continuation?.phase===phase.phase&&a.animation.continuation.completePhase)
+   .sort((a,b)=>a.animation.continuation.segment-b.animation.continuation.segment);
+ if(!clips.length)return [];
+ const last=clips.at(-1).animation.continuation;
+ if(clips[0].animation.continuation.observedStart!==0||!last.finalSegment||
+   !Number.isInteger(last.terminalHoldFrames)||last.terminalHoldFrames<0||
+   last.observedEnd+last.terminalHoldFrames!==last.nativeReturnFrame)return [];
+ for(let i=1;i<clips.length;i++)if(clips[i-1].animation.continuation.observedEnd!==clips[i].animation.continuation.observedStart)return [];
+ return clips;
+}
 function previewNamed(){
  cancelNamedPlayback();
  const asset=selectedNamed(), p=asset.render();
- $("native-play").hidden=$("native-sheet").hidden=!asset.animation;
+ $("native-play").hidden=$("native-sheet").hidden=!asset.animation;$("native-phase-play").hidden=!phaseSegments(asset).length;
  if(!p)throw Error("Could not decode "+asset.label);
  draw($("native-preview"),p);
  $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
@@ -188,25 +201,35 @@ if(typeof ForgeHubROMArt!=="undefined"){
    for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
    return {w:f.w,h:f.h,rgba};
  }
- on("native-play",async()=>{
+ async function playNamed(fullPhase=false){
    if(namedPlaying){previewNamed();return;}
-   const asset=selectedNamed(),a=asset?.animation;if(!a)return;
-   const image=asset.render(),frames=new Map(a.frames.map(f=>[f.key,animationFrame(image,f)]));
-   const token=++namedPlayback;namedPlaying=true;$("native-play").textContent="Stop effect";
-   // Browser playback approximates NTSC video timing; exported counts remain exact.
-   // The stable final pose is not assigned an invented duration.
+   const asset=selectedNamed();if(!asset?.animation)return;
+   const clips=fullPhase?phaseSegments(asset):[asset];if(!clips.length)return;
+   const token=++namedPlayback;namedPlaying=true;
+   $("native-play").textContent="Stop effect";$("native-phase-play").textContent="Stop phase";
+   // Keep the established sheet export limits: decode each segment only
+   // when it plays, with no fabricated boundary pause between segments.
+   const delay=n=>new Promise(resolve=>setTimeout(resolve,n*1000/60.0988));
    try{
-     for(const step of a.timeline){
+     for(const clip of clips){
        if(token!==namedPlayback)return;
-       draw($("native-preview"),frames.get(step.key));
-       $("native-message").textContent=asset.label+" · playing native effect";
-       await new Promise(resolve=>setTimeout(resolve,step.durationFrames*1000/60.0988));
+       const a=clip.animation,image=clip.render(),frames=new Map(a.frames.map(f=>[f.key,animationFrame(image,f)]));
+       $("native-message").textContent=clip.label+" · playing native effect";
+       for(const step of a.timeline){
+         if(token!==namedPlayback)return;
+         draw($("native-preview"),frames.get(step.key));await delay(step.durationFrames);
+       }
+       if(token!==namedPlayback)return;
+       draw($("native-preview"),frames.get(a.finalFrame));
+       if(fullPhase&&a.continuation.finalSegment&&a.continuation.terminalHoldFrames)await delay(a.continuation.terminalHoldFrames);
      }
      if(token!==namedPlayback)return;
-     draw($("native-preview"),frames.get(a.finalFrame));
-     $("native-message").textContent=asset.label+" · effect complete"+(a.continuation&&!a.continuation.completePhase?" (verified segment only)":"")+"; Show sheet returns to the aligned export";
-   }finally{if(token===namedPlayback){namedPlaying=false;$("native-play").textContent="Play effect";}}
- });
+     $("native-message").textContent=asset.label+(fullPhase?" · full phase complete":" · effect complete")+
+       (asset.animation.continuation&&!asset.animation.continuation.completePhase?" (verified segment only)":"")+"; Show sheet returns to the aligned export";
+   }finally{if(token===namedPlayback){namedPlaying=false;$("native-play").textContent="Play effect";$("native-phase-play").textContent="Play full phase";}}
+ }
+ on("native-play",()=>playNamed());
+ on("native-phase-play",()=>playNamed(true));
  for(const [id,z] of [["native-png",1],["native-png8",8]])on(id,async()=>{
    const asset=selectedNamed(),name=namedSource.game+"-"+asset.id;
    download(name+"-"+z+"x.png",await png(asset.render(),z));
