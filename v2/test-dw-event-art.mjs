@@ -1,0 +1,58 @@
+// Real-ROM checks for native combat effects and acquisition artwork.
+// Reference SHA-256 values were measured independently from emulator video;
+// no game images or cartridge bytes are present in the fixture JSON.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {runInThisContext} from 'node:vm';
+import {join} from 'node:path';
+for(const n of ['core','cross','explorer-core','nes-boss-core','nes-discovery-core','smrpg-art','inventory-captures','nes-layouts','scene-captures','snes-art-layouts','snes-art-expansion','nes-art-layouts','nes-art-expansion','ff1-battle-art','dw1-art','dw2-layouts','dw2-art','dw3-monster-layouts','dw3-art','dw4-item-layouts','dw4-monster-layouts','dw4-art','dw-event-layouts','dw-event-art','hub-rom-art'])
+  runInThisContext(readFileSync(new URL(n+'.js',import.meta.url),'utf8'));
+const refs=JSON.parse(readFileSync(new URL('../tests/dw-art/dw-event-refs.json',import.meta.url),'utf8'));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+let count=0;
+for(const [game,r] of Object.entries(refs)){
+  for(const category of ['combat','acquisition','sheets'])for(const f of Object.values(r[category])){
+    assert.match(f.sha256,/^[0-9a-f]{64}$/);assert.ok(f.w>0&&f.h>0);assert.equal(f.framebufferMismatches,0);
+    if(category!=='sheets')count++;
+  }
+  assert.ok(ForgeDWEventArt.supports(game));
+}
+assert.equal(count,24);
+assert.ok(!ForgeDWEventArt.supports('z1'));
+const arg=process.argv.indexOf('--rom-dir');
+if(arg<0){console.log('24 native event reference records and five clip sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+function compare(p,ref){
+  assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
+  assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);
+}
+for(const [game,expected] of Object.entries(refs)){
+  const bytes=new Uint8Array(readFileSync(join(process.argv[arg+1],game+'.nes'))),before=sha(bytes);
+  const source=await ForgeHubROMArt.identify(bytes);
+  assert.equal(source?.game,game);
+  for(const [key,ref] of Object.entries(expected.combat))compare(ForgeDWEventArt.frame(game,source.r,key),ref);
+  for(const [key,ref] of Object.entries(expected.acquisition))compare(ForgeDWEventArt.acquisition(game,source.r,key),ref);
+  const assets=await ForgeHubROMArt.assets(source),acq=assets.filter(a=>a.group==='Item acquisition'),animations=assets.filter(a=>a.group==='Combat animations');
+  assert.equal(acq.length,Object.keys(expected.acquisition).length);assert.equal(animations.length,Object.keys(expected.sheets).length);
+  for(const clip of ForgeDWEventArt.clips(game,source.r)){
+    const e=expected.sheets[clip.id],sheet=clip.render(),a=clip.animation;
+    compare(sheet,e);assert.equal(a.loop,false);assert.equal(a.finalFrame,'normal');
+    assert.deepEqual(a.timeline,e.timeline);
+    assert.equal(a.frames.length,new Set(a.frames.map(f=>f.key)).size);
+    assert.equal(a.frames.length*a.frameWidth,sheet.w);assert.equal(a.frameHeight,sheet.h);
+    for(const f of a.frames){
+      const rgba=new Uint8ClampedArray(f.w*f.h*4);
+      for(let y=0;y<f.h;y++)rgba.set(sheet.rgba.subarray((y*sheet.w+f.x)*4,(y*sheet.w+f.x+f.w)*4),y*f.w*4);
+      compare({w:f.w,h:f.h,rgba},expected.combat[f.key]);
+      assert.equal(f.visible,f.key!=='hidden');
+    }
+    assert.ok(a.timeline.every(f=>a.frames.some(p=>p.key===f.key)&&Number.isInteger(f.durationFrames)&&f.durationFrames>0));
+    const registered=animations.find(x=>x.label===clip.label);assert.deepEqual(registered.animation,a);compare(registered.render(),e);
+  }
+  const changed=source.r.slice();changed[0]^=1;
+  await assert.rejects(ForgeHubROMArt.assets({...source,r:changed}),/revision/);
+  assert.throws(()=>ForgeDWEventArt.frame(game,source.r,'invalid'),/frame/);
+  assert.throws(()=>ForgeDWEventArt.acquisition(game,source.r,'invalid'),/acquisition/);
+  assert.equal(sha(bytes),before);
+  console.log(game,Object.keys(expected.combat).length,'native combat frame hashes,',acq.length,'acquisition artwork hashes,',animations.length,'timed clip sheets, revision rejection and ROM immutability passed');
+}

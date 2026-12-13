@@ -13,7 +13,7 @@ const arg=process.argv.indexOf("--rom-dir");
 if(arg<0){console.log("36 live stage-intro reference routes defined; supply --rom-dir to replay them.");process.exit(0);}
 const dir=resolve(process.argv[arg+1]);
 const require=createRequire(import.meta.url),jsnes=require("./emu/jsnes/jsnes.min.js");
-for(const n of ["core","cross","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","dw1-art","dw2-layouts","dw2-art","dw3-monster-layouts","dw3-art","dw4-item-layouts","dw4-monster-layouts","dw4-art","hub-rom-art"])
+for(const n of ["core","cross","explorer-core","nes-boss-core","nes-discovery-core","smrpg-art","inventory-captures","nes-layouts","scene-captures","snes-art-layouts","snes-art-expansion","nes-art-layouts","nes-art-expansion","ff1-battle-art","dw1-art","dw2-layouts","dw2-art","dw3-monster-layouts","dw3-art","dw4-item-layouts","dw4-monster-layouts","dw4-art","dw-event-layouts","dw-event-art","hub-rom-art"])
   runInThisContext(readFileSync(new URL(n+".js",import.meta.url),"utf8"));
 const buttons=Object.fromEntries(Object.entries(jsnes.Controller).filter(([k])=>k.startsWith("BUTTON_")).map(([k,v])=>[k.slice(7),v]));
 function player(file,state){

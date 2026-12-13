@@ -1,0 +1,541 @@
+{
+  "dw1": {
+    "combat": {
+      "normal": {
+        "w": 19,
+        "h": 18,
+        "sha256": "84a3863c482bd503d2d383af4d649cb11bce8f6935b34be0f43f0875a1758546",
+        "frame": "attack-2",
+        "origin": [
+          128,
+          112
+        ],
+        "nativeOpaquePixels": 179,
+        "framebufferMismatches": 0
+      },
+      "flash": {
+        "w": 19,
+        "h": 18,
+        "sha256": "95faea63a41dc7270e4abc6482ce72ef2b9fa7025f927b241f6e45c0395e722b",
+        "frame": "attack-28",
+        "origin": [
+          128,
+          112
+        ],
+        "nativeOpaquePixels": 179,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "torch": {
+        "w": 152,
+        "h": 16,
+        "sha256": "f3215be0650e5112873c1269f1b1b6bfc3b82f2112c9056563c8d91b79a95ef8",
+        "frame": "item4-message",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 528,
+        "framebufferMismatches": 0
+      },
+      "gold": {
+        "w": 136,
+        "h": 16,
+        "sha256": "5f0598b6651029fb71efbb50b18d341a7e1dc799ef4e1868cfb5450c03342dce",
+        "frame": "take-success",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 602,
+        "framebufferMismatches": 0
+      },
+      "treasure-chest": {
+        "w": 16,
+        "h": 16,
+        "sha256": "b3770cedb3b2231b7d13c04fc97b5a9ad9f419866de59d7de273965c00845b58",
+        "frame": "before-chest-ref",
+        "origin": [
+          144,
+          112
+        ],
+        "nativeOpaquePixels": 256,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "hit-flash": {
+        "w": 38,
+        "h": 18,
+        "sha256": "26aafccfb747a4e9e513e1cc4cdcd878def687a27eea080f1b798db8989c6f22",
+        "nativeOpaquePixels": 358,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 28,
+        "observedStableFrame": 50
+      }
+    }
+  },
+  "dw2": {
+    "combat": {
+      "normal": {
+        "w": 17,
+        "h": 18,
+        "sha256": "d48540cd5bb84a7b6c3b53fac595bd885c0133baf421358196713f21575239be",
+        "frame": "attack-0",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "up": {
+        "w": 17,
+        "h": 18,
+        "sha256": "9c789aa4d0537f18d7c68dc19cda13e5d69ff2db3d989cc3546883ab75a6f15f",
+        "frame": "attack-138",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "left": {
+        "w": 17,
+        "h": 18,
+        "sha256": "4228a889483fb6340f20b0a75aa709addd9ea78b8a95289790ec99275f26dfbb",
+        "frame": "attack-142",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "hidden": {
+        "w": 17,
+        "h": 18,
+        "sha256": "e28b98a94e0077340a3aece749f2d400c3f06890cec9447f4c2567bd1e7a5839",
+        "frame": "attack-280",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "copper-sword": {
+        "w": 176,
+        "h": 16,
+        "sha256": "c982ab492f8a7253968ed7c2216a7f41eaf16026eacead41454b39eb0030fa85",
+        "frame": "chest2-more-1",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 859,
+        "framebufferMismatches": 0
+      },
+      "gold": {
+        "w": 160,
+        "h": 16,
+        "sha256": "7ff38f70d618fc590058782bd571f3c11dc519926cbb6dbea1d4a9c807de7efd",
+        "frame": "chest2-more-2",
+        "origin": [
+          40,
+          192
+        ],
+        "nativeOpaquePixels": 594,
+        "framebufferMismatches": 0
+      },
+      "treasure-chest": {
+        "w": 16,
+        "h": 16,
+        "sha256": "6963fb1131d98c9d1dc403dd0e37abaff9b92bcf633003caee340742e6ae5d6b",
+        "frame": "king-talk-5-ref",
+        "origin": [
+          112,
+          112
+        ],
+        "nativeOpaquePixels": 256,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "screen-shake": {
+        "w": 51,
+        "h": 18,
+        "sha256": "614328b489f82c937544d8acbdceb1b6f2a4e38c94ca73a20d625c85c7bbd074",
+        "nativeOpaquePixels": 426,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      },
+      "hit-blink": {
+        "w": 34,
+        "h": 18,
+        "sha256": "6faa5af56415b5d83e29875d346ee287c93643bdf53185fdbb5320ae647ef7ac",
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 280,
+        "observedStableFrame": 301
+      }
+    }
+  },
+  "dw3": {
+    "combat": {
+      "normal": {
+        "w": 15,
+        "h": 16,
+        "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+        "frame": "attack-0",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "hidden": {
+        "w": 15,
+        "h": 16,
+        "sha256": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "frame": "attack-133",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "gold": {
+        "w": 160,
+        "h": 16,
+        "sha256": "966ac088d1a96b0eebc360905775cbcf191263a2fe41cc6438cd55c564471a3b",
+        "frame": "reward-13",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 611,
+        "framebufferMismatches": 0
+      },
+      "medical-herb": {
+        "w": 168,
+        "h": 16,
+        "sha256": "5de0b137c609c98adbc13d661d5a2094e60f0f80d616d3e49e24ebda095b9e1c",
+        "frame": "shop-7",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 562,
+        "framebufferMismatches": 0
+      },
+      "antidote-herb": {
+        "w": 176,
+        "h": 16,
+        "sha256": "281a0d499527a7843f31faef9b7d1fdfe7ab769f4a2085a7145839a00d9c1a23",
+        "frame": "purchase-1-done",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 581,
+        "framebufferMismatches": 0
+      },
+      "wing-of-wyvern": {
+        "w": 168,
+        "h": 16,
+        "sha256": "3ff027bb734f0d0392a1c9629b00058f6a7a2b4a96f8edc4f810ed3f43ebcd28",
+        "frame": "purchase-2-done",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 587,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "hit-blink": {
+        "w": 30,
+        "h": 16,
+        "sha256": "5a187c784b1bd4a0b43ab6f5ab02337fb0898cc787c13f3dfbb6110f6230b413",
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          }
+        ],
+        "observedStart": 133,
+        "observedStableFrame": 158
+      }
+    }
+  },
+  "dw4": {
+    "combat": {
+      "normal": {
+        "w": 15,
+        "h": 16,
+        "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+        "frame": "attack-0",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "hidden": {
+        "w": 15,
+        "h": 16,
+        "sha256": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "frame": "attack-105",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "medical-herb": {
+        "w": 144,
+        "h": 16,
+        "sha256": "39a9f2b8b5f7062f67d678493b7c37ce3cc5f43989068d674852b0dce95c6f15",
+        "frame": "buy-5",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0
+      },
+      "antidote-herb": {
+        "w": 152,
+        "h": 16,
+        "sha256": "546a1a996a78df63e202fe456ae8ac0e713d47a05b956de938dd3cc4039315bf",
+        "frame": "purchase-1-done",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 731,
+        "framebufferMismatches": 0
+      },
+      "fairy-water": {
+        "w": 144,
+        "h": 16,
+        "sha256": "dde4a924b71cc9bc8b79d037b3e2d55cecb7fc747dac8b4229ea511c37a4191d",
+        "frame": "purchase-2-done",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 677,
+        "framebufferMismatches": 0
+      },
+      "wing-of-wyvern": {
+        "w": 160,
+        "h": 16,
+        "sha256": "4bf42f311df6ce7be33029f1b0d304536b1cdb4ddb05d8e6d6dcb5429cecc2ae",
+        "frame": "purchase-3-done",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 737,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "hit-blink": {
+        "w": 30,
+        "h": 16,
+        "sha256": "5a187c784b1bd4a0b43ab6f5ab02337fb0898cc787c13f3dfbb6110f6230b413",
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 105,
+        "observedStableFrame": 126
+      }
+    }
+  }
+}

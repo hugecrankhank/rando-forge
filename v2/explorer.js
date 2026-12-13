@@ -112,7 +112,8 @@ function previewNamed(){
  const asset=selectedNamed(), p=asset.render();
  if(!p)throw Error("Could not decode "+asset.label);
  draw($("native-preview"),p);
- $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels";
+ $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
+   (asset.animation?" · "+asset.animation.frames.length+" aligned frames; category ZIP includes timing and individual PNGs":"");
 }
 function chooseNamedPage(){
  const start=Number($("native-page").value)||0;
@@ -125,7 +126,7 @@ function chooseNamedGroup(){
  const pages=[];
  for(let i=0;i<namedGroup.length;i+=250)pages.push(new Option((i+1)+"–"+Math.min(i+250,namedGroup.length),String(i)));
  $("native-page").replaceChildren(...pages);$("native-page-label").hidden=pages.length===1;
- $("native-zip").textContent=pages.length===1?"Download category ZIP":"Download selected range ZIP";
+ $("native-zip").textContent=namedGroup[0]?.animation?"Download animation ZIP":pages.length===1?"Download category ZIP":"Download selected range ZIP";
  chooseNamedPage();
 }
 if(typeof ForgeHubROMArt!=="undefined"){
@@ -169,6 +170,19 @@ if(typeof ForgeHubROMArt!=="undefined"){
          const blob=await png(image,z);
          if(token!==loadToken)return;
          files.push({path:game+"/tracker/"+z+"x/"+asset.id+".png",bytes:new Uint8Array(await blob.arrayBuffer())});
+       }
+       if(asset.animation){
+         const base=game+"/animations/"+asset.id+"/",a=asset.animation;
+         for(const f of a.frames){
+           const rgba=new Uint8ClampedArray(f.w*f.h*4);
+           for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
+           for(const z of [1,8]){
+             const blob=await png({w:f.w,h:f.h,rgba},z);
+             if(token!==loadToken)return;
+             files.push({path:base+z+"x/"+f.key+".png",bytes:new Uint8Array(await blob.arrayBuffer())});
+           }
+         }
+         files.push({path:base+"animation.json",bytes:new TextEncoder().encode(JSON.stringify({...a,game,asset:asset.id},null,2)+"\n")});
        }
      }
      const suffix=group.length>250?"-"+(1+start/250):"";

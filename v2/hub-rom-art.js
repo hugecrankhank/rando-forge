@@ -321,9 +321,9 @@ const ForgeHubROMArt = (() => {
       }
     }
     const list=[];
-    function add(group,label,render,number) {
+    function add(group,label,render,number,details={}) {
       const slug=label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-      list.push({group,label,id:(group.toLowerCase().replaceAll(" ","-")+"-"+slug+(number===undefined?"":"-"+number)),render});
+      list.push({group,label,id:(group.toLowerCase().replaceAll(" ","-")+"-"+slug+(number===undefined?"":"-"+number)),render,...details});
     }
     await extractors[source.game](source.r,add,{...options,source});
     if (ForgeNESArtExpansion.supports(source.game)) ForgeNESArtExpansion.add(source.game,source.r,add);
@@ -332,6 +332,7 @@ const ForgeHubROMArt = (() => {
     if (source.game==="dw3") ForgeDW3Art.add(source.r,add);
     if (source.game==="dw2") ForgeDW2Art.add(source.r,add);
     if (source.game==="dw1") ForgeDW1Art.add(source.r,add);
+    if (ForgeDWEventArt.supports(source.game)) ForgeDWEventArt.add(source.game,source.r,add);
     return list;
   }
   return {identify,assets};
