@@ -342,3 +342,30 @@ Dragon Warrior IV has 607 combat clips and 955 named entries. In **ROM Explorer 
 The native replay fixture places one target in the active party and selects the Impostor encounter. The Hero is named A in both trials. The female Hero fixture uses the appearance flag observed after selecting Female on the original new-quest screen. The ROM chooses when to cast Transform and draws the result. In all eight added trials the verifier checks the shape-change message, the new enemy record, each frame in the 48 × 56 crop, a 25-frame settled hold, and the later battle message naming the double.
 
 The battle renderer doubles both dimensions of the character tiles. Mara’s observed large-cloud stage lasts four frames. The other eight observed versions last three. Timing and palette come from each replay. Coverage here is for the permanent party.
+
+## Reinforcements and guard arrivals in development 2.1.34
+
+Dragon Warrior IV has 639 combat/event clips and 987 named entries. The 32 new clips cover 23 calling enemy records. In **ROM Explorer → Combat animations**, select the caller by name. Each arrival export identifies the caller, the arriving monster, the crop’s position on the battle screen and the timing in NTSC video frames.
+
+| Outcome | Clips | Observations |
+|---|---:|---|
+| An ally answers a reinforcement call | 25 | Includes separate B, C and D arrivals for both Maskan and Leaping Maskan. |
+| An ally comes to help while the caller is on guard | 3 | Arrop, Grislysaber and Mantam each gain a second member of their own species. |
+| A call ends without an arrival | 4 | Sea Worm, Viceter, Guzzle Ray and Leaping Maskan display “But nothing happens.” The verifier checks the message and the stationary enemy field. |
+
+### Calls answered by another species
+
+| Caller | Ally that appears |
+|---|---|
+| Rogue Knight | Healer |
+| Conjurer | Thevro and, on a separate call in the same fight, Healer |
+| Dragonpup | Butterfly Dragon |
+| Phantom Messenger and Skullknight | Phantom Knight |
+| Ryvern and Green Dragon | Podokesaur |
+| Ryvernlord | Bharack |
+| Saroknight | Chillanodon |
+| Master Necrodain | Rogue Wisper |
+
+The native verifier reads the battle message and enemy group records, then compares the crop against the emulator framebuffer for every frame through the settled hold. On mixed-species calls where the battle window only says “appears,” the new group record and the complete sprite identify the ally. Dragonpup’s Butterfly Dragon, for example, takes three video frames to appear. The partial frames use the visible cartridge tile placements and keep the completed sprite’s position. The Slime reinforcement trial uses battle record 169.
+
+Run the existing native replay command with `--spell-flashes` to include these encounters. The fixtures store sprite IDs, observed placements, battle messages and hashes. Forge decodes the artwork from the supplied cartridge.

@@ -149,6 +149,7 @@ const ForgeDWEventArt=(()=>{
         ...(clip.caster ? {caster:{...clip.caster}} : {monsterId:clip.monster}),
         frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
         timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
+      if(clip.arrivingMonsterId!==undefined)animation.arrivingMonsterId=clip.arrivingMonsterId;
       if(clip.screenOrigin)animation.viewport={w:256,h:240,mode:'battle-display-crop',origin:[...clip.screenOrigin]};
       if(clip.spellName){animation.spellName=clip.spellName;animation.nativeActionKind=clip.nativeActionKind||'spell';}
       if(clip.actionName){animation.actionName=clip.actionName;animation.nativeActionKind=clip.nativeActionKind;}

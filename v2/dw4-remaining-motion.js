@@ -44,6 +44,27 @@ const ForgeDW4RemainingMotion=(() => {
         states:Object.entries(poses).map(([key,pose])=>({key,mode:pose?'outcome':'hidden',...pose})),
         timeline:timing.map(([key,durationFrames])=>({key,durationFrames})),finalFrame};
     }
+    // Capture only the arriving actor. Some calls reveal OAM tiles before the
+    // rest of the body, so each partial pose uses its observed source placements.
+    function arrival(caller,ally,letter,box,partialPoses=[],guard=false){
+      const name=ForgeDW4MonsterLayouts[ally][0]+(letter?'-'+letter:'');
+      const label=name+(guard?' comes to help':' appears');
+      const id=(guard?'guard-':'summon-')+ally+(letter?'-'+letter.toLowerCase():'');
+      const poses={normal:null};
+      for(const [i,visibleParts] of partialPoses.entries())poses['partial-'+(i+1)]={visibleParts};
+      const timing=Object.keys(poses).map(key=>[key,1]);
+      poses.joined={};
+      const result=clip(caller,id,guard?'On guard':'Reinforcements',label,'summon',box,
+        Object.keys(poses).length,poses,timing,'joined');
+      result.arrivingMonsterId=ally;
+      return result;
+    }
+    function failedCall(caller,delay,hold){
+      const message=[38,31,30,0,24,25,30,18,19,24,17,0,18,11,26,26,15,24,29,110];
+      return clip(caller,'call-no-arrival','Reinforcements','no ally arrives','summon',
+        [32,168,160,8],1,{normal:null,message:{rows:[message]}},
+        [['normal',delay],['message',hold]],'normal');
+    }
     function transform(id,label,tileOffset,palette,{mirrorTop=false,largeFrames=3}={}){
       const double={double:{tileOffset,palette:[63,...palette],mirrorTop}};
       return clip(126,'transform-'+id,'Transform',label,'transformation',[104,88,48,56],4,
@@ -74,6 +95,38 @@ const ForgeDW4RemainingMotion=(() => {
         {normal:first,joined:pair},[['normal',1]],'joined'),
       clip(8,'reinforcement-c','Reinforcements','Troglodyte-C appears','summon',fieldBox,2,
         {normal:second,joined:pair},[['normal',1]],'joined'),
+      arrival(169,169,"B",[144,120,15,16]),
+      arrival(26,26,"B",[152,84,32,40]),
+      arrival(20,15,"",[88,104,16,23]),
+      arrival(62,15,"",[88,104,16,23]),
+      arrival(62,45,"",[153,88,38,38]),
+      arrival(149,149,"B",[151,104,33,32]),
+      arrival(83,55,"",[56,83,48,43],[[28,29,30,31,32],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,28,29,30,31,32]]),
+      arrival(84,82,"",[163,87,36,52],[[29,30,31,32,33,34,35,36,37,38,39]]),
+      arrival(123,82,"",[171,87,36,52],[[29,30,31,32,33,34,35,36,37,38,39]]),
+      arrival(111,111,"B",[162,90,36,50]),
+      arrival(111,111,"C",[66,90,36,50]),
+      arrival(111,111,"D",[210,90,36,50]),
+      arrival(116,41,"",[49,81,46,61],[[31,32,33,34,35,36,37]]),
+      arrival(121,41,"",[169,81,46,61],[[31,32,33,34,35,36,37],[0,1,2,3,4,5,6,7,8,9,10,11,31,32,33,34,35,36,37]]),
+      arrival(132,132,"B",[162,90,36,50]),
+      arrival(132,132,"C",[66,90,36,50]),
+      arrival(132,132,"D",[210,90,36,50]),
+      arrival(65,65,"B",[161,95,38,42]),
+      arrival(141,65,"",[169,95,38,42],[[20,21,22,23,24,25,26]]),
+      arrival(142,142,"B",[160,88,45,47]),
+      arrival(144,144,"B",[168,81,64,63],[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,48,49,50]]),
+      arrival(192,86,"",[56,81,48,54],[[33,34],[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,33,34]]),
+      arrival(48,48,"B",[152,84,32,40]),
+      arrival(152,152,"B",[170,89,54,38],[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,26,27,28,29,30]]),
+      arrival(97,59,"",[168,88,23,44]),
+      arrival(37,37,"B",[149,99,34,37],[],true),
+      arrival(71,71,"B",[162,90,37,40],[],true),
+      arrival(64,64,"B",[160,81,40,48],[],true),
+      failedCall(149,33,17),
+      failedCall(48,34,17),
+      failedCall(152,40,17),
+      failedCall(132,34,17),
       transform('ragnar','Ragnar’s double',0x37c14,[48,37,19]),
       transform('hero-male','Hero’s double, male',0x373e4,[48,18,27]),
       transform('hero-female','Hero’s double, female',0x38177,[48,18,27]),

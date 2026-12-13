@@ -89,6 +89,7 @@ def check_sample(record, key, frame, symbols, rgb_at):
 def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs = json.loads(Path(__file__).with_name('dw4-remaining-motion-refs.json').read_text())
     refs.update(json.loads(Path(__file__).with_name('dw4-outcome-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-reinforcement-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
@@ -97,7 +98,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 160
+    assert sum(map(len, trials.values())) == 192
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -142,6 +143,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             monster = C.c_uint8.from_address(symbols['RAM'] + 0x440).value
             assert all(record.get('monsterId', 0) == monster for record in records)
             samples, messages, enemy_records = defaultdict(list), defaultdict(list), {}
+            enemy_groups = {}
             for record in records:
                 start = record['sheet']['observedStart']
                 end = record['sheet']['observedStableFrame']
@@ -163,16 +165,20 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 else:
                     msg = record['nativeSpellMessage']
                 messages[record['replay']['messageFrame']].append(msg)
+                enemy_groups.update(record['replay'].get('enemyGroups', []))
                 enemy_records.update(record['replay'].get('enemyRecords', []))
                 for frame_no, extra in record['replay'].get('messages', []):
                     messages[frame_no].append(extra)
 
-            for t in range(max(max(samples), max(messages), max(enemy_records, default=0)) + 1):
+            for t in range(max(max(samples), max(messages), max(enemy_records, default=0), max(enemy_groups, default=0)) + 1):
                 if caster < 0 and t % 30 == 0:
                     for offset in (hp_offset, 0x1248):
                         C.c_uint16.from_address(sram + offset).value = 900
                 button = player_input(t) if caster >= 0 else ('A' if (t+shift) % 19 < 2 else 'WAIT')
                 run(1, button)
+                if t in enemy_groups:
+                    observed = C.string_at(symbols['RAM'] + 0x440, 4).hex()
+                    assert observed == enemy_groups[t], (selector, t, observed)
                 if t in enemy_records:
                     observed = C.c_uint8.from_address(symbols['RAM'] + 0x440).value
                     assert observed == enemy_records[t], (selector, t, observed)
@@ -187,4 +193,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
         finally:
             for addr, ptr in old.items():
                 read_table[addr] = ptr
-    print('Verified 160 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 192 player and enemy replays, battle messages, native timings and display pixels.')

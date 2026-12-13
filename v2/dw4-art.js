@@ -40,7 +40,7 @@ const ForgeDW4Art=(()=>{
       const raw=[63,...r.subarray(pp+1+i*3,pp+4+i*3)];if(raw.some(c=>c>63))throw Error('Invalid NES palette');return raw.map(c=>ForgeCore.NES[c]);
     });return {tiles,palettes};
   }
-  function enemy(r,id){
+  function enemy(r,id,visibleParts){
     check(r);if(!Number.isInteger(id)||id<0||id>=194)throw Error('Invalid monster record ID');
     const [,bank,layout]=ForgeDW4MonsterLayouts[id],{tiles,palettes}=graphics(r,id,bank);
     const parts=layout.map(([x,y,t,p,f,behind])=>{
@@ -48,6 +48,7 @@ const ForgeDW4Art=(()=>{
       return {x,y,indices:tiles[t],palette:palettes[p],fx:!!(f&1),fy:!!(f&2),transparent:true};
     });
     const w=Math.ceil(Math.max(...parts.map(p=>p.x+8))/8)*8,h=Math.ceil(Math.max(...parts.map(p=>p.y+8))/8)*8;
+    if(visibleParts)return ForgeDWEventArt.composeVisibleParts(parts,w,h,visibleParts);
     return ForgeNESBossCore.crop(ForgeExplorerCore.compose(parts,w,h),{x:0,y:0,w,h},{trim:true});
   }
   // The native transformation routine rewrites CHR-RAM incrementally. These
@@ -224,6 +225,7 @@ const ForgeDW4Art=(()=>{
         paint(ForgeExplorerCore.tile(planes,0,'Nes2'),8*x,8*y,palette);
       }));
     }
+    if(clip.arrivingMonsterId!==undefined)stamp(enemy(r,clip.arrivingMonsterId,state.visibleParts),0,0);
     if(state.enemies){
       const pose=enemy(r,clip.monster);
       for(const [x,y] of state.enemies)stamp(pose,x,y);
