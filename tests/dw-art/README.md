@@ -487,3 +487,19 @@ The US cartridge produced 38 additional caster-specific clips across seven spell
 Resisted casts preserve the result message at its observed position below the caster announcement, including the two-line death-spell message. Successful status clips show Ragnar’s SL, SR or CF status. In the five lethal casts, the HUD turns red four NTSC frames after the announcement, shows zero HP 49 frames later, and switches to DE on the following frame. The timed HP support for the controlled encounter ends before the cast. The replay independently checks zero HP in the party record when the result message appears and when the HUD reaches DE.
 
 These clips bring the Dragon Warrior IV catalog to 784 combat/event entries and 1,132 named entries.
+
+## Stat, healing and protection spells in development 2.1.42
+
+These 31 caster-specific clips show the result text after the cast announcement. The verified region includes the native line breaks, pauses between rows, final hold and clear. The enemy field remains stationary throughout the sampled result text, including Spectet’s Bounce and Ironize messages.
+
+| Spells | Clips | Result shown on the US ROM |
+|---|---:|---|
+| Defence and Sap | 14 | Nine casts lower Ragnar’s displayed Defense Power by 7 or 14 points. Five casts display the resistance message. |
+| Upper and Increase | 7 | Seven named casters receive defense increases ranging from 22 to 240 points in these encounters. |
+| SpeedUp | 1 | Pixie’s Agility increases by 15 points. |
+| Heal, Healall, Healus and Healusall | 7 | Each message names the caster whose wounds heal. The ROM does not display a recovery amount. |
+| Bounce and Ironize | 2 | Spectet’s radiant wall and ironization each produce a two-line result that holds for 47 NTSC frames. |
+
+The native replay checks the battle record on every frame from just before the announcement through the result. It follows Ragnar’s defense, the active enemy’s defense, agility or HP, and Spectet’s relevant status flags. Across the seven healing encounters the enemy recovered 7 to 29 HP. The five resisted casts left Ragnar’s defense unchanged.
+
+The catalog now contains 815 Dragon Warrior IV combat/event clips and 1,163 named entries.

@@ -24,6 +24,7 @@ Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-do
 Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-staff-and-wave-refs.json',import.meta.url),'utf8')));
 Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-status-attack-refs.json',import.meta.url),'utf8')));
 Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-enemy-spell-outcome-refs.json',import.meta.url),'utf8')));
+Object.assign(roster.dw4,JSON.parse(readFileSync(new URL('../tests/dw-art/dw4-stat-and-healing-refs.json',import.meta.url),'utf8')));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 let count=0;
 for(const [game,r] of Object.entries(refs)){
@@ -42,7 +43,7 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,1262);assert.equal(rosterFrames,4585);
+assert.equal(rosterSheets,1293);assert.equal(rosterFrames,4672);
 // All native combat records are covered, excluding noncombat special records.
 for(const [game,start,end,exclude] of [['dw2',1,82,[]],['dw3',0,138,[135]],['dw4',0,193,[173]]]){
   const covered=new Set([start,...Object.values(roster[game]).filter(c=>!c.caster).map(c=>c.monsterId)]);
@@ -74,7 +75,7 @@ assert.deepEqual([0,1,2,3,4].map(id=>playerCasts.filter(c=>c.caster.id===id).len
 assert.equal(new Set(playerCasts.map(c=>c.caster.id+'/'+c.spellName)).size,66);
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('63 original/acquisition event references, five original sheets, 4585 roster combat frames and 1262 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('63 original/acquisition event references, five original sheets, 4672 roster combat frames and 1293 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);

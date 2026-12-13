@@ -206,6 +206,22 @@ const ForgeDW4RemainingMotion=(() => {
         [['normal',redDelay],['red',hpDelay],['zeroHP',1]],'dead');
       return {...entry,encounterSelector:selector};
     }
+    // Battle text uses a different apostrophe from the item menu. Keep the
+    // observed line breaks and the duration of each successive row reveal.
+    function spellMessage(monster,selector,spell,outcome,y,lines,holds){
+      const alphabet=' 0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      const rows=lines.map(line=>Array.from(line,char=>{
+        if(char==="'")return 107;
+        if(char==='.')return 110;
+        const glyph=alphabet.indexOf(char);
+        if(glyph<0)throw Error('Unknown battle message glyph');
+        return glyph;
+      }));
+      const steps=holds.map((duration,count)=>[count,duration]);
+      const id=spell.toLowerCase()+'-'+outcome.replaceAll(' ','-');
+      const entry=textOutcome(monster,id,spell,outcome,'spell',rows.length,rows,steps,y);
+      return {...entry,encounterSelector:selector};
+    }
     function resistedSpell(monster,selector,spell,y){
       const deathSpell=spell==='Beat'||spell==='Defeat';
       const rows=deathSpell?[[54,11,17,24,11,28,0,14,25,15,29,24,107,30,0,26,11,29,29],[11,33,11,35,110]]:[resistedLine];
@@ -231,6 +247,63 @@ const ForgeDW4RemainingMotion=(() => {
     }
     return [
       ...chaosOutcomes(),
+      spellMessage(73,46,'Bounce','radiant wall',160,
+        ["A radiant wall of lights","appears before Spectet."],[39,2,47]),
+      resistedSpell(81,88,'Defence',168),
+      resistedSpell(92,32,'Defence',168),
+      resistedSpell(16,72,'Defence',160),
+      resistedSpell(143,185,'Defence',160),
+      spellMessage(92,32,'Defence','defense down',168,
+        ["Ragnar's Defense Power","goes down 7 points."],[27,1,17]),
+      spellMessage(16,72,'Defence','defense down',160,
+        ["Ragnar's Defense Power","goes down 7 points."],[27,1,17]),
+      spellMessage(81,88,'Defence','defense down',168,
+        ["Ragnar's Defense Power","goes down 7 points."],[27,1,17]),
+      spellMessage(108,126,'Defence','defense down',160,
+        ["Ragnar's Defense Power","goes down 7 points."],[27,2,17]),
+      spellMessage(143,185,'Defence','defense down',160,
+        ["Ragnar's Defense Power","goes down 7 points."],[27,2,17]),
+      spellMessage(15,20,'Heal','wounds heal',160,
+        ["Healer's wounds heal."],[28,22]),
+      spellMessage(184,27,'Heal','wounds heal',160,
+        ["Xemime's wounds heal."],[28,17]),
+      spellMessage(55,64,'Heal','wounds heal',168,
+        ["Butterfly Dragon's","wounds heal."],[28,1,17]),
+      spellMessage(40,18,'Heal','wounds heal',168,
+        ["Chameleon Humanoid's","wounds heal."],[28,1,17]),
+      spellMessage(78,94,'Healall','wounds heal',160,
+        ["Curer's wounds heal."],[28,17]),
+      spellMessage(41,136,'Healus','wounds heal',160,
+        ["Podokesaur's wounds","heal."],[28,1,17]),
+      spellMessage(128,151,'Healusall','wounds heal',168,
+        ["King Healer's wounds","heal."],[28,1,17]),
+      spellMessage(163,124,'Increase','defense up',168,
+        ["Balakooda's Defense","Power goes up 77 points."],[28,2,17]),
+      spellMessage(193,194,'Increase','defense up',160,
+        ["Bakor's Defense Power","goes up 125 points."],[28,1,17]),
+      spellMessage(73,46,'Ironize','ironized',160,
+        ["Spectet becomes","ironized."],[37,1,47]),
+      resistedSpell(68,82,'Sap',160),
+      spellMessage(6,25,'Sap','defense down',160,
+        ["Ragnar's Defense Power","goes down 14 points."],[27,2,17]),
+      spellMessage(150,65,'Sap','defense down',160,
+        ["Ragnar's Defense Power","goes down 14 points."],[27,2,17]),
+      spellMessage(68,82,'Sap','defense down',160,
+        ["Ragnar's Defense Power","goes down 14 points."],[27,2,17]),
+      spellMessage(84,100,'Sap','defense down',168,
+        ["Ragnar's Defense Power","goes down 14 points."],[27,2,17]),
+      spellMessage(43,34,'SpeedUp','agility up',160,
+        ["Pixie's Agility goes up","15 points."],[40,1,17]),
+      spellMessage(185,22,'Upper','defense up',160,
+        ["Lava Doll's Defense","Power goes up 22 points."],[28,2,17]),
+      spellMessage(9,30,'Upper','defense up',160,
+        ["Lilypa's Defense Power","goes up 30 points."],[28,1,17]),
+      spellMessage(108,126,'Upper','defense up',160,
+        ["Rhinoband's Defense","Power goes up 225","points."],[28,1,1,17]),
+      spellMessage(134,165,'Upper','defense up',168,
+        ["Master Malice's Defense","Power goes up 240","points."],[28,1,1,17]),
+      spellMessage(66,86,'Upper','defense up',160,
+        ["Ouphnest's Defense Power","goes up 195 points."],[28,1,22]),
       deathStatus(74,120,'Sacrifice','sacrifice-status',hp900,5,35),
       resistedSpell(161,127,'Beat',160),
       resistedSpell(84,100,'Beat',168),

@@ -172,6 +172,17 @@ def verify_encounter_bounds(lib, rom, symbols, run, checkpoint):
     print('Verified three in-range selectors and two out-of-range reads into the graphics-bank table.')
 
 
+# SRAM offsets and widths in the US battle records for Ragnar and enemy slot 0.
+BATTLE_STATS = {
+    'ragnarDefense': (0x1213, 2),
+    'enemyDefense': (0x1277, 2),
+    'enemyAgility': (0x1274, 1),
+    'enemyHP': (0x127e, 2),
+    'enemyBounceFlags': (0x1279, 1),
+    'enemyIronizeFlags': (0x127b, 1),
+}
+
+
 def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs = json.loads(Path(__file__).with_name('dw4-remaining-motion-refs.json').read_text())
     refs.update(json.loads(Path(__file__).with_name('dw4-outcome-refs.json').read_text()))
@@ -182,6 +193,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs.update(json.loads(Path(__file__).with_name('dw4-staff-and-wave-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-status-attack-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-enemy-spell-outcome-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-stat-and-healing-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
@@ -193,7 +205,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False), replay.get('hpSupportEnd', -1))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 337
+    assert sum(map(len, trials.values())) == 368
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -217,7 +229,18 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             samples, messages, enemy_records = defaultdict(list), defaultdict(list), {}
             enemy_groups = {}
             zero_hp_frames = set()
+            battle_stats = defaultdict(list)
             for record in records:
+                replay = record['replay']
+                if 'battleStat' in replay:
+                    stat = replay['battleStat']
+                    changes = stat['changes']
+                    last = replay['messageFrame'] + 1
+                    assert changes[0][0] == record['sheet']['observedStart'] - 1
+                    for (first, value), end in zip(changes, [t for t, _ in changes[1:]] + [last]):
+                        assert first < end <= last
+                        for tick in range(first, end):
+                            battle_stats[tick].append((stat['field'], value))
                 zero_hp_frames.update(record['replay'].get('zeroHPFrames', []))
                 preceding = record['replay'].get('precedingFlash')
                 if preceding:
@@ -263,6 +286,10 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                         C.c_uint16.from_address(sram + offset).value = 900
                 button = player_input(t) if caster >= 0 else ('A' if (t+shift) % 19 < 2 else 'WAIT')
                 run(1, button)
+                for field, expected in battle_stats.get(t, ()):
+                    offset, width = BATTLE_STATS[field]
+                    observed = int.from_bytes(C.string_at(sram + offset, width), 'little')
+                    assert observed == expected, (selector, t, field, expected, observed)
                 if t in zero_hp_frames:
                     assert C.c_uint16.from_address(sram + hp_offset).value == 0, (selector, t, 'HP')
                 if t in enemy_groups:
@@ -279,4 +306,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 for msg in messages.get(t, ()):
                     text = cast_message(rom, symbols)
                     assert (' ' + msg + ' ') in (' ' + text + ' '), (selector, t, msg, text)
-    print('Verified 337 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 368 player and enemy replays, battle messages, native timings and display pixels.')
