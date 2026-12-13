@@ -132,6 +132,7 @@ function previewNamed(){
  if(!p)throw Error("Could not decode "+asset.label);
  draw($("native-preview"),p);
  $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
+   (asset.purchase?" · "+(asset.purchase.bonusOfItemId!==undefined?"native bonus on "+asset.purchase.nativePrice+" gold purchase":"native purchase: "+asset.purchase.nativePrice+" gold"):"")+
    (asset.animation?" · "+asset.animation.frames.length+" aligned frames; ZIP includes timing and individual PNGs":"")+
    (asset.animation?.kind==="native-screen-overlay"?" · palette swatch for full 256×240 viewport":"")+
    (asset.animation?.viewport?.mode==="nes-grayscale-mask"?" · viewport grayscale effect":"")+

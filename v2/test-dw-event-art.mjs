@@ -25,7 +25,7 @@ for(const [game,r] of Object.entries(refs)){
   }
   assert.ok(ForgeDWEventArt.supports(game));
 }
-assert.equal(count,38);
+assert.equal(count,63);
 let rosterFrames=0,rosterSheets=0;
 for(const entries of Object.values(roster))for(const clip of Object.values(entries)){
   rosterSheets++;
@@ -34,7 +34,7 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,840);assert.equal(rosterFrames,3400);
+assert.equal(rosterSheets,925);assert.equal(rosterFrames,3570);
 // All native combat records are covered, excluding noncombat special records.
 for(const [game,start,end,exclude] of [['dw2',1,82,[]],['dw3',0,138,[135]],['dw4',0,193,[173]]]){
   const covered=new Set([start,...Object.values(roster[game]).map(c=>c.monsterId)]);
@@ -56,9 +56,14 @@ for(const phase of [1,2,3,4,5,6,7]){
 assert.equal(stages.length,79);assert.deepEqual(Object.values(ForgeDW4NecroMotion).map(d=>d.states.length),[65,65,64,28,167,430,79]);
 assert.equal(Object.values(ForgeDW4NecroMotion).reduce((n,d)=>n+d.maskTracks.length,0),11);
 assert.equal(Object.values(roster.dw3).filter(c=>c.nativeCriticalMessage&&c.monsterId===124).length,1);
+for(const [g,n] of [['dw2',37],['dw3',50],['dw4',60]]){
+  const spells=Object.values(roster[g]).filter(c=>c.spellName);
+  assert.equal(new Set(spells.map(c=>c.monsterId+'/'+c.spellName.toLowerCase())).size,n);
+  assert.equal(spells.length,n);
+}
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('38 original/acquisition event references, five original sheets, 3400 roster combat frames and 840 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('63 original/acquisition event references, five original sheets, 3570 roster combat frames and 925 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);
@@ -80,6 +85,7 @@ for(const [game,expected] of Object.entries(refs)){
     assert.equal(a.frames.length,new Set(a.frames.map(f=>f.key)).size);
     assert.ok(a.frames.every(f=>f.x>=0&&f.y>=0&&f.x+f.w<=sheet.w&&f.y+f.h<=sheet.h&&f.w===a.frameWidth&&f.h===a.frameHeight));
     for(const [i,f] of a.frames.entries())for(const e of a.frames.slice(i+1))assert.ok(f.x+f.w<=e.x||e.x+e.w<=f.x||f.y+f.h<=e.y||e.y+e.h<=f.y);
+    if(rr?.spellName){assert.equal(a.spellName,rr.spellName);assert.equal(a.nativeActionKind,rr.nativeActionKind||'spell');}
     if(rr?.effect==='overlay')assert.deepEqual(a.viewport,{w:256,h:240,mode:'solid-color-overlay',paletteIndex:rr.paletteCode??16});
     if(rr?.effect==='gray')assert.deepEqual(a.viewport,{w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:48});
     for(const f of a.frames){
@@ -91,7 +97,22 @@ for(const [game,expected] of Object.entries(refs)){
       assert.equal(f.visible,frameRef.nativeOpaquePixels>0);
     }
     assert.ok(a.timeline.every(f=>a.frames.some(p=>p.key===f.key)&&Number.isInteger(f.durationFrames)&&f.durationFrames>0));
-    const registered=animations.find(x=>x.label===clip.label);assert.deepEqual(registered.animation,a);compare(registered.render(),e);
+    const registered=animations.find(x=>x.label===clip.label);assert.deepEqual(registered.animation,a);
+    if(rr?.legacyLabel)assert.equal(registered.id,"combat-animations-"+rr.legacyLabel.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+clip.id);
+    compare(registered.render(),e);
+  }
+  if(game==='dw2'){
+    const shopRefs=Object.entries(expected.acquisition).filter(([,e])=>e.shopRow!==undefined);
+    assert.equal(shopRefs.length,25);
+    const bought=new Set([59,60,...shopRefs.filter(([,e])=>e.bonusOfItemId===undefined).map(([,e])=>e.itemId)]);
+    assert.deepEqual([...bought].sort((a,b)=>a-b),[...new Set(source.r.subarray(0x19f8a,0x19f8a+19*6))].filter(v=>v!==0).sort((a,b)=>a-b));
+    for(const [key,e] of shopRefs){
+      assert.equal(e.goldBefore-e.goldAfter,e.nativePrice);assert.ok(e.inventoryCountAfter>e.inventoryCountBefore);
+      const a=acq.find(a=>a.id.endsWith('-'+key));assert.ok(a,key);
+      assert.equal(a.purchase.itemId,e.itemId);assert.equal(a.purchase.nativePrice,e.nativePrice);
+      const wrong=source.r.slice();wrong[0x19f8a+e.shopRow*6+e.shopSlot]^=1;
+      assert.throws(()=>ForgeDWEventArt.acquisition(game,wrong,key),/shop table/);
+    }
   }
   if(game==='dw4'){
     // A video frame can keep identical RGB while the PPU changes alpha.

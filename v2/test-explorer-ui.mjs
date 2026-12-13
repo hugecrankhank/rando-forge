@@ -110,15 +110,15 @@ if(romDir!==-1){
   window.jsnes=require("./emu/jsnes/jsnes.min.js");
   window.Snes9xCore={...core,create:()=>core.create(wasm)};
   const cases=[["mmx","mmx.smc",16,"Bosses","Boomer Kuwanger stage-intro pose"],["mmx3","mmx3.smc",26,"Bosses","Tunnel Rhino stage-intro pose"],["mm7","mm7.smc",28,"Bosses","Shirokumachine GTV attack pose with effect"],["mmx2","mmx2.smc",16,"Characters","X"],["ct","ct.sfc",103,"Characters","Crono"],["smw","smw.sfc",12,"Bosses","Wendy pipe pose"]];
-  cases.push(...[["cvdx","cvdx.smc",18,"Characters","Richter airborne whip extension"],["terra","terra.smc",20,"Characters","Elle walking"],["mm1","mm1.nes",12,"Enemies","Helmet rotor robot"],["mm2","mm2.nes",22,"Enemies","Wood Man stage bat robot"],["mm3","mm3.nes",20,"Bosses","Top Man stage-intro pose"],["mm4","mm4.nes",21,"Bosses","Bright Man stage-intro pose"],["mm5","mm5.nes",19,"Bosses","Napalm Man stage-intro pose"],["mm6","mm6.nes",19,"Bosses","Tomahawk Man stage-intro pose"],["bm","bm.nes",10,"Enemies","Cavern creature"],["cv1","cv1.nes",11,"Enemies","Stage 1 zombie walking"],["cv2","cv2.nes",27,"Characters","Simon rear-facing pose"],["cv3","cv3.nes",10,"Characters","Trevor kneeling"],["glr","glr.nes",26,"Enemies","Red corridor drone"],["crys","crys.nes",10,"Characters","Hero front-facing"],["dw1","dw1.nes",132,"Characters","Tantegel guard (side pose)"],["dw2","dw2.nes",314,"Characters","Moonbrooke soldier (front pose)"],["dw3","dw3.nes",530,"Characters","Hero\u2019s mother (side pose)"],["ff1","ff1.nes",148,"Enemies","Imp"],["dw4","dw4.nes",758,"Characters","Royal guard (front pose)"]]);
+  cases.push(...[["cvdx","cvdx.smc",18,"Characters","Richter airborne whip extension"],["terra","terra.smc",20,"Characters","Elle walking"],["mm1","mm1.nes",12,"Enemies","Helmet rotor robot"],["mm2","mm2.nes",22,"Enemies","Wood Man stage bat robot"],["mm3","mm3.nes",20,"Bosses","Top Man stage-intro pose"],["mm4","mm4.nes",21,"Bosses","Bright Man stage-intro pose"],["mm5","mm5.nes",19,"Bosses","Napalm Man stage-intro pose"],["mm6","mm6.nes",19,"Bosses","Tomahawk Man stage-intro pose"],["bm","bm.nes",10,"Enemies","Cavern creature"],["cv1","cv1.nes",11,"Enemies","Stage 1 zombie walking"],["cv2","cv2.nes",27,"Characters","Simon rear-facing pose"],["cv3","cv3.nes",10,"Characters","Trevor kneeling"],["glr","glr.nes",26,"Enemies","Red corridor drone"],["crys","crys.nes",10,"Characters","Hero front-facing"],["dw1","dw1.nes",132,"Characters","Tantegel guard (side pose)"],["dw2","dw2.nes",355,"Characters","Moonbrooke soldier (front pose)"],["dw3","dw3.nes",562,"Characters","Hero\u2019s mother (side pose)"],["ff1","ff1.nes",148,"Enemies","Imp"],["dw4","dw4.nes",795,"Characters","Royal guard (front pose)"]]);
   cases.push(["ff1","ff1.nes",148,"Bosses","CHAOS"]);
-  for(const [game,count,group,refFile,id] of [["dw1",132,"Bosses","dw1-refs",39],["dw1",132,"Item labels","dw1-items-refs",0],["dw2",314,"Bosses","dw2-refs",82],["dw2",314,"Item labels","dw2-items-refs",1],["dw3",530,"Item labels","dw3-items-refs",0],["dw3",530,"Bosses","dw3-monster-refs",133],["dw4",758,"Item labels","dw4-items-refs",14],["dw4",758,"Bosses","dw4-monster-refs",174]]){
+  for(const [game,count,group,refFile,id] of [["dw1",132,"Bosses","dw1-refs",39],["dw1",132,"Item labels","dw1-items-refs",0],["dw2",355,"Bosses","dw2-refs",82],["dw2",355,"Item labels","dw2-items-refs",1],["dw3",562,"Item labels","dw3-items-refs",0],["dw3",562,"Bosses","dw3-monster-refs",133],["dw4",795,"Item labels","dw4-items-refs",14],["dw4",795,"Bosses","dw4-monster-refs",174]]){
     const ref=JSON.parse(read("../tests/dw-art/"+refFile+".json"))[id];refs[[game,group,ref.name].join("/")]=ref;
     cases.push([game,game+".nes",count,group,ref.name]);
   }
   for(const [id,ref] of Object.entries(JSON.parse(read("../tests/dw-art/dw4-necrosaro-refs.json")))){
     refs[["dw4","Bosses",ref.name].join("/")]=ref;
-    cases.push(["dw4","dw4.nes",758,"Bosses",ref.name]);
+    cases.push(["dw4","dw4.nes",795,"Bosses",ref.name]);
   }
   const eventRefs=JSON.parse(read("../tests/dw-art/dw-event-refs.json"));
   const rosterRefs=JSON.parse(read("../tests/dw-art/dw-roster-motion-refs.json"));
@@ -134,7 +134,7 @@ if(romDir!==-1){
     dw3:[["gold","Royal starting funds — acquisition"],["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"],["wing-of-wyvern","Wing of Wyvern — shop acquisition"],["cypress-stick","Cypress Stick — shop acquisition"],["clothes","Clothes — shop acquisition"],["club","Club — weapon shop acquisition"],["copper-sword","Copper Sword — weapon shop acquisition"],["wayfarers-clothes","Wayfarer's Clothes — shop acquisition"],["leather-armor","Leather Armor — shop acquisition"],["leather-shield","Leather Shield — shop acquisition"]],
     dw4:[["medical-herb","Medical Herb — shop acquisition"],["antidote-herb","Antidote Herb — shop acquisition"],["fairy-water","Fairy Water — shop acquisition"],["wing-of-wyvern","Wing of Wyvern — shop acquisition"],["club","Club — weapon shop acquisition"],["copper-sword","Copper Sword — weapon shop acquisition"],["thorn-whip","Thorn Whip — weapon shop acquisition"],["chain-sickle","Chain Sickle — weapon shop acquisition"]]
   };
-  const eventCounts={dw1:132,dw2:314,dw3:530,dw4:758};
+  const eventCounts={dw1:132,dw2:355,dw3:562,dw4:795};
   for(const [game,labels] of Object.entries(eventLabels)){
     for(const [id,label] of labels){
       refs[[game,"Item acquisition",label].join("/")]=eventRefs[game].acquisition[id];
@@ -157,8 +157,14 @@ if(romDir!==-1){
       cases.push([game,game+".nes",eventCounts[game],"Combat animations",clip.label]);
     }
   }
+  for(const [id,ref] of Object.entries(eventRefs.dw2.acquisition))if(ref.shopRow!==undefined){
+    refs[["dw2","Item acquisition",ref.label].join("/")]=ref;
+    cases.push(["dw2","dw2.nes",eventCounts.dw2,"Item acquisition",ref.label]);
+  }
+  const purchaseOnly=process.argv.includes("--purchase-only"),spellZIP=process.argv.includes("--spell-zip");
   const selector=process.argv.indexOf("--games"),games=selector<0?null:new Set((process.argv[selector+1]||"").split(","));
   const phaseSelector=process.argv.indexOf("--phase-zip"),phaseFilter=phaseSelector<0?null:new Set((process.argv[phaseSelector+1]||"").split(",").map(Number));
+  if(purchaseOnly)assert.ok(games?.size===1&&games.has("dw2"));
   if(phaseFilter)assert.ok(games?.size===1&&games.has("dw4")&&[...phaseFilter].every(n=>n>=1&&n<=7));
   if(games)for(const game of games)assert.ok(cases.some(c=>c[0]===game),"Unknown UI fixture game: "+game);
   const sha=b=>createHash("sha256").update(b).digest("hex");
@@ -181,11 +187,11 @@ if(romDir!==-1){
       entryMap.set(path,new Uint8Array(zip,start,size));at=start+size;
     }
     let expected=labels.length*2,seen=verifiedClipIds.get(game)||new Set();
-    for(const {key:cid,sheet,frames,label,finalFrame,continuation} of entries){
-      const slug=label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),asset="combat-animations-"+slug+"-"+cid;
+    for(const {key:cid,sheet,frames,label,finalFrame,continuation,spellName,nativeActionKind,legacyLabel} of entries){
+      const slug=(legacyLabel||label).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),asset="combat-animations-"+slug+"-"+cid;
       const path=game+"/animations/"+asset+"/animation.json";
       assert.ok(entryMap.has(path),path);const a=JSON.parse(decoder.decode(entryMap.get(path))),base=path.slice(0,-"animation.json".length);
-      assert.deepEqual(a.timeline,sheet.timeline);assert.equal(a.finalFrame,finalFrame||"normal");if(continuation)assert.deepEqual(a.continuation,continuation);
+      assert.deepEqual(a.timeline,sheet.timeline);assert.equal(a.finalFrame,finalFrame||"normal");if(continuation)assert.deepEqual(a.continuation,continuation);if(spellName){assert.equal(a.spellName,spellName);assert.equal(a.nativeActionKind,nativeActionKind||"spell");}
       assert.equal(sha(mockPixels(entryMap.get(game+"/tracker/1x/"+asset+".png"))),sheet.sha256);
       assert.equal(mockPixels(entryMap.get(game+"/tracker/8x/"+asset+".png")).length,sheet.w*sheet.h*4*64);
       for(const f of a.frames){
@@ -204,7 +210,7 @@ if(romDir!==-1){
     verifiedClipIds.set(game,seen);validatedPages.add(key);
     console.log(game,"animation range",page,entries.length,"clips and",expected,"ZIP entries passed");
   }
-  for(const [game,file,count,group,label] of cases.filter(c=>(!games||games.has(c[0]))&&!process.argv.includes("--animation-only")&&!process.argv.includes("--phase-only"))){
+  for(const [game,file,count,group,label] of cases.filter(c=>(!games||games.has(c[0]))&&!process.argv.includes("--animation-only")&&!process.argv.includes("--phase-only")&&(!purchaseOnly||refs[[c[0],c[3],c[4]].join("/")]?.shopRow!==undefined))){
     const bytes=new Uint8Array(fs.readFileSync(join(process.argv[romDir+1],file))),before=sha(bytes);
     await window.ForgeExplorer.load({name:file,size:bytes.length,arrayBuffer:async()=>bytes.buffer});
     assert.equal(rx("native-art").hidden,false,game);
@@ -215,6 +221,7 @@ if(romDir!==-1){
     if(!selected)for(const page of rx("native-page").children){rx("native-page").value=page.value;await rx("native-page").fire("change");selected=rx("native-asset").children.find(o=>o.textContent===label);if(selected)break;}
     assert.ok(selected,label);rx("native-asset").value=selected.value;await rx("native-asset").fire("change");
     const ref=refs[[game,group,label].join("/")];assert.equal(sha(rx("native-preview").data),ref.sha256);
+    if(ref.shopRow!==undefined)assert.ok(rx("native-message").textContent.includes(ref.nativePrice+" gold"));
     assert.equal(rx("native-play").hidden,group!=="Combat animations");
     assert.equal(rx("native-sheet").hidden,group!=="Combat animations");
     if(group==="Combat animations"){
@@ -239,7 +246,7 @@ if(romDir!==-1){
     assert.equal(sha(bytes),before);
     console.log(game,count,"named-art UI selection, 1x/8x canvas, ZIP and Bigger art handoff passed");
   }
-  if((!games||games.has("dw4"))&&!process.argv.includes("--animation-only")){
+  if((!games||games.has("dw4"))&&!process.argv.includes("--animation-only")&&!purchaseOnly){
     const bytes=new Uint8Array(fs.readFileSync(join(process.argv[romDir+1],"dw4.nes"))),before=sha(bytes);
     await window.ForgeExplorer.load({name:"dw4.nes",size:bytes.length,arrayBuffer:async()=>bytes.buffer});await rx("native-read").fire("click");
     rx("native-group").value="Combat animations";await rx("native-group").fire("change");
@@ -259,21 +266,21 @@ if(romDir!==-1){
     }
     assert.equal(sha(bytes),before);
   }
-  for(const game of Object.keys(eventCounts).filter(g=>(!games||games.has(g))&&!process.argv.includes("--phase-only"))){
+  for(const game of Object.keys(eventCounts).filter(g=>(!games||games.has(g))&&!process.argv.includes("--phase-only")&&!purchaseOnly)){
     const bytes=new Uint8Array(fs.readFileSync(join(process.argv[romDir+1],game+".nes"))),before=sha(bytes);
     await window.ForgeExplorer.load({name:game+".nes",size:bytes.length,arrayBuffer:async()=>bytes.buffer});
     await rx("native-read").fire("click");
     rx("native-group").value="Combat animations";await rx("native-group").fire("change");
     const pages=rx("native-page").children.slice();assert.ok(pages.length>=(game==="dw1"?1:2),"Expected animation pagination for "+game);
-    const required=allClips(game).filter(c=>!phaseFilter||phaseFilter.has(c.continuation?.phase)),requiredLabels=new Set(required.map(c=>c.label));
+    const required=allClips(game).filter(c=>(!phaseFilter||phaseFilter.has(c.continuation?.phase))&&(!spellZIP||c.spellName)),requiredLabels=new Set(required.map(c=>c.label));
     let checked=0;
     for(const page of pages){
       rx("native-page").value=page.value;await rx("native-page").fire("change");
-      if(phaseFilter&&!rx("native-asset").children.some(o=>requiredLabels.has(o.textContent)))continue;
+      if((phaseFilter||spellZIP)&&!rx("native-asset").children.some(o=>requiredLabels.has(o.textContent)))continue;
       await verifyAnimationPage(game);checked++;
     }
     assert.ok(required.every(c=>verifiedClipIds.get(game).has(c.key)));
-    if(!phaseFilter)assert.equal(verifiedClipIds.get(game).size,required.length);
+    if(!phaseFilter&&!spellZIP)assert.equal(verifiedClipIds.get(game).size,required.length);
     assert.equal(sha(bytes),before);
     console.log(game,checked,"animation ranges; all",required.length,"requested clips exported exactly once");
   }

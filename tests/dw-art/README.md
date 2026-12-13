@@ -229,3 +229,43 @@ A longer normal-controller replay from the original Green Dragon encounter (reco
 - Run test-dw-art.mjs and test-hub-rom-art.mjs against the same cartridges: 808 unchanged static native reference hashes and all 1,734 integrated assets, unique validated IDs and cartridge integrity.
 - Run test-explorer-ui.mjs with --rom-dir and --games dw4 --phase-only: all seven full-phase simulated playbacks, exact scheduled native durations, terminal artwork and sheet restoration; use --animation-only --phase-zip 1,2,3,4,5,6,7 to exhaustively verify the transformation-range ZIPs and their 1x/8x artwork, timeline and coordinate metadata. The normal exhaustive animation-range test remains available.
 - Existing five-game routing/native regression, Zelda enemy pose, Metroid enemy/boss and Super Metroid boss tests remain independent. No production site, main branch, ROM, artwork library, or release was modified. Reference work ran in FCEUmm with private ROMs and controlled native checkpoints, not in REA's UI. No reference emulator code, ROMs, game-art bytes, saves or images are shipped.
+
+## Native spell-by-enemy expansion and complete DWII shop inventory acquisition — development 2.1.29
+
+This pass adds **110 named assets**: 85 additional independently observed named spell/action clips and 25 II acquisition-message crops. The catalog now contains **1,844 named assets, 930 combat/event clips, 3,580 combat-frame references and 53 acquisition references**. All prior ordinary enemy and boss record coverage, critical-hit contexts and seven complete Necrosaro transformation phases remain intact.
+
+| Cartridge | Combat/event clips | Named spell/action contexts | Combat frame references | Acquisition artwork | All named entries |
+|---|---:|---:|---:|---:|---:|
+| I | 40 | — | 80 | 4 | 132 |
+| II | 168 | 37 | 505 | 30 | 355 |
+| III | 275 | 50 | 1,168 | 11 | 562 |
+| IV | 447 | 60 | 1,827 | 8 | 795 |
+| Total | 930 | 147 | 3,580 | 53 | 1,844 |
+
+### Spell names and native effect evidence
+
+The private FCEUmm reference replays exercised 410 previously initialized native encounter checkpoints across II–IV (81, 137 and 192 respectively). Native controller menu inputs were replayed for up to 1,600 video frames; the latter part of longer trials periodically restored controlled test-party HP to permit additional rounds, without modifying the enemy properties, battle routines or cartridge. The renderer keeps precise native timings, PPU grayscale masks and uniform-screen palette samples. The original frame hashes and independent captures verify the actual pixels. Spell names come from native battle-message glyph IDs immediately before/after the effect, not from a guessed AI or spell list. Reinforcement casts were attributed only to identifiable original battle records; II's isolated grayscale art is additionally verified against the target monster's previous static reference and all captured state changes during the pulse. The original 21 II grayscale sequences were independently re-replayed on their exact controller schedules to verify the actual spell names and each timed grayscale-on/off transition. Twenty generic labels now have a native spell name; the existing Hargon Explodet label and all legacy asset export IDs remain preserved.
+
+- **II:** 37 named spell/monster contexts across 11 different spells. In addition to already observed Sleep, Surround, Defence, Firebane, Defeat, Increase, Stopspell and Explodet, the new native cast observations include Heal, Firebal and Healall. Sixteen additional verified contexts include actual Malroth Healall, Healer Heal, Bazuzu Firebane/Explodet and other enemy-specific cast messages. A shared grayscale presentation is not a unique sprite design.
+- **III:** 50 named spell/monster contexts spanning 24 distinct observed spell names; 32 new contexts include Blaze, Beat, Heal, Healus, Healall and Healmore as well as additional casters for previously supported spells.
+- **IV:** 60 named spell/item/special-action contexts spanning 28 action names (26 spell names, Staff of Thunder item use, freezing waves special action); 37 new contexts include Beat, Blaze, Healmore, Sleepmore, Snowstorm, and actual Master Malice/Esturk freezing-waves messages. The flash samples were validated against the complete uniform native framebuffer and native palette RAM on every on-state.
+
+The animation JSON carries the observed action name and action kind; existing spell presentations remain their actual native grayscale or solid-color viewport effects, not invented projectiles or artwork. This is observed spell-context coverage, not a claim that all theoretical enemy AI choices, player spells or spell outcomes have been exercised.
+
+### II native shop acquisitions
+
+The cartridge's 19 six-slot shop rows at payload 0x19f8a and the original 16-bit item price table at 0x19ffc were independently identified by tracing the actual merchant's read routine. All 26 distinct buyable item IDs are covered. The two initial Midenhall herbs already had ordinary-controller purchase references. The additional 24 items were purchased in a controlled fixture selecting alternative **valid original shop row indices** at the native shop initialization; this did not replace shop goods, prices, names or the actual purchase code. Merchant location/greeting is from the initialized Midenhall checkpoint, so these are not claims that each shop was visited naturally in the world. The original purchase process ran with actual controller inputs and source ROM table values, with private party gold set to 60,000 (65,535 for the 65,000-gold Mink Coat). Each transaction independently confirmed all of:
+
+- Original cartridge shop row/slot and item ID, exact ROM-listed price, actual gold debit, and the item added to the original party inventory.
+- Actual native confirmation text from the screen, with every live glyph matched to the original cartridge's font and the normalized RGBA crop independently hashed. The shop renderer rejects mismatched original table/price pointers even before composing text.
+- Jailor's Key (item 57): original concealed tool-shop slot in row 17, native secret-offer dialogue, confirmation and 2,000-gold deduction. The subsequent confirmation purchases the actual key rather than treating a blank menu row as nonexistent.
+- The native Lottery Ticket bonus (item 51) was awarded alongside a verified purchase, confirmed by the additional inventory entry and native bonus-message crop. It is an acquisition, not a distinct buyable shop listing.
+
+These are native acquisition-message art crops, not stand-alone item icons. The existing chest and gold art and all earlier labels remain available. III/IV's additional shop/quest acquisitions beyond the earlier verified samples remain to be expanded, as do II nonshop quest/source acquisitions.
+
+### Regression
+
+- test-dw-event-art.mjs against four exact local cartridges: 3,580 combat-frame hashes, 930 sheet/timeline hashes, 53 acquisition-art hashes, all 26 original II buyable IDs, all 147 named action contexts, prior grayscale export IDs, source-row/price mismatch rejection, seven terminal transformation-art checks and ROM immutability.
+- test-dw-art.mjs and test-hub-rom-art.mjs: 808 previous static native hashes and 1,844 integrated named assets.
+- test-explorer-ui.mjs with --rom-dir /path/to/local/roms --games dw2 --purchase-only: all 25 new acquisition selections, 1x/8x PNG, item category ZIP, displayed price and Bigger Art handoff. With --animation-only --spell-zip, per-game II/III/IV tests verify each named action's sheets, frame ZIPs at both scales, action metadata and measured timings. DWIV --phase-only rechecks seven full transformation previews.
+- Existing original five-game routing and native synthetic tests are retained. Production, main, release assets, and Cloudflare are unchanged. Only original Forge decoder code, ROM-relative selectors, timing and verification metadata are stored. No ROM, captured image, save state, emulator binary/source or extracted sprite pixels are distributed.

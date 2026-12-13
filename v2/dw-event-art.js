@@ -23,10 +23,23 @@ const ForgeDWEventArt=(()=>{
     if(codes.length!==4||codes.some(n=>!Number.isInteger(n)||n<0||n>63))throw Error('Invalid native event palette');
     return codes.map(n=>ForgeCore.NES[n]);
   }
+  // Authentic shop table and price indices observed in the pinned DWII ROM.
+  // Keep the verification tied to the native row/slot, rather than silently
+  // treating an arbitrary inventory glyph crop as a verified transaction.
+  function shopPurchase(game,r,m){
+    if(game!=='dw2'||!m||![m.itemId,m.shopRow,m.shopSlot,m.nativePrice].every(Number.isInteger)||
+      m.itemId<1||m.itemId>63||m.shopRow<0||m.shopRow>=19||m.shopSlot<0||m.shopSlot>=6||m.nativePrice<1||m.nativePrice>65535)throw Error('Invalid native shop metadata');
+    const paid=m.bonusOfItemId??m.itemId;
+    if(!Number.isInteger(paid)||paid<1||paid>63||(m.bonusOfItemId!==undefined&&m.itemId!==51))throw Error('Invalid native shop bonus');
+    const item=r[0x19f8a+m.shopRow*6+m.shopSlot],at=0x19ffc+paid*2,price=r[at]|r[at+1]<<8;
+    if(item!==paid||price!==m.nativePrice)throw Error('Native shop table or price mismatch');
+    return {...m};
+  }
   function acquisition(game,r,id){
     const d=config(game,r),entry=ForgeDWEventLayouts[game].find(e=>e[0]===id);
     if(!entry)throw Error('Unknown acquisition event');
-    const [, ,rows,pal]=entry;
+    const [, ,rows,pal,shop]=entry;
+    if(shop)shopPurchase(game,r,shop);
     if(pal){
       const palette=colors(pal);
       if(rows.length!==4||rows.some(at=>!Number.isInteger(at)||at<0||at+16>r.length))throw Error('Invalid treasure tile source');
@@ -134,10 +147,11 @@ const ForgeDWEventArt=(()=>{
       const animation={schema:1,kind:clip.kind||'native-combat-effect',timingUnit:'NTSC video frames',loop:false,monsterId:clip.monster,
         frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
         timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
+      if(clip.spellName){animation.spellName=clip.spellName;animation.nativeActionKind=clip.nativeActionKind||'spell';}
       if(clip.kind==='native-screen-overlay')animation.viewport={w:256,h:240,mode:'solid-color-overlay',paletteIndex:clip.paletteCode};
       if(states.some(s=>s.mode==='gray'))animation.viewport={w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:0x30};
       const frame=key=>rosterFrame(game,r,clip,key);
-      return {id,label,animation,frame,render:()=>{
+      return {id,label,animation,legacyLabel:clip.legacyLabel,frame,render:()=>{
         const rgba=new Uint8ClampedArray(width*height*4);
         animation.frames.forEach(f=>{const p=frame(f.key);for(let y=0;y<h;y++)rgba.set(p.rgba.subarray(y*w*4,(y+1)*w*4),((f.y+y)*width+f.x)*4);});
         return {w:width,h:height,rgba};
@@ -178,8 +192,13 @@ const ForgeDWEventArt=(()=>{
     }).concat(rosterClips(game,r),game==='dw4'?transformationClips(r):[]);
   }
   function add(game,r,register){
-    for(const [id,label] of ForgeDWEventLayouts[game])register('Item acquisition',label,()=>acquisition(game,r,id),id);
-    for(const c of clips(game,r))register('Combat animations',c.label,c.render,c.id,{animation:c.animation});
+    for(const [id,label,,,shop] of ForgeDWEventLayouts[game])register('Item acquisition',label,()=>acquisition(game,r,id),id,shop?{purchase:shopPurchase(game,r,shop)}:{});
+    for(const c of clips(game,r)){
+      const details={animation:c.animation};
+      // Display newly identified spell names without renaming old exports.
+      if(c.legacyLabel)details.id='combat-animations-'+c.legacyLabel.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+c.id;
+      register('Combat animations',c.label,c.render,c.id,details);
+    }
   }
   return Object.freeze({supports,acquisition,frame,clips,rosterClips,composeVisibleParts,add});
 })();
