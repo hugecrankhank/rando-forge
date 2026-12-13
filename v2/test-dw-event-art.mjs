@@ -34,7 +34,7 @@ for(const entries of Object.values(roster))for(const clip of Object.values(entri
   }
   rosterFrames+=Object.keys(clip.frames).length;
 }
-assert.equal(rosterSheets,925);assert.equal(rosterFrames,3570);
+assert.equal(rosterSheets,968);assert.equal(rosterFrames,3656);
 // All native combat records are covered, excluding noncombat special records.
 for(const [game,start,end,exclude] of [['dw2',1,82,[]],['dw3',0,138,[135]],['dw4',0,193,[173]]]){
   const covered=new Set([start,...Object.values(roster[game]).map(c=>c.monsterId)]);
@@ -56,14 +56,14 @@ for(const phase of [1,2,3,4,5,6,7]){
 assert.equal(stages.length,79);assert.deepEqual(Object.values(ForgeDW4NecroMotion).map(d=>d.states.length),[65,65,64,28,167,430,79]);
 assert.equal(Object.values(ForgeDW4NecroMotion).reduce((n,d)=>n+d.maskTracks.length,0),11);
 assert.equal(Object.values(roster.dw3).filter(c=>c.nativeCriticalMessage&&c.monsterId===124).length,1);
-for(const [g,n] of [['dw2',37],['dw3',50],['dw4',60]]){
+for(const [g,n] of [['dw2',37],['dw3',50],['dw4',103]]){
   const spells=Object.values(roster[g]).filter(c=>c.spellName);
   assert.equal(new Set(spells.map(c=>c.monsterId+'/'+c.spellName.toLowerCase())).size,n);
   assert.equal(spells.length,n);
 }
 assert.ok(!ForgeDWEventArt.supports('z1'));
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('63 original/acquisition event references, five original sheets, 3570 roster combat frames and 925 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
+if(arg<0){console.log('63 original/acquisition event references, five original sheets, 3656 roster combat frames and 968 roster sheets structurally checked; use --rom-dir for cartridge tests.');process.exit(0);}
 function compare(p,ref){
   assert.equal(p.w,ref.w);assert.equal(p.h,ref.h);assert.equal(sha(p.rgba),ref.sha256);
   assert.equal(p.rgba.filter((v,i)=>i%4===3&&v>0).length,ref.nativeOpaquePixels);

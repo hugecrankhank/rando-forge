@@ -269,3 +269,19 @@ These are native acquisition-message art crops, not stand-alone item icons. The 
 - test-dw-art.mjs and test-hub-rom-art.mjs: 808 previous static native hashes and 1,844 integrated named assets.
 - test-explorer-ui.mjs with --rom-dir /path/to/local/roms --games dw2 --purchase-only: all 25 new acquisition selections, 1x/8x PNG, item category ZIP, displayed price and Bigger Art handoff. With --animation-only --spell-zip, per-game II/III/IV tests verify each named action's sheets, frame ZIPs at both scales, action metadata and measured timings. DWIV --phase-only rechecks seven full transformation previews.
 - Existing original five-game routing and native synthetic tests are retained. Production, main, release assets, and Cloudflare are unchanged. Only original Forge decoder code, ROM-relative selectors, timing and verification metadata are stored. No ROM, captured image, save state, emulator binary/source or extracted sprite pixels are distributed.
+
+## Dragon Warrior IV spell casts in development 2.1.30
+
+ROM Explorer adds 43 caster/spell combinations across 38 enemies. Seven spell names appear for the first time in the IV flash catalog, including Bounce and Ironize from Spectet, Sap from Ducksbill, SpeedUp from Pixie, Heal from Healer, Surround from Orc and Infernos from Conjurer. IV now has 103 named spell, item and special-action flashes among 490 combat/event clips. Its 838 entries bring the four-game catalog to 1,887.
+
+Each new entry has a complete native cast message identifying the caster and spell. The USA cartridge produced eight single-frame full-screen fills separated by normal frames for each of these casts. For every on-frame, the native replay checks all 61,440 displayed pixels and the active palette entries. The reference records give the native encounter selector, graphics record, message frame, effect boundaries and normalized frame/sheet hashes. The exported transparent frame represents the inactive overlay. The ZIP carries the full viewport dimensions and original NTSC timing.
+
+Reproduce the native check with an unstripped FCEUmm build at fb919fb and the revision-checked local cartridge:
+
+```sh
+python -B tests/dw-art/verify-necrosaro-native.py --core /path/to/fceumm_libretro.so --rom /path/to/dw4.nes --spell-flashes
+```
+
+The fixture reaches the overworld using the original startup sequence, selects native encounters, and replenishes Ragnar's HP in emulated memory to permit additional rounds. The game chooses its actions and runs its own battle and display code. This covers observed enemy casts. Player-cast spells and other enemy choices still require separate replays.
+
+The cartridge regressions checked 1,913 IV combat-frame hashes, eight acquisition-art hashes, all 490 timed sheets and all seven settled Necrosaro transformations. Across I–IV, all 1,887 named entries rendered. The simulated ROM Explorer ZIP check exported all 103 named IV action clips once, comparing their frame and sheet exports at 1× and 8×. In Chromium, Spectet's Ironize was selected, played and exported from the ordinary ROM Explorer controls.

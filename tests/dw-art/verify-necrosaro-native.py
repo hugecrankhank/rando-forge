@@ -22,6 +22,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--core", type=Path, required=True)
     ap.add_argument("--rom", type=Path, required=True)
+    ap.add_argument("--spell-flashes", action="store_true",
+                    help="Replay the verified Dragon Warrior IV caster and spell pairs")
     args = ap.parse_args()
     rom = args.rom.read_bytes()
     assert len(rom) == 524304 and rom[:4] == b"NES\x1a", "Expected USA iNES cartridge"
@@ -146,6 +148,11 @@ def main():
         sequence([('LEFT',16),('DOWN',100)]);checkpoint()
         run(100,'DOWN');checkpoint()
         sequence([('LEFT',64),('DOWN',240),('DOWN',240),('LEFT',100),('DOWN',150),('RIGHT',100)]);checkpoint()
+        if args.spell_flashes:
+            from verify_dw4_casts import verify_casts
+            verify_casts(lib, rom, symbols, run, checkpoint, lambda: frame, rgb_at)
+            assert args.rom.read_bytes() == rom, 'Source cartridge was changed'
+            return
         # Select the native Necrosaro encounter using a local CPU read hook on
         # encounter selectors only. Restore the read handlers after the setup.
         arr=(P*65536).from_address(symbols['ARead']);R=C.CFUNCTYPE(C.c_uint8,U)

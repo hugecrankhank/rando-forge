@@ -298,4 +298,61 @@ const ForgeDW4RemainingMotion=Object.freeze([
   {"id":"monster-188-spell-freezing-waves","label":"Esturk — Freezing waves screen flash","monster":188,"spellName":"Freezing waves","nativeActionKind":"special","w":8,"h":8,"pad":0,"cols":2,"kind":"native-screen-overlay","paletteCode":32,"paletteOffset":null,"states":[{"key":"normal","mode":"hidden"},{"key":"overlay","mode":"overlay"}],"timeline":[{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1}]},
   {"id":"monster-193-spell-snowstorm","label":"Bakor — Snowstorm screen flash","monster":193,"spellName":"Snowstorm","nativeActionKind":"spell","w":8,"h":8,"pad":0,"cols":2,"kind":"native-screen-overlay","paletteCode":18,"paletteOffset":null,"states":[{"key":"normal","mode":"hidden"},{"key":"overlay","mode":"overlay"}],"timeline":[{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1}]},
   {"id":"monster-193-spell-increase","label":"Bakor — Increase screen flash","monster":193,"spellName":"Increase","nativeActionKind":"spell","w":8,"h":8,"pad":0,"cols":2,"kind":"native-screen-overlay","paletteCode":16,"paletteOffset":null,"states":[{"key":"normal","mode":"hidden"},{"key":"overlay","mode":"overlay"}],"timeline":[{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1},{"key":"normal","durationFrames":1},{"key":"overlay","durationFrames":1}]}
-]);
+].concat([
+  // Each cast below produced eight single-frame fills, one normal frame apart.
+  // The native cast messages, palette reads and individual timings are in the
+  // corresponding cartridge replay fixtures.
+  [6,"Sap",16],
+  [11,"Blaze",38],
+  [13,"Surround",16],
+  [14,"Sleep",16],
+  [14,"Sleepmore",16],
+  [15,"Heal",16],
+  [27,"Surround",16],
+  [29,"IceBolt",18],
+  [33,"Sleepmore",16],
+  [36,"IceBolt",18],
+  [43,"SpeedUp",16],
+  [50,"Infernos",32],
+  [52,"Firebal",40],
+  [54,"Firebal",40],
+  [55,"Heal",16],
+  [57,"StopSpell",16],
+  [58,"Sleep",16],
+  [62,"Infernos",32],
+  [63,"Sleepmore",16],
+  [68,"Sap",16],
+  [69,"Defeat",20],
+  [72,"StopSpell",16],
+  [73,"Bounce",16],
+  [73,"Ironize",16],
+  [81,"Chaos",16],
+  [81,"Defence",16],
+  [92,"Defence",16],
+  [99,"Chaos",16],
+  [110,"Beat",20],
+  [117,"Snowstorm",18],
+  [119,"Infermore",32],
+  [119,"Infermost",32],
+  [136,"Surround",16],
+  [138,"Beat",20],
+  [146,"Blizzard",18],
+  [150,"Defence",16],
+  [150,"Sap",16],
+  [151,"Chaos",16],
+  [164,"Surround",16],
+  [171,"Firebal",40],
+  [184,"Heal",16],
+  [185,"Upper",16],
+  [189,"Healus",16]
+].map(([monster, spellName, paletteCode]) => ({
+  id: `monster-${monster}-spell-${spellName.toLowerCase()}`,
+  label: `${ForgeDW4MonsterLayouts[monster][0]} — ${spellName} screen flash`,
+  monster, spellName, paletteCode, nativeActionKind: 'spell',
+  kind: 'native-screen-overlay', paletteOffset: null,
+  w: 8, h: 8, pad: 0, cols: 2,
+  states: [{key: 'normal', mode: 'hidden'}, {key: 'overlay', mode: 'overlay'}],
+  timeline: Array.from({length: 15}, (_, i) => ({
+    key: i % 2 === 0 ? 'overlay' : 'normal', durationFrames: 1
+  }))
+}))));
