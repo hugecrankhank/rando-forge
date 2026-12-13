@@ -1,0 +1,863 @@
+{
+  "0": {
+    "name": "Cypress Stick",
+    "w": 103,
+    "h": 7,
+    "sha256": "48a296eb81b19ce304806eb0bf8ef48845cb198582c65018b58d60518c4e1ef5",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "1": {
+    "name": "Club",
+    "w": 31,
+    "h": 7,
+    "sha256": "65255e3d8cc712f0f9e9348212ada0ccc1e4a1383dd9111f698ca91cb899fc58",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "2": {
+    "name": "Copper Sword",
+    "w": 95,
+    "h": 7,
+    "sha256": "ca8e1d9c76c3308523817b2f781f5c7698152732a6c0db52e3f285160303411e",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "3": {
+    "name": "Magic Knife",
+    "w": 87,
+    "h": 7,
+    "sha256": "8901e44268c9f21e57e9d3ce850f52170c87c08cace0b9f840195ac9cca21d6b",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "4": {
+    "name": "Iron Spear",
+    "w": 79,
+    "h": 7,
+    "sha256": "2b53a3245e0e4fbb45cd9df138051ec926a25320dfbd2c7403de0d3ddbadb6d6",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "5": {
+    "name": "Battle Axe",
+    "w": 79,
+    "h": 7,
+    "sha256": "0fe86e8b290d83174fb5dafa2c8e07cc8f4da5f8b944513f058b80046c5bd505",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "6": {
+    "name": "Broad Sword",
+    "w": 87,
+    "h": 7,
+    "sha256": "63c7f7b4d3bd06d2b98437ef7f2356ba31e33152fbae6500a18f9229b1f3c005",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "7": {
+    "name": "Wizard's Wand",
+    "w": 103,
+    "h": 7,
+    "sha256": "3c04745d5eaa74d6d629ed552f423054c0741dd5f2838ac02ce73f36fe5406a9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "8": {
+    "name": "Poison Needle",
+    "w": 103,
+    "h": 7,
+    "sha256": "5ad4e4d50be89923edbd9fde2cf51f74ed0c19879c84816df588133094f595fd",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "9": {
+    "name": "Iron Claw",
+    "w": 71,
+    "h": 7,
+    "sha256": "b19d745c5ccb78e9bea497b20d3a664ded5bb54f494cf5b2c17a443d2c6bfca8",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "10": {
+    "name": "Thorn Whip",
+    "w": 79,
+    "h": 7,
+    "sha256": "9fd8dc2d65a10e57b61415be6134c774484102aa0470e15973f06dc0c23f629a",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "11": {
+    "name": "Giant Shears",
+    "w": 95,
+    "h": 7,
+    "sha256": "cbb615e9e16888027e8be67f661049f525e53b90a511b2488d6c6df26b596926",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "12": {
+    "name": "Chain Sickle",
+    "w": 95,
+    "h": 7,
+    "sha256": "534f49e01ad0ba42c1822ece7c3f78646aa0d6379884b58cb86ceb9307269290",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "13": {
+    "name": "Thor's Sword",
+    "w": 95,
+    "h": 7,
+    "sha256": "ef55481c8535926174ff42bd8282f2b30f09c24e45a486799a14576d07d6d636",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "14": {
+    "name": "Snowblast Sword",
+    "w": 119,
+    "h": 7,
+    "sha256": "3abf62e277cc2f38f6e8218d4110d6baee8881bdd27fe348e50c1b046966135c",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "15": {
+    "name": "Demon Axe",
+    "w": 71,
+    "h": 7,
+    "sha256": "0a4acf7bb76b1eb472ca5c97be213478d06237fcdd73113606ded6da7774cd6a",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "16": {
+    "name": "Staff of Rain",
+    "w": 103,
+    "h": 7,
+    "sha256": "8f56c733c48ac4be1e2093c721e47e52308ca596c4e00edfc62496061d89d0f8",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "17": {
+    "name": "Sword of Gaia",
+    "w": 103,
+    "h": 7,
+    "sha256": "8c794082c00e86b81a27507efdee2a0b40bbd0be119df14f24c249cc0d65bfd3",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "18": {
+    "name": "Staff of Reflection",
+    "w": 79,
+    "h": 15,
+    "sha256": "6b636f7fcf02ef6ab0a4a499a3c379773e35a8d6821a422d2cff3b6f6cd9d360",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "19": {
+    "name": "Sword of Destruction",
+    "w": 87,
+    "h": 15,
+    "sha256": "52caf3c68268d942c18171636396e821dbcc4c932cdfa4571699be3a0ae55120",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "20": {
+    "name": "Multi-edge Sword",
+    "w": 127,
+    "h": 7,
+    "sha256": "558b4361f78cf86ecf4250e991778c4d35b647f31dfcd2d2e1021321b713e070",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "21": {
+    "name": "Staff of Force",
+    "w": 111,
+    "h": 7,
+    "sha256": "f206c896b626b36735b68970420e5f56eb583f80aeb4ef207cf24c9f49525ba2",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "22": {
+    "name": "Sword of Illusion",
+    "w": 63,
+    "h": 15,
+    "sha256": "81abb7a61b33bf9e70d2f5dce2be94fd60b6ea5791b57477cfd1033f54ba3817",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "23": {
+    "name": "Zombie Slasher",
+    "w": 111,
+    "h": 7,
+    "sha256": "0e47c64ffdf357afae77c74d63db570b7bfdfc661f88c1c380b2829f005a07d6",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "24": {
+    "name": "Falcon Sword",
+    "w": 95,
+    "h": 7,
+    "sha256": "5db64c9adeae52d920be45e8bf8077aca6d8d6e8d041d71718704efff642c1bf",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "25": {
+    "name": "Sledge Hammer",
+    "w": 103,
+    "h": 7,
+    "sha256": "c9248a7e913044b332b8aa97c44453828ad52e78298bf298ee58e369d4ccb7a2",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "26": {
+    "name": "Thunder Sword",
+    "w": 103,
+    "h": 7,
+    "sha256": "43b8203373c67f7f177a4b9458b56fa22716707032469780db1aa803ae32edf9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "27": {
+    "name": "Staff of Thunder",
+    "w": 127,
+    "h": 7,
+    "sha256": "16c4c0a9d8a88347ede33a0d8840b8d827e90ba99812a1a9c0bac867b3f5872d",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "28": {
+    "name": "Sword of Kings",
+    "w": 111,
+    "h": 7,
+    "sha256": "849d2ccff07d53f8996520c225ee80c588fe283966298e86507e28945dba788e",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "29": {
+    "name": "Orochi Sword",
+    "w": 95,
+    "h": 7,
+    "sha256": "3eff0bb7a00a4cd0e4d19a359df19de3dcb3794e82fed1b9672c38b174720599",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "30": {
+    "name": "Dragon Killer",
+    "w": 103,
+    "h": 7,
+    "sha256": "b52653b42cedb570e1c06991a2ef848a50b0d14430ae547e94e3e3c2500f89cd",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "31": {
+    "name": "Staff of Judgment",
+    "w": 63,
+    "h": 15,
+    "sha256": "eb9638d9a8d79d50008b2ee55dfb8cc0feb132dd95f16938e7741e541b19ff9f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "32": {
+    "name": "Clothes",
+    "w": 55,
+    "h": 7,
+    "sha256": "08550837276ecd320952b3289e04160dd0dce961377d388c5885e5b6d5015f1c",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "33": {
+    "name": "Training Suit",
+    "w": 103,
+    "h": 7,
+    "sha256": "02e420223ff3c99ebc2533ddb2d7b8197232417a2e22b17c88c3ab61e164e22f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "34": {
+    "name": "Leather Armor",
+    "w": 103,
+    "h": 7,
+    "sha256": "7dd5fdb96e9ded33614d0be510bdd965837c21a27a4583ea0576fac3038a5c21",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "35": {
+    "name": "Flashy Clothes",
+    "w": 111,
+    "h": 7,
+    "sha256": "b11c5045bbda0e5664ab5369ce3772af2f2124610bb501e593754711cfabfa18",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "36": {
+    "name": "Half Plate Armor",
+    "w": 127,
+    "h": 7,
+    "sha256": "d7f99689191cea4285821f0039ace9afce14a8337c12b2d8318c12710e4a3fa2",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "37": {
+    "name": "Full Plate Armor",
+    "w": 127,
+    "h": 7,
+    "sha256": "0532b36ca7a9e3877cbfb465ce69b074786699165965ab90a1dce35d5f7a9756",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "38": {
+    "name": "Magic Armor",
+    "w": 87,
+    "h": 7,
+    "sha256": "445e45cf0df025d20c0d2cb5878757f0df2f8d69748e9defeed9c5a0311b7ccc",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "39": {
+    "name": "Cloak of Evasion",
+    "w": 127,
+    "h": 7,
+    "sha256": "16fba6c3b71c01991583d15f2939ca0fbab828ae64d7f535b1191583206ce5c2",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "40": {
+    "name": "Armor of Radiance",
+    "w": 63,
+    "h": 15,
+    "sha256": "19900a31c86ff391ec6b1ced6704ad76df660e3384dee1083ae99bc78e13a9ea",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "41": {
+    "name": "Iron Apron",
+    "w": 79,
+    "h": 7,
+    "sha256": "a7fd473810431dadaaa997b2ff5a60ae5c515d7785e2a59504389bc009f68a03",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "42": {
+    "name": "Animal Suit",
+    "w": 87,
+    "h": 7,
+    "sha256": "881a12e27459c24a60ec738386e3ac5064954a0d45e90b39172982e8d0d7e743",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "43": {
+    "name": "Fighting Suit",
+    "w": 103,
+    "h": 7,
+    "sha256": "a89e2a5cd7fafe9fd4e744ebae196af03be77fdae30b73487d48aafb0047e80b",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "44": {
+    "name": "Sacred Robe",
+    "w": 87,
+    "h": 7,
+    "sha256": "55bbc6ae12d795e1210b971d0ba763dde63372bea2faa180fbe51c9d72af54ab",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "45": {
+    "name": "Armor of Hades",
+    "w": 111,
+    "h": 7,
+    "sha256": "e3132fd7d6f5fa7089b41bb981e554cbb0f6f5d56e5e48457a852d38c46d28a0",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "46": {
+    "name": "Water Flying Cloth",
+    "w": 95,
+    "h": 15,
+    "sha256": "1c3e3f1ce947bb6481bf55850c505e588daa99f21b0648adc9f91318081be50f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "47": {
+    "name": "Chain Mail",
+    "w": 77,
+    "h": 7,
+    "sha256": "73f77366920dae5cb449e76a04d79179c24a8366d77cc36aff71e592f73b7fa1",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "48": {
+    "name": "Wayfarer's Clothes",
+    "w": 79,
+    "h": 15,
+    "sha256": "ebc2121bb5b3ccf407ec91ed3a2a703215e3aa9fadd5a6f40b2fbd5bd9f1d431",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "49": {
+    "name": "Revealing Swimsuit",
+    "w": 71,
+    "h": 15,
+    "sha256": "a4412b57497e763ad6d4e9aef9f67046b878d461ecf697bb0a31b9897b729a71",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "50": {
+    "name": "Magic Bikini",
+    "w": 94,
+    "h": 7,
+    "sha256": "d37af021951f0f7e09b86a4b75eb57b7a43bf07be71e0691717e206570002552",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "51": {
+    "name": "Shell Armor",
+    "w": 87,
+    "h": 7,
+    "sha256": "6545c61d406bad0cdd2c4748de623f3885865f2a098aa7b485c25b37e079af30",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "52": {
+    "name": "Armor of Terrafirma",
+    "w": 79,
+    "h": 15,
+    "sha256": "3ffa038752b209a43e37189597cb95bf1633f2e7b57db283e18d801c32d14001",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "53": {
+    "name": "Dragon Mail",
+    "w": 85,
+    "h": 7,
+    "sha256": "fe1bd069d06d3f8129fdc522a0aab0a14a9498a4be5e28e779475907ad10e8e8",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "54": {
+    "name": "Swordedge Armor",
+    "w": 119,
+    "h": 7,
+    "sha256": "98d897854207a5b0f4b2f4ac74e15e4e72dc7fc881992871de05d60663b5c35f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "55": {
+    "name": "Angel's Robe",
+    "w": 95,
+    "h": 7,
+    "sha256": "cb80c03ab8fd04a6c262efecb51df453bc2207db579d575fbc9e18633ee49f62",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "56": {
+    "name": "Leather Shield",
+    "w": 111,
+    "h": 7,
+    "sha256": "ba107f9c9098bcb8d97fb19d0cc6c48715f64e41e6b70ba345d6829b1be9e38f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "57": {
+    "name": "Iron Shield",
+    "w": 87,
+    "h": 7,
+    "sha256": "6f4df82ee256d14bcfb360c88a695277edc877d705bced3043afca3f5d073edd",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "58": {
+    "name": "Shield of Strength",
+    "w": 71,
+    "h": 15,
+    "sha256": "3d5dc64bc9a736c50b8cdc90e60609ba674b45b724ce7530a122ec4e5ae42c53",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "59": {
+    "name": "Shield of Heroes",
+    "w": 127,
+    "h": 7,
+    "sha256": "824b6a2e5c957add9b24dae72dd91f7dd9951058dd813958699a152c83ea493b",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "60": {
+    "name": "Shield of Sorrow",
+    "w": 127,
+    "h": 7,
+    "sha256": "54f73148ac2500acb9c481bd12ce732f55d3bede2f25148f0c4c032adc00591c",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "61": {
+    "name": "Bronze Shield",
+    "w": 103,
+    "h": 7,
+    "sha256": "d78b5de4f01e29560ced12f963f74230b7387f44e1b5fa5b15603d36276523ea",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "62": {
+    "name": "Silver Shield",
+    "w": 103,
+    "h": 7,
+    "sha256": "24f8b20e0898e425821d315a05df07c3112cd4a8e15fc4e7b70cb9969d007203",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "63": {
+    "name": "Golden Crown",
+    "w": 95,
+    "h": 7,
+    "sha256": "fea1875402304f18801c436cb6c4425af1a961857b53d4a975d0253d103e3575",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "64": {
+    "name": "Iron Helmet",
+    "w": 87,
+    "h": 7,
+    "sha256": "444c911050dfcfc7f57625d710156c2397e8bd625d3cd492e120cef8a7c460e9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "65": {
+    "name": "Mysterious Hat",
+    "w": 111,
+    "h": 7,
+    "sha256": "28e5da65d7d9a363192e57ade48b248162408ef363a8e93940731f7d1a4b1ec6",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "66": {
+    "name": "Unlucky Helmet",
+    "w": 111,
+    "h": 7,
+    "sha256": "dc846921a2294446290f53f8a031d117b541454bec579f35bd44e4bd60b74700",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "67": {
+    "name": "Turban",
+    "w": 47,
+    "h": 7,
+    "sha256": "480bc721bddea514cc3346e85104009322e0cd2d9698b9f2e788d180f3b50599",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "68": {
+    "name": "Noh Mask",
+    "w": 63,
+    "h": 7,
+    "sha256": "c01452c7480792508e7d97b0a7b446f7f98d2fe2f0fbeef886eb403d6c9768c3",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "69": {
+    "name": "Leather Helmet",
+    "w": 111,
+    "h": 7,
+    "sha256": "e6e50e7c37feca2ac5e34a84b06a1e28ab777bba8a6a41f7bfe803745bead939",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "70": {
+    "name": "Iron Mask",
+    "w": 71,
+    "h": 7,
+    "sha256": "28a37c0be01268fbcd38fa619c5c98b6daae0f35bf13e0c72668c364443c4141",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "71": {
+    "name": "Sacred Amulet",
+    "w": 103,
+    "h": 7,
+    "sha256": "e31dc8523619f446f1c74a0f3763541bf6bf2faf493dd472f7e05c194431c2be",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "72": {
+    "name": "Ring of Life",
+    "w": 95,
+    "h": 7,
+    "sha256": "603f1ce34d9afd61342a00494de5a928f2762151ec7b3dca1500fbe0074fd01c",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "73": {
+    "name": "Shoes of Happiness",
+    "w": 71,
+    "h": 15,
+    "sha256": "40f98679d60aad7bc759f1896a5ebe79e977e0dd65ec2ae39834cf11fc1efac7",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "74": {
+    "name": "Golden Claw",
+    "w": 87,
+    "h": 7,
+    "sha256": "9323a2899e9ef35a9007a87887c7fd1e002787fb9846aa50bc704cef4015c198",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "75": {
+    "name": "Meteorite Armband",
+    "w": 71,
+    "h": 15,
+    "sha256": "f2a81f98cd6dcbe63449c207313f3b618e46a1b43e2defd36859b2c88538c4dd",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "76": {
+    "name": "Book of Satori",
+    "w": 110,
+    "h": 7,
+    "sha256": "43a51b81c4eb81d8aff30bb05338c0f74bb99a37802616ce1c3aefc50068bb27",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "78": {
+    "name": "Wizard's Ring",
+    "w": 103,
+    "h": 7,
+    "sha256": "fc05eecd2385745a19d32c53def7e23580af1ef36410eb99750ae13db9cb92ff",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "79": {
+    "name": "Black Pepper",
+    "w": 95,
+    "h": 7,
+    "sha256": "6b40fc97d7fb3681f3b5a63f2ac50f889c844e69c5a0a60fbbcbf3e0fc7a00f9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "80": {
+    "name": "Sage's Stone",
+    "w": 95,
+    "h": 7,
+    "sha256": "436fe08ee2818da6c106e7922a8b90d90a74564f92830f58c42ccbb92220c68c",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "81": {
+    "name": "Mirror of Ra",
+    "w": 95,
+    "h": 7,
+    "sha256": "23f101d3428ad263bfce874e07b15a91d86c6505aa05b9e21dba52465717c9f2",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "82": {
+    "name": "Vase of Drought",
+    "w": 119,
+    "h": 7,
+    "sha256": "dbed6f226ebf417c195eba7197ce5e98c21eb167cd8216224db001aa8ead6fea",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "83": {
+    "name": "Lamp of Darkness",
+    "w": 127,
+    "h": 7,
+    "sha256": "3f763d7fb4228fcac17179616a5ae0a8343dc03743aeb8b32bbaede7af036b8a",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "84": {
+    "name": "Staff of Change",
+    "w": 119,
+    "h": 7,
+    "sha256": "302663efb6ae0346c240c9b22ec7d22890906eafd1b5269519f257fea968cf87",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "85": {
+    "name": "Stone of Life",
+    "w": 103,
+    "h": 7,
+    "sha256": "d185cc0b9e3c8ab2e92dd5c3d882250fd1b0a16f146fc9262a5b4406f7ded64b",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "86": {
+    "name": "Invisibility Herb",
+    "w": 95,
+    "h": 15,
+    "sha256": "d0ae144382f5037c4ea3908c39abdafbf9ab6d764daa799024e014703799d049",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "87": {
+    "name": "Magic Ball",
+    "w": 77,
+    "h": 7,
+    "sha256": "496c3a5cf3fb707ef0cecab8748bdeb310b9d17089811b54fab4865e1e4bdc5b",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "88": {
+    "name": "Thief's Key",
+    "w": 87,
+    "h": 7,
+    "sha256": "baa9f1c0d5520583225ee176501b4889e239392b0f6756a41b7d4ed8a4b00849",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "89": {
+    "name": "Magic Key",
+    "w": 71,
+    "h": 7,
+    "sha256": "f7e5c65c971b6b3decbc7ab2d53b64aae22741d5c51c051a035ba915bd7f238a",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "90": {
+    "name": "Final Key",
+    "w": 71,
+    "h": 7,
+    "sha256": "105d74fa309d904f78f5c6bc5613fff30d707d57e404e44117db0f8821035192",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "91": {
+    "name": "Dream Ruby",
+    "w": 79,
+    "h": 7,
+    "sha256": "a64177aa134acc12f732e3c42e58f43a9732e9f3ff9e3994a404b4093f46070f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "92": {
+    "name": "Wake Up Powder",
+    "w": 111,
+    "h": 7,
+    "sha256": "fe41adc9e96dbfe7162726f53325ef0772ea9d5cf63080d4319bcd95be9f94a2",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "93": {
+    "name": "Royal Scroll",
+    "w": 93,
+    "h": 7,
+    "sha256": "272ebd834c37616f2c4d44e405bc11433e8e7bb26c80b529cb55a93d987fdf2a",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "94": {
+    "name": "Oricon",
+    "w": 47,
+    "h": 7,
+    "sha256": "f7271165c79bf90030f5808ecf4fc5d62f2ab001fced9636e96c092356b494f7",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "95": {
+    "name": "Strength Seed",
+    "w": 103,
+    "h": 7,
+    "sha256": "41eb9828d423989e014ba2790f245c8202bc9806ddd17318684112a4a7e182c0",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "96": {
+    "name": "Agility Seed",
+    "w": 95,
+    "h": 7,
+    "sha256": "3d965935c0aae671fe17f4c5216bc70aeb765b4db586dff89b45177fff07c04a",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "97": {
+    "name": "Vitality Seed",
+    "w": 103,
+    "h": 7,
+    "sha256": "4d37f92494a8bbad146014891ab5081eb633ac662d0f4aed306a2ee4dbe0d787",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "98": {
+    "name": "Luck Seed",
+    "w": 71,
+    "h": 7,
+    "sha256": "3f2878df6dd23128830e7b691d41cbdd3797310990c368f51bbb3878e41bb7f9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "99": {
+    "name": "Intelligence Seed",
+    "w": 95,
+    "h": 15,
+    "sha256": "611a02a0b0489a206ac5ca31025df6d12647f1135e3fb2b55a99364ef29b2d83",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "100": {
+    "name": "Acorns of Life",
+    "w": 111,
+    "h": 7,
+    "sha256": "812d1cb46e86ab2aa220e93392612affa41643bc81c0498433caf4ebc3953cdb",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "101": {
+    "name": "Medical Herb",
+    "w": 95,
+    "h": 7,
+    "sha256": "bb72d6ea05fd1f1434c922dcdecefa7a5ca9de2105344cb13287f11e1356b17e",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "102": {
+    "name": "Antidote Herb",
+    "w": 103,
+    "h": 7,
+    "sha256": "bfb60b6b7025c59950bf14097c4f65c9ce848159f35df23fae5fe684ea1256d9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "103": {
+    "name": "Fairy Water",
+    "w": 87,
+    "h": 7,
+    "sha256": "3fcec46885506215fc4933d4b83944e0990c2772ddf6f689aa483cc1d8ab3d19",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "104": {
+    "name": "Wing of Wyvern",
+    "w": 111,
+    "h": 7,
+    "sha256": "b88575cac57981084ed52634c14c09bfd2e119244e0640bd7291c54df4f9894f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "105": {
+    "name": "Leaf of World Tree",
+    "w": 79,
+    "h": 15,
+    "sha256": "3ae9fd3a00497741511bd4f04a01561a741e6457369ed38902450f86997c51f7",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "107": {
+    "name": "Locket of Love",
+    "w": 111,
+    "h": 7,
+    "sha256": "6a4d30ffbf7896df98768f59b379f91796d449168fb16a1ec67529fef6bcda78",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "108": {
+    "name": "Full Moon Herb",
+    "w": 111,
+    "h": 7,
+    "sha256": "17863e9936b7416713154f4613fee93b8613191b96ac595c7125fe76ab5cedd5",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "109": {
+    "name": "Water Blaster",
+    "w": 103,
+    "h": 7,
+    "sha256": "cb98eb04bdbff1454a991b3029861666821bcad92971ab4dee1b04a693a9524e",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "110": {
+    "name": "Sailor's Thigh Bone",
+    "w": 79,
+    "h": 15,
+    "sha256": "7ecc977a38f1371239feccb8375cc7cf9937492cc4fbd9f77683ba763c850154",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "111": {
+    "name": "Echoing Flute",
+    "w": 103,
+    "h": 7,
+    "sha256": "0dd5e3321829ac47f7d39136647b141fca47827ea03c811fcfe7657fd08cab67",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "112": {
+    "name": "Fairy Flute",
+    "w": 87,
+    "h": 7,
+    "sha256": "46996ce00c28ea044852d584f1db9ec0c59e92b9a7960f74f633be6d1c9510c5",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "113": {
+    "name": "Silver Harp",
+    "w": 87,
+    "h": 7,
+    "sha256": "e60103def043fb615d412b19094f1e51b8592e9cd90b60c3ae4fc8f60ec228f6",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "114": {
+    "name": "Sphere of Light",
+    "w": 119,
+    "h": 7,
+    "sha256": "10f3279c16d3317af02aa0439217e3c82f6edbaba1651e9c00f2fca3fec81ade",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "115": {
+    "name": "Poison Moth Powder",
+    "w": 87,
+    "h": 15,
+    "sha256": "7d76ff27bef533c62d06aab085e27f4a03023fa9480a469bf5148318fbfac43e",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "116": {
+    "name": "Spider's Web",
+    "w": 95,
+    "h": 7,
+    "sha256": "f10bbe4fbc6437f1a44c817165dca03058f05a944c666b00810e34de00e8d7ef",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "117": {
+    "name": "Stone of Sunlight",
+    "w": 63,
+    "h": 15,
+    "sha256": "c5ae8e82bc298342ccdb76d72d6c23c42b15e8fa081f52f829c2e17e1436307f",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "118": {
+    "name": "Rainbow Drop",
+    "w": 95,
+    "h": 7,
+    "sha256": "331203f3804998bfc2bfca7228233f643e6a161e48d711b5737397a54cb85be8",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "119": {
+    "name": "Silver Orb",
+    "w": 79,
+    "h": 7,
+    "sha256": "8dd1d68770d9a06a65eb6e09efe171c5fe1926de8a9d64fda9efc2cc15dabcbd",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "120": {
+    "name": "Red Orb",
+    "w": 55,
+    "h": 7,
+    "sha256": "5c1b829239e6ef394367fc51a7e97c2e7379eb67a38d18098ccf44ac6ea72cee",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "121": {
+    "name": "Yellow Orb",
+    "w": 79,
+    "h": 7,
+    "sha256": "704ddfd8d0574d615e0f135713a084bc8c0695f24848bdae3c031e058e5b22a9",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "122": {
+    "name": "Purple Orb",
+    "w": 79,
+    "h": 7,
+    "sha256": "b9e6f9282045a2583ef5f1ee1b822412c4bb02330b44cc89d201e597b2d9ff27",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "123": {
+    "name": "Blue Orb",
+    "w": 63,
+    "h": 7,
+    "sha256": "b0f857cce1bab087bd9723ef9c3e5d7b5ad3a5e96d457635a3c82333f9b333df",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  },
+  "124": {
+    "name": "Green Orb",
+    "w": 71,
+    "h": 7,
+    "sha256": "98ec6c9c93ddbe9aeb8ddcdc0f61b8f0515ec1a23ef158277c74601819a47904",
+    "method": "cartridge item-name table and independent live FCEUmm menu font/palette"
+  }
+}
