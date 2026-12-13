@@ -1,0 +1,86 @@
+{
+  "1": {
+    "w": 82,
+    "h": 78,
+    "sha256": "a1557e55d74af79a3599ae2ecf3b045eed02fe0b5015c24415d7cf577fe5aea0",
+    "reference": "complete-0",
+    "nativePhase": 1,
+    "parts": 101,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 2109,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (one arm)"
+  },
+  "2": {
+    "w": 60,
+    "h": 77,
+    "sha256": "1bb8be2435be448827ad4365223f77f1fd264ee5ab7e0fdec2a3aa6b513ceb3f",
+    "reference": "complete-1",
+    "nativePhase": 2,
+    "parts": 77,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 1526,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (armless)"
+  },
+  "3": {
+    "w": 60,
+    "h": 55,
+    "sha256": "1bd73fa4008d7187bfe9c0b2a0562794793a93d35813dc6f7d7baeaa8c068c49",
+    "reference": "complete-2",
+    "nativePhase": 3,
+    "parts": 66,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 1202,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (headless)"
+  },
+  "4": {
+    "w": 76,
+    "h": 55,
+    "sha256": "c930cc37e9d0c39efa17cbdf2f8bfda6911870737f4ea3a9eed8fc02c8a62433",
+    "reference": "complete-3",
+    "nativePhase": 4,
+    "parts": 56,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 1374,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (new body)"
+  },
+  "5": {
+    "w": 106,
+    "h": 62,
+    "sha256": "9aee6fe7e8aae6c34fea2c0b50474ab1f385e8b4cb3f1ea2078fbf151aced869",
+    "reference": "complete-4",
+    "nativePhase": 5,
+    "parts": 88,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 2314,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (regrown arms)"
+  },
+  "6": {
+    "w": 106,
+    "h": 68,
+    "sha256": "ed7a161b78c0b2c46882b6438b7bccfcf06d56b23502e0528535b140d4db3af8",
+    "reference": "complete-5",
+    "nativePhase": 6,
+    "parts": 102,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 2888,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (regrown legs)"
+  },
+  "7": {
+    "w": 106,
+    "h": 91,
+    "sha256": "b5daea051bd3c828a6fd00bd38fe852403f46665ab42e489c92184c05b33b38c",
+    "reference": "complete-6",
+    "nativePhase": 7,
+    "parts": 145,
+    "method": "native FCEUmm transformation state PPU/OAM, raw framebuffer pixel cross-check and cartridge-source reconstruction",
+    "nativeOpaquePixels": 4058,
+    "framebufferMismatches": 0,
+    "name": "Necrosaro (final form)"
+  }
+}

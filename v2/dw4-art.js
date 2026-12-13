@@ -50,10 +50,82 @@ const ForgeDW4Art=(()=>{
     const w=Math.ceil(Math.max(...parts.map(p=>p.x+8))/8)*8,h=Math.ceil(Math.max(...parts.map(p=>p.y+8))/8)*8;
     return ForgeNESBossCore.crop(ForgeExplorerCore.compose(parts,w,h),{x:0,y:0,w,h},{trim:true});
   }
+  // The native transformation routine rewrites CHR-RAM incrementally. These
+  // independent, settled-stage placements reference the original battle stream,
+  // special animation stream table, exact raw/sparse tile records in graphics
+  // bank 7, or the native generated solid erase mask. No captured pixels.
+  function transformation(r,id){
+    check(r);
+    if(!Number.isInteger(id)||id<0||id>ForgeDW4NecroLayouts.length)throw Error('Invalid Necrosaro transformation ID');
+    if(id===0)return enemy(r,174);
+    const [,offsets,layout]=ForgeDW4NecroLayouts[id-1];
+    const palettes=offsets.map(at=>{
+      if(!Number.isInteger(at)||!((at>=0x53ca0&&at+3<=0x53cac)||(at>=0x52650&&at+3<=0x5265f)))throw Error('Invalid transformation palette pointer');
+      const raw=[63,...r.subarray(at,at+3)];if(raw.some(c=>c>63))throw Error('Invalid transformation palette');
+      return raw.map(c=>ForgeCore.NES[c]);
+    });
+    const start=0x1c000,end=0x20000,streams=new Map();let initial;
+    function decodeAt(at,n,positions){
+      if(!Number.isInteger(at)||at<start||at>=end||!Number.isInteger(n)||n<1||n>15)throw Error('Invalid transformation stream pointer');
+      let pos=at;
+      const read=()=>{if(pos>=end)throw Error('Truncated transformation tile stream');return r[pos++];};
+      const tiles=[];
+      const body=header=>{
+        let fill=0,mask=65535;
+        if(header&8){if(header&1)fill=read();const lo=read();mask=lo|(read()<<8);}
+        return ForgeExplorerCore.tile(Uint8Array.from({length:16},(_,j)=>mask&(1<<(15-j))?read():fill),0,'Nes2');
+      };
+      for(let i=0;i<n;i++){
+        let h,commands=0;
+        do{if(++commands>128)throw Error('Unterminated transformation placements');h=read();if(positions){read();if(!(h&64))read();}}while(!(h&128));
+        tiles.push(body(h));
+      }
+      return tiles;
+    }
+    function tile(source,index){
+      if(!Number.isInteger(source)||!Number.isInteger(index))throw Error('Invalid transformation tile selector');
+      if(source===-4){if(index!==0)throw Error('Invalid erase mask');return new Uint8Array(64).fill(1);}
+      if(source===-1){initial??=graphics(r,174,7).tiles;const t=initial[index];if(!t)throw Error('Invalid initial battle tile');return t;}
+      if(source===-2){if(index<start||index+16>end)throw Error('Invalid raw transformation tile pointer');return ForgeExplorerCore.tile(r,index,'Nes2');}
+      if(source===-3){
+        const at=Math.floor(index/4),skip=index%4;
+        if(at<start||at+1+skip+2>end||skip>2||(r[at]&0x88)!==0x88)throw Error('Invalid sparse transformation tile pointer');
+        let pos=at+1+skip;const read=()=>{if(pos>=end)throw Error('Truncated sparse transformation tile');return r[pos++];};
+        const fill=(r[at]&1)?read():0,lo=read(),mask=lo|(read()<<8);
+        return ForgeExplorerCore.tile(Uint8Array.from({length:16},(_,j)=>mask&(1<<(15-j))?read():fill),0,'Nes2');
+      }
+      if(source<0||source>=81)throw Error('Invalid animation stream ID');
+      if(!streams.has(source)){
+        const count=r[0x53169+source]&15,ptr=r[0x531ba+source*2]|r[0x531bb+source*2]<<8;
+        if(ptr<0x8000||ptr>=0xc000)throw Error('Invalid animation graphics pointer');
+        streams.set(source,decodeAt(start+ptr-0x8000,count,source<2));
+      }
+      const t=streams.get(source)[index];if(!t)throw Error('Invalid animation tile index');return t;
+    }
+    const w=Math.ceil(Math.max(...layout.map(p=>p[0]+8))/8)*8,h=Math.ceil(Math.max(...layout.map(p=>p[1]+8))/8)*8;
+    if(w<8||h<8||w>256||h>240)throw Error('Invalid transformation dimensions');
+    const rgba=new Uint8ClampedArray(w*h*4),bg=new Uint8Array(w*h);
+    for(const [x,y,source,index,p,f,layer] of layout){
+      if(![x,y,p,f,layer].every(Number.isInteger)||x<0||y<0||x+8>w||y+8>h||!palettes[p]||f<0||f>3||layer<0||layer>2)throw Error('Invalid transformation placement');
+      const indices=tile(source,index),palette=palettes[p];
+      for(let dy=0;dy<8;dy++)for(let dx=0;dx<8;dx++){
+        const c=indices[(f&2?7-dy:dy)*8+(f&1?7-dx:dx)];if(!c)continue;
+        const pos=(y+dy)*w+x+dx;if(layer===0)bg[pos]=1;
+        if(layer===2&&bg[pos])continue;
+        const at=pos*4;
+        // A native solid mask removes an erased arm/head. It must not become
+        // an opaque black square when the artwork is exported on transparency.
+        if(source===-4){if(palette[c]!==0)throw Error('Invalid transformation erase color');rgba.fill(0,at,at+4);continue;}
+        const color=palette[c];rgba.set([color>>16&255,color>>8&255,color&255,255],at);
+      }
+    }
+    return ForgeNESBossCore.crop({w,h,rgba},{x:0,y:0,w,h},{trim:true});
+  }
   function add(r,register){
     check(r);const bosses=new Set([143,144,146,147,170,171,172,174,175,176,177,178,179,180,181,188,190,192,193]);
     ForgeDW4MonsterLayouts.forEach(([name],id)=>register(id===173?'Characters':bosses.has(id)?'Bosses':'Enemies',name,()=>enemy(r,id),id));
+    ForgeDW4NecroLayouts.forEach(([name],i)=>register('Bosses',name,()=>transformation(r,i+1),`necro-${i+1}`));
     for(const e of items(r))register('Item labels',e.name,e.render,e.id);
   }
-  return Object.freeze({items,enemy,add});
+  return Object.freeze({items,enemy,transformation,add});
 })();

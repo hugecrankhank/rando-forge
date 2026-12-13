@@ -15,9 +15,9 @@ assert.throws(()=>ForgeDW1Art.enemy(new Uint8Array(16),0),/payload/);
 const dw2monsters=refs('dw2-refs'),dw2labels=refs('dw2-items-refs');
 assert.equal(Object.keys(dw2monsters).length,82);assert.equal(Object.keys(dw2labels).length,61);
 for(const list of [dw2monsters,dw2labels])for(const v of Object.values(list)){assert.match(v.sha256,/^[a-f0-9]{64}$/);assert.ok(v.w>0&&v.h>0);}
-for(const [name,count] of [['dw3-items-refs',123],['dw3-monster-refs',139],['dw4-items-refs',126],['dw4-monster-refs',194]]){const v=refs(name);assert.equal(Object.keys(v).length,count);for(const q of Object.values(v)){assert.match(q.sha256,/^[a-f0-9]{64}$/);assert.ok(q.w>0&&q.h>0);}}
+for(const [name,count] of [['dw3-items-refs',123],['dw3-monster-refs',139],['dw4-items-refs',126],['dw4-monster-refs',194],['dw4-necrosaro-refs',7]]){const v=refs(name);assert.equal(Object.keys(v).length,count);for(const q of Object.values(v)){assert.match(q.sha256,/^[a-f0-9]{64}$/);assert.ok(q.w>0&&q.h>0);}}
 const arg=process.argv.indexOf('--rom-dir');
-if(arg<0){console.log('801 native reference records checked; actual cartridge tests require --rom-dir.');process.exit(0);}
+if(arg<0){console.log('808 native reference records checked; actual cartridge tests require --rom-dir.');process.exit(0);}
 const input=new Uint8Array(readFileSync(join(process.argv[arg+1],'dw1.nes'))),before=sha(input),src=await ForgeHubROMArt.identify(input);
 assert.equal(src?.game,'dw1');
 function compare(q,ref){assert.equal(q.w,ref.w,ref.name);assert.equal(q.h,ref.h,ref.name);assert.equal(sha(q.rgba),ref.sha256,ref.name);}
@@ -49,7 +49,7 @@ const corrupt2=src2.r.slice();corrupt2[0x11101]=0;assert.throws(()=>ForgeDW2Art.
 await assert.rejects(ForgeHubROMArt.assets({...src2,r:corrupt2}),/revision/);assert.equal(sha(in2),hash2);
 console.log('DW2: all 82 native monster IDs, 61 named item records, 157 integrated entries, revision rejection and input immutability passed.');
 
-for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,276],['dw4',ForgeDW4Art,126,333]]){
+for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,276],['dw4',ForgeDW4Art,126,340]]){
   const expected=refs(game+'-items-refs');assert.equal(Object.keys(expected).length,count);
   const file=new Uint8Array(readFileSync(join(process.argv[arg+1],game+'.nes'))),original=sha(file),source=await ForgeHubROMArt.identify(file);
   assert.equal(source?.game,game);const records=art.items(source.r);assert.equal(records.length,count);
@@ -67,12 +67,31 @@ for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,276],['dw4',ForgeDW4
   }
   if(game==='dw4'){
     const battle=refs('dw4-monster-refs');for(let id=0;id<194;id++)compare(ForgeDW4Art.enemy(source.r,id),battle[id]);
-    ForgeDW4Art.add(source.r,(group,label,render,id)=>{if(group!=='Item labels')assert.equal(label,battle[id].name);});
-    assert.equal(integrated.filter(e=>e.group==='Bosses').length,19);
+    const stages=refs('dw4-necrosaro-refs');
+    compare(ForgeDW4Art.transformation(source.r,0),battle[174]);
+    const digests=new Set([battle[174].sha256]);
+    for(let i=1;i<=7;i++){
+      const expectedStage=stages[i],rendered=ForgeDW4Art.transformation(source.r,i);
+      compare(rendered,expectedStage);assert.equal(expectedStage.framebufferMismatches,0);
+      assert.ok(expectedStage.nativeOpaquePixels>0);digests.add(expectedStage.sha256);
+      assert.ok(rendered.rgba.some((v,j)=>j%4===3&&v===0));
+    }
+    assert.equal(digests.size,8); // initial + seven visually distinct transformations
+    ForgeDW4Art.add(source.r,(group,label,render,id)=>{
+      if(group==='Item labels')return;
+      if(typeof id==='string'&&id.startsWith('necro-'))assert.equal(label,stages[Number(id.slice(6))].name);
+      else assert.equal(label,battle[id].name);
+    });
+    assert.equal(integrated.filter(e=>e.group==='Bosses').length,26);
+    assert.throws(()=>ForgeDW4Art.transformation(source.r,8),/ID/);
+    assert.throws(()=>ForgeDW4Art.transformation(source.r,-1),/ID/);
+    const invalidPalette=source.r.slice();invalidPalette[0x5265c]=255;
+    assert.throws(()=>ForgeDW4Art.transformation(invalidPalette,7),/palette/);
+    console.log('DW4: all seven Necrosaro transformation-stage native hashes matched, including final form.');
     assert.ok(integrated.some(e=>e.group==='Characters'&&e.label==='Shopkeeper (special battle record)'));
     assert.throws(()=>ForgeDW4Art.enemy(source.r,194),/ID/);
     const invalid=source.r.slice();invalid[0x533b1]=0;assert.throws(()=>ForgeDW4Art.enemy(invalid,0),/descriptor/);
-    console.log('DW4: all 194 native battle graphics record hashes, including 19 boss-classified entries and special shopkeeper, matched.');
+    console.log('DW4: all 194 native battle graphics record hashes, including 19 original boss-classified entries and special shopkeeper, matched.');
   }
   assert.throws(()=>art.items(new Uint8Array(1)),/payload/);
   const modified=source.r.slice();modified[modified.length-1]^=1;
