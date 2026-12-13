@@ -404,3 +404,17 @@ Nine new clips bring Dragon Warrior IV to 674 combat/event entries and 1,022 nam
 | Impostor | After Transform, Ragnar’s Double lands a six-point hit in one turn and Ragnar evades an attack in another. |
 
 The eight battle-text clips read their glyphs from the local ROM and preserve the native line timing. The enemy field stays still during those eight sequences. For the hit, the replay follows the encounter from Impostor to the transformed enemy record and checks the double’s two-pixel shake, including each three-frame hold. The six damage points belong to this replay. The normal test commands above include all nine clips.
+
+## Linguar split and enemy breath actions in development 2.1.37
+
+In **ROM Explorer → Combat animations**, open **Linguar — Split (part 1)** and choose **Play full phase**. The US cartridge first shows two Linguar. On alternating video frames their images shift right, with the rightmost image clipped at the NES screen edge. A third Linguar appears at frame 408 of the encounter replay and a fourth at frame 466. The full sequence runs for 215 NTSC frames from the split announcement to the command window. Its 21 linked sheets fit the editor, and each sheet can also be exported individually.
+
+| Additional clip | Native result in the verified encounter |
+|---|---|
+| Mantam party’s raging blaze | All three Mantam move during the damage shake. Ragnar takes 35 damage. |
+| Esturk’s eerie lights | Esturk acts while asleep. Ragnar takes 51 damage and the enemy field shakes. |
+| Archbison’s scorching breath | One clip captures the paralysis indicator in Ragnar’s status panel. A separate clip shows the dodge message. |
+
+The Esturk references preserve 348 opaque black pixels identified in the native pattern tables and palettes. These pixels share the framebuffer color of the transparent backdrop.
+
+The local-cartridge replay checks every displayed split frame against the battle field and each new action against its observed crop. The UI test checks all split frames and their timing in full-phase playback. Run it with `node v2/test-explorer-ui.mjs --rom-dir <rom-directory> --games dw4 --phase-only --phase-zip linguar-split`. Dragon Warrior IV has 699 combat/event entries and 1,047 named entries in this development build.

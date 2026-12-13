@@ -96,6 +96,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs.update(json.loads(Path(__file__).with_name('dw4-outcome-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-reinforcement-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-slime-formation-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-split-and-breath-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
@@ -104,7 +105,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 227
+    assert sum(map(len, trials.values())) == 252
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -200,4 +201,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
         finally:
             for addr, ptr in old.items():
                 read_table[addr] = ptr
-    print('Verified 227 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 252 player and enemy replays, battle messages, native timings and display pixels.')

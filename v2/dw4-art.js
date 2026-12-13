@@ -199,9 +199,10 @@ const ForgeDW4Art=(()=>{
   function outcomeFrame(r,clip,state){
     check(r);
     const {w,h}=clip,rgba=new Uint8ClampedArray(w*h*4);
-    function stamp(image,x,y){
-      if(x<0||y<0||x+image.w>w||y+image.h>h)throw Error('Battle outcome placement outside crop');
-      for(let row=0;row<image.h;row++)for(let col=0;col<image.w;col++){
+    function stamp(image,x,y,clipRight=false){
+      if(x<0||y<0||(!clipRight&&x+image.w>w)||y+image.h>h)throw Error('Battle outcome placement outside crop');
+      const width=Math.min(image.w,w-x);
+      for(let row=0;row<image.h;row++)for(let col=0;col<width;col++){
         const from=(row*image.w+col)*4;
         if(image.rgba[from+3])rgba.set(image.rgba.subarray(from,from+4),((row+y)*w+x+col)*4);
       }
@@ -228,7 +229,7 @@ const ForgeDW4Art=(()=>{
     if(clip.arrivingMonsterId!==undefined)stamp(enemy(r,clip.arrivingMonsterId,state.visibleParts),0,0);
     if(state.enemies){
       const pose=enemy(r,clip.monster);
-      for(const [x,y] of state.enemies)stamp(pose,x,y);
+      for(const [x,y] of state.enemies)stamp(pose,x,y,state.clipRight);
     }
     if(state.double){
       const {tileOffset,palette,mirrorTop,x=8,y=16}=state.double;

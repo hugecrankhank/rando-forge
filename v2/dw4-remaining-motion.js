@@ -78,6 +78,46 @@ const ForgeDW4RemainingMotion=(() => {
       }
       return clip(monster,id,action,outcome,kind,[32,152,192,heightInRows*8],1,poses,timing,'normal');
     }
+    // The split scrolls the enemy rows right by two pixels on alternating frames.
+    // Four scroll positions per sheet leave space for both stationary formations.
+    function linguars(){
+      const segments=[],box=[24,88,232,48];
+      const formations={2:[0,168],3:[0,112,168],4:[0,56,112,168]};
+      let elapsed=0;
+      for(const [count,sheets,initialHold] of [[2,14,34],[3,7,2]]){
+        for(let sheet=0;sheet<sheets;sheet++){
+          const poses={},timing=[],last=sheet===sheets-1;
+          function pose(actors,offset){
+            const key=actors+'-'+offset;
+            poses[key]??={enemies:formations[actors].map(x=>[x+offset,0]),clipRight:true};
+            return key;
+          }
+          const normal=pose(count,0),hold=sheet===0?initialHold:1;
+          timing.push([normal,hold]);
+          for(let step=1;step<=4;step++){
+            timing.push([pose(count,8*sheet+2*step),1]);
+            if(step<4||last)timing.push([normal,1]);
+          }
+          const part=segments.length+1,final=last?pose(count+1,0):normal;
+          const entry=clip(170,'split-'+part,'Split','part '+part,'special',box,1,poses,timing,final);
+          const start=elapsed;
+          elapsed+=timing.reduce((sum,[,duration])=>sum+duration,0);
+          const finalSegment=count===3&&last;
+          entry.continuation={phase:'linguar-split',segment:part,completePhase:true,
+            observedStart:start,observedEnd:elapsed,finalSegment};
+          if(finalSegment)Object.assign(entry.continuation,{terminalHoldFrames:11,nativeReturnFrame:elapsed+11});
+          segments.push(entry);
+        }
+      }
+      return segments;
+    }
+    function damageOutcome(monster,id,action,outcome,kind,box,cols,enemies){
+      const shifted=(dx,dy)=>({enemies:enemies.map(([x,y])=>[x+dx,y+dy])});
+      const shakes=['up','normal','left','normal'];
+      return clip(monster,id,action,outcome,kind,box,cols,
+        {normal:shifted(0,0),up:shifted(0,-2),left:shifted(-2,0)},
+        [['normal',1],...Array.from({length:11},(_,i)=>[shakes[i%4],3])],'normal');
+    }
     function failedCall(caller,delay,hold){
       const message=[38,31,30,0,24,25,30,18,19,24,17,0,18,11,26,26,15,24,29,110];
       return clip(caller,'call-no-arrival','Reinforcements','no ally arrives','summon',
@@ -98,6 +138,15 @@ const ForgeDW4RemainingMotion=(() => {
     const statusBox=[32,64,32,8],dodgeBox=[32,168,144,16],fieldBox=[112,88,88,48];
     const dodge={normal:null,line:{rows:[dodgeLine]},dodged:{rows:[dodgeLine,breathLine]}};
     return [
+      ...linguars(),
+      damageOutcome(64,'party-blaze','Raging blaze','party damage shake','special',
+        [62,79,138,50],1,[[2,2],[50,2],[98,2]]),
+      damageOutcome(188,'eerie-lights','Eerie lights','damage shake','special',
+        [82,63,106,80],3,[[2,2]]),
+      clip(95,'breath-paralysis','Scorching breath','paralyzed','breath',statusBox,2,
+        {normal:{rows:level},paralyzed:{rows:[[55,113,52,54]]}},[['normal',32]],'paralyzed'),
+      clip(95,'breath-dodge','Scorching breath','dodged','breath',dodgeBox,1,dodge,
+        [['normal',39],['line',1],['dodged',17]],'normal'),
       textOutcome(142,"group-mist","Mysterious mists","group summons","special",4, [
         [56,25,17,15,30,18,15,28,119],
         [55,26,19,30,15,0,55,26,19,28,19,30,101,38,107,29,0,52,11,28,30,35],
