@@ -328,6 +328,7 @@ const ForgeHubROMArt = (() => {
     await extractors[source.game](source.r,add,{...options,source});
     if (ForgeNESArtExpansion.supports(source.game)) ForgeNESArtExpansion.add(source.game,source.r,add);
     if (source.game==="ff1") ForgeFF1BattleArt.add(source.r,add);
+    if (source.game==="dw2") ForgeDW2Art.add(source.r,add);
     if (source.game==="dw1") ForgeDW1Art.add(source.r,add);
     return list;
   }

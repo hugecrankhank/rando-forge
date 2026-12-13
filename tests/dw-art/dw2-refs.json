@@ -1,0 +1,658 @@
+{
+  "1": {
+    "name": "Slime",
+    "w": 15,
+    "h": 16,
+    "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-1"
+  },
+  "2": {
+    "name": "Big Slug",
+    "w": 29,
+    "h": 29,
+    "sha256": "5fd94939b47265e24528b7b68181ffc22f728ac36163734236ce761954889a84",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-2"
+  },
+  "3": {
+    "name": "Iron Ant",
+    "w": 27,
+    "h": 22,
+    "sha256": "c5923e50e148362c4746037a7650f04cfd56086cb0a5e739ef6acef41799cd14",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-3"
+  },
+  "4": {
+    "name": "Drakee",
+    "w": 24,
+    "h": 17,
+    "sha256": "320b1bf090149baa12a9c8df3270ef4dcfb81fad858588f61428da8dd6d850db",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-4"
+  },
+  "5": {
+    "name": "Wild Mouse",
+    "w": 32,
+    "h": 26,
+    "sha256": "4979c6b0e8d5f30e1fb7eabe980adac865039172e41f4f47b29434bdf7a1fb3f",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-5"
+  },
+  "6": {
+    "name": "Healer",
+    "w": 16,
+    "h": 23,
+    "sha256": "576998bdf2d2886b3f6d166191b17270efff1616fcbdd2af3ec60015efab2d47",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-6"
+  },
+  "7": {
+    "name": "Ghost Mouse",
+    "w": 28,
+    "h": 32,
+    "sha256": "1fd20d8064b3325d6ed1f21a98ce64053536ba1b6bd56dae9fb98db58670fedc",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-7"
+  },
+  "8": {
+    "name": "Babble",
+    "w": 24,
+    "h": 16,
+    "sha256": "7035ed3b1456e9b444b7f3ac3d0d5fce32fe6ca1f155e845bc0f3e88c937c594",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-8"
+  },
+  "9": {
+    "name": "Army Ant",
+    "w": 27,
+    "h": 22,
+    "sha256": "4c5839aa16f1cf0485bf14b16eaa940bcc3ed84785d0af1539da7fc367749ee3",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-9"
+  },
+  "10": {
+    "name": "Magician",
+    "w": 42,
+    "h": 35,
+    "sha256": "7e6ff42b37f99aa50901eb0f07d13243cbac1635d235be2ab62a721b84261a47",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-10"
+  },
+  "11": {
+    "name": "Big Rat",
+    "w": 32,
+    "h": 26,
+    "sha256": "ccacb978b43c95484c6a4face0ccb8fefb850638277b8f614fde101a949c9de0",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-11"
+  },
+  "12": {
+    "name": "Big Cobra",
+    "w": 30,
+    "h": 32,
+    "sha256": "871edde8684e00db1ce0cece88534f5d394b6568d1c0d5b30ae1fe3ade4a4017",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-12"
+  },
+  "13": {
+    "name": "Magic Ant",
+    "w": 27,
+    "h": 22,
+    "sha256": "dee20e5d75fa7202ed20835a67cb58545b380191e7e02d1a68dbe956b1ce8e8a",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-13"
+  },
+  "14": {
+    "name": "Magidrakee",
+    "w": 24,
+    "h": 17,
+    "sha256": "4bf1c690ae5e38e1931b5d7ae2d25d16b0744f085355b24b356ac25b60ccf6b1",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-14"
+  },
+  "15": {
+    "name": "Centipod",
+    "w": 48,
+    "h": 24,
+    "sha256": "1b2739b084242771a2dfb8aed1dc044d609ff703cabb22aed4e38d9490e75f32",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-15"
+  },
+  "16": {
+    "name": "Man O' War",
+    "w": 16,
+    "h": 23,
+    "sha256": "bbea53eef1664110e57336db9704df9695713883c25828a1cf2b1971f9f3fc58",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-16"
+  },
+  "17": {
+    "name": "Lizard Fly",
+    "w": 32,
+    "h": 32,
+    "sha256": "1909c1bccefee7648759d4754b929cc700558ea0a2f37368f5abe6d82d01e422",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-17"
+  },
+  "18": {
+    "name": "Zombie",
+    "w": 35,
+    "h": 47,
+    "sha256": "6e3b748271daa45185605eaac02ab01ff8ba73bc8da560af1f31bec89d44de15",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-18"
+  },
+  "19": {
+    "name": "Smoke",
+    "w": 31,
+    "h": 32,
+    "sha256": "c4f40c29cee000c9ebc0062dc8338c97513807ad470d40396e8162614e10e8e8",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-19"
+  },
+  "20": {
+    "name": "Ghost Rat",
+    "w": 32,
+    "h": 26,
+    "sha256": "05211315d674ae3d6b124e8888a74f638b6a71ac92231aa8ed041fab5d6186ca",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-20"
+  },
+  "21": {
+    "name": "Baboon",
+    "w": 48,
+    "h": 37,
+    "sha256": "e37d264afaadbab72519e9ce0bbf16d6e16a5ca03c75069f5705081de572a899",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-21"
+  },
+  "22": {
+    "name": "Carnivog",
+    "w": 38,
+    "h": 39,
+    "sha256": "6bcf0d43d01c3129e034fa50e176a43b8e9dc5a6b1fb91e4c5f947317e23800c",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-22"
+  },
+  "23": {
+    "name": "Megapede",
+    "w": 48,
+    "h": 24,
+    "sha256": "6110a99a6c9127ed535eaa7f9906944fe65b9ecde4a46130a8d42aa0dc55fdc8",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-23"
+  },
+  "24": {
+    "name": "Sea Slug",
+    "w": 29,
+    "h": 29,
+    "sha256": "8d24b9919766aea82f92ab7088de56a1b491f53a1f8b7522befb01fa48e7d190",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-24"
+  },
+  "25": {
+    "name": "Medusa Ball",
+    "w": 42,
+    "h": 44,
+    "sha256": "fe89344a64df21319e6218da4b5dd9c1da2691b4b68510342f72f071bcf44646",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-25"
+  },
+  "26": {
+    "name": "Enchanter",
+    "w": 42,
+    "h": 36,
+    "sha256": "1a74fe74ea7eabf3e60e7e226846e4c8488f3fbb51126591490204069f680d11",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-26"
+  },
+  "27": {
+    "name": "Mud Man",
+    "w": 34,
+    "h": 37,
+    "sha256": "52ccab4ccf77d19b39b0f4282353f0abef2510bb9ad4278fa0deb5471c2b5ff9",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-27"
+  },
+  "28": {
+    "name": "Magic Baboon",
+    "w": 48,
+    "h": 37,
+    "sha256": "596c76c91c71917e8573a8c51ba028e8cc2c92fed72203649e97e3fb9611e283",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-28"
+  },
+  "29": {
+    "name": "Demighost",
+    "w": 39,
+    "h": 38,
+    "sha256": "47420f0f498a12be860ce78f31106f66a98c7d64666636ecbbab426867f8b4eb",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-29"
+  },
+  "30": {
+    "name": "Gremlin",
+    "w": 36,
+    "h": 39,
+    "sha256": "d9e670c2dc69d740e7c6358917ed61ca1d4a8eb7dae2298f29c6bd521e4ee446",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-30"
+  },
+  "31": {
+    "name": "Poison Lily",
+    "w": 38,
+    "h": 39,
+    "sha256": "a68d9a90e53cac879508f71776a71ad2f614df81cfa080d1bb2284000111bc7e",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-31"
+  },
+  "32": {
+    "name": "Mummy Man",
+    "w": 40,
+    "h": 45,
+    "sha256": "6ecf375100e35fcb495969199d0f3513b80d44da3d91d3e5cef3ec4341679781",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-32"
+  },
+  "33": {
+    "name": "Gorgon",
+    "w": 42,
+    "h": 44,
+    "sha256": "e11fb2c345bc41d65b0c938bdf00881fa7a05aa1a29421ad196dcc0e62e8ddb6",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-33"
+  },
+  "34": {
+    "name": "Saber Tiger",
+    "w": 43,
+    "h": 48,
+    "sha256": "721a6539ce1a980ce679fcf6281ef692087c8b134d39abf82d509c2b14df4d18",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-34"
+  },
+  "35": {
+    "name": "Dragon Fly",
+    "w": 32,
+    "h": 32,
+    "sha256": "126abaab61f9f6afa7e1d852ed16f56529218c72f1abdb9834f665a6eb8ee0e1",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-35"
+  },
+  "36": {
+    "name": "Titan Tree",
+    "w": 39,
+    "h": 48,
+    "sha256": "2cf62c58100add95fcb5c75c09acf86943fd25fdae5f31dce3e76e7b8202c30e",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-36"
+  },
+  "37": {
+    "name": "Undead",
+    "w": 39,
+    "h": 52,
+    "sha256": "3242a942989db38e51142d9581e50d53ca35bd59859ea53386ec5eb78b8f52d6",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-37"
+  },
+  "38": {
+    "name": "Basilisk",
+    "w": 30,
+    "h": 32,
+    "sha256": "3e559ffdd2f12902e975622c4cc5d77020224a154fead054473a4cac2a130557",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-38"
+  },
+  "39": {
+    "name": "Goopi",
+    "w": 24,
+    "h": 29,
+    "sha256": "5a8ce89b2eff1134977007349637b703406f14e76d1f8100d30e274e046d2008",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-39"
+  },
+  "40": {
+    "name": "Orc",
+    "w": 43,
+    "h": 47,
+    "sha256": "79e59f934170ffb67197b56cbf6fdbafd4ff8137210337bc922a4bba8660839a",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-40"
+  },
+  "41": {
+    "name": "Puppet Man",
+    "w": 34,
+    "h": 37,
+    "sha256": "fec4ac8724e9757bd52ec41db5d27f2897c1f7d0826cffdf9b98b1b2c2efd903",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-41"
+  },
+  "42": {
+    "name": "Mummy",
+    "w": 40,
+    "h": 45,
+    "sha256": "7788d9a192fc6b92f72fbf1ee571804d43bcd5c94678d9fa0037bc89cb1a1451",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-42"
+  },
+  "43": {
+    "name": "Evil Tree",
+    "w": 39,
+    "h": 48,
+    "sha256": "766b866938326e3f7345040370bada3999c1ffb030e666b2f5d1a533354efa22",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-43"
+  },
+  "44": {
+    "name": "Gas",
+    "w": 31,
+    "h": 32,
+    "sha256": "404f5973341cd242527f82fb564abe8ddc81b96af095231fbd45a4ca00765d39",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-44"
+  },
+  "45": {
+    "name": "Hork",
+    "w": 35,
+    "h": 47,
+    "sha256": "74723447af83a3fb973a6d46bcf285030a806079121d093cb8d231208c3d0eaf",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-45"
+  },
+  "46": {
+    "name": "Hawk Man",
+    "w": 48,
+    "h": 37,
+    "sha256": "afe191a4638e3c2e8d3001be084f5887f9f2ca84a42b6cd32965a878bdb56033",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-46"
+  },
+  "47": {
+    "name": "Sorcerer",
+    "w": 42,
+    "h": 36,
+    "sha256": "7aba8ea5ee6fedd9f3fd08f18b79ed8357f7bed5d6f02d6173291350b52d8f74",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-47"
+  },
+  "48": {
+    "name": "Metal Slime",
+    "w": 15,
+    "h": 16,
+    "sha256": "965197d0fff87183facc8f6b879f2d3fdfe43b241f270d2b2ee841989bf9b11a",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-48"
+  },
+  "49": {
+    "name": "Hunter",
+    "w": 38,
+    "h": 55,
+    "sha256": "0720df728ac66952bca528a892338d6e0951e78ff6103f305583381879a7ffb1",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-49"
+  },
+  "50": {
+    "name": "Evil Eye",
+    "w": 32,
+    "h": 40,
+    "sha256": "2d2ffd9fb5544091fe04119698a4a63ffb9ebd50565f57bb283a33120aa01ab8",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-50"
+  },
+  "51": {
+    "name": "Hibabango",
+    "w": 48,
+    "h": 37,
+    "sha256": "59b9fecbe87b77a86778ecf85cf837abe2eb454900545e201541c7674c4a64fc",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-51"
+  },
+  "52": {
+    "name": "Graboopi",
+    "w": 24,
+    "h": 29,
+    "sha256": "8cde898f452eadd2f60bf000f865d0a9d93e48352a607eb056d580d9879f6d51",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-52"
+  },
+  "53": {
+    "name": "Gold Orc",
+    "w": 47,
+    "h": 48,
+    "sha256": "918c91373086011fa2a60e8e9d5eeb4b2e775eee763f948be390b663307337dd",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-53"
+  },
+  "54": {
+    "name": "Evil Clown",
+    "w": 44,
+    "h": 55,
+    "sha256": "64fa85108b2a2c46236c1395a3c80002e90dc2d028948e343c5fad23d47676c6",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-54"
+  },
+  "55": {
+    "name": "Ghoul",
+    "w": 35,
+    "h": 47,
+    "sha256": "5d011a42822fe69352f5cf6d20c05507c40b5e960dd7cfa56011e633cbf8afaa",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-55"
+  },
+  "56": {
+    "name": "Vampirus",
+    "w": 48,
+    "h": 42,
+    "sha256": "9f3fd8c9eafd8467c2ff98980c15bce4b9940f526fcaa08064d019ee11902f6f",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-56"
+  },
+  "57": {
+    "name": "Mega Knight",
+    "w": 39,
+    "h": 52,
+    "sha256": "21637f21854b36f5da87be669853679dfd67c4b0f8e438078483a38d93804ae8",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-57"
+  },
+  "58": {
+    "name": "Saber Lion",
+    "w": 43,
+    "h": 48,
+    "sha256": "c6abd7badae5ec30d4a0c5c1be74403bf7e2d1b6f7d25e0d995679a703a6f007",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-58"
+  },
+  "59": {
+    "name": "Metal Hunter",
+    "w": 51,
+    "h": 36,
+    "sha256": "f1f0e57de2b3577b6fb8857a7e355e15f0c76385a1ee5dd609bf8de15e6a10c5",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-59"
+  },
+  "60": {
+    "name": "Ozwarg",
+    "w": 36,
+    "h": 39,
+    "sha256": "bb77d0841e0312e822fa51c7915cf0d201e956d315ebc09b0bdb66f5876cfe35",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-60"
+  },
+  "61": {
+    "name": "Dark Eye",
+    "w": 32,
+    "h": 40,
+    "sha256": "d14ea0065ced7ca07cc76621d2c67a67e205c74127e7f3a52181c02b5a185155",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-61"
+  },
+  "62": {
+    "name": "Gargoyle",
+    "w": 48,
+    "h": 44,
+    "sha256": "1555fb987ed65562064f5243f1f17df10826d3115303257d79058352935da484",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-62"
+  },
+  "63": {
+    "name": "Orc King",
+    "w": 47,
+    "h": 48,
+    "sha256": "daedcbbc6e238bd4c2fab678aa477c9d4cab69fff7f0e210bb88d50ea70f40d4",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-63"
+  },
+  "64": {
+    "name": "Magic Vampirus",
+    "w": 48,
+    "h": 42,
+    "sha256": "c04e0bfc5ceee20f648a38588ec5a770a3952ed2229438fcbb56880ac7f62fce",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-64"
+  },
+  "65": {
+    "name": "Berserker",
+    "w": 41,
+    "h": 55,
+    "sha256": "6d59be4faec7ee446af23d41ea5ec98d5f90edd06c2d2e9abb3e511dc3418061",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-65"
+  },
+  "66": {
+    "name": "Metal Babble",
+    "w": 24,
+    "h": 16,
+    "sha256": "6f5754220098df681e699e456ccf320614264509f1e459deda9f88de3b62a89c",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-66"
+  },
+  "67": {
+    "name": "Hargon's Knight",
+    "w": 39,
+    "h": 52,
+    "sha256": "8f2c07c1ea47872149f1428c9a81f8e66b3013bf801cd7cea3ef8ae5bccc1a68",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-67"
+  },
+  "68": {
+    "name": "Cyclops",
+    "w": 58,
+    "h": 64,
+    "sha256": "ae3022ccde57a2347a9dcc772006f8197f4c4cd78ac7b907a0067ec0ef0e17a3",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-68"
+  },
+  "69": {
+    "name": "Attackbot",
+    "w": 56,
+    "h": 45,
+    "sha256": "4470d122901dcea155e7a730d9b24c3cf35fc6ca2ef327c5d7d178735fa47e0f",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-69"
+  },
+  "70": {
+    "name": "Green Dragon",
+    "w": 47,
+    "h": 37,
+    "sha256": "eeb76f6f85815133eaa6f337f22ef439598fe7550736433c145367e66d022ea3",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-70"
+  },
+  "71": {
+    "name": "Mace Master",
+    "w": 44,
+    "h": 55,
+    "sha256": "515704c5be173a3c241b3164345e6687ea0e6bd3fe4751ba15d0a11b34163b80",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-71"
+  },
+  "72": {
+    "name": "Flame",
+    "w": 44,
+    "h": 45,
+    "sha256": "9e092af3cfbd4b2ff4d5ba55b36c801352f2abf5b5eb4e7288c80ffaa1c5ae93",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-72"
+  },
+  "73": {
+    "name": "Silver Batboon",
+    "w": 58,
+    "h": 54,
+    "sha256": "aa42e72981be078a3e69e504112c4bf493449adcac35baed711b5d87d3e52959",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-73"
+  },
+  "74": {
+    "name": "Blizzard",
+    "w": 44,
+    "h": 45,
+    "sha256": "5a5bd543146c5ace6274a1b980c5490207985923cce7083fe7aa55bcd153b5a0",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-74"
+  },
+  "75": {
+    "name": "Giant",
+    "w": 62,
+    "h": 64,
+    "sha256": "c26667b037f548e03a64eff77312bd3ada03b82f5cd4435612bacf052c26a9b3",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-75"
+  },
+  "76": {
+    "name": "Gold Batboon",
+    "w": 58,
+    "h": 54,
+    "sha256": "966b39c396c31b8c3c03397deb4bb4747627785ab5f58df07b28e6d03ea593a1",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-76"
+  },
+  "77": {
+    "name": "Bullwong",
+    "w": 64,
+    "h": 70,
+    "sha256": "4be5a9667941b943da58aabce12dd0433f06f14c32ad7e6609e12cf3df45b1f7",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-77"
+  },
+  "78": {
+    "name": "Atlas",
+    "w": 62,
+    "h": 64,
+    "sha256": "a22e86c050def8fac92a7af0f8965a6c2a499dbd3271f1e6d4c96ec1cee21073",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-78"
+  },
+  "79": {
+    "name": "Bazuzu",
+    "w": 58,
+    "h": 54,
+    "sha256": "934b15196a6e0c8016db3fcf376604348c5c1c3f4f5e2dfaeb7af4a71e571828",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-79"
+  },
+  "80": {
+    "name": "Zarlox",
+    "w": 78,
+    "h": 70,
+    "sha256": "b429f9bb2b43c9da07d5ae9dc7213e2db65c4462167380743c0aa10f46f5d3da",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-80"
+  },
+  "81": {
+    "name": "Hargon",
+    "w": 61,
+    "h": 64,
+    "sha256": "8facc0eed8496f485c33b577ad7ae4f2eff97ec3daf935c95f23c459b68fccdf",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-81"
+  },
+  "82": {
+    "name": "Malroth",
+    "w": 88,
+    "h": 96,
+    "sha256": "763d9767bde006a3b9063bdde565af2454af668bf3bef2bb7659c23d4e054a67",
+    "method": "native PPU tilemap, OAM and palette",
+    "reference": "battle-fixture-82"
+  }
+}

@@ -45,7 +45,7 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Blaster Master | SOPHIA III and the power gauge |
 | Crystalis | Hero |
 | Dragon Warrior | All 40 native monster records, including both Dragonlord forms; 36 native menu-name records; existing character art |
-| Dragon Warrior II | King and Princess of Moonbrooke and a soldier |
+| Dragon Warrior II | All 82 native monster IDs, including Hargon and Malroth; 61 nonblank native item-name records; existing character art |
 | Dragon Warrior III | Hero’s mother and grandfather |
 | Dragon Warrior IV | Ragnar McRyan, King of Burland and a royal soldier |
 | Castlevania | Simon Belmont and a brazier |
@@ -56,7 +56,7 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 
 The expanded Chrono Trigger, Super Mario World, and four SNES Mega Man profiles use original, revision-bound direct ROM readers, without emulator execution. See [validation and commercial distribution notes](tests/snes-art-expansion/README.md).
 
-Dragon Warrior I validation details and scope: [native cartridge evidence](tests/dw-art/README.md).
+Dragon Warrior I and II validation details and scope: [native cartridge evidence](tests/dw-art/README.md).
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 

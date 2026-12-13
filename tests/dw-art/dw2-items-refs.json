@@ -1,0 +1,429 @@
+{
+  "1": {
+    "name": "Bamboo Stick",
+    "w": 95,
+    "h": 7,
+    "sha256": "86e37dc27a4647379805050d58e839e6a34aed49f0b081c2ea85aff7ffac763c",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "2": {
+    "name": "Magic Knife",
+    "w": 87,
+    "h": 8,
+    "sha256": "eeffd90fef424c55e9964127f54fa17e7819fd8488534f697b1777f42e7bf262",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "3": {
+    "name": "Wizard's Wand",
+    "w": 103,
+    "h": 7,
+    "sha256": "bff7223d95f307c0d2b9d0d22de020bcf06b46283927038f343c8605224c6557",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "4": {
+    "name": "Staff of Thunder",
+    "w": 127,
+    "h": 7,
+    "sha256": "0cac96fffc071fd51752a2f4e46ca011841ae9981ad8743c5a404470c10633e0",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "5": {
+    "name": "Club",
+    "w": 31,
+    "h": 7,
+    "sha256": "2d0a1b1b30dc7a7c26f1b3b47e5a49678a485a52845ebaa1fb2684ad3ee7ae78",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "6": {
+    "name": "Copper Sword",
+    "w": 95,
+    "h": 8,
+    "sha256": "15f435cd95613a633144d559d18b402ddcddb621989fda7ed5b55287ed2bac15",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "7": {
+    "name": "Chain Sickle",
+    "w": 95,
+    "h": 7,
+    "sha256": "534f49e01ad0ba42c1822ece7c3f78646aa0d6379884b58cb86ceb9307269290",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "8": {
+    "name": "Iron Spear",
+    "w": 79,
+    "h": 8,
+    "sha256": "0e6ab3c36378414c83cb95a1b8ad15f30d14a920da4b1cc8375106f242418952",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "9": {
+    "name": "Falcon Sword",
+    "w": 95,
+    "h": 7,
+    "sha256": "f6b5eb9e520bf6f44839883736054d1b87580e25c3fdf77715121baef7b12781",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "10": {
+    "name": "Broad Sword",
+    "w": 87,
+    "h": 7,
+    "sha256": "559dbe739add5fa1b63e49d0fdccd1cadfa85306c18996634a13e348af5b3b92",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "11": {
+    "name": "Giant Hammer",
+    "w": 95,
+    "h": 7,
+    "sha256": "4953772f075729b855a9c5db0dbbeaedbe85b970dda248ba3d760f2d77909439",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "12": {
+    "name": "Sword of Destruction",
+    "w": 87,
+    "h": 15,
+    "sha256": "7ec5a2fd0030970c0769f2745945b0ab894e9f6538df1823c748aa04d64107f1",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "13": {
+    "name": "Dragon Killer",
+    "w": 103,
+    "h": 8,
+    "sha256": "e8c3855eace50db8dbf20f18529d7f1a7401f9eb9cf154f81cd21d878049ab47",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "14": {
+    "name": "Light Sword",
+    "w": 87,
+    "h": 8,
+    "sha256": "693cd954b7194eda09e974f2b8e4960e7749cc35a0ad027963ff055e417c3df6",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "15": {
+    "name": "Sword of Erdrick",
+    "w": 127,
+    "h": 7,
+    "sha256": "48abeb2718e29bcf698570b5ee70fcfd71bc390684b6b8c1b0cc1b52e9d4849c",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "16": {
+    "name": "Thunder Sword",
+    "w": 103,
+    "h": 7,
+    "sha256": "1c57d053d72c75b958d97ba042c8932822b3aaceeceb74e4016243e883e314b6",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "17": {
+    "name": "Clothes",
+    "w": 55,
+    "h": 7,
+    "sha256": "44a0b79f10e8344a514dfa47be1418be739b115390cd3d88d9e125b68d06e60e",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "18": {
+    "name": "Clothes Hiding",
+    "w": 111,
+    "h": 8,
+    "sha256": "7606abeb948315ff06f0febe1c707f98a39cd873132cf5ea9816071f11695bdb",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "19": {
+    "name": "Water Flying Cloth",
+    "w": 95,
+    "h": 15,
+    "sha256": "67723d40736f801c0952c89895952dd5d318c21368f05e0093691cd333d95a5b",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "20": {
+    "name": "Mink Coat",
+    "w": 71,
+    "h": 7,
+    "sha256": "d50e3f79fda34c66c919ab5abc7263b468467253cb9341c8d14b558019be223a",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "21": {
+    "name": "Leather Armor",
+    "w": 103,
+    "h": 7,
+    "sha256": "c2bf2e193e656cfd9b9692e1eda158c3f6236300a67d5b368f06acd67c43d7df",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "22": {
+    "name": "Chain Mail",
+    "w": 77,
+    "h": 7,
+    "sha256": "73f77366920dae5cb449e76a04d79179c24a8366d77cc36aff71e592f73b7fa1",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "23": {
+    "name": "Gremlin's Armor",
+    "w": 119,
+    "h": 7,
+    "sha256": "4f7d7fe1d7b1db067258633514df9b1df21555b5e79a899063fff70a9da2cd58",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "24": {
+    "name": "Magic Armor",
+    "w": 87,
+    "h": 8,
+    "sha256": "32bf45a443805bbb6cc1c59a93f6ba88c4524d6d51c182464c57f6a8af1191d7",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "25": {
+    "name": "Full Plate Armor",
+    "w": 127,
+    "h": 7,
+    "sha256": "7305d53e1105553eff304e498044e9ea3cbbdda5dce4d299b172c692e059dabb",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "26": {
+    "name": "Armor of Gaia",
+    "w": 103,
+    "h": 7,
+    "sha256": "3e187c7cf0a7cd92d0cec3f1b1d427ba61fe144055ae0c278f9167ea98ff14d1",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "27": {
+    "name": "Armor of Erdrick",
+    "w": 127,
+    "h": 7,
+    "sha256": "bab70d062e6612972839fe516d2f7a54d049737d9866b38298d616989c098547",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "28": {
+    "name": "Leather Shield",
+    "w": 111,
+    "h": 7,
+    "sha256": "bbaaef7fdbf6b48dfe839ab647779254bbd0313fb79653a27ced8d8bb9a5c81f",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "29": {
+    "name": "Shield of Strength",
+    "w": 71,
+    "h": 16,
+    "sha256": "dccdd9dae59b46909e7a27d97ba3b1e1e63f2af7f3d3a70c52b2566edf480ddc",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "30": {
+    "name": "Steel Shield",
+    "w": 95,
+    "h": 7,
+    "sha256": "51f60775a518eb44f3a4cb019aa6d308da74651356bd00ee1ff80bf2717023db",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "31": {
+    "name": "Evil Shield",
+    "w": 87,
+    "h": 7,
+    "sha256": "4981aecf7b796d94df7a844192341ad691c30de23ad171b1bc6756b91f768919",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "32": {
+    "name": "Shield of Erdrick",
+    "w": 71,
+    "h": 15,
+    "sha256": "644600781d1db2a82b0bd039ae2a0183b1523c46f86102d7a8ee79542302e1d8",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "33": {
+    "name": "Mysterious Hat",
+    "w": 111,
+    "h": 7,
+    "sha256": "baf9a4e4f5dffe5e62f230fbcb71038c42d732ca79ea75690520ba3ea5dec959",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "34": {
+    "name": "Iron Helmet",
+    "w": 87,
+    "h": 7,
+    "sha256": "139e3c69979d291f41783f5139f88ef668eb834e1e3baae7d1bbd3e4145ef366",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "35": {
+    "name": "Helmet of Erdrick",
+    "w": 71,
+    "h": 15,
+    "sha256": "95e2af840be3e74e29b12cd9fb437b6b28aaff00d8203ed82ebd3c770f934d11",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "36": {
+    "name": "Token of Erdrick",
+    "w": 127,
+    "h": 7,
+    "sha256": "d34346fade236fe4b136039c36d8cf6c49fe018068232248ef4b553f3accdd7d",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "37": {
+    "name": "Tresures",
+    "w": 63,
+    "h": 7,
+    "sha256": "82473c93e7034bec2ea3d7c972440b32a14fcf09c788d0c69333446c343bbe87",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "38": {
+    "name": "Moon Fragment",
+    "w": 103,
+    "h": 8,
+    "sha256": "0f27fcdcf9069e6ac6a565e0a5825616a6a1ca05a8df636aed5330636dd93fb1",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "39": {
+    "name": "Charm of Rubiss",
+    "w": 119,
+    "h": 7,
+    "sha256": "1dfd3c0182485a5157c8259df4934bcec3910b55c6f7159e0d96dbe067c10c26",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "40": {
+    "name": "Eye of Malroth",
+    "w": 111,
+    "h": 7,
+    "sha256": "b51bade986a6869c080e66c975e68020ebab25512eebb088c9beac72e78f09f0",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "41": {
+    "name": "Leaf of The World Tree",
+    "w": 87,
+    "h": 15,
+    "sha256": "ef7313d68e60ec65fbabe0eef40ca978de1852040310d0b2ca687c15f682b9d8",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "42": {
+    "name": "Echoing Flute",
+    "w": 103,
+    "h": 8,
+    "sha256": "d6880ff3e9b0d61495d0094bbbc81880d96d6f4313a68ef1376984beb21ed5d2",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "43": {
+    "name": "Mirror of Ra",
+    "w": 95,
+    "h": 7,
+    "sha256": "24b9a419006868a71f67c27fe93f8377d5d4da71aea43e4277e0349837e2c25b",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "44": {
+    "name": "Dew's Yarn",
+    "w": 79,
+    "h": 7,
+    "sha256": "87f80ac96784b043ce332161f9012e7c0f1c178d21ea6d83d0b21cb1a0bade38",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "45": {
+    "name": "Magic Loom",
+    "w": 79,
+    "h": 8,
+    "sha256": "42efd0845cce51541deda89891c5963f29e8fb0e0c32dea2013da3f2370aea68",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "46": {
+    "name": "Cloak of Wind",
+    "w": 103,
+    "h": 7,
+    "sha256": "5242623326d33971dbad434931c8c34878868cf531d15bc2b53a7482e7398e29",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "47": {
+    "name": "Gremlin's Tail",
+    "w": 109,
+    "h": 7,
+    "sha256": "75ceea174d146ca9ea52abe2876b826f1df6606729eb9e59c359561c3a84c60f",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "48": {
+    "name": "Dragon's Bane",
+    "w": 103,
+    "h": 8,
+    "sha256": "ab7826717a1f16ab6656f8755d39e08058fba6436a8850fda6dde34faa38d845",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "49": {
+    "name": "Dragon's Potion",
+    "w": 119,
+    "h": 8,
+    "sha256": "b901ce9ed67a431af72b01f0ff982d73835e6ab9ef44de4fa9a1e82488b654cb",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "50": {
+    "name": "Golden Card",
+    "w": 87,
+    "h": 7,
+    "sha256": "e854a5175334a7645f9d891eac918f4b29f6e00082e83ceec6837b174ef24ae6",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "51": {
+    "name": "Lottery Ticket",
+    "w": 111,
+    "h": 7,
+    "sha256": "42c7a38194ca278eed9dfaa7ea3b7aa48a92e1287eac31e8a52ac41139114e10",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "52": {
+    "name": "Fairy Water",
+    "w": 87,
+    "h": 7,
+    "sha256": "46184f469bf5426d892a743956e500cf145ebf1dccca3219708fb3effa765220",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "53": {
+    "name": "Wing of the Wyvern",
+    "w": 79,
+    "h": 15,
+    "sha256": "34a800478ca000722c33ebf77cc99e275e6a13388dcb3efeff04d9a04058962c",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "55": {
+    "name": "Golden Key",
+    "w": 79,
+    "h": 7,
+    "sha256": "f3ac53cbcca5d8a35ce82dfe4839677f88c206d974b39598e2c7b6683efe9da6",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "56": {
+    "name": "Silver Key",
+    "w": 79,
+    "h": 7,
+    "sha256": "995bb1737878b5bb2aed3ad7e6322e2a038fd3b33159c00da34eab88c821a4f5",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "57": {
+    "name": "Jailor's Key",
+    "w": 95,
+    "h": 7,
+    "sha256": "7a8b0f8369895c8818f8d53b6f47d7227f403371ed845457a87486551d2ac423",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "58": {
+    "name": "Watergate Key",
+    "w": 103,
+    "h": 8,
+    "sha256": "26d20549e2a346ee90038f950481e4ca3dcb90fb71ad0209393ee1186ef48cda",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "59": {
+    "name": "Antidote Herb",
+    "w": 103,
+    "h": 7,
+    "sha256": "93dac2dd696158fb9cd0c3d1c4e0dded506a49b104ea60d974c6d925a8e62d83",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "60": {
+    "name": "Medical Herb",
+    "w": 95,
+    "h": 7,
+    "sha256": "35b5a4341aca49fb5b8d15b9c56af202d70e4e948f1b197c11ce671e20b52caa",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "61": {
+    "name": "Wizard's Ring",
+    "w": 103,
+    "h": 8,
+    "sha256": "edf99692d0489c7cea6008141aec38b7f86b0a84a35d0ae3cc5c37d13682e81c",
+    "method": "native item-name routine output and live menu font/palette"
+  },
+  "62": {
+    "name": "Perilous",
+    "w": 63,
+    "h": 7,
+    "sha256": "749ee40aec75a015baac8559d3ff9e21d2006217a5af784b05d3d0c6a2bb5a03",
+    "method": "native item-name routine output and live menu font/palette"
+  }
+}
