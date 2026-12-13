@@ -232,7 +232,7 @@ const ForgeDW4Art=(()=>{
       stamp({w:size,h:size,rgba:pixels},x,y);
     }
     if(state.rows){
-      const palette=[63,r[0x49926]];
+      const palette=[63,state.deathInk?0x26:r[0x49926]];
       state.rows.forEach((row,y)=>row.forEach((glyph,x)=>{
         if(!Number.isInteger(glyph)||glyph<0||glyph>=128)throw Error('Invalid battle glyph');
         if(!glyph)return;

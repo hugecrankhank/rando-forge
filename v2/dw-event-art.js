@@ -108,7 +108,7 @@ const ForgeDWEventArt=(()=>{
     if(state.mode==='hidden')return {w:clip.w,h:clip.h,rgba};
     if(game==='dw4'&&state.mode==='outcome')return ForgeDW4Art.outcomeFrame(r,clip,state);
     if(state.mode==='overlay'){
-      if(clip.kind!=='native-screen-overlay'||!(game==='dw3'?[0x10]:[0x10,0x12,0x14,0x20,0x26,0x28]).includes(clip.paletteCode))throw Error('Invalid native screen overlay');
+      if(clip.kind!=='native-screen-overlay'||!(game==='dw3'?[0x10]:[0x10,0x12,0x14,0x20,0x26,0x28,0x2a]).includes(clip.paletteCode))throw Error('Invalid native screen overlay');
       const code=clip.paletteOffset===null?clip.paletteCode:r[clip.paletteOffset];
       // III's native palette fill has an immediate color operand. IV passes
       // the observed palette color in Y to its native fill routine.

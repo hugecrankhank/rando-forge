@@ -453,3 +453,19 @@ The banked CPU reader at `$FF7B` returned each observed byte from its mapped PRG
 | Master Malice and Esturk | A separate freezing-wave clip for each actor shows the blinding-lights message, the pause as it clears and the message that the spell effect wears off. The native message rows and timing differ between encounters. |
 
 The native verifier checks the existing yellow staff flash and both white wave flashes in the same encounters as their new outcomes. Each of the four new animation exports records its encounter selector and graphics record. Dragon Warrior IV has 724 combat/event entries and 1,072 named entries in this build.
+
+## Physical status attacks, Chaos and Sacrifice in development 2.1.40
+
+Sixteen enemy attacks change Ragnar’s status panel. Each clip starts at the attacker’s announcement. The first status update appears nine to eleven NTSC frames later. The Giant Bantam clip also captures Ragnar waking up 32 frames after falling asleep.
+
+| Status | Verified attackers |
+|---|---|
+| Poison | Demon Toadstool, Poison Arrop, Crested Viper, Ryvern |
+| Sleep | Giant Bantam, Arrop, Chameleon Humanoid, Vampdog, Jumbat |
+| Paralysis | Ouphnest, Demighoul, Hambalba, Pit Viper, Spite Spirit-B, Zapangler, Zappersaber |
+
+Mystic Doll’s Chaos changes Ragnar’s HUD to CF. Three further clips show subsequent turns in that encounter. Ragnar can display the Copper Sword discard message, stand dazed, or brandish a weapon, fall and take two damage. The discard clip verifies the displayed message. The native replay checks the cast and confusion message before each follow-up.
+
+Bomb Crag’s Sacrifice fills the screen with NES palette index `$2A` for eight alternating frames. The status clip shows the HUD turning red (`$26`), its HP counter updating from 900 to zero and its status changing to DE one frame later. In this controlled replay the HP fixture stops at frame 3748, before the flash or cast. The verifier reads zero HP from the party record at frame 3790, the HUD updates at frames 3827 and 3828, and the death message appears in full at frame 3879. The source glyphs and native timings are preserved in the export.
+
+The 22 new clips bring Dragon Warrior IV to 746 combat/event entries and 1,094 named entries. The native verifier and the ROM Explorer export tests include every new clip.

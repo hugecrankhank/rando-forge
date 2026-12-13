@@ -169,6 +169,42 @@ const ForgeDW4RemainingMotion=(() => {
     }
     const statusBox=[32,64,32,8],dodgeBox=[32,168,144,16],fieldBox=[112,88,88,48];
     const dodge={normal:null,line:{rows:[dodgeLine]},dodged:{rows:[dodgeLine,breathLine]}};
+
+    const statusRows={poisoned:poison,asleep:sleep,paralyzed:[[55,113,52,54]]};
+    function statusAttack(monster,selector,result,delay,wakeAfter){
+      const timeline=[['normal',delay]];
+      if(wakeAfter)timeline.push([result,wakeAfter]);
+      const entry=clip(monster,'attack-'+result,'Attack',wakeAfter?'asleep and awake':result,'attack',
+        statusBox,2,{normal:{rows:level},[result]:{rows:statusRows[result]}},timeline,wakeAfter?'normal':result);
+      return {...entry,encounterSelector:selector};
+    }
+    function chaosOutcomes(){
+      const result=(id,outcome,poses,timing,final,box,cols)=>({
+        ...clip(81,id,'Chaos',outcome,'spell',box,cols,poses,timing,final),encounterSelector:88
+      });
+      const confusedLine=[54,11,17,24,11,28,0,19,29,0,13,25,24,16,31,29,15,14,120];
+      const damageLine=[54,11,17,24,11,28,0,17,15,30,29,0,3,0,40,11,23,11,17,15];
+      return [
+        result('chaos-status','confused',{normal:{rows:level},confused:{rows:[[55,113,39,42]]}},
+          [['normal',36]],'confused',statusBox,2),
+        {...textOutcome(81,'chaos-sword','Chaos','Copper Sword message','spell',3,[
+          confusedLine,[54,11,17,24,11,28,0,30,18,28,25,33,29,0,11,33,11,35,0,30,18,15],[39,25,26,26,15,28,0,55,33,25,28,14,110]
+        ],[[0,1],[1,34],[2,1],[3,22],[1,1]]),encounterSelector:88},
+        {...textOutcome(81,'chaos-dazed','Chaos','dazed','spell',2,[confusedLine,[54,11,17,24,11,28,0,19,29,0,14,11,36,15,14,110]],
+          [[0,1],[1,28],[2,52],[1,1]]),encounterSelector:88},
+        result('chaos-fall','fall and self-damage messages',
+          {normal:null,fall:{rows:[[48,25,29,15,29,0,13,25,24,30,28,25,22,0,11,24,14,0,16,11,22,22,29,110]]},damageLine:{rows:[damageLine]},damage:{rows:[damageLine,[52,25,19,24,30,29,110]]}},
+          [['normal',35],['fall',53],['normal',11],['damageLine',1]],'damage',[32,176,192,16],1)
+      ];
+    }
+    function sacrificeStatus(){
+      const hp900=[44,10,1,1],hp0=[44,0,0,1],mp0=[49,0,0,1],dead=[55,113,40,41];
+      const hud=(hp,status,deathInk=false)=>({rows:[hp,[],mp0,[],status],deathInk});
+      const entry=clip(74,'sacrifice-status','Sacrifice','zero HP and death','spell',[32,32,32,40],4,
+        {normal:hud(hp900,level[0]),red:hud(hp900,level[0],true),zeroHP:hud(hp0,level[0],true),dead:hud(hp0,dead,true)},
+        [['normal',5],['red',35],['zeroHP',1]],'dead');
+      return {...entry,encounterSelector:120};
+    }
     function breathStatus(monster,action,delay){
       const poisoned=action==='Poison gas',result=poisoned?'poisoned':'asleep';
       return clip(monster,(poisoned?'poison-gas':'sweet-breath')+'-status',action,result,'breath',statusBox,2,
@@ -179,6 +215,25 @@ const ForgeDW4RemainingMotion=(() => {
         action,'dodged','breath',dodgeBox,1,dodge,[['normal',delay],['line',1],['dodged',17]],'normal');
     }
     return [
+      ...chaosOutcomes(),
+      sacrificeStatus(),
+      {...castFlash('monster',74,'Sacrifice',0x2a),encounterSelector:120},
+      statusAttack(17,33,'asleep',9,32),
+      statusAttack(18,21,'poisoned',10),
+      statusAttack(19,17,'poisoned',10),
+      statusAttack(37,43,'asleep',10),
+      statusAttack(40,18,'asleep',10),
+      statusAttack(58,66,'asleep',9),
+      statusAttack(66,86,'paralyzed',11),
+      statusAttack(75,159,'paralyzed',11),
+      statusAttack(92,32,'poisoned',10),
+      statusAttack(100,112,'paralyzed',11),
+      statusAttack(103,115,'asleep',9),
+      statusAttack(116,141,'poisoned',10),
+      statusAttack(130,154,'paralyzed',11),
+      statusAttack(142,170,'paralyzed',11),
+      statusAttack(156,114,'paralyzed',11),
+      statusAttack(186,47,'paralyzed',11),
       ...linguars(),
       freezingWaves(134,165,176,69),
       freezingWaves(188,188,168,68),
