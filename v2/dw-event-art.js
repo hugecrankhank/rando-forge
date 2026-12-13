@@ -144,10 +144,12 @@ const ForgeDWEventArt=(()=>{
       const {id,label,w,h,states,timeline}=clip,cols=clip.cols||states.length,
         width=w*cols,height=h*Math.ceil(states.length/cols);
       if(width>320||height>320)throw Error('Native combat sheet exceeds editor bounds');
-      const animation={schema:1,kind:clip.kind||'native-combat-effect',timingUnit:'NTSC video frames',loop:false,monsterId:clip.monster,
+      const animation={schema:1,kind:clip.kind||'native-combat-effect',timingUnit:'NTSC video frames',loop:false,
+        ...(clip.caster ? {caster:{...clip.caster}} : {monsterId:clip.monster}),
         frameWidth:w,frameHeight:h,frames:states.map((s,i)=>({key:s.key,x:(i%cols)*w,y:Math.floor(i/cols)*h,w,h,visible:s.mode!=='hidden'})),
         timeline:timeline.map(f=>({...f})),finalFrame:clip.finalFrame||'normal'};
       if(clip.spellName){animation.spellName=clip.spellName;animation.nativeActionKind=clip.nativeActionKind||'spell';}
+      if(clip.actionName){animation.actionName=clip.actionName;animation.nativeActionKind=clip.nativeActionKind;}
       if(clip.kind==='native-screen-overlay')animation.viewport={w:256,h:240,mode:'solid-color-overlay',paletteIndex:clip.paletteCode};
       if(states.some(s=>s.mode==='gray'))animation.viewport={w:256,h:240,mode:'nes-grayscale-mask',paletteIndexMask:0x30};
       const frame=key=>rosterFrame(game,r,clip,key);

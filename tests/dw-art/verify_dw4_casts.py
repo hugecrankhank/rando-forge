@@ -1,6 +1,7 @@
 """Optional independent DWIV spell verification on the initialized native core."""
 import ctypes as C
 import json
+import hashlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -19,18 +20,71 @@ def cast_message(rom, symbols):
     return b' '.join(words).decode('ascii')
 
 
-def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
-    refs = json.loads(Path(__file__).with_name('dw4-remaining-motion-refs.json').read_text())
-    by_selector = defaultdict(list)
-    for record in refs.values():
-        if 'replay' in record:
-            by_selector[record['replay']['selector']].append(record)
-    assert sum(map(len, by_selector.values())) == 43
+def prepare_caster(sram, caster, slot):
+    """Use the original character record and just one learned battle spell."""
+    stats = sram + 30 * caster
+    C.memmove(stats + 1, sram + 0xb5, 30)
+    C.c_uint8.from_address(sram + 0x16a).value = 0x80 + caster
+    C.c_uint8.from_address(sram + 0xb5).value = 0
+    for offset, value in ((2, 500), (4, 200), (13, 999), (15, 200)):
+        C.c_uint16.from_address(stats + offset).value = value
+    C.c_uint8.from_address(stats + 8).value = 240
+    C.memmove(stats + 28, (1 << slot).to_bytes(3, 'little'), 3)
+    if (caster, slot) == (0, 16):
+        # Thordain requires all four participants to have MP.
+        for pos, ally in enumerate((1, 2, 3), 1):
+            stats = sram + 30 * ally
+            C.memmove(stats + 1, sram + 0xb5, 30)
+            C.c_uint8.from_address(stats + 1).value = 128
+            for offset, value in ((2, 500), (4, 200), (15, 200)):
+                C.c_uint16.from_address(stats + offset).value = value
+            C.c_uint8.from_address(sram + 0x16a + pos).value = 0x80 + ally
+        C.c_uint8.from_address(sram + 0x165).value = 4
 
-    # Native output in the reference core's default palette. Forge normalizes
-    # the same NES indices to its export palette in the JS cartridge regression.
+
+def player_input(t):
+    if t in (10, 11):
+        return 'DOWN'
+    if t in (28, 29, 65, 66, 100, 101) or (t > 135 and t % 19 < 2):
+        return 'A'
+    return 'WAIT'
+
+
+def check_sample(record, key, frame, symbols, rgb_at):
+    data, w, h, pitch, fmt = frame
+    assert (w, h) == (256, 240)
+    depth = 4 if fmt == 1 else 2
+    if record['effect'] in ('shake', 'flee'):
+        # Match every pixel in the aligned display crop on every native frame.
+        ref = record['frames'][key]
+        x, y = ref['origin']
+        crop = b''.join(data[i*pitch + x*depth:i*pitch + (x+ref['w'])*depth]
+                        for i in range(y, y + ref['h']))
+        assert hashlib.sha256(crop).hexdigest() == record['replay']['displayHashes'][key]
+        return
     colors = {16: (186, 186, 186), 18: (56, 56, 255), 20: (192, 0, 192),
               32: (255, 255, 255), 38: (255, 120, 120), 40: (219, 171, 0)}
+    row = data[:depth] * w
+    uniform = all(data[y*pitch:y*pitch + w*depth] == row for y in range(h))
+    assert uniform == (key == 'overlay')
+    if uniform:
+        code = record['paletteCode']
+        assert rgb_at(0, 0) == colors[code]
+        pal = C.string_at(symbols['PALRAM'], 32)
+        assert all(v == code for i, v in enumerate(pal) if i < 16 or i % 4)
+
+
+def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
+    refs = json.loads(Path(__file__).with_name('dw4-remaining-motion-refs.json').read_text())
+    trials = defaultdict(list)
+    for record in refs.values():
+        replay = record.get('replay')
+        if replay:
+            caster = record.get('caster', {}).get('id', -1)
+            trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0))
+            trials[trial].append(record)
+    assert sum(map(len, trials.values())) == 143
+
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
     assert lib.retro_serialize(initial, size)
@@ -41,8 +95,10 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     old = {addr: read_table[addr] for addr in (first, second)}
     handlers = {addr: read_type(ptr) for addr, ptr in old.items()}
 
-    for selector, records in sorted(by_selector.items()):
+    for (selector, caster, slot, shift), records in sorted(trials.items()):
         assert lib.retro_unserialize(initial, size)
+        if caster >= 0:
+            prepare_caster(sram, caster, slot)
         seen = False
 
         @read_type
@@ -63,42 +119,45 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             assert seen, f'Encounter selector {selector} never reached battle setup'
             checkpoint()
             monster = C.c_uint8.from_address(symbols['RAM'] + 0x440).value
-            assert all(record['monsterId'] == monster for record in records)
-            samples, messages = {}, {}
+            assert all(record.get('monsterId', 0) == monster for record in records)
+            samples, messages = defaultdict(list), defaultdict(list)
             for record in records:
                 start = record['sheet']['observedStart']
                 end = record['sheet']['observedStableFrame']
-                samples[start - 1] = None
+                samples[start - 1].append((record, 'normal'))
                 for step in record['sheet']['timeline']:
                     for _ in range(step['durationFrames']):
-                        samples[start] = record['paletteCode'] if step['key'] == 'overlay' else None
+                        samples[start].append((record, step['key']))
                         start += 1
                 assert start == end
-                samples[end] = None
-                messages[record['replay']['messageFrame']] = record['nativeSpellMessage']
+                final = record.get('finalFrame', 'normal')
+                for t in range(end, end + record['replay'].get('stableCheckFrames', 0) + 1):
+                    samples[t].append((record, final))
+                if record['effect'] == 'shake':
+                    damage = record['replay']['damage']
+                    unit = 'Point' if damage == 1 else 'Points'
+                    msg = f"{record['nativeActionMessage']} Ragnar gets {damage} Damage {unit}"
+                elif record['effect'] == 'flee':
+                    msg = record['nativeActionMessage']
+                else:
+                    msg = record['nativeSpellMessage']
+                messages[record['replay']['messageFrame']].append(msg)
 
-            for t in range(max(messages) + 1):
-                if t % 30 == 0:
-                    # Current party HP and the in-battle HP copy in this fixture.
+            for t in range(max(max(samples), max(messages)) + 1):
+                if caster < 0 and t % 30 == 0:
                     for offset in (0xb6, 0x1248):
                         C.c_uint16.from_address(sram + offset).value = 900
-                run(1, 'A' if t % 19 < 2 else 'WAIT')
-                if t in samples:
-                    code = samples[t]
-                    data, w, h, pitch, fmt = get_frame()
-                    assert (w, h) == (256, 240)
-                    depth = 4 if fmt == 1 else 2
-                    row = data[:depth] * w
-                    uniform = all(data[y*pitch:y*pitch + w*depth] == row for y in range(h))
-                    assert uniform == (code is not None), (selector, t, 'video')
-                    if uniform:
-                        assert rgb_at(0, 0) == colors[code], (selector, t, 'color')
-                        pal = C.string_at(symbols['PALRAM'], 32)
-                        assert all(v == code for i, v in enumerate(pal) if i < 16 or i % 4)
-                if t in messages:
+                button = player_input(t) if caster >= 0 else ('A' if (t+shift) % 19 < 2 else 'WAIT')
+                run(1, button)
+                for record, key in samples.get(t, ()):
+                    try:
+                        check_sample(record, key, get_frame(), symbols, rgb_at)
+                    except AssertionError as exc:
+                        raise AssertionError((record['label'], t, key)) from exc
+                for msg in messages.get(t, ()):
                     text = cast_message(rom, symbols)
-                    assert (' ' + messages[t] + ' ') in (' ' + text + ' '), (selector, t, text)
+                    assert (' ' + msg + ' ') in (' ' + text + ' '), (selector, t, msg, text)
         finally:
             for addr, ptr in old.items():
                 read_table[addr] = ptr
-    print('Verified 43 native caster messages, complete flash timings and all on-frame pixels.')
+    print('Verified 143 player and enemy replays, battle messages, native timings and display pixels.')

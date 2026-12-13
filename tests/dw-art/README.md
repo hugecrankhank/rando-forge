@@ -285,3 +285,24 @@ python -B tests/dw-art/verify-necrosaro-native.py --core /path/to/fceumm_libretr
 The fixture reaches the overworld using the original startup sequence, selects native encounters, and replenishes Ragnar's HP in emulated memory to permit additional rounds. The game chooses its actions and runs its own battle and display code. This covers observed enemy casts. Player-cast spells and other enemy choices still require separate replays.
 
 The cartridge regressions checked 1,913 IV combat-frame hashes, eight acquisition-art hashes, all 490 timed sheets and all seven settled Necrosaro transformations. Across I–IV, all 1,887 named entries rendered. The simulated ROM Explorer ZIP check exported all 103 named IV action clips once, comparing their frame and sheet exports at 1× and 8×. In Chromium, Spectet's Ironize was selected, played and exported from the ordinary ROM Explorer controls.
+
+## Player spell casts and enemy actions in development 2.1.31
+
+Dragon Warrior IV gained 100 cartridge-verified clips. The catalog contains 590 combat/event clips and 938 named entries. The four Dragon Warrior games together have 1,987 entries.
+
+| New coverage | Clips | What the export shows |
+|---|---:|---|
+| Player spell casts | 66 | Cast flashes for 52 spell names. Hero has 18 clips, and Cristo, Nara, Mara and Brey have 12 each. Each ZIP records the player character ID and name. |
+| Additional enemy spell casts | 6 | Chameleon Humanoid using Heal, Demonite using Explodet, Ouphnest using Upper, Phantom Messenger using Sap and Beat, and Maskan using Infermore. |
+| Enemy damage reactions | 21 | The on-screen shake when a named enemy action damages Ragnar. These include fireball, freezing wind, scorching gas, violent blaze, blizzard and Roric's Boomerang. |
+| Enemy escapes | 7 | The last visible frame and first empty frame for Metal Slime, Metal Babble, King Metal, Kordra, Monjar, Mad Clown and Baby Salamand. |
+
+**Native replay.** The existing `--spell-flashes` command above now replays 143 cases, including all 100 additions. It starts from the game's original overworld setup. For player trials, it fills a temporary party record for the selected caster, enables one battle spell and supplies HP and MP. Controller inputs select Spell, the spell and any requested target. The Hero's fixture name is A in native dialogue. Thordain was cast with Hero, Cristo, Nara and Mara present with MP. The fixture uses the original encounter, menu, spell and display routines. Background on the character record format is available in the [DWIV save-state reference](https://www.world-of-nintendo.com/faqs/nes/dragon_warrior_4_save_s.shtml).
+
+The verifier reads the caster and spell from live battle-text tiles and checks each frame of the 256×240 cast flash against the native framebuffer and palette. The transparent frame in the export represents normal gameplay between fills. The spell clips cover the casting flash. Revive on a living target and one observed Chance roll, for example, establish the flash without establishing every possible spell outcome.
+
+For the 21 damage reactions, the native action message, actual damage value and aligned enemy crop are checked on the same controller replay. Each crop matches its visible, up or left reference throughout the 33-frame shake. For an escape, the last visible pose matches the existing cartridge artwork and the next native frame is empty at the same position. The verifier checks another 15 frames to confirm that disappearance. The export ends on the hidden frame.
+
+**Remaining observations.** Poison Lizard's poison gas, Bebanbar's sweet breath, Necrodain's Sword of Lethargy, called reinforcements and Impostor's post-Transform appearance are examples with native battle text but without a verified separate animation for the outcome in this pass. The full enemy action and outcome matrix remains open.
+
+Cartridge regressions matched 2,134 IV combat-frame hashes, eight acquisition hashes, all 590 timed sheets, and the existing settled Necrosaro references. The full ROM Explorer regression exported all 590 IV combat clips exactly once across 97 ZIP ranges and compared their sheets, frames and timing metadata. Chromium exercised Hero's Thordain, Mara's Blaze, Demonite's Explodet, Roric's Boomerang and King Metal fleeing through ROM Explorer. The downloaded native and 8× PNGs and timing JSON for those five clips matched the fixtures.

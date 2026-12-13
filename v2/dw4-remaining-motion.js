@@ -1,5 +1,33 @@
 // Original ROM-derived combat observation metadata; no cartridge or artwork bytes.
-const ForgeDW4RemainingMotion=Object.freeze([
+const ForgeDW4RemainingMotion=(() => {
+  const playerNames = ['Hero', 'Cristo', 'Nara', 'Mara', 'Brey'];
+  function castFlash(source, id, spellName, paletteCode) {
+    const player = source === 'player';
+    const name = player ? playerNames[id] : ForgeDW4MonsterLayouts[id][0];
+    return {
+      id: `${source}-${id}-spell-${spellName.toLowerCase()}`,
+      label: `${name} — ${spellName} ${player ? 'cast' : 'screen'} flash`,
+      ...(player ? {caster: {side: 'player', id, name}} : {monster: id}),
+      spellName, paletteCode, nativeActionKind: 'spell',
+      kind: 'native-screen-overlay', paletteOffset: null,
+      w: 8, h: 8, pad: 0, cols: 2,
+      states: [{key: 'normal', mode: 'hidden'}, {key: 'overlay', mode: 'overlay'}],
+      timeline: Array.from({length: 15}, (_, i) => ({
+        key: i % 2 === 0 ? 'overlay' : 'normal', durationFrames: 1
+      }))
+    };
+  }
+  function damageShake(monster, actionName, nativeActionKind, w, h) {
+    const moves = ['up', 'normal', 'left', 'normal'];
+    return {
+      id: `monster-${monster}-action-${actionName.toLowerCase().replaceAll(' ', '-')}`,
+      label: `${ForgeDW4MonsterLayouts[monster][0]} — ${actionName} damage shake`,
+      monster, actionName, nativeActionKind, w, h, pad: 2, cols: 3,
+      states: ['normal', 'up', 'left'].map(key => ({key, mode: key})),
+      timeline: Array.from({length: 11}, (_, i) => ({key: moves[i % 4], durationFrames: 3}))
+    };
+  }
+  return Object.freeze([
   {"id":"monster-26-hit-blink","label":"Diverat — damage blink","monster":26,"w":32,"h":40,"pad":0,"cols":2,"states":[{"key":"normal","mode":"normal"},{"key":"hidden","mode":"hidden"}],"timeline":[{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3}]},
   {"id":"monster-27-hit-blink","label":"Liclick — damage blink","monster":27,"w":40,"h":45,"pad":0,"cols":2,"states":[{"key":"normal","mode":"normal"},{"key":"hidden","mode":"hidden"}],"timeline":[{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3}]},
   {"id":"monster-28-hit-blink","label":"Carnivore Plant — damage blink","monster":28,"w":40,"h":44,"pad":0,"cols":2,"states":[{"key":"normal","mode":"normal"},{"key":"hidden","mode":"hidden"}],"timeline":[{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3},{"key":"normal","durationFrames":3},{"key":"hidden","durationFrames":3}]},
@@ -344,15 +372,116 @@ const ForgeDW4RemainingMotion=Object.freeze([
   [171,"Firebal",40],
   [184,"Heal",16],
   [185,"Upper",16],
-  [189,"Healus",16]
-].map(([monster, spellName, paletteCode]) => ({
-  id: `monster-${monster}-spell-${spellName.toLowerCase()}`,
-  label: `${ForgeDW4MonsterLayouts[monster][0]} — ${spellName} screen flash`,
-  monster, spellName, paletteCode, nativeActionKind: 'spell',
-  kind: 'native-screen-overlay', paletteOffset: null,
-  w: 8, h: 8, pad: 0, cols: 2,
-  states: [{key: 'normal', mode: 'hidden'}, {key: 'overlay', mode: 'overlay'}],
-  timeline: Array.from({length: 15}, (_, i) => ({
-    key: i % 2 === 0 ? 'overlay' : 'normal', durationFrames: 1
-  }))
+  [189,"Healus",16],
+    [40,"Heal",16],
+    [66,"Upper",16],
+    [69,"Explodet",40],
+    [84,"Beat",20],
+    [84,"Sap",16],
+    [111,"Infermore",32]
+].map(row => castFlash('monster', ...row)), [
+    [0,"Expel",16],
+    [0,"Healmore",16],
+    [0,"Blaze",38],
+    [0,"Return",16],
+    [0,"Sleepmore",16],
+    [0,"Awake",16],
+    [0,"Firebal",40],
+    [0,"Healall",16],
+    [0,"Ironize",16],
+    [0,"FendSpell",16],
+    [0,"Zap",16],
+    [0,"Transform",16],
+    [0,"Boom",40],
+    [0,"Healusall",16],
+    [0,"Lightning",16],
+    [0,"Vivify",16],
+    [0,"Thordain",16],
+    [0,"Chance",16],
+    [1,"Upper",16],
+    [1,"Heal",16],
+    [1,"Surround",16],
+    [1,"Healmore",16],
+    [1,"StopSpell",16],
+    [1,"Healall",16],
+    [1,"Increase",16],
+    [1,"Healus",16],
+    [1,"Beat",20],
+    [1,"Vivify",16],
+    [1,"Defeat",20],
+    [1,"Revive",16],
+    [2,"Infernos",32],
+    [2,"Heal",16],
+    [2,"Sleep",16],
+    [2,"Healmore",16],
+    [2,"NumbOff",16],
+    [2,"Healall",16],
+    [2,"Infermore",32],
+    [2,"Barrier",16],
+    [2,"Sleepmore",16],
+    [2,"Vivify",16],
+    [2,"Infermost",32],
+    [2,"Farewell",16],
+    [3,"Blaze",38],
+    [3,"Sap",16],
+    [3,"Firebal",40],
+    [3,"RobMagic",16],
+    [3,"Bang",40],
+    [3,"BeDragon",16],
+    [3,"Blazemore",38],
+    [3,"Blazemost",38],
+    [3,"Firebane",40],
+    [3,"Firevolt",40],
+    [3,"Boom",40],
+    [3,"Explodet",40],
+    [4,"IceBolt",18],
+    [4,"Sap",16],
+    [4,"Snowstorm",18],
+    [4,"Bounce",16],
+    [4,"IceSpears",18],
+    [4,"Return",16],
+    [4,"RobMagic",16],
+    [4,"Defence",16],
+    [4,"Chaos",16],
+    [4,"SpeedUp",16],
+    [4,"Blizzard",18],
+    [4,"Bikill",16]
+].map(row => castFlash('player', ...row)), [
+    [55,"fireball","breath",50,45],
+    [70,"freezing wind","breath",50,50],
+    [79,"scorching gas","breath",50,45],
+    [85,"fireball","breath",50,61],
+    [86,"blizzard","breath",50,56],
+    [86,"freezing wind","breath",50,56],
+    [100,"fireball","breath",66,50],
+    [104,"freezing wind","breath",42,40],
+    [109,"fireball","breath",47,49],
+    [109,"freezing wind","breath",47,49],
+    [110,"freezing wind","breath",50,61],
+    [113,"scorching gas","breath",66,64],
+    [133,"scorching gas","breath",42,54],
+    [139,"blizzard","breath",66,64],
+    [147,"blizzard","breath",79,65],
+    [147,"violent blaze","breath",79,65],
+    [155,"freezing wind","breath",50,51],
+    [158,"fireball","breath",62,43],
+    [171,"freezing wind","breath",64,59],
+    [176,"Boomerang","weapon",48,58],
+    [188,"blizzard","breath",106,80]
+].map(row => damageShake(...row)), [
+    [89,24,16],
+    [140,48,54],
+    [67,46,61],
+    [22,46,39],
+    [54,30,51],
+    [61,47,43],
+    [77,15,16]
+].map(([monster, w, h]) => ({
+  id: `monster-${monster}-flee`,
+  label: `${ForgeDW4MonsterLayouts[monster][0]} — flee disappearance`,
+  monster, w, h, pad: 0, cols: 2,
+  kind: 'native-flee-event', actionName: 'Flee', nativeActionKind: 'escape',
+  states: [{key: 'normal', mode: 'normal'}, {key: 'hidden', mode: 'hidden'}],
+  timeline: [{key: 'normal', durationFrames: 1}], finalFrame: 'hidden'
 }))));
+})();

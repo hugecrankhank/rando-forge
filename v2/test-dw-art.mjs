@@ -49,7 +49,7 @@ const corrupt2=src2.r.slice();corrupt2[0x11101]=0;assert.throws(()=>ForgeDW2Art.
 await assert.rejects(ForgeHubROMArt.assets({...src2,r:corrupt2}),/revision/);assert.equal(sha(in2),hash2);
 console.log('DW2: all 82 native monster IDs, 61 named item records, 355 integrated entries, revision rejection and input immutability passed.');
 
-for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,562],['dw4',ForgeDW4Art,126,838]]){
+for(const [game,art,count,total] of [['dw3',ForgeDW3Art,123,562],['dw4',ForgeDW4Art,126,938]]){
   const expected=refs(game+'-items-refs');assert.equal(Object.keys(expected).length,count);
   const file=new Uint8Array(readFileSync(join(process.argv[arg+1],game+'.nes'))),original=sha(file),source=await ForgeHubROMArt.identify(file);
   assert.equal(source?.game,game);const records=art.items(source.r);assert.equal(records.length,count);
