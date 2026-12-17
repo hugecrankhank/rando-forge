@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text &amp; Dialogue · Rando Forge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1116;color:#eef1f5;font:15px/1.5 system-ui;color-scheme:dark}
+header,nav,.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{background:#161b22;border-bottom:1px solid #343e4c;padding:18px 4%}
+a,b,strong{color:#ffcf5a}a{font:bold 16px monospace;text-decoration:none;letter-spacing:1px}
+header span{margin-right:auto}main{max-width:1180px;margin:3vh auto;padding:0 3%}
+h1{font-size:clamp(24px,4vw,36px);margin:0}p,small,aside,label{color:#b3bfce}
+button,input,textarea{font:inherit;padding:9px 12px;border:1px solid #445267;border-radius:6px;color:inherit;background:#202936}
+button{cursor:pointer;font-weight:600}button:hover,button[aria-current=true]{border-color:#ffcf5a;background:#34322a}
+.primary{background:#ffcf5a;color:#151922}.primary:hover{background:#ffe298}
+button:disabled{opacity:.48;cursor:default}article,section{background:#161b22;border:1px solid #303a47;border-radius:10px;padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:32% 1fr;gap:16px;margin-top:18px}
+#list{overflow:auto;height:57vh}#list button{display:block;font:14px/1.6 monospace;width:100%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:5px}
+input[type=search],textarea{width:100%;background:#0d121a}textarea,pre{font:16px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea{resize:vertical;margin-top:6px}pre{background:#071633;border:2px solid #a9b8d1;box-shadow:inset 0 0 0 3px #172f59;border-radius:6px;padding:17px;min-height:112px;max-height:270px;overflow:auto}
+#status{color:#7cdea1;margin:14px 0}#status.bad{color:#ff9f97}.bar{justify-content:space-between;margin:10px 0}summary{cursor:pointer}small{display:block;margin:6px 0 12px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}#list{height:148px}article,section{padding:12px}}
+</style>
+<header><a href="./index.html">RANDO FORGE</a><span>/ Text &amp; Dialogue</span>
+<button id="open" class="primary">Open USA ROM</button><input id="rom" type="file" accept=".sfc,.smc" hidden></header>
+<main>
+<h1>A Link to the Past <strong>· USA</strong></h1>
+<p>Extract and edit the main message script. Open an original .sfc or .smc file. Your ROM stays in this browser.</p>
+<div id="status" role="status"></div>
+<div id="work" hidden>
+<nav><button id="load">Load JSON</button><input id="json" type="file" accept=".json" hidden>
+<button id="txt">Export TXT</button><button id="save">Save JSON</button><button id="copy" class="primary">Export ROM copy</button></nav>
+<div class="grid"><section>
+<input type="search" id="find" placeholder="Search text, code or #013" aria-label="Search messages">
+<div class="bar"><b id="count"></b><label><input id="only" type="checkbox"> Edited only</label></div>
+<div id="list" aria-label="Messages"></div>
+</section><article>
+<div class="bar"><b id="title"></b><aside id="bytes"></aside></div>
+<label for="draft">Message with control codes</label>
+<textarea id="draft" rows="6" spellcheck="false"></textarea>
+<small>Keep bracketed codes in order. Menu cursor records and the empty slot are read-only. [Row2], [Row3] and [Scroll] start lines. [Name] uses the player's name. Use straight quotes.</small>
+<div class="bar"><button id="reset">Restore original</button><button id="apply" class="primary">Apply edit</button></div>
+<b>Text preview</b>
+<pre id="preview"></pre>
+<details><summary>Original message</summary><pre id="original"></pre></details>
+</article></div>
+<p>Apply edits before switching messages. Save JSON to resume with the original ROM. The preview estimates line fit and omits timing and colors. Test the exported copy in-game.</p>
+</div></main>
+<script src="dialogue.js"></script>
+<script>
+const el=id=>document.getElementById(id);
+let game, edits=new Map(), current=13, result, unsaved=false;
+const pad=n=>String(n).padStart(3,'0');
+const value=id=>edits.get(id)??game.rows[id].tagged;
+const dirty=()=>game&&el('draft').value!==value(current);
+function notifyUser(s,bad=false){el('status').textContent=s;el('status').className=bad?'bad':'';}
+function stats(){notifyUser('397 messages · '+edits.size+' edited · Unused bytes in current layout by bank '+result.free.join(' / ')+' · Extra compression runs as needed.');}
+function list(){
+  const q=el('find').value.trim().toLowerCase(), root=el('list');
+  root.replaceChildren();
+  for(const m of result.project.messages){
+    if(el('only').checked&&!edits.has(m.id)) continue;
+    if(q.startsWith('#')?m.id!==Number(q.slice(1)):!((pad(m.id)+' '+m.tagged+' '+m.text).toLowerCase().includes(q)))continue;
+    const btn=document.createElement('button');
+    btn.textContent=(edits.has(m.id)?'● ':'')+pad(m.id)+'  '+(m.text.trim()||'Empty');
+    btn.setAttribute('aria-current',String(current===m.id));
+    btn.onclick=()=>{if(dirty())return notifyUser('Apply or discard your draft first.',true);current=m.id;show();};
+    root.append(btn);
+  }
+  el('count').textContent=root.childElementCount+' / 397';
+}
+function preview(){
+  const s=el('draft').value, r=game.rows[current];
+  el('preview').textContent=Dialogue.plain(s)||'Empty';
+  el('apply').disabled=!dirty();
+  el('reset').textContent=dirty()?'Discard draft':'Restore original';
+  el('reset').disabled=!dirty()&&!edits.has(current);
+  try {
+    const size=dirty()?game.encode(r,s).length:result.project.messages[current].hex.length/2;
+    el('bytes').textContent=size+' bytes · '+r.hex.length/2+' original';
+    if(dirty())notifyUser('Draft · Apply to check bank capacity.');else stats();
+  } catch(e){el('bytes').textContent='Invalid draft';notifyUser(e.message,true);el('apply').disabled=true;}
+}
+function show(){
+  const r=game.rows[current];
+  el('title').textContent='#'+pad(current)+' · Bank '+(r.bank+1)+' · Original '+r.offset;
+  el('draft').value=value(current);
+  el('draft').readOnly=current<13&&current!==3&&current!==4&&current!==5;
+  el('original').textContent=r.tagged||'Empty';
+  preview();list();
+}
+function commit(next){
+  try{result=game.build(next);edits=next;unsaved=true;show();}
+  catch(e){notifyUser(e.message,true);}
+}
+el('apply').onclick=()=>{
+  const next=new Map(edits);
+  if(el('draft').value===game.rows[current].tagged)next.delete(current);
+  else next.set(current,el('draft').value);
+  commit(next);
+};
+el('reset').onclick=()=>{
+  if(dirty())return show();
+  const next=new Map(edits);next.delete(current);commit(next);
+};
+el('find').oninput=el('only').onchange=list;
+el('draft').oninput=preview;
+for(const [btn,id] of [['open','rom'],['load','json']]){
+  el(btn).onclick=()=>el(id).click();
+  el(id).onchange=async()=>{
+    const f=el(id).files[0];el(id).value='';
+    if(!f)return;
+    try{
+      if(f.size>4000000)throw Error('File too large.');
+      const g=id==='rom'?await Dialogue.open(await f.arrayBuffer()):game;
+      const next=id==='rom'?new Map():g.restore(JSON.parse(await f.text()));
+      const built=g.build(next);
+      if((dirty()||unsaved)&&!confirm('Replace unsaved changes?'))return;
+      game=g;result=built;edits=next;current=next.keys().next().value??13;unsaved=false;
+      el('find').value='';el('only').checked=false;el('work').hidden=false;show();
+      el('list').querySelector('[aria-current=true]').scrollIntoView({block:'nearest'});
+    }catch(e){notifyUser(e.message,true);}
+  };
+}
+for(const id of ['txt','save','copy'])el(id).onclick=()=>{
+  if(dirty())return notifyUser('Apply or discard the current draft before export.',true);
+  const ext=id==='txt'?'txt':id==='save'?'json':game.header?'smc':'sfc';
+  const data=id==='copy'?result.output:id==='save'?JSON.stringify(result.project,null,2):
+    result.project.messages.map(m=>'['+pad(m.id)+']\n'+(m.text.trim()?m.text:'[Empty]')).join('\n\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));
+  a.download='ALTTP-USA-'+(id==='copy'?'Edited':'Messages')+'.'+ext;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  if(id==='save')unsaved=false;
+};
+window.onbeforeunload=e=>{if(dirty()||unsaved){e.preventDefault();e.returnValue='';}};
+</script></html>
