@@ -4,6 +4,56 @@ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
 const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 const jpHash='794e040b02c7591b59ad8843b51e7c619b88f87cddc6083a8e7a4027b96a2271';
 const index=id=>id<11?id:id<13?id+384:id-2;
+// Each 40-bit mask indexes the nonzero font bytes. Keep the exact original
+// length per glyph so that kana outside the substituted range never move.
+const lower=[
+ [14,1,15,17,17,19,13],[16,16,16,22,25,17,17,17,25,22],
+ [14,17,16,16,16,17,14],[1,1,1,13,19,17,17,17,19,13],
+ [14,17,17,31,16,17,14],[6,9,8,30,8,8,8,8,8,8],
+ [13,19,17,17,17,19,13,1,17,14],[16,16,16,22,25,17,17,17,17,17],
+ [4,0,0,12,4,4,4,4,4,14],[2,0,0,6,2,2,2,2,2,2,2,18,12],
+ [16,16,16,17,18,20,24,20,18,17],[12,4,4,4,4,4,4,4,4,14],
+ [26,21,21,21,21,21,21],[22,25,17,17,17,17,17],
+ [14,17,17,17,17,17,14],[22,25,17,17,17,25,22,16,16,16],
+ [13,19,17,17,17,19,13,1,1,1],[22,25,16,16,16,16,16],
+ [15,16,16,14,1,1,30],[8,8,8,30,8,8,8,8,9,6],
+ [17,17,17,17,17,19,13],[17,17,17,17,17,10,4],
+ [17,17,17,21,21,21,10],[17,17,10,4,10,17,17],
+ [17,17,17,17,17,19,13,1,17,14],[31,1,2,4,8,16,31]
+];
+// Leave 0x5c (the file-copy menu) and the small 0x57 slot intact.
+const codeFor=i=>i===12?0x6a:i===7?0x6b:0x50+i;
+function installLower(b){
+ let p=0x70000;
+ for(let c=0;c<=0x6b;c++){
+  const start=0x73844+c*5;
+  let n=0;
+  for(let i=0;i<40;i++)n+=b[start+(i>>3)]>>(7-i%8)&1;
+  if(c>=0x50&&c!==0x5c&&c!==0x57){
+   const index=c===0x6a?12:c===0x6b?7:c-0x50;
+   const letter=String.fromCharCode(index+97);
+   const bits=new Uint8Array(16);
+   bits.set(lower[index],'bdfhijklt'.includes(letter)?1:4);
+   const data=new Uint8Array(40);
+   for(let y=0;y<14;y++){
+    const line=bits[y], edge=((line<<1)|(line>>1)|(bits[y-1]||0)|bits[y+1])&~line;
+    // Two leading blank rows, six raster rows, then the extension columns and lower tile.
+    const a=(y<6?0:6)+y*2;
+    data[a]=edge;data[a+1]=line;
+   }
+   const used=data.reduce((a,v)=>a+Number(v!==0),0);
+   check(used<=n,'Font overflow '+letter+' '+used+'/'+n);
+   let spare=n-used,at=p;
+   b.fill(0,start,start+5);
+   data.forEach((v,i)=>{
+    if(!v&&spare===0)return;
+    if(!v)spare--;
+    b[start+(i>>3)]|=128>>(i%8);b[at++]=v;
+   });
+  }
+  p+=n;
+ }
+}
 function naming(input,english){
  const b=new Uint8Array(input),w=(p,x)=>{b[p]=x;b[p+1]=x>>8};
  if(english){
@@ -13,8 +63,13 @@ function naming(input,english){
     for(let i=0;i<32*n;i++)b[p+i]=r[(i+26*n)%(32*n)];
   }
   w(0x65784,0x13c);
-  // Keep the four Latin columns and clamp movement at either edge.
-  w(0x65963,4);w(0x65967,3);w(0x65969,0);
+  installLower(b);
+  // Second set of four columns mirrors punctuation and editing controls.
+  for(let y=0;y<9;y++)for(let x=0;x<4;x++){
+    const cell=0x657df+y*32+x;
+    b[cell+4]=y*4+x<26?codeFor(y*4+x):b[cell];
+  }
+  w(0x65963,8);w(0x65967,7);w(0x65969,0);
   b[0x65977]=9;b[0x6597a]=8;
   const glyphs={N:[17,25,25,21,19,19,17],A:[14,17,17,31,17,17,17],
     M:[17,27,21,21,17,17,17],E:[31,16,16,30,16,16,31]};
@@ -27,6 +82,23 @@ function naming(input,english){
     stripe(0x64f7+32*y,b.slice(a,a+14));
   }
   for(const a of [0x66cc9,0x66cdb])stripes.push(...b.slice(a,a+18));
+  // The extra keys cross the horizontal SNES tilemap boundary.
+  for(let y=0;y<18;y++){
+    if(y===14||y===15)continue;
+    let bytes=[];
+    if(y>=16){
+      const a=0x66cc9+18*(y-16)+4;bytes=[...b.slice(a,a+14)];
+    }else{
+      for(let x=0;x<4;x++){
+        const c=b[0x657df+(y>>1)*32+x+4];
+        const tile=0x1c00+2*(c&240)+(c&15)+16*(y&1);
+        if(x)bytes.push(136,1);
+        bytes.push(tile&255,tile>>8);
+      }
+    }
+    stripe(0x64ff+32*y,bytes.slice(0,2));
+    stripe(0x60e0+32*y,bytes.slice(2));
+  }
   for(let half=0;half<2;half++){
     const tiles=[];
     for(const c of 'NAME'){
