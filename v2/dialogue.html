@@ -28,9 +28,9 @@ textarea{resize:vertical;margin-top:6px}pre{background:#071633;border:2px solid 
 <div id="work" hidden>
 <nav><button id="load">Load JSON</button><input id="json" type="file" accept=".json" hidden>
 <button id="txt">Export TXT</button><button id="save">Save JSON</button><button id="copy" class="primary">Export USA copy</button></nav><section style="margin-top:18px">
-<div class="bar"><b>USA → Japanese 1.0</b><label><input id="english" type="checkbox" checked> English name entry · 4 letters</label></div>
+<div class="bar"><b>USA → Japanese 1.0</b><label><input id="english" type="checkbox" checked> English names · A–Z and a–z · 4 characters</label></div>
 <p>Convert the current USA script into a new 2 MB Japanese cartridge. Use a clean Japanese target. The original Japanese dialogue stays in the ROM and the game reads the expanded English script.</p>
-<small>English uses uppercase and 14 cells per line. Long choices are shortened. Two USA cursor records are archived separately. Graphics, other menus and credits keep their original language.</small>
+<small>Names keep their case. Dialogue uses uppercase and 14 cells per line. Start a new file for mixed-case names. Existing Japanese names may display differently. Long choices are shortened. Two USA cursor records are archived separately. Graphics, other menus and credits keep their original language.</small>
 <nav><button id="target">Open Japanese ROM</button><input type="file" id="jpfile" accept=".smc,.sfc" hidden>
 <button id="exportjp" disabled class="primary">Export Japanese copy</button>
 <button id="mapping" disabled>Save mapping JSON</button></nav>
