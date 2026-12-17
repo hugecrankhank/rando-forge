@@ -23,20 +23,22 @@ textarea{resize:vertical;margin-top:6px}pre{background:#071633;border:2px solid 
 <button id="open" class="primary">Open USA ROM</button><input id="rom" type="file" accept=".sfc,.smc" hidden></header>
 <main>
 <h1>A Link to the Past <strong>· USA → JP</strong></h1>
-<p>Extract and edit the main message script. Start with an original USA ROM. You can then load a Forge JSON project and choose a Japanese target. Your ROM stays in this browser.</p>
+<p>Extract and edit the main message script. Open a USA ROM to edit English text. For a keyboard-only patch, choose Japanese dialogue below. Your ROM stays in this browser.</p>
 <div id="status" role="status"></div>
-<div id="work" hidden>
-<nav><button id="load">Load JSON</button><input id="json" type="file" accept=".json" hidden>
-<button id="txt">Export TXT</button><button id="save">Save JSON</button><button id="copy" class="primary">Export USA copy</button></nav><section style="margin-top:18px">
-<div class="bar"><b>USA → Japanese 1.0</b><label><input id="english" type="checkbox" checked> English names · A–Z and a–z · 4 characters</label></div>
-<p>Convert the current USA script into a new 2 MB Japanese cartridge. Use a clean Japanese target. The original Japanese dialogue stays in the ROM and the game reads the expanded English script.</p>
-<small>Names keep their case. Dialogue uses uppercase and 14 cells per line. Start a new file for mixed-case names. Existing Japanese names may display differently. Long choices are shortened. Two USA cursor records are archived separately. Graphics, other menus and credits keep their original language.</small>
+<section style="margin:18px 0">
+<div class="bar"><b>Japanese 1.0 export</b>
+<label>Dialogue <select id="language" style="font:inherit;padding:8px;border-radius:6px"><option value="usa">English · USA project</option><option value="jp">Japanese · Original</option></select></label>
+<label><input id="english" type="checkbox" checked> Bilingual keyboard · 12 characters</label></div>
+<p id="namehelp"></p>
+<small>Use a clean Japanese 1.0 ROM and a new save. Scroll left or right to change letters. Press Start to finish. The copy and erase menus show the first four characters.</small>
 <nav><button id="target">Open Japanese ROM</button><input type="file" id="jpfile" accept=".smc,.sfc" hidden>
 <button id="exportjp" disabled class="primary">Export Japanese copy</button>
 <button id="mapping" disabled>Save mapping JSON</button></nav>
-<p id="jpstatus" role="status">Apply any edits before conversion.</p>
+<p id="jpstatus" role="status"></p>
 </section>
-
+<div id="work" hidden>
+<nav><button id="load">Load JSON</button><input id="json" type="file" accept=".json" hidden>
+<button id="txt">Export TXT</button><button id="save">Save JSON</button><button id="copy" class="primary">Export USA copy</button></nav>
 <div class="grid"><section>
 <input type="search" id="find" placeholder="Search text, code or #013" aria-label="Search messages">
 <div class="bar"><b id="count"></b><label><input id="only" type="checkbox"> Edited only</label></div>
@@ -155,14 +157,21 @@ function jpPreview(){
 }
 async function makeJP(){
   invalidateJP();jpPreview();
-  if(!game||!targetBytes)return;
+  const jp=el('language').value==='jp', bilingual=el('english').checked;
+  el('namehelp').textContent=(bilingual?
+    'A–Z, a–z, digits, punctuation, hiragana and katakana. ':'Original four-character keyboard. ')+
+    (jp?'Keep Japanese dialogue. It uses the first four characters of your name. USA edits are excluded.':
+    'English dialogue uses uppercase and reserves up to 12 cells for names. Some choices are shortened. Other menus and credits keep their original language.');
+  el('mapping').hidden=jp;
+  if(!jp&&!game){el('jpstatus').textContent='Open a USA ROM to convert dialogue, or select Japanese to keep the original script.';return;}
+  if(!targetBytes)return;
   const turn=revision;
   try{
-    const built=await JPDialogue.build(targetBytes,game,result.project,el('english').checked);
+    const built=await JPDialogue.build(targetBytes,game,result?.project,bilingual,jp);
     if(turn!==revision)return;
     ready=built;
-    el('mapping').disabled=el('exportjp').disabled=false;
-    el('jpstatus').textContent='397 records ready · 395 game slots + 2 USA-only records · '+built.modified+' USA edits. Review the converted lines below.';
+    el('exportjp').disabled=false;el('mapping').disabled=jp;
+    el('jpstatus').textContent=jp?(bilingual?'Original Japanese script with bilingual names.':'Unchanged Japanese ROM.'):'397 records ready · 395 game slots + 2 USA-only records · '+built.modified+' USA edits. Review the converted lines below.';
     jpPreview();
   }catch(e){if(turn===revision)el('jpstatus').textContent=e.message;}
 }
@@ -179,14 +188,15 @@ el('jpfile').onchange=async()=>{
     targetBytes=data;await makeJP();
   }catch(e){if(turn===revision)el('jpstatus').textContent=e.message;}
 };
-el('english').onchange=makeJP;
+el('language').onchange=el('english').onchange=makeJP;
+makeJP();
 for(const id of ['mapping','exportjp'])el(id).onclick=()=>{
-  if(!ready||dirty()){el('jpstatus').textContent='Apply or discard the draft first.';return;}
+  if(!ready||(el('language').value!=='jp'&&dirty())){el('jpstatus').textContent='Apply or discard the draft first.';return;}
   const map=id==='mapping',a=document.createElement('a');
   const data=map?JSON.stringify({payloadSHA256:ready.hash,englishNaming:el('english').checked,
     records:ready.rows.map(({bytes,...r})=>({...r,size:bytes.length}))},null,2):ready.output;
   a.href=URL.createObjectURL(new Blob([data]));
-  a.download='ALTTP-JP-English'+(map?'-Map.json':ready.header?'.smc':'.sfc');
+  a.download='ALTTP-JP-'+(el('language').value==='jp'?'Original':'English')+(el('english').checked?'-Bilingual':'')+(map?'-Map.json':ready.header?'.smc':'.sfc');
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 
