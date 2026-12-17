@@ -178,6 +178,7 @@ BATTLE_STATS = {
     'enemyDefense': (0x1277, 2),
     'enemyAgility': (0x1274, 1),
     'enemyHP': (0x127e, 2),
+    'enemyMP': (0x1280, 1),
     'enemyBounceFlags': (0x1279, 1),
     'enemyIronizeFlags': (0x127b, 1),
 }
@@ -194,6 +195,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
     refs.update(json.loads(Path(__file__).with_name('dw4-status-attack-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-enemy-spell-outcome-refs.json').read_text()))
     refs.update(json.loads(Path(__file__).with_name('dw4-stat-and-healing-refs.json').read_text()))
+    refs.update(json.loads(Path(__file__).with_name('dw4-insufficient-mp-refs.json').read_text()))
     trials = defaultdict(list)
     for record in refs.values():
         replay = record.get('replay')
@@ -205,7 +207,7 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
             trial = (replay['selector'], caster, replay.get('slot', -1), replay.get('inputShift', 0),
                      replay.get('transformTarget', -1), replay.get('femaleHero', False), replay.get('hpSupportEnd', -1))
             trials[trial].append(record)
-    assert sum(map(len, trials.values())) == 368
+    assert sum(map(len, trials.values())) == 394
 
     size = lib.retro_serialize_size()
     initial = C.create_string_buffer(size)
@@ -235,7 +237,8 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 if 'battleStat' in replay:
                     stat = replay['battleStat']
                     changes = stat['changes']
-                    last = replay['messageFrame'] + 1
+                    last = stat.get('throughFrame', replay['messageFrame']) + 1
+                    assert last <= record['sheet']['observedStableFrame'] + replay.get('stableCheckFrames', 0) + 1
                     assert changes[0][0] == record['sheet']['observedStart'] - 1
                     for (first, value), end in zip(changes, [t for t, _ in changes[1:]] + [last]):
                         assert first < end <= last
@@ -306,4 +309,4 @@ def verify_casts(lib, rom, symbols, run, checkpoint, get_frame, rgb_at):
                 for msg in messages.get(t, ()):
                     text = cast_message(rom, symbols)
                     assert (' ' + msg + ' ') in (' ' + text + ' '), (selector, t, msg, text)
-    print('Verified 368 player and enemy replays, battle messages, native timings and display pixels.')
+    print('Verified 394 player and enemy replays, battle messages, native timings and display pixels.')

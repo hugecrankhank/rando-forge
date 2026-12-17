@@ -222,6 +222,11 @@ const ForgeDW4RemainingMotion=(() => {
       const entry=textOutcome(monster,id,spell,outcome,'spell',rows.length,rows,steps,y);
       return {...entry,encounterSelector:selector};
     }
+    function insufficientMP(monster,selector,spell,y,hold=17){
+      const entry=textOutcome(monster,spell.toLowerCase()+'-insufficient-mp',spell,'insufficient MP','spell',
+        1,[[50,25,30,0,15,24,25,31,17,18,0,49,52,120]],[[0,22],[1,hold]],y);
+      return {...entry,encounterSelector:selector};
+    }
     function resistedSpell(monster,selector,spell,y){
       const deathSpell=spell==='Beat'||spell==='Defeat';
       const rows=deathSpell?[[54,11,17,24,11,28,0,14,25,15,29,24,107,30,0,26,11,29,29],[11,33,11,35,110]]:[resistedLine];
@@ -247,6 +252,32 @@ const ForgeDW4RemainingMotion=(() => {
     }
     return [
       ...chaosOutcomes(),
+      insufficientMP(184,27,'Heal',160),
+      insufficientMP(29,29,'IceBolt',160),
+      insufficientMP(14,38,'Sleepmore',168),
+      insufficientMP(73,46,'Ironize',160),
+      insufficientMP(73,46,'Bounce',160),
+      insufficientMP(33,49,'Sleepmore',168),
+      insufficientMP(54,61,'Firebal',160),
+      insufficientMP(55,64,'Heal',168),
+      insufficientMP(150,65,'Defence',160),
+      insufficientMP(154,68,'IceBolt',160),
+      insufficientMP(42,71,'IceBolt',168),
+      insufficientMP(72,74,'StopSpell',168),
+      insufficientMP(69,81,'Defeat',160),
+      insufficientMP(69,81,'Sacrifice',168),
+      insufficientMP(69,81,'Explodet',160),
+      insufficientMP(63,93,'Sleepmore',168),
+      insufficientMP(103,115,'Sleep',160),
+      insufficientMP(105,122,'Firebane',160),
+      insufficientMP(161,127,'Beat',160),
+      insufficientMP(111,130,'Infermore',168),
+      insufficientMP(41,136,'Healus',160),
+      insufficientMP(117,137,'Snowstorm',168),
+      insufficientMP(99,158,'Chaos',168),
+      insufficientMP(136,161,'Infermost',168),
+      insufficientMP(177,177,'IceBolt',160),
+      insufficientMP(189,189,'Healus',160,22),
       spellMessage(73,46,'Bounce','radiant wall',160,
         ["A radiant wall of lights","appears before Spectet."],[39,2,47]),
       resistedSpell(81,88,'Defence',168),

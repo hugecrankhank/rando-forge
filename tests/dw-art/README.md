@@ -503,3 +503,9 @@ These 31 caster-specific clips show the result text after the cast announcement.
 The native replay checks the battle record on every frame from just before the announcement through the result. It follows Ragnar’s defense, the active enemy’s defense, agility or HP, and Spectet’s relevant status flags. Across the seven healing encounters the enemy recovered 7 to 29 HP. The five resisted casts left Ragnar’s defense unchanged.
 
 The catalog now contains 815 Dragon Warrior IV combat/event clips and 1,163 named entries.
+
+## Enemy casts with insufficient MP in development 2.1.43
+
+The US cartridge produced 26 caster/spell pairs across 23 enemies and 19 spells. In each replay, the full cast announcement precedes the result by 22 NTSC frames. The result appears one or two rows below the announcement’s first line, depending on where the caster’s name and spell wrap. It stays visible for 17 frames in 25 encounters and 22 frames for Troubadour’s Healus in the recorded input sequence.
+
+The replay checks the native cast announcement, the result text, every frame in the cropped message region, and the active enemy’s MP through the final blank hold. Nineteen attempts had zero MP available. Seven attempts had 2, 3 or 6 MP remaining. All 26 preserved the caster’s MP balance. Each fixture records its encounter selector, input phase, screen coordinates, MP value, frame counts and pixel hashes. The Dragon Warrior IV catalog now contains 841 combat/event clips and 1,189 named entries.
