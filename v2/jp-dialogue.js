@@ -4,8 +4,7 @@ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
 const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 const jpHash='794e040b02c7591b59ad8843b51e7c619b88f87cddc6083a8e7a4027b96a2271';
 const index=id=>id<11?id:id<13?id+384:id-2;
-// Each 40-bit mask indexes the nonzero font bytes. Keep the exact original
-// length per glyph so that kana outside the substituted range never move.
+// Lowercase outlines use separate storage in the expanded ROM.
 const lower=[
  [14,1,15,17,17,19,13],[16,16,16,22,25,17,17,17,25,22],
  [14,17,16,16,16,17,14],[1,1,1,13,19,17,17,17,19,13],
@@ -21,107 +20,129 @@ const lower=[
  [17,17,17,21,21,21,10],[17,17,10,4,10,17,17],
  [17,17,17,17,17,19,13,1,17,14],[31,1,2,4,8,16,31]
 ];
-// Leave 0x5c (the file-copy menu) and the small 0x57 slot intact.
-const codeFor=i=>i===12?0x6a:i===7?0x6b:0x50+i;
-function installLower(b){
- let p=0x70000;
- for(let c=0;c<=0x6b;c++){
-  const start=0x73844+c*5;
-  let n=0;
-  for(let i=0;i<40;i++)n+=b[start+(i>>3)]>>(7-i%8)&1;
-  if(c>=0x50&&c!==0x5c&&c!==0x57){
-   const index=c===0x6a?12:c===0x6b?7:c-0x50;
-   const letter=String.fromCharCode(index+97);
+// Expanded LoROM bank $20. Keep the original 512 compressed font records intact.
+function naming(b,extended){
+ const put=(p,...bytes)=>b.set(bytes,p),w=(p,x)=>put(p,x,x>>8);
+ // Glyphs are separate 40-byte rasters, addressed with a 64-byte stride.
+ lower.forEach((letter,i)=>{
    const bits=new Uint8Array(16);
-   bits.set(lower[index],'bdfhijklt'.includes(letter)?1:4);
-   const data=new Uint8Array(40);
+   bits.set(letter,'bdfhijklt'.includes(String.fromCharCode(97+i))?1:4);
+   const p=0x101000+64*i;
+   b.fill(0,p,p+64);
    for(let y=0;y<14;y++){
-    const line=bits[y], edge=((line<<1)|(line>>1)|(bits[y-1]||0)|bits[y+1])&~line;
-    // Two leading blank rows, six raster rows, then the extension columns and lower tile.
-    const a=(y<6?0:6)+y*2;
-    data[a]=edge;data[a+1]=line;
+     const line=bits[y],edge=((line<<1)|(line>>1)|(bits[y-1]||0)|bits[y+1])&~line;
+     put(p+(y<6?0:6)+2*y,edge,line);
    }
-   const used=data.reduce((a,v)=>a+Number(v!==0),0);
-   check(used<=n,'Font overflow '+letter+' '+used+'/'+n);
-   let spare=n-used,at=p;
-   b.fill(0,start,start+5);
-   data.forEach((v,i)=>{
-    if(!v&&spare===0)return;
-    if(!v)spare--;
-    b[start+(i>>3)]|=128>>(i%8);b[at++]=v;
+ });
+ // The bulk font builder calls from $0EF583. During dialogue only
+ // expanded name bytes tagged 02 use this font, preserving ordinary symbols.
+ put(0x77511,0x22,0,0x89,0x20,0xb0,0x5a,0xea,0xea,0xea,0xea);
+ put(0x100900,
+   0xbf,0,0x12,0x7f,0xeb,0x85,0x0e,
+   0xc9,0xd0,2,0x90,5,0xc9,0xea,2,0x90,0x13,
+   0xa3,4,0xc9,0x85,0xf5,0xd0,0x24,0xa5,0x0e,
+   0xc9,0xd0,0,0x90,0x1d,0xc9,0xea,0,0xb0,0x18,
+   0xa5,0x0e,0x29,0x3f,0,0x0a,0x0a,0x0a,0x0a,0x0a,0x0a,
+   0x18,0x69,0,0x8c,0x85,4,0xa9,0x20,0,0x85,6,0x38,0x6b,
+   0xa5,0x0e,0x29,0xff,1,0x85,0x0e,0x18,0x6b);
+ // Reorder the original kana in reading groups. All 160 remain selectable.
+ // Restore the extra font tiles after the file menu graphics transfer.
+ put(0x6592,0x5c,0x50,0x89,0x20);
+ put(0x100950,0xa9,0,0x7d,0x8d,0x16,0x21,0xa2,0,0,0xbf,0,0x3a,0x7e,0x8d,0x18,0x21,0xe8,0xe8,0xe0,0,4,0x90,0xf2,0xa9,0x50,0x7f,0x8d,0x16,0x21,0xa2,0,0,0xbf,0,0x62,0x7e,0x8d,0x18,0x21,0xe8,0xe8,0xe0,16,0,0x90,0xf2,0xe2,0x30,0xab,0x6b);
+ const kana=[];
+ for(let start of [0,13])for(let x of [start,start+7])
+   for(let y=0;y<10;y++)for(let i=0;i<5;i++){
+     const c=b[0x657df+32*y+x+i];
+     if(c<160)kana.push(c);
+   }
+ check(new Set(kana).size===160,'Invalid kana map');
+ const stripes=[];
+ function stripe(a,words){
+   const n=2*words.length-1;
+   stripes.push(a>>8,a&255,n>>8,n&255);
+   for(const v of words)stripes.push(v&255,v>>8);
+ }
+ for(let y=0;y<10;y++){
+   const cells=[...Array(8)].map((_,x)=>{
+     const i=4*y+x%4;
+     if(i<26)return (x<4?170:208)+i;
+     if(y===6)return x<4?[201,206][x-2]:[198,199][x-6];
+     if(y===7)return 160+x;
+     if(y===8)return [168,169,200,204,202,203,205,205][x];
+     return [202,203,205,205,204,204,204,204][x];
    });
-  }
-  p+=n;
+   cells.push(...kana.slice(8*y,8*y+8),...kana.slice(80+8*y,88+8*y));
+   put(0x657df+32*y,...cells);
+   for(let h=0;h<2;h++){
+     const tiles=cells.map((c,x)=>{
+       if(c===204)return 0x188;
+       if(c===205)return (x===2||x===6?0x1d4e:0x1d4d)+16*h;
+       return 0x1c00+2*(c&240)+(c&15)+16*h;
+     });
+     for(const [i,n,a] of [[0,5,0x64f7],[5,16,0x60e1],[21,3,0x64e1]]){
+       const words=[];
+       for(let j=i;j<i+n;j++){
+         if(j>i)words.push(cells[j-1]===205&&cells[j]===205?0x1d67+h*16:0x188);
+         words.push(tiles[j]);
+       }
+       stripe(a+32*(y*2+h),words);
+     }
+   }
  }
-}
-function naming(input,english){
- const b=new Uint8Array(input),w=(p,x)=>{b[p]=x;b[p+1]=x>>8};
- if(english){
-  // Put A at the initial cursor, rotating the grid and the scroll offsets together.
-  for(const [p,n] of [[0x6591f,2],...[...Array(10)].map((_,i)=>[0x657df+32*i,1])]){
-    const r=b.slice(p,p+32*n);
-    for(let i=0;i<32*n;i++)b[p+i]=r[(i+26*n)%(32*n)];
-  }
-  w(0x65784,0x13c);
-  installLower(b);
-  // Second set of four columns mirrors punctuation and editing controls.
-  for(let y=0;y<9;y++)for(let x=0;x<4;x++){
-    const cell=0x657df+y*32+x;
-    b[cell+4]=y*4+x<26?codeFor(y*4+x):b[cell];
-  }
-  w(0x65963,8);w(0x65967,7);w(0x65969,0);
-  b[0x65977]=9;b[0x6597a]=8;
-  const glyphs={N:[17,25,25,21,19,19,17],A:[14,17,17,31,17,17,17],
-    M:[17,27,21,21,17,17,17],E:[31,16,16,30,16,16,31]};
-  const stripes=[];
-  function stripe(addr,data){
-    const len=data.length-1;stripes.push(addr>>8,addr&255,len>>8,len&255,...data);
-  }
-  for(let y=0;y<14;y++){
-    let a=0x66911+62*y+4+22*2;
-    stripe(0x64f7+32*y,b.slice(a,a+14));
-  }
-  for(const a of [0x66cc9,0x66cdb])stripes.push(...b.slice(a,a+18));
-  // The extra keys cross the horizontal SNES tilemap boundary.
-  for(let y=0;y<18;y++){
-    if(y===14||y===15)continue;
-    let bytes=[];
-    if(y>=16){
-      const a=0x66cc9+18*(y-16)+4;bytes=[...b.slice(a,a+14)];
-    }else{
-      for(let x=0;x<4;x++){
-        const c=b[0x657df+(y>>1)*32+x+4];
-        const tile=0x1c00+2*(c&240)+(c&15)+16*(y&1);
-        if(x)bytes.push(136,1);
-        bytes.push(tile&255,tile>>8);
-      }
-    }
-    stripe(0x64ff+32*y,bytes.slice(0,2));
-    stripe(0x60e0+32*y,bytes.slice(2));
-  }
-  for(let half=0;half<2;half++){
-    const tiles=[];
-    for(const c of 'NAME'){
-      let bits=[];
-      for(let j=0;j<8;j++){
-        let y=half*8+j;
-        bits.push(y===0||y===15?0:glyphs[c][(y-1)>>1]<<2);
-      }
-      for(const v of bits)tiles.push(255,0);
-      for(const v of bits)tiles.push(v,0);
-    }
-    stripe(0x2860+half*256,tiles);
-    for(let k=0;k<8;k++)w(0x664a7+half*20+k*2,k%2===0?0x886+(k>>1)+16*half:0x890);
-  }
-  stripes.push(255);b.set(stripes,0x664d1);
+ stripes.push(255);
+ check(stripes.length<=0x66cee-0x664d1,'Keyboard graphics overflow');
+ b.set(stripes,0x664d1);
+ w(0x65784,0x13c);
+ for(let i=0;i<24;i++)w(0x6591f+2*i,(0x13c+i*16)&511);
+ w(0x65963,24);w(0x65969,23);
+ // Names occupy $4D0..$4E7 within each checksummed save. Mirror the
+ // first four slots to the vanilla field for copy screens and scripts.
+ put(0x657be,0x22,0x88,0x89,0x20);
+ put(0x100988,0x9f,0xd9,3,0x70,0xda,0xa0,12,0,0x9f,0xd0,4,0x70,
+     0xe8,0xe8,0x88,0xd0,0xf7,0xfa,0x6b);
+ put(0x65b11,0x22,0xa0,0x89,0x20);
+ put(0x1009a0,0x9f,0xd0,4,0x70,0xc0,8,0,0xb0,4,0x9f,0xd9,3,0x70,0x6b);
+ for(const p of [0x65b26,0x65caa,0x6552d])w(p,0x4d0);
+ put(0x65b31,22);
+ put(0x65528,12);put(0x65542,0xea,0xea);
+ // Wrap in either direction, including the edit arrows.
+ put(0x65aeb,0x22,0xc0,0x89,0x20,0xea);
+ put(0x1009c0,0xad,0x12,0x0b,0x10,2,0xa9,11,0xc9,12,0x90,2,0xa9,0,0x6b);
+ put(0x65a7a,0,0x8a,0x20);
+ for(let i=0;i<12;i++)put(0x100a00+i,40+i*16);
+ put(0x65c90,0x22,0x10,0x8a,0x20);
+ put(0x100a10,0x98,0x18,0x69,0x65,0x60,0xeb,0x6b);
+ // Widen the name box and clear its old title.
+ put(0x6643a,0x23);
+ for(const p of [0x66448,0x6645c,0x66462,0x66468,0x6646e]){b[p]-=16;b[p+2]=48;}
+ put(0x664a4,0x44);put(0x664b8,0x64);
+ for(let i=0;i<3;i++){
+   w(0x6550c+2*i,6+i*100);
+   // Leave a gap after the file sprite for twelve letters.
+   for(const p of [0x65ed5,0x65f07,0x65f09])w(p+100*i,0x188);
  }
- return b;
+ w(0x65560,0x5ea);
+ for(let i=0;i<8;i++)for(let p of [0x664a7,0x664bb])w(p+2*i,0x87f);
+ // Expand the name command. Trim trailing blanks only. The JP script
+ // uses fixed line breaks and reserves four cells for player names.
+ const code=[0xae,0xd9,0x1c,0x86,8,0xaf,0xfe,0x1f,0x70,0xaa,0xbf,0x8a,0x84,0,0xaa];
+ for(let i=0;i<(extended?12:4);i++){
+   code.push(0xbf,0xd0+2*i,4,0x70,0x48,0x29,15,0,0x85,10,0x68,0x4a,
+     0x29,0xf0,0,0x05,10,0xeb,0xc9,0,0xcc,0xd0,5,0xa9,0,0xff,0x80,10,
+     0xc9,0,0xd0,0x90,3,0x09,2,0,0xea,0xea,
+     0xda,0xa6,8,0x9f,0,0x12,0x7f,0xe8,0xe8,0x86,8,
+     0xc9,0,0xff,0xf0,3,0x8e,0xd9,0x1c,0xfa);
+ }
+ code.push(0xee,0xdd,0x1c,0x6b);
+ put(0x76fe9,0xc2,0x30,0x22,0,0x8b,0x20,0x60);
+ put(0x100b00,...code);
+
 }
 // Cursor positions in JP are fixed. Keep one row per answer.
 const short={
   3:'[Speed 0]SAVE AND GO ON[Row2]SAVE AND QUIT[Row3]GO ON NO SAVE',
-  388:"[Position 0][Speed 0]>[Name]'S HOUSE[Row2] SANCTUARY[Choice2]",
-  389:"[Position 0][Speed 0]>[Name]'S HOUSE[Row2] SANCTUARY[Row3] MOUNTAIN CAVE[Choice3]",
+  388:"[Position 0][Speed 0]> YOUR HOUSE[Row2] SANCTUARY[Choice2]",
+  389:"[Position 0][Speed 0]> YOUR HOUSE[Row2] SANCTUARY[Row3] MOUNTAIN CAVE[Choice3]",
   390:'[Speed 0]> CONTINUE[Row2] SAVE AND QUIT[Choice2]'
 };
 const options={
@@ -147,7 +168,7 @@ function atom(t){
  check(Object.hasOwn(command,key),'Unsupported symbol '+t);
  return n===undefined?[254,command[key]]:[254,command[key],+n];
 }
-const width=t=>t==='[Name]'?4:t.startsWith('[Number')||t in special||t.length===1?1:0;
+const width=t=>t==='[Name]'?12:t.startsWith('[Number')||t in special||t.length===1?1:0;
 const tokens=s=>s.match(/\[[^\]]+\]|./gu)||[];
 const measure=a=>a.reduce((n,t)=>n+width(t),0);
 function convert({id,tagged},original=tagged){
@@ -228,23 +249,24 @@ function convert({id,tagged},original=tagged){
  return {id,slot:index(id),rows,notes,bytes:Uint8Array.from(out)};
 }
 
-async function build(input,source,project,english=true){
+async function build(input,source,project,english=true,japanese=false){
  const file=new Uint8Array(input),header=file.length-1048576;
  check(header===0||header===512,'Invalid target size');
  const base=file.subarray(header);
  check(await digest(base)===jpHash,'Select an unmodified Japanese 1.0 ROM as target.');
- const edits=project?source.restore(project):new Map();
- const rows=source.rows.map(r=>{
+ const edits=!japanese&&project?source.restore(project):new Map();
+ const rows=japanese?[]:source.rows.map(r=>{
    try{return convert({...r,tagged:edits.get(r.id)??r.tagged},r.tagged)}
    catch(e){throw Error('USA #'+r.id+' · '+e.message)}
  });
- check(rows.length===397&&new Set(rows.map(r=>r.slot)).size===397,'Invalid mapping');
+ if(!japanese)check(rows.length===397&&new Set(rows.map(r=>r.slot)).size===397,'Invalid mapping');
+ if(japanese&&!english)return {output:file,rows,header,hash:jpHash,modified:0};
  const rom=new Uint8Array(2097152).fill(255);
- rom.set(naming(base,english));
+ rom.set(base);if(english)naming(rom,!japanese);
  rom[0x7fd7]=11;
  // Replace only the JP reader's pointer setup. Leave its text decoder and
  // original startup table intact. JSL $208800, with return at $0EEE98.
- const hook=0x76e86;
+ if(!japanese){const hook=0x76e86;
  rom.fill(0xea,hook,hook+18);
  rom.set([0x22,0,0x88,0x20],hook);
  // REP #$30 / LDA $1CF0 / ASL / TAX / LDA.l addr,X / STA $04 /
@@ -258,6 +280,7 @@ async function build(input,source,project,english=true){
    rom[addr]=p&255;rom[addr+1]=128|((p>>8)&127);
    rom[addr+1024]=p>>15;rom[addr+1025]=0;
    rom.set(r.bytes,p);r.offset=p;p+=r.bytes.length;
+ }
  }
  const sum=rom.reduce((a,b)=>a+b,0)&65535;
  rom.set([255-(sum&255),255-(sum>>8),sum&255,sum>>8],0x7fdc);
