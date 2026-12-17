@@ -22,12 +22,21 @@ textarea{resize:vertical;margin-top:6px}pre{background:#071633;border:2px solid 
 <header><a href="./index.html">RANDO FORGE</a><span>/ Text &amp; Dialogue</span>
 <button id="open" class="primary">Open USA ROM</button><input id="rom" type="file" accept=".sfc,.smc" hidden></header>
 <main>
-<h1>A Link to the Past <strong>· USA</strong></h1>
-<p>Extract and edit the main message script. Open an original .sfc or .smc file. Your ROM stays in this browser.</p>
+<h1>A Link to the Past <strong>· USA → JP</strong></h1>
+<p>Extract and edit the main message script. Start with an original USA ROM. You can then load a Forge JSON project and choose a Japanese target. Your ROM stays in this browser.</p>
 <div id="status" role="status"></div>
 <div id="work" hidden>
 <nav><button id="load">Load JSON</button><input id="json" type="file" accept=".json" hidden>
-<button id="txt">Export TXT</button><button id="save">Save JSON</button><button id="copy" class="primary">Export ROM copy</button></nav>
+<button id="txt">Export TXT</button><button id="save">Save JSON</button><button id="copy" class="primary">Export USA copy</button></nav><section style="margin-top:18px">
+<div class="bar"><b>USA → Japanese 1.0</b><label><input id="english" type="checkbox" checked> English name entry · 4 letters</label></div>
+<p>Convert the current USA script into a new 2 MB Japanese cartridge. Use a clean Japanese target. The original Japanese dialogue stays in the ROM and the game reads the expanded English script.</p>
+<small>English uses uppercase and 14 cells per line. Long choices are shortened. Two USA cursor records are archived separately. Graphics, other menus and credits keep their original language.</small>
+<nav><button id="target">Open Japanese ROM</button><input type="file" id="jpfile" accept=".smc,.sfc" hidden>
+<button id="exportjp" disabled class="primary">Export Japanese copy</button>
+<button id="mapping" disabled>Save mapping JSON</button></nav>
+<p id="jpstatus" role="status">Apply any edits before conversion.</p>
+</section>
+
 <div class="grid"><section>
 <input type="search" id="find" placeholder="Search text, code or #013" aria-label="Search messages">
 <div class="bar"><b id="count"></b><label><input id="only" type="checkbox"> Edited only</label></div>
@@ -40,11 +49,12 @@ textarea{resize:vertical;margin-top:6px}pre{background:#071633;border:2px solid 
 <div class="bar"><button id="reset">Restore original</button><button id="apply" class="primary">Apply edit</button></div>
 <b>Text preview</b>
 <pre id="preview"></pre>
-<details><summary>Original message</summary><pre id="original"></pre></details>
+<div id="jpview" hidden><b id="jpheading"></b><pre id="jplines"></pre></div><details><summary>Original message</summary><pre id="original"></pre></details>
 </article></div>
 <p>Apply edits before switching messages. Save JSON to resume with the original ROM. The preview estimates line fit and omits timing and colors. Test the exported copy in-game.</p>
 </div></main>
 <script src="dialogue.js"></script>
+<script src="jp-dialogue.js"></script>
 <script>
 const el=id=>document.getElementById(id);
 let game, edits=new Map(), current=13, result, unsaved=false;
@@ -85,10 +95,10 @@ function show(){
   el('draft').value=value(current);
   el('draft').readOnly=current<13&&current!==3&&current!==4&&current!==5;
   el('original').textContent=r.tagged||'Empty';
-  preview();list();
+  preview();list();jpPreview();
 }
 function commit(next){
-  try{result=game.build(next);edits=next;unsaved=true;show();}
+  try{result=game.build(next);edits=next;unsaved=true;show();makeJP();}
   catch(e){notifyUser(e.message,true);}
 }
 el('apply').onclick=()=>{
@@ -115,7 +125,7 @@ for(const [btn,id] of [['open','rom'],['load','json']]){
       const built=g.build(next);
       if((dirty()||unsaved)&&!confirm('Replace unsaved changes?'))return;
       game=g;result=built;edits=next;current=next.keys().next().value??13;unsaved=false;
-      el('find').value='';el('only').checked=false;el('work').hidden=false;show();
+      el('find').value='';el('only').checked=false;el('work').hidden=false;show();makeJP();
       el('list').querySelector('[aria-current=true]').scrollIntoView({block:'nearest'});
     }catch(e){notifyUser(e.message,true);}
   };
@@ -130,5 +140,55 @@ for(const id of ['txt','save','copy'])el(id).onclick=()=>{
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   if(id==='save')unsaved=false;
 };
+let targetBytes=null,revision=0,ready=null;
+function invalidateJP(){
+  revision++;ready=null;
+  el('mapping').disabled=el('exportjp').disabled=true;
+  el('jpstatus').textContent=targetBytes?'Updating conversion…':'Choose an original Japanese 1.0 ROM.';
+}
+function jpPreview(){
+  const r=ready?.rows[current];
+  el('jpview').hidden=!r;
+  if(!r)return;
+  el('jpheading').textContent='Japanese slot '+r.slot+' · '+(r.notes.join(' · ')||'English layout');
+  el('jplines').textContent=r.rows.join('\n')||'Empty';
+}
+async function makeJP(){
+  invalidateJP();jpPreview();
+  if(!game||!targetBytes)return;
+  const turn=revision;
+  try{
+    const built=await JPDialogue.build(targetBytes,game,result.project,el('english').checked);
+    if(turn!==revision)return;
+    ready=built;
+    el('mapping').disabled=el('exportjp').disabled=false;
+    el('jpstatus').textContent='397 records ready · 395 game slots + 2 USA-only records · '+built.modified+' USA edits. Review the converted lines below.';
+    jpPreview();
+  }catch(e){if(turn===revision)el('jpstatus').textContent=e.message;}
+}
+el('target').onclick=()=>el('jpfile').click();
+el('jpfile').onchange=async()=>{
+  const f=el('jpfile').files[0];el('jpfile').value='';
+  if(!f)return;
+  targetBytes=null;invalidateJP();jpPreview();
+  const turn=revision;
+  try{
+    if(![1048576,1049088].includes(f.size))throw Error('Use a 1 MB Japanese ROM with or without its copier header.');
+    const data=await f.arrayBuffer();
+    if(turn!==revision)return;
+    targetBytes=data;await makeJP();
+  }catch(e){if(turn===revision)el('jpstatus').textContent=e.message;}
+};
+el('english').onchange=makeJP;
+for(const id of ['mapping','exportjp'])el(id).onclick=()=>{
+  if(!ready||dirty()){el('jpstatus').textContent='Apply or discard the draft first.';return;}
+  const map=id==='mapping',a=document.createElement('a');
+  const data=map?JSON.stringify({payloadSHA256:ready.hash,englishNaming:el('english').checked,
+    records:ready.rows.map(({bytes,...r})=>({...r,size:bytes.length}))},null,2):ready.output;
+  a.href=URL.createObjectURL(new Blob([data]));
+  a.download='ALTTP-JP-English'+(map?'-Map.json':ready.header?'.smc':'.sfc');
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+
 window.onbeforeunload=e=>{if(dirty()||unsaved){e.preventDefault();e.returnValue='';}};
 </script></html>
