@@ -123,6 +123,60 @@ function naming(b,extended){
  }
  w(0x65560,0x5ea);
  for(let i=0;i<8;i++)for(let p of [0x664a7,0x664bb])w(p+2*i,0x87f);
+ // Copy boxes only have seven free tiles after each slot number.
+ // Draw two rows of six. Keep the vanilla cursor and transfer routines.
+ for(const [count,field,step] of [[0x65058,0x6505d,0x65072],[0x651bb,0x651c5,0x651da]]){
+   put(count,6);w(field,0x4d0);put(step,0xea,0xea);
+ }
+ // Leave room below the third source name as well.
+ for(const p of [0x66278,0x6627e])put(p+3,24);
+ for(const p of [0x66284,0x6628a,0x66290])put(p+1,b[p+1]+64);
+ // Extend the destination box one tile below the second line.
+ for(const p of [0x65007,0x6500d,0x66385,0x6638b])put(p+3,14);
+ for(const p of [0x65013,0x65019,0x6501f,0x66391])put(p,0x12,b[p+1]-0xe0);
+ put(0x64f91,0x22,0,0xa0,0x20);
+ const extra=[],emit=(...bytes)=>extra.push(...bytes);
+ // At the copy screen's upload request, X is the end of the stripe buffer.
+ emit(0xc2,0x30,0xae,0,0x10);
+ for(const [size,column,slots,selection,stage] of [[192,7,3,0xcc,2],[124,22,2,0xca,3]]){
+   emit(0xe0,size,0,0xf0,3,0x82,0,0);
+   const skip=extra.length;
+   // On selection the game emits a shorter list terminated early.
+   emit(0xa5,0x11,0x29,255,0,0xc9,stage,0,0xf0,3,0xa2,stage===2?106:92,0);
+   for(let i=0;i<slots;i++){
+     const addr=0x6160+column+128*i;
+     // Store the two stripe headers in VRAM byte order.
+     for(let h=0;h<2;h++){
+       const a=addr+32*h;
+       emit(0xa9,a>>8,a&255,0x9d,2+h*16,16,0xa9,0,11,0x9d,4+h*16,16);
+     }
+     if(stage===2)emit(0xa0,2*i,0);
+     else {
+       // Destination order skips the source. $CA is reused at confirmation.
+       emit(0xa0,2*i,0,0x98,0xc5,0xcc,0x90,2,0xc8,0xc8);
+     }
+     // On confirmation remove the unselected lower lines too.
+     emit(0xa5,0x11,0x29,255,0,0xc9,stage,0,0xf0,6,0x98,0xc5,selection,0xd0,0,0xea);
+     const clear=extra.length-2;
+     emit(0xb9,0xbf,0,0x29,1,0,0xf0,0);
+     const empty=extra.length-1;
+     emit(0xda,0xbb,0xbf,0x8c,0x84,0);
+     // Slot bases are in bank 00. Read SRAM with long indexed loads.
+     emit(0xaa,0x7a);
+     for(let j=0;j<6;j++){
+       emit(0xbf,0xdc+2*j,4,0x70,0x09,0,0x1c,0x99,6+2*j,16,
+            0x18,0x69,16,0,0x99,22+2*j,16);
+     }
+     emit(0xbb,0x80,39);
+     for(const p of [clear,empty])extra[p]=extra.length-p-1;
+     emit(0xa9,0x88,1);
+     for(let j=0;j<6;j++)emit(0x9d,6+2*j,16,0x9d,22+2*j,16);
+     emit(0x8a,0x18,0x69,32,0,0xaa);
+   }
+   extra[skip-2]=(extra.length-skip)&255;extra[skip-1]=(extra.length-skip)>>8;
+ }
+ emit(0x8e,0,16,0xa9,255,0,0x9d,2,16,0xe2,0x30,0xa9,1,0x85,0x14,0x6b);
+ put(0x102000,...extra);
  // Expand the name command. Trim trailing blanks only. The JP script
  // uses fixed line breaks and reserves four cells for player names.
  const code=[0xae,0xd9,0x1c,0x86,8,0xaf,0xfe,0x1f,0x70,0xaa,0xbf,0x8a,0x84,0,0xaa];
