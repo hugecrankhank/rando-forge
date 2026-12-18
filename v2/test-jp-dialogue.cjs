@@ -6,7 +6,7 @@ const D=require('./dialogue.js'), J=require('./jp-dialogue.js');
  const jp=target.subarray(-1048576),g=await D.open(usa);
  const {output,rows,hash}=await J.build(jp,g);
  assert.equal(output.length,2097152);
- assert.equal(hash,'70c875780b9772761ae300ccaf1473195e02a46cc4f0cee02b3324750238c184');
+ assert.equal(hash,'d68e87efff7a563aa55e49e0ff1bff5241eda28f326172800ff32b93f24d4ad2');
  const b=Buffer.from(output);
  assert.equal(b.readUInt16LE(0x7fde),b.reduce((a,x)=>a+x,0)&65535);
  assert.equal(b.readUInt16LE(0x7fdc)^b.readUInt16LE(0x7fde),65535);
@@ -20,9 +20,31 @@ const D=require('./dialogue.js'), J=require('./jp-dialogue.js');
  for(let c=208;c<234;c++)assert(keys.has(c));
  assert(b.subarray(0x70000,0x74244).equals(jp.subarray(0x70000,0x74244)));
  const native=await J.build(jp,null,null,true,true);
- assert.equal(native.hash,'dd825e84f87a0faa08f14bb306f0119ffabdd36592b96ed4e741506ebf416201');
+ assert.equal(native.hash,'930ab3de7f30604cd8aa2de6f8d15bb3208c7b37761476737efa5b72513c966d');
  assert.equal(native.rows.length,0);
  const image=Buffer.from(native.output);
+ // Decode both 8-row tiles as the game does. Bytes 16..21 are extra
+ // columns, so writing row data there corrupts the top of the glyph.
+ const shapes=new Set();
+ for(let i=0;i<26;i++){
+   const base=0x101000+64*i;
+   const glyph=b.subarray(base,base+64);
+   assert.deepEqual(glyph,image.subarray(base,base+64));
+   const ink=[];
+   for(const tile of [0,22]){
+     assert.ok(glyph.subarray(tile+16,tile+22).every(x=>x===0));
+     for(let y=0;y<8;y++){
+       const at=tile+2*y;
+       assert.equal(glyph[at]&glyph[at+1],0);
+       ink.push(glyph[at+1]>>1);
+     }
+   }
+   assert.ok(ink[12]);
+   assert.equal(!!ink[15],'gjpqy'.includes(String.fromCharCode(97+i)));
+   if(i===0)assert.deepEqual(ink.slice(6,13),[14,1,15,17,17,19,13]);
+   shapes.add(ink.join(','));
+ }
+ assert.equal(shapes.size,26);
  assert.equal(image.readUInt16LE(0x7fde),image.reduce((a,x)=>a+x,0)&65535);
  assert(image.subarray(0xe0000,0xe7356).equals(jp.subarray(0xe0000,0xe7356)));
  // Independently walk both original and relocated streams. An FB kanji
