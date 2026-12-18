@@ -23,15 +23,16 @@ const lower=[
 // Expanded LoROM bank $20. Keep the original 512 compressed font records intact.
 function naming(b){
  const put=(p,...bytes)=>b.set(bytes,p),w=(p,x)=>put(p,x,x>>8);
- // Glyphs are separate 40-byte rasters, addressed with a 64-byte stride.
+ // Glyphs are two 22-byte tile records, addressed with a 64-byte stride.
  lower.forEach((letter,i)=>{
    const bits=new Uint8Array(16);
-   bits.set(letter,'bdfhijklt'.includes(String.fromCharCode(97+i))?1:4);
+   bits.set(letter,'bdfhijklt'.includes(String.fromCharCode(97+i))?3:6);
    const p=0x101000+64*i;
    b.fill(0,p,p+64);
-   for(let y=0;y<14;y++){
+   for(let y=0;y<16;y++){
      const line=bits[y],edge=((line<<1)|(line>>1)|(bits[y-1]||0)|bits[y+1])&~line;
-     put(p+(y<6?0:6)+2*y,edge,line);
+     // The renderer reads eight row pairs per tile and six extra column bytes.
+     put(p+22*(y>>3)+2*(y&7),edge<<1,line<<1);
    }
  });
  // The bulk font builder calls from $0EF583. During dialogue only
