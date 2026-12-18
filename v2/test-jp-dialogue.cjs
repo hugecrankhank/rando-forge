@@ -20,10 +20,53 @@ const D=require('./dialogue.js'), J=require('./jp-dialogue.js');
  for(let c=208;c<234;c++)assert(keys.has(c));
  assert(b.subarray(0x70000,0x74244).equals(jp.subarray(0x70000,0x74244)));
  const native=await J.build(jp,null,null,true,true);
- assert.equal(native.hash,'da0e524ab6ed76f7e52f218ef734ab11826e21d1a3e4f81256075af2a302a9c7');
+ assert.equal(native.hash,'dd825e84f87a0faa08f14bb306f0119ffabdd36592b96ed4e741506ebf416201');
  assert.equal(native.rows.length,0);
- assert(Buffer.from(native.output).subarray(0x76e86,0x76ea0).equals(jp.subarray(0x76e86,0x76ea0)));
- assert(Buffer.from(native.output).subarray(0xe0000,0xe7356).equals(jp.subarray(0xe0000,0xe7356)));
+ const image=Buffer.from(native.output);
+ assert.equal(image.readUInt16LE(0x7fde),image.reduce((a,x)=>a+x,0)&65535);
+ assert(image.subarray(0xe0000,0xe7356).equals(jp.subarray(0xe0000,0xe7356)));
+ // Independently walk both original and relocated streams. An FB kanji
+ // argument is not a terminator. Only line controls and two labels may change.
+ function parse(offset,length){
+   let col=0,names=0,p=offset;
+   const body=[];
+   while(p<image.length){
+     const c=image[p++];
+     if(c===251)return {body,names,end:p};
+     if(c>=246&&c<=250){if(c!==250)col=0;continue;}
+     body.push(c);
+     if(c===254){
+       const op=image[p++];body.push(op);
+       if([107,108,109,110,119,120,121,122].includes(op))body.push(image[p++]);
+       if(op===106){names++;col+=length;}
+     }else if(c===252)body.push(image[p++]);
+     else {if(c===253)body.push(image[p++]);col++;}
+     if(offset>=0x108000)assert(col<=14,'overflow at '+offset.toString(16));
+   }
+   assert.fail('unterminated Japanese message');
+ }
+ let original=0xe0000,affected=0,references=0;
+ for(let id=0;id<395;id++){
+   const src=parse(original,4);
+   if(src.names)affected++;
+   references+=src.names;
+   for(let n=4;n<=12;n++){
+     const t=0x103000+2048*(n-4)+2*id;
+     const addr=image.readUInt16LE(t+1024)*32768+(image.readUInt16LE(t)&32767);
+     if(n===4||!src.names)assert.equal(addr,original);
+     const dst=parse(addr,n);
+     assert.equal(dst.names,src.names);
+     assert.equal(addr>>15,(dst.end-1)>>15);
+     if(n>4&&[386,387].includes(id)){
+       assert.deepEqual(dst.body,[...src.body.slice(0,8),253,86,...src.body.slice(17)]);
+     }else assert.deepEqual(dst.body,src.body);
+   }
+   original=src.end;
+ }
+ assert.deepEqual([original,affected,references],[0xe7356,62,69]);
+ const jpHeader=Buffer.alloc(512,42);
+ const headered=await J.build(Buffer.concat([jpHeader,jp]),null,null,true,true);
+ assert(Buffer.from(headered.output).equals(Buffer.concat([jpHeader,image])));
  assert(Buffer.from((await J.build(jp,null,null,false,true)).output).equals(jp));
  assert.equal(new Set(rows.map(r=>r.slot)).size,397);
  assert.deepEqual([0,10,11,12,13,31,81,396].map(i=>rows[i].slot),[0,10,395,396,11,29,79,394]);
