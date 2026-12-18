@@ -21,7 +21,7 @@ const lower=[
  [17,17,17,17,17,19,13,1,17,14],[31,1,2,4,8,16,31]
 ];
 // Expanded LoROM bank $20. Keep the original 512 compressed font records intact.
-function naming(b,extended){
+function naming(b){
  const put=(p,...bytes)=>b.set(bytes,p),w=(p,x)=>put(p,x,x>>8);
  // Glyphs are separate 40-byte rasters, addressed with a 64-byte stride.
  lower.forEach((letter,i)=>{
@@ -177,10 +177,9 @@ function naming(b,extended){
  }
  emit(0x8e,0,16,0xa9,255,0,0x9d,2,16,0xe2,0x30,0xa9,1,0x85,0x14,0x6b);
  put(0x102000,...extra);
- // Expand the name command. Trim trailing blanks only. The JP script
- // uses fixed line breaks and reserves four cells for player names.
+ // Expand up to twelve tiles, trimming only trailing blanks.
  const code=[0xae,0xd9,0x1c,0x86,8,0xaf,0xfe,0x1f,0x70,0xaa,0xbf,0x8a,0x84,0,0xaa];
- for(let i=0;i<(extended?12:4);i++){
+ for(let i=0;i<12;i++){
    code.push(0xbf,0xd0+2*i,4,0x70,0x48,0x29,15,0,0x85,10,0x68,0x4a,
      0x29,0xf0,0,0x05,10,0xeb,0xc9,0,0xcc,0xd0,5,0xa9,0,0xff,0x80,10,
      0xc9,0,0xd0,0x90,3,0x09,2,0,0xea,0xea,
@@ -303,6 +302,76 @@ function convert({id,tagged},original=tagged){
  return {id,slot:index(id),rows,notes,bytes:Uint8Array.from(out)};
 }
 
+// Decode the original script one command at a time. A kanji index can
+// itself be FB, so splitting the stream on terminators would lose slots.
+function japaneseRecords(b){
+ const records=[];
+ let current=[];
+ for(let p=0xe0000;p<0xe7356;){
+   const c=b[p++];
+   if(c===251){records.push(current);current=[];continue;}
+   const n=c===253||c===252?1:c===254?1+Number([107,108,109,110,119,120,121,122].includes(b[p])):0;
+   current.push([c,...b.slice(p,p+n)]);p+=n;
+ }
+ check(records.length===395&&!current.length,'Japanese script boundary mismatch');
+ return records;
+}
+const isName=t=>t[0]===254&&t[1]===106;
+function wrapJapanese(tokens,slot,length){
+ // The two spawn menus must keep their cursor rows. Retain the house
+ // kanji after the name in place of the longer "start from home" suffix.
+ if(slot===386||slot===387){
+   const cut=tokens.findIndex(isName)+1;
+   tokens=[...tokens.slice(0,cut),tokens[cut+1],...tokens.slice(tokens.findIndex(t=>t[0]===248))];
+ }
+ const bytes=[];
+ let col=0,row=1,lines=1,waiting=false;
+ function newline(){
+   if(lines===3&&!waiting){bytes.push(250);lines=0;}
+   bytes.push(row===1?248:row===2?249:246);
+   row=Math.min(3,row+1);col=0;lines++;waiting=false;
+ }
+ for(const t of tokens){
+   const c=t[0];
+   if(c===247){bytes.push(c);row=lines=1;col=0;waiting=false;continue;}
+   if(c===246||c===248||c===249){newline();continue;}
+   if(c===250){bytes.push(c);waiting=true;lines=0;continue;}
+   const width=isName(t)?length:c===254||c===252?0:1;
+   if(col+width>14)newline();
+   bytes.push(...t);col+=width;
+ }
+ return [...bytes,251];
+}
+function japaneseLayouts(b){
+ const records=japaneseRecords(b);
+ let p=0x108000,original=0xe0000,count=0,refs=0;
+ records.forEach((tokens,slot)=>{
+   const names=tokens.filter(isName).length;
+   if(names){count++;refs+=names;}
+   for(let n=4;n<=12;n++){
+     const table=0x103000+(n-4)*2048+slot*2;
+     let target=original;
+     if(names&&n>4){
+       const bytes=wrapJapanese(tokens,slot,n);
+       if((p&32767)+bytes.length+1>32768)p=(p+32767)&~32767;
+       check(p+bytes.length<b.length,'Japanese layouts exceed expansion');
+       b.set(bytes,p);target=p;p+=bytes.length;
+     }
+     b[table]=target&255;b[table+1]=128|((target>>8)&127);
+     b[table+1024]=target>>15;b[table+1025]=0;
+   }
+   original+=tokens.reduce((n,t)=>n+t.length,1);
+ });
+ check(count===62&&refs===69,'Japanese name reference mismatch');
+ // Find last nonblank tile in positions 5..12. Y indexes the layout
+ // table, with zero selecting the original script for short names.
+ b.fill(0xea,0x76e86,0x76e98);b.set([0x22,0,0x88,0x20],0x76e86);
+ b.set([0xc2,0x30,0xaf,0xfe,0x1f,0x70,0xaa,0xbf,0x8a,0x84,0,0xaa,0xa0,0,0x40,
+   0xbf,0xe6,4,0x70,0xc9,0x8c,1,0xd0,10,0xca,0xca,0x98,0x38,0xe9,0,8,0xa8,0xd0,0xed,
+   0x84,4,0xad,0xf0,0x1c,0x0a,0x18,0x65,4,0xaa,0xbf,0,0xb0,0x20,0x85,4,
+   0xbf,0,0xb4,0x20,0x85,6,0x6b],0x100800);
+}
+
 async function build(input,source,project,english=true,japanese=false){
  const file=new Uint8Array(input),header=file.length-1048576;
  check(header===0||header===512,'Invalid target size');
@@ -316,7 +385,8 @@ async function build(input,source,project,english=true,japanese=false){
  if(!japanese)check(rows.length===397&&new Set(rows.map(r=>r.slot)).size===397,'Invalid mapping');
  if(japanese&&!english)return {output:file,rows,header,hash:jpHash,modified:0};
  const rom=new Uint8Array(2097152).fill(255);
- rom.set(base);if(english)naming(rom,!japanese);
+ rom.set(base);if(english)naming(rom);
+ if(japanese)japaneseLayouts(rom);
  rom[0x7fd7]=11;
  // Replace only the JP reader's pointer setup. Leave its text decoder and
  // original startup table intact. JSL $208800, with return at $0EEE98.
