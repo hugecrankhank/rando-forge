@@ -1,0 +1,1235 @@
+{
+  "dw1": {
+    "combat": {
+      "normal": {
+        "w": 19,
+        "h": 18,
+        "sha256": "84a3863c482bd503d2d383af4d649cb11bce8f6935b34be0f43f0875a1758546",
+        "frame": "attack-2",
+        "origin": [
+          128,
+          112
+        ],
+        "nativeOpaquePixels": 179,
+        "framebufferMismatches": 0
+      },
+      "flash": {
+        "w": 19,
+        "h": 18,
+        "sha256": "95faea63a41dc7270e4abc6482ce72ef2b9fa7025f927b241f6e45c0395e722b",
+        "frame": "attack-28",
+        "origin": [
+          128,
+          112
+        ],
+        "nativeOpaquePixels": 179,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "torch": {
+        "w": 152,
+        "h": 16,
+        "sha256": "f3215be0650e5112873c1269f1b1b6bfc3b82f2112c9056563c8d91b79a95ef8",
+        "frame": "item4-message",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 528,
+        "framebufferMismatches": 0
+      },
+      "gold": {
+        "w": 136,
+        "h": 16,
+        "sha256": "5f0598b6651029fb71efbb50b18d341a7e1dc799ef4e1868cfb5450c03342dce",
+        "frame": "take-success",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 602,
+        "framebufferMismatches": 0
+      },
+      "treasure-chest": {
+        "w": 16,
+        "h": 16,
+        "sha256": "b3770cedb3b2231b7d13c04fc97b5a9ad9f419866de59d7de273965c00845b58",
+        "frame": "before-chest-ref",
+        "origin": [
+          144,
+          112
+        ],
+        "nativeOpaquePixels": 256,
+        "framebufferMismatches": 0
+      },
+      "magic-key": {
+        "w": 152,
+        "h": 16,
+        "sha256": "f9ce85986847ca06bf70c44007a556a5ced77122fdceb387c2c016417ad6d52d",
+        "frame": "key-route-complete",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 622,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "hit-flash": {
+        "w": 38,
+        "h": 18,
+        "sha256": "26aafccfb747a4e9e513e1cc4cdcd878def687a27eea080f1b798db8989c6f22",
+        "nativeOpaquePixels": 358,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "flash",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 28,
+        "observedStableFrame": 50
+      }
+    }
+  },
+  "dw2": {
+    "combat": {
+      "normal": {
+        "w": 17,
+        "h": 18,
+        "sha256": "d48540cd5bb84a7b6c3b53fac595bd885c0133baf421358196713f21575239be",
+        "frame": "attack-0",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "up": {
+        "w": 17,
+        "h": 18,
+        "sha256": "9c789aa4d0537f18d7c68dc19cda13e5d69ff2db3d989cc3546883ab75a6f15f",
+        "frame": "attack-138",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "left": {
+        "w": 17,
+        "h": 18,
+        "sha256": "4228a889483fb6340f20b0a75aa709addd9ea78b8a95289790ec99275f26dfbb",
+        "frame": "attack-142",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "hidden": {
+        "w": 17,
+        "h": 18,
+        "sha256": "e28b98a94e0077340a3aece749f2d400c3f06890cec9447f4c2567bd1e7a5839",
+        "frame": "attack-280",
+        "origin": [
+          118,
+          118
+        ],
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "copper-sword": {
+        "w": 176,
+        "h": 16,
+        "sha256": "c982ab492f8a7253968ed7c2216a7f41eaf16026eacead41454b39eb0030fa85",
+        "frame": "chest2-more-1",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 859,
+        "framebufferMismatches": 0
+      },
+      "gold": {
+        "w": 160,
+        "h": 16,
+        "sha256": "7ff38f70d618fc590058782bd571f3c11dc519926cbb6dbea1d4a9c807de7efd",
+        "frame": "chest2-more-2",
+        "origin": [
+          40,
+          192
+        ],
+        "nativeOpaquePixels": 594,
+        "framebufferMismatches": 0
+      },
+      "treasure-chest": {
+        "w": 16,
+        "h": 16,
+        "sha256": "6963fb1131d98c9d1dc403dd0e37abaff9b92bcf633003caee340742e6ae5d6b",
+        "frame": "king-talk-5-ref",
+        "origin": [
+          112,
+          112
+        ],
+        "nativeOpaquePixels": 256,
+        "framebufferMismatches": 0
+      },
+      "medical-herb": {
+        "w": 176,
+        "h": 16,
+        "sha256": "932161b2d79045642b8d613971c5e130e0298c5c239f959cf86be01daad3fa74",
+        "frame": "shop-talk-6",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 719,
+        "framebufferMismatches": 0
+      },
+      "antidote-herb": {
+        "w": 152,
+        "h": 16,
+        "sha256": "5e75d5f44df936d176ea4c9ad7cebe1442d49eb1cea71bf7cea9f2fffb85f986",
+        "frame": "antidote-purchase-6",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 744,
+        "framebufferMismatches": 0
+      },
+      "shop-magic-knife": {
+        "w": 168,
+        "h": 16,
+        "sha256": "85f76972105e5796ced0c23a4cea33a5b50049213ab856caf7bbf47f2dbf85c0",
+        "frame": "shop-row-0-slot-2-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 693,
+        "framebufferMismatches": 0,
+        "itemId": 2,
+        "shopRow": 0,
+        "shopSlot": 2,
+        "nativePrice": 200,
+        "goldBefore": 60000,
+        "goldAfter": 59800,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Magic Knife — native shop acquisition"
+      },
+      "shop-wizards-wand": {
+        "w": 152,
+        "h": 16,
+        "sha256": "c9b6810eb77451273bbda50a2e06e59faf92dc19195d556c7f5854a7b9e88975",
+        "frame": "shop-row-2-slot-2-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 731,
+        "framebufferMismatches": 0,
+        "itemId": 3,
+        "shopRow": 2,
+        "shopSlot": 2,
+        "nativePrice": 2500,
+        "goldBefore": 60000,
+        "goldAfter": 57500,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Wizard's Wand — native shop acquisition"
+      },
+      "shop-club": {
+        "w": 176,
+        "h": 16,
+        "sha256": "9c4ca45bcb9b52d30633fab095ba31e68c9ae3c52b7409fec9da4a96f37b7dd4",
+        "frame": "shop-row-0-slot-0-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "itemId": 5,
+        "shopRow": 0,
+        "shopSlot": 0,
+        "nativePrice": 60,
+        "goldBefore": 60000,
+        "goldAfter": 59940,
+        "inventoryCountBefore": 1,
+        "inventoryCountAfter": 2,
+        "label": "Club — native shop acquisition"
+      },
+      "shop-copper-sword": {
+        "w": 176,
+        "h": 16,
+        "sha256": "48dd17ee7fc5e250656cb98b77d18b2b1c85d83b728d77fa53d68438a568df46",
+        "frame": "shop-row-0-slot-1-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 715,
+        "framebufferMismatches": 0,
+        "itemId": 6,
+        "shopRow": 0,
+        "shopSlot": 1,
+        "nativePrice": 100,
+        "goldBefore": 60000,
+        "goldAfter": 59900,
+        "inventoryCountBefore": 1,
+        "inventoryCountAfter": 2,
+        "label": "Copper Sword — native shop acquisition"
+      },
+      "shop-chain-sickle": {
+        "w": 176,
+        "h": 16,
+        "sha256": "0dbee8aa65731c753b175b4ad09e98766d98709c4bca1d5562045ff3d0bea59d",
+        "frame": "shop-row-0-slot-3-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 700,
+        "framebufferMismatches": 0,
+        "itemId": 7,
+        "shopRow": 0,
+        "shopSlot": 3,
+        "nativePrice": 390,
+        "goldBefore": 60000,
+        "goldAfter": 59610,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Chain Sickle — native shop acquisition"
+      },
+      "shop-iron-spear": {
+        "w": 176,
+        "h": 16,
+        "sha256": "5d8a55ff8b54b3863ba6ea1691ab84e7e4905164d1df1c7dd22cf3f58f2dbcc3",
+        "frame": "shop-row-1-slot-1-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 661,
+        "framebufferMismatches": 0,
+        "itemId": 8,
+        "shopRow": 1,
+        "shopSlot": 1,
+        "nativePrice": 770,
+        "goldBefore": 60000,
+        "goldAfter": 59230,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Iron Spear — native shop acquisition"
+      },
+      "shop-falcon-sword": {
+        "w": 176,
+        "h": 16,
+        "sha256": "690c3845bfa14660687ce26d4d72fba0e407da401d83ed5b7cb65ad009380bf1",
+        "frame": "shop-row-5-slot-1-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 707,
+        "framebufferMismatches": 0,
+        "itemId": 9,
+        "shopRow": 5,
+        "shopSlot": 1,
+        "nativePrice": 25000,
+        "goldBefore": 60000,
+        "goldAfter": 35000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Falcon Sword — native shop acquisition"
+      },
+      "shop-broad-sword": {
+        "w": 168,
+        "h": 16,
+        "sha256": "5ccc6192faa8f31fe29545f3356eda6930bb70c4de68fa7756cf0f0dcb058945",
+        "frame": "shop-row-1-slot-2-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 697,
+        "framebufferMismatches": 0,
+        "itemId": 10,
+        "shopRow": 1,
+        "shopSlot": 2,
+        "nativePrice": 1500,
+        "goldBefore": 60000,
+        "goldAfter": 58500,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Broad Sword — native shop acquisition"
+      },
+      "shop-giant-hammer": {
+        "w": 176,
+        "h": 16,
+        "sha256": "96398ba1b599140e9e9e7d80267d8242b86d395a9f55955019cce2930a4f28e0",
+        "frame": "shop-row-3-slot-1-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 726,
+        "framebufferMismatches": 0,
+        "itemId": 11,
+        "shopRow": 3,
+        "shopSlot": 1,
+        "nativePrice": 4000,
+        "goldBefore": 60000,
+        "goldAfter": 56000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Giant Hammer — native shop acquisition"
+      },
+      "shop-dragon-killer": {
+        "w": 152,
+        "h": 16,
+        "sha256": "422d6dd24da4fc736d2acc576fd423f89bbfc44c30516002f5bdf1eec0eb09c5",
+        "frame": "shop-row-4-slot-2-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 729,
+        "framebufferMismatches": 0,
+        "itemId": 13,
+        "shopRow": 4,
+        "shopSlot": 2,
+        "nativePrice": 8000,
+        "goldBefore": 60000,
+        "goldAfter": 52000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Dragon Killer — native shop acquisition"
+      },
+      "shop-light-sword": {
+        "w": 168,
+        "h": 16,
+        "sha256": "ca0ec961cb37280e85df34e93d5cf06c6cbf032b54ffc11c69ef96c6a327cc03",
+        "frame": "shop-row-6-slot-2-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 691,
+        "framebufferMismatches": 0,
+        "itemId": 14,
+        "shopRow": 6,
+        "shopSlot": 2,
+        "nativePrice": 16000,
+        "goldBefore": 60000,
+        "goldAfter": 44000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Light Sword — native shop acquisition"
+      },
+      "shop-clothes-hiding": {
+        "w": 160,
+        "h": 16,
+        "sha256": "18d637bdf9ef2110f11453921077daca2f7a4048b0da33a7bb5c3301238a36d0",
+        "frame": "shop-row-2-slot-4-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 763,
+        "framebufferMismatches": 0,
+        "itemId": 18,
+        "shopRow": 2,
+        "shopSlot": 4,
+        "nativePrice": 1250,
+        "goldBefore": 60000,
+        "goldAfter": 58750,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Clothes Hiding — native shop acquisition"
+      },
+      "shop-mink-coat": {
+        "w": 168,
+        "h": 16,
+        "sha256": "8ce9c54f19dfb4f2cab735a026aa642ad7627709f5016bb741a01fce0830257c",
+        "frame": "shop-row-6-slot-3-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 642,
+        "framebufferMismatches": 0,
+        "itemId": 20,
+        "shopRow": 6,
+        "shopSlot": 3,
+        "nativePrice": 65000,
+        "goldBefore": 65535,
+        "goldAfter": 535,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Mink Coat — native shop acquisition"
+      },
+      "shop-chain-mail": {
+        "w": 176,
+        "h": 16,
+        "sha256": "60068d74961e644bb12c4175a7c5cad2e65febb2305a6830c11201b1a38c9dae",
+        "frame": "shop-row-0-slot-4-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 658,
+        "framebufferMismatches": 0,
+        "itemId": 22,
+        "shopRow": 0,
+        "shopSlot": 4,
+        "nativePrice": 480,
+        "goldBefore": 60000,
+        "goldAfter": 59520,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Chain Mail — native shop acquisition"
+      },
+      "shop-magic-armor": {
+        "w": 168,
+        "h": 16,
+        "sha256": "d287e30e73c9f11a36a831a6c9fa9e84ffa23acde7d17d040e7fbd523a94e3f8",
+        "frame": "shop-row-4-slot-4-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 697,
+        "framebufferMismatches": 0,
+        "itemId": 24,
+        "shopRow": 4,
+        "shopSlot": 4,
+        "nativePrice": 4300,
+        "goldBefore": 60000,
+        "goldAfter": 55700,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Magic Armor — native shop acquisition"
+      },
+      "shop-full-plate-armor": {
+        "w": 176,
+        "h": 16,
+        "sha256": "818a7b011a7a3e91d971421d3e6cbe77a89be342e6815d7617074d0c3c336fe6",
+        "frame": "shop-row-1-slot-4-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 777,
+        "framebufferMismatches": 0,
+        "itemId": 25,
+        "shopRow": 1,
+        "shopSlot": 4,
+        "nativePrice": 1000,
+        "goldBefore": 60000,
+        "goldAfter": 59000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Full Plate Armor — native shop acquisition"
+      },
+      "shop-leather-shield": {
+        "w": 160,
+        "h": 16,
+        "sha256": "c321363c2fa15715c222e0471bbdc44a4e7000fd8872bf16e7c68ecc94e12b83",
+        "frame": "shop-row-0-slot-5-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 758,
+        "framebufferMismatches": 0,
+        "itemId": 28,
+        "shopRow": 0,
+        "shopSlot": 5,
+        "nativePrice": 90,
+        "goldBefore": 60000,
+        "goldAfter": 59910,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Leather Shield — native shop acquisition"
+      },
+      "shop-shield-of-strength": {
+        "w": 176,
+        "h": 24,
+        "sha256": "cacdb80c1438f89dba6c7af5dedb4610e447ddcec7b466606d28e7eb238ab07e",
+        "frame": "shop-row-5-slot-4-f10",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 836,
+        "framebufferMismatches": 0,
+        "itemId": 29,
+        "shopRow": 5,
+        "shopSlot": 4,
+        "nativePrice": 21500,
+        "goldBefore": 60000,
+        "goldAfter": 38500,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Shield of Strength — native shop acquisition"
+      },
+      "shop-steel-shield": {
+        "w": 176,
+        "h": 16,
+        "sha256": "631fb9fc6ccd545e81ca4f943a4d3183a28d75aaa2fda63964491b21c71fe059",
+        "frame": "shop-row-1-slot-5-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 709,
+        "framebufferMismatches": 0,
+        "itemId": 30,
+        "shopRow": 1,
+        "shopSlot": 5,
+        "nativePrice": 2000,
+        "goldBefore": 60000,
+        "goldAfter": 58000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Steel Shield — native shop acquisition"
+      },
+      "shop-iron-helmet": {
+        "w": 168,
+        "h": 16,
+        "sha256": "a1d22b1a8f3b0fbaaea670f105fea8331c7e308094e9d6a4f49109825e0a3cb5",
+        "frame": "shop-row-3-slot-5-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 696,
+        "framebufferMismatches": 0,
+        "itemId": 34,
+        "shopRow": 3,
+        "shopSlot": 5,
+        "nativePrice": 3150,
+        "goldBefore": 60000,
+        "goldAfter": 56850,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Iron Helmet — native shop acquisition"
+      },
+      "shop-dragons-bane": {
+        "w": 152,
+        "h": 16,
+        "sha256": "002a7bf3cdf5c060bf87c461221c3a652d77ef369b592380c707a55df40edbbc",
+        "frame": "shop-row-12-slot-4-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 731,
+        "framebufferMismatches": 0,
+        "itemId": 48,
+        "shopRow": 12,
+        "shopSlot": 4,
+        "nativePrice": 640,
+        "goldBefore": 60000,
+        "goldAfter": 59360,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Dragon's Bane — native shop acquisition"
+      },
+      "shop-fairy-water": {
+        "w": 168,
+        "h": 16,
+        "sha256": "1f8c8d045861c5613f3422677de3df74d3004f021b3a0ce7df800b007025d9b9",
+        "frame": "shop-row-10-slot-3-f10",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 681,
+        "framebufferMismatches": 0,
+        "itemId": 52,
+        "shopRow": 10,
+        "shopSlot": 3,
+        "nativePrice": 40,
+        "goldBefore": 60000,
+        "goldAfter": 59960,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Fairy Water — native shop acquisition"
+      },
+      "shop-wing-of-the-wyvern": {
+        "w": 160,
+        "h": 24,
+        "sha256": "88300daefd3c4313887123d695ed2873d8e7affac8007f799f4f229668ababc9",
+        "frame": "shop-row-9-slot-2-f10",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 825,
+        "framebufferMismatches": 0,
+        "itemId": 53,
+        "shopRow": 9,
+        "shopSlot": 2,
+        "nativePrice": 80,
+        "goldBefore": 60000,
+        "goldAfter": 59920,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Wing of the Wyvern — native shop acquisition"
+      },
+      "shop-jailors-key": {
+        "w": 176,
+        "h": 16,
+        "sha256": "e9a80eb5568882b9f46e51dba11539dbf91226f9e4623405bb0a8d35b9789f06",
+        "frame": "shop-row-17-slot-2-f16",
+        "origin": [
+          40,
+          192
+        ],
+        "nativeOpaquePixels": 683,
+        "framebufferMismatches": 0,
+        "itemId": 57,
+        "shopRow": 17,
+        "shopSlot": 2,
+        "nativePrice": 2000,
+        "goldBefore": 60000,
+        "goldAfter": 58000,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Jailor's Key — native shop acquisition"
+      },
+      "shop-lottery-ticket": {
+        "w": 168,
+        "h": 24,
+        "sha256": "8945965b13188ed4d2127fd3eae9128f5587ea8cd7fd26450a01d15f55065969",
+        "frame": "shop-row-1-slot-2-f10",
+        "origin": [
+          40,
+          184
+        ],
+        "nativeOpaquePixels": 1091,
+        "framebufferMismatches": 0,
+        "itemId": 51,
+        "bonusOfItemId": 10,
+        "shopRow": 1,
+        "shopSlot": 2,
+        "nativePrice": 1500,
+        "goldBefore": 60000,
+        "goldAfter": 58500,
+        "inventoryCountBefore": 0,
+        "inventoryCountAfter": 1,
+        "label": "Lottery Ticket — native shop bonus"
+      }
+    },
+    "sheets": {
+      "screen-shake": {
+        "w": 51,
+        "h": 18,
+        "sha256": "614328b489f82c937544d8acbdceb1b6f2a4e38c94ca73a20d625c85c7bbd074",
+        "nativeOpaquePixels": 426,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "up",
+            "durationFrames": 2
+          },
+          {
+            "key": "normal",
+            "durationFrames": 2
+          },
+          {
+            "key": "left",
+            "durationFrames": 2
+          }
+        ],
+        "observedStart": 138,
+        "observedStableFrame": 160
+      },
+      "hit-blink": {
+        "w": 34,
+        "h": 18,
+        "sha256": "6faa5af56415b5d83e29875d346ee287c93643bdf53185fdbb5320ae647ef7ac",
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 280,
+        "observedStableFrame": 301
+      }
+    }
+  },
+  "dw3": {
+    "combat": {
+      "normal": {
+        "w": 15,
+        "h": 16,
+        "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+        "frame": "attack-0",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "hidden": {
+        "w": 15,
+        "h": 16,
+        "sha256": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "frame": "attack-133",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "gold": {
+        "w": 160,
+        "h": 16,
+        "sha256": "966ac088d1a96b0eebc360905775cbcf191263a2fe41cc6438cd55c564471a3b",
+        "frame": "reward-13",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 611,
+        "framebufferMismatches": 0
+      },
+      "medical-herb": {
+        "w": 168,
+        "h": 16,
+        "sha256": "5de0b137c609c98adbc13d661d5a2094e60f0f80d616d3e49e24ebda095b9e1c",
+        "frame": "shop-7",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 562,
+        "framebufferMismatches": 0
+      },
+      "antidote-herb": {
+        "w": 176,
+        "h": 16,
+        "sha256": "281a0d499527a7843f31faef9b7d1fdfe7ab769f4a2085a7145839a00d9c1a23",
+        "frame": "purchase-1-done",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 581,
+        "framebufferMismatches": 0
+      },
+      "wing-of-wyvern": {
+        "w": 168,
+        "h": 16,
+        "sha256": "3ff027bb734f0d0392a1c9629b00058f6a7a2b4a96f8edc4f810ed3f43ebcd28",
+        "frame": "purchase-2-done",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 587,
+        "framebufferMismatches": 0
+      },
+      "cypress-stick": {
+        "w": 168,
+        "h": 16,
+        "sha256": "f9726ea0f63c6e89cb1fc60fe95177474a36b99d56bcad131b0d66e31620f29d",
+        "frame": "weapon-buy-0-0",
+        "origin": [
+          40,
+          168
+        ],
+        "nativeOpaquePixels": 571,
+        "framebufferMismatches": 0
+      },
+      "clothes": {
+        "w": 176,
+        "h": 8,
+        "sha256": "18a791c91ce8f49eccf16d863f96f89baf71ca63eefeaa7f4e6456425f332332",
+        "frame": "weapon-buy-3-0",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 454,
+        "framebufferMismatches": 0
+      },
+      "club": {
+        "w": 152,
+        "h": 8,
+        "sha256": "f43566367d767463e8199a6124d039922f4fa1f799c76ef11186a42b5be321b3",
+        "frame": "higher-buy-1-3",
+        "origin": [
+          40,
+          160
+        ],
+        "nativeOpaquePixels": 376,
+        "framebufferMismatches": 0
+      },
+      "copper-sword": {
+        "w": 160,
+        "h": 16,
+        "sha256": "fcb6fe6c0f93eea81b807a38f21ffd3e42b035c6253fc86a588d20c4aace6a81",
+        "frame": "higher-buy-2-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 553,
+        "framebufferMismatches": 0
+      },
+      "wayfarers-clothes": {
+        "w": 160,
+        "h": 16,
+        "sha256": "f05b988f0924fd00f34a929bb2f42f48fe5a110c388a776b0462331e4af9f122",
+        "frame": "higher-buy-4-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 685,
+        "framebufferMismatches": 0
+      },
+      "leather-armor": {
+        "w": 168,
+        "h": 16,
+        "sha256": "8163a739bb0299892edc5d7d0a5b891c3fb554b1d81c08b41acfccaf28a87561",
+        "frame": "higher-buy-5-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 584,
+        "framebufferMismatches": 0
+      },
+      "leather-shield": {
+        "w": 168,
+        "h": 16,
+        "sha256": "b600f2cb64a5caa2740aae982ac28c067a5e7a23f47dd520aea213952280e93d",
+        "frame": "higher-buy-6-3",
+        "origin": [
+          40,
+          152
+        ],
+        "nativeOpaquePixels": 601,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "hit-blink": {
+        "w": 30,
+        "h": 16,
+        "sha256": "5a187c784b1bd4a0b43ab6f5ab02337fb0898cc787c13f3dfbb6110f6230b413",
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 4
+          }
+        ],
+        "observedStart": 133,
+        "observedStableFrame": 158
+      }
+    }
+  },
+  "dw4": {
+    "combat": {
+      "normal": {
+        "w": 15,
+        "h": 16,
+        "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+        "frame": "attack-0",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0
+      },
+      "hidden": {
+        "w": 15,
+        "h": 16,
+        "sha256": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "frame": "attack-105",
+        "origin": [
+          120,
+          120
+        ],
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0
+      }
+    },
+    "acquisition": {
+      "medical-herb": {
+        "w": 144,
+        "h": 16,
+        "sha256": "39a9f2b8b5f7062f67d678493b7c37ce3cc5f43989068d674852b0dce95c6f15",
+        "frame": "buy-5",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0
+      },
+      "antidote-herb": {
+        "w": 152,
+        "h": 16,
+        "sha256": "546a1a996a78df63e202fe456ae8ac0e713d47a05b956de938dd3cc4039315bf",
+        "frame": "purchase-1-done",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 731,
+        "framebufferMismatches": 0
+      },
+      "fairy-water": {
+        "w": 144,
+        "h": 16,
+        "sha256": "dde4a924b71cc9bc8b79d037b3e2d55cecb7fc747dac8b4229ea511c37a4191d",
+        "frame": "purchase-2-done",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 677,
+        "framebufferMismatches": 0
+      },
+      "wing-of-wyvern": {
+        "w": 160,
+        "h": 16,
+        "sha256": "4bf42f311df6ce7be33029f1b0d304536b1cdb4ddb05d8e6d6dcb5429cecc2ae",
+        "frame": "purchase-3-done",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 737,
+        "framebufferMismatches": 0
+      },
+      "club": {
+        "w": 168,
+        "h": 8,
+        "sha256": "05cc38688bce83b655c3d4d5df4dccf104fcd193d45d99930a037f902dc41be5",
+        "frame": "weapon-third-5",
+        "origin": [
+          40,
+          184
+        ],
+        "nativeOpaquePixels": 408,
+        "framebufferMismatches": 0
+      },
+      "copper-sword": {
+        "w": 144,
+        "h": 16,
+        "sha256": "f57406b5fc81dc103400379bc4beeb973b3355f1d92977c9ec26e45830dfa6eb",
+        "frame": "higher-buy-1-3",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 585,
+        "framebufferMismatches": 0
+      },
+      "thorn-whip": {
+        "w": 176,
+        "h": 16,
+        "sha256": "cc56697273173b832ed67610b051e8da41815d8f3ef4e8b6e5c0b00bfc0691aa",
+        "frame": "higher-buy-2-3",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 543,
+        "framebufferMismatches": 0
+      },
+      "chain-sickle": {
+        "w": 144,
+        "h": 16,
+        "sha256": "18fb958122b8b41789910c1c5f9c99d149cb7100ab195c529365512bbddc42a5",
+        "frame": "higher-buy-3-3",
+        "origin": [
+          40,
+          176
+        ],
+        "nativeOpaquePixels": 581,
+        "framebufferMismatches": 0
+      }
+    },
+    "sheets": {
+      "hit-blink": {
+        "w": 30,
+        "h": 16,
+        "sha256": "5a187c784b1bd4a0b43ab6f5ab02337fb0898cc787c13f3dfbb6110f6230b413",
+        "nativeOpaquePixels": 142,
+        "framebufferMismatches": 0,
+        "timeline": [
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          },
+          {
+            "key": "normal",
+            "durationFrames": 3
+          },
+          {
+            "key": "hidden",
+            "durationFrames": 3
+          }
+        ],
+        "observedStart": 105,
+        "observedStableFrame": 126
+      }
+    }
+  }
+}

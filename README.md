@@ -24,19 +24,19 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | Final Fantasy V | 109 character and job poses |
 | Final Fantasy VI | 370 enemies and bosses, 27 espers, 14 portraits and 231 equipment entries that share menu icons |
 | Final Fantasy Mystic Quest | 64 menu icons |
-| Chrono Trigger | 7 portraits |
+| Chrono Trigger | 7 portraits, 7 playable character poses, 56 enemy poses, 23 boss/body-component poses, 10 shared equipment menu icons |
 | Secret of Mana | 72 weapon levels, 8 spirits and 10 ring items |
 | Super Mario RPG | 38 boss poses |
-| Super Mario World | 5 power-ups |
+| Super Mario World | 5 power-ups, 2 Mario poses, 4 enemies, 1 Wendy boss pose |
 | Illusion of Gaia | 36 inventory items |
 | Soul Blazer | 64 inventory items |
 | Terranigma | Ark and Elle |
 | EarthBound | 152 enemies and 61 bosses |
 | Castlevania: Dracula X | Richter Belmont and a candle |
-| Mega Man 7 | Mega Man and Rush |
-| Mega Man X | X and the life energy meter |
-| Mega Man X2 | X |
-| Mega Man X3 | X and the extra-life icon |
+| Mega Man 7 | 9 Mega Man, Rush and Dr. Light poses, 4 stage enemies, Shirokumachine GTV attack pose, 8 Robot Master stage-select portraits, 4 item-menu icons, a timed hazard and HUD |
+| Mega Man X (USA Rev 1.1) | 3 X poses, 3 enemies, 8 Maverick stage-select portraits, Boomer Kuwanger stage-intro pose and HUD |
+| Mega Man X2 | 4 X poses, 2 enemies, 2 item icons, 8 Maverick stage-select portraits |
+| Mega Man X3 | 6 character poses (including Zero), 1 enemy, 8 Maverick stage-select portraits, 8 stage-intro body poses, 1 life-energy pickup and 2 HUD entries |
 
 | New NES game | Named artwork available |
 |---|---|
@@ -44,15 +44,19 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 | The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
 | Blaster Master | SOPHIA III and the power gauge |
 | Crystalis | Hero |
-| Dragon Warrior | Hero, King Lorik and a Tantegel guard |
-| Dragon Warrior II | King and Princess of Moonbrooke and a soldier |
-| Dragon Warrior III | Hero’s mother and grandfather |
-| Dragon Warrior IV | Ragnar McRyan, King of Burland and a royal soldier |
+| Dragon Warrior | All 40 native monster records, including both Dragonlord forms; 36 native menu-name records; 40 verified combat clips covering all 40 native monster IDs (including both Dragonlord forms); opening chest acquisition artwork including Magic Key; existing character art |
+| Dragon Warrior II | All 82 native monster IDs, including Hargon and Malroth; 61 nonblank native item-name records; 168 verified combat/event clips covering all 82 monster IDs and all five boss records, including 37 named spell/monster pairs, white-flash, critical-hit and flee events; all 26 native buyable shop items, Lottery Ticket bonus and opening chest acquisitions; existing character art |
+| Dragon Warrior III | All 139 native battle graphics records, including Zoma and Baramos variants; 123 native item labels; 275 verified combat/event clips covering 138 ordinary battle records and all 11 boss records; 50 named spell/monster flash pairs, native critical-hit damage blink and flee event; starting funds and ten shop acquisitions; existing character art |
+| Dragon Warrior IV | All 194 native battle graphics records, seven additional Necrosaro transformation stages, 126 native item labels; 841 verified combat/event clips covering 193 ordinary battle records and all 19 boss records; 110 named enemy spell/item/special-action flash pairs, 66 player cast flashes, 21 named enemy damage shakes, seven flee disappearances, eight status, dodge, weapon and reinforcement clips, 32 additional reinforcement and guard outcomes, six further Slime arrivals and the complete King Slime formation in 20 linked parts, the complete Linguar split in 21 linked parts, Mantam’s party blaze, Esturk’s eerie lights and two Archbison scorching-breath outcomes, nine enemy action outcomes covering mists, fear, preparation, the Sphere of Silence and attacks by Ragnar’s Double, 26 insufficient-MP casts, 31 enemy stat, healing and protection spell outcomes, 38 additional enemy spell outcomes, 16 physical attack status outcomes, four Mystic Doll confusion outcomes, Bomb Crag’s Sacrifice flash and death HUD, four Staff of Thunder and freezing-wave outcomes, 13 further poison-gas and sweet-breath outcomes, damage shakes for all nine Impostor appearances after Transform, nine Impostor Transform outcomes covering all eight permanent characters and both Hero appearances, critical hit and 79 verified Necrosaro transformation segments covering all seven complete native phase timelines, with full-phase playback; eight shop acquisitions; existing character art |
 | Castlevania | Simon Belmont and a brazier |
 | Castlevania II: Simon’s Quest | 21 inventory icons |
 | Castlevania III: Dracula’s Curse | Trevor Belmont and a brazier |
 | Mega Man | 6 Robot Master stage-select portraits |
 | Mega Man 2, 3, 4, 5 and 6 | 8 Robot Master stage-select portraits per game |
+
+The expanded Chrono Trigger, Super Mario World, and four SNES Mega Man profiles use original, revision-bound direct ROM readers, without emulator execution. See [validation and commercial distribution notes](tests/snes-art-expansion/README.md).
+
+Dragon Warrior combat animation previews play the observed non-looping effects, including full Necrosaro phases across bounded sheets; paged ZIPs include aligned 1×/8× frames, including genuine transparent blink frames, and observed non-looping timing JSON. Item acquisition artwork includes native chest tiles and verified acquisition-message crops. Dragon Warrior validation details and scope: [native cartridge evidence](tests/dw-art/README.md).
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 

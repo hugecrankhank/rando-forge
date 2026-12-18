@@ -100,32 +100,79 @@ async function load(file,game){
  $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
 }
-let namedSource=null, namedAssets=[], namedGroup=[];
+let namedSource=null, namedAssets=[], namedGroup=[], namedRanges=[], namedPlayback=0, namedPlaying=false;
+function cancelNamedPlayback(){
+ namedPlayback++;namedPlaying=false;$("native-play").textContent="Play effect";$("native-phase-play").textContent="Play full phase";
+}
 function clearNamed(){
- namedSource=null;namedAssets=[];namedGroup=[];
+ cancelNamedPlayback();$("native-play").hidden=$("native-phase-play").hidden=$("native-sheet").hidden=true;
+ namedSource=null;namedAssets=[];namedGroup=[];namedRanges=[];
  $("native-asset").replaceChildren();$("native-group").replaceChildren();
  $("native-art").hidden=$("native-results").hidden=true;
  $("native-read").disabled=false;$("native-message").textContent="";
 }
 function selectedNamed(){return namedGroup[Number($("native-asset").value)]}
+function phaseSegments(asset){
+ const phase=asset?.animation?.continuation;
+ if(!phase?.completePhase)return [];
+ const clips=namedAssets.filter(a=>a.animation?.continuation?.phase===phase.phase&&a.animation.continuation.completePhase)
+   .sort((a,b)=>a.animation.continuation.segment-b.animation.continuation.segment);
+ if(!clips.length)return [];
+ const last=clips.at(-1).animation.continuation;
+ if(clips[0].animation.continuation.observedStart!==0||!last.finalSegment||
+   !Number.isInteger(last.terminalHoldFrames)||last.terminalHoldFrames<0||
+   last.observedEnd+last.terminalHoldFrames!==last.nativeReturnFrame)return [];
+ for(let i=1;i<clips.length;i++)if(clips[i-1].animation.continuation.observedEnd!==clips[i].animation.continuation.observedStart)return [];
+ return clips;
+}
 function previewNamed(){
+ cancelNamedPlayback();
  const asset=selectedNamed(), p=asset.render();
+ $("native-play").hidden=$("native-sheet").hidden=!asset.animation;$("native-phase-play").hidden=!phaseSegments(asset).length;
  if(!p)throw Error("Could not decode "+asset.label);
  draw($("native-preview"),p);
- $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels";
+ $("native-message").textContent=asset.label+" · "+p.w+" × "+p.h+" pixels"+
+   (asset.purchase?" · "+(asset.purchase.bonusOfItemId!==undefined?"native bonus on "+asset.purchase.nativePrice+" gold purchase":"native purchase: "+asset.purchase.nativePrice+" gold"):"")+
+   (asset.animation?" · "+asset.animation.frames.length+" aligned frames; ZIP includes timing and individual PNGs":"")+
+   (asset.animation?.kind==="native-screen-overlay"?" · palette swatch for full 256×240 viewport":"")+
+   (asset.animation?.viewport?.mode==="nes-grayscale-mask"?" · viewport grayscale effect":"")+
+   (asset.animation?.continuation?" · native frames "+asset.animation.continuation.observedStart+"–"+asset.animation.continuation.observedEnd+
+     (asset.animation.continuation.completePhase?" · complete phase available in segments":" · partial phase; unverified gaps omitted"):"");
+}
+function namedRange(){
+ const start=Number($("native-page").value)||0;
+ return namedRanges.find(p=>p.start===start)||namedRanges[0];
 }
 function chooseNamedPage(){
- const start=Number($("native-page").value)||0;
- const page=namedGroup.slice(start,start+250);
+ const {start,end}=namedRange();
+ const page=namedGroup.slice(start,end);
  $("native-asset").replaceChildren(...page.map((a,i)=>new Option(a.label,String(start+i))));
  previewNamed();
 }
 function chooseNamedGroup(){
  namedGroup=namedAssets.filter(a=>a.group===$("native-group").value);
- const pages=[];
- for(let i=0;i<namedGroup.length;i+=250)pages.push(new Option((i+1)+"–"+Math.min(i+250,namedGroup.length),String(i)));
+ namedRanges=[];
+ if(namedGroup[0]?.animation){
+   // A combat ZIP has sheets, two scales per frame and timing JSON. Fixed
+   // 250-asset pages would exceed the existing ZIP writer limits as the
+   // roster grows. Bound by both file count and conservative pixel budget.
+   let start=0,bytes=0,files=0;
+   const budget=64*1024*1024,maxFiles=480;
+   for(let i=0;i<namedGroup.length;i++){
+     const a=namedGroup[i].animation;
+     const sw=Math.max(...a.frames.map(f=>f.x+f.w)),sh=Math.max(...a.frames.map(f=>f.y+f.h));
+     const pixelBytes=(sw*sh+a.frames.reduce((n,f)=>n+f.w*f.h,0))*4*65;
+     const fileCount=3+a.frames.length*2;
+     if(i>start&&(bytes+pixelBytes>budget||files+fileCount>maxFiles)){
+       namedRanges.push({start,end:i});start=i;bytes=files=0;
+     }
+     bytes+=pixelBytes;files+=fileCount;
+   }
+   if(start<namedGroup.length)namedRanges.push({start,end:namedGroup.length});
+ }else for(let i=0;i<namedGroup.length;i+=250)namedRanges.push({start:i,end:Math.min(i+250,namedGroup.length)});
+ const pages=namedRanges.map(({start,end})=>new Option((start+1)+"–"+end,String(start)));
  $("native-page").replaceChildren(...pages);$("native-page-label").hidden=pages.length===1;
- $("native-zip").textContent=pages.length===1?"Download category ZIP":"Download selected range ZIP";
+ $("native-zip").textContent=namedGroup[0]?.animation?(pages.length===1?"Download animation ZIP":"Download animation range ZIP"):pages.length===1?"Download category ZIP":"Download selected range ZIP";
  chooseNamedPage();
 }
 if(typeof ForgeHubROMArt!=="undefined"){
@@ -149,6 +196,50 @@ if(typeof ForgeHubROMArt!=="undefined"){
    }catch(e){if(token===loadToken){$("native-message").textContent=e.message;$("native-read").disabled=false}}
  });
  on("native-page",chooseNamedPage,"change");on("native-group",chooseNamedGroup,"change");on("native-asset",previewNamed,"change");
+ on("native-sheet",previewNamed);
+ function animationFrame(image,f){
+   const rgba=new Uint8ClampedArray(f.w*f.h*4);
+   for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
+   return {w:f.w,h:f.h,rgba};
+ }
+ function playbackFrame(image,frame,animation,fullPhase){
+   const pose=animationFrame(image,frame),bounds=animation.viewport?.playbackBounds;
+   if(!fullPhase||!bounds)return pose;
+   const [left,top,w,h]=bounds,x=animation.viewport.origin[0]-left,y=animation.viewport.origin[1]-top;
+   if(x<0||y<0||x+pose.w>w||y+pose.h>h)throw Error("Invalid phase playback bounds");
+   const rgba=new Uint8ClampedArray(w*h*4);
+   for(let row=0;row<pose.h;row++)rgba.set(pose.rgba.subarray(row*pose.w*4,(row+1)*pose.w*4),((row+y)*w+x)*4);
+   return {w,h,rgba};
+ }
+ async function playNamed(fullPhase=false){
+   if(namedPlaying){previewNamed();return;}
+   const asset=selectedNamed();if(!asset?.animation)return;
+   const clips=fullPhase?phaseSegments(asset):[asset];if(!clips.length)return;
+   const token=++namedPlayback;namedPlaying=true;
+   $("native-play").textContent="Stop effect";$("native-phase-play").textContent="Stop phase";
+   // Keep the established sheet export limits: decode each segment only
+   // when it plays, with no fabricated boundary pause between segments.
+   const delay=n=>new Promise(resolve=>setTimeout(resolve,n*1000/60.0988));
+   try{
+     for(const clip of clips){
+       if(token!==namedPlayback)return;
+       const a=clip.animation,image=clip.render(),frames=new Map(a.frames.map(f=>[f.key,playbackFrame(image,f,a,fullPhase)]));
+       $("native-message").textContent=clip.label+" · playing native effect";
+       for(const step of a.timeline){
+         if(token!==namedPlayback)return;
+         draw($("native-preview"),frames.get(step.key));await delay(step.durationFrames);
+       }
+       if(token!==namedPlayback)return;
+       draw($("native-preview"),frames.get(a.finalFrame));
+       if(fullPhase&&a.continuation.finalSegment&&a.continuation.terminalHoldFrames)await delay(a.continuation.terminalHoldFrames);
+     }
+     if(token!==namedPlayback)return;
+     $("native-message").textContent=asset.label+(fullPhase?" · full phase complete":" · effect complete")+
+       (asset.animation.continuation&&!asset.animation.continuation.completePhase?" (verified segment only)":"")+"; Show sheet returns to the aligned export";
+   }finally{if(token===namedPlayback){namedPlaying=false;$("native-play").textContent="Play effect";$("native-phase-play").textContent="Play full phase";}}
+ }
+ on("native-play",()=>playNamed());
+ on("native-phase-play",()=>playNamed(true));
  for(const [id,z] of [["native-png",1],["native-png8",8]])on(id,async()=>{
    const asset=selectedNamed(),name=namedSource.game+"-"+asset.id;
    download(name+"-"+z+"x.png",await png(asset.render(),z));
@@ -160,18 +251,30 @@ if(typeof ForgeHubROMArt!=="undefined"){
  on("native-zip",async()=>{
    const group=namedGroup.slice(),game=namedSource.game,token=loadToken;
    // Each ZIP stays within the existing artist import file-count limit.
-   const start=Number($("native-page").value)||0;
+   const {start,end}=namedRange(),pageIndex=namedRanges.findIndex(p=>p.start===start),pageCount=namedRanges.length;
    {
      const files=[];
-     for(const asset of group.slice(start,start+250)){
+     for(const asset of group.slice(start,end)){
        const image=asset.render();
        for(const z of [1,8]){
          const blob=await png(image,z);
          if(token!==loadToken)return;
          files.push({path:game+"/tracker/"+z+"x/"+asset.id+".png",bytes:new Uint8Array(await blob.arrayBuffer())});
        }
+       if(asset.animation){
+         const base=game+"/animations/"+asset.id+"/",a=asset.animation;
+         for(const f of a.frames){
+           const frame=animationFrame(image,f);
+           for(const z of [1,8]){
+             const blob=await png(frame,z);
+             if(token!==loadToken)return;
+             files.push({path:base+z+"x/"+f.key+".png",bytes:new Uint8Array(await blob.arrayBuffer())});
+           }
+         }
+         files.push({path:base+"animation.json",bytes:new TextEncoder().encode(JSON.stringify({...a,game,asset:asset.id},null,2)+"\n")});
+       }
      }
-     const suffix=group.length>250?"-"+(1+start/250):"";
+     const suffix=pageCount>1?"-"+(1+pageIndex):"";
      download(game+"-"+slug(group[0].group)+suffix+".zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));
    }
  });

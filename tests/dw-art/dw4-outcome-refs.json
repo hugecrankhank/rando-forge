@@ -1,0 +1,3371 @@
+{
+  "monster-39-poison-gas-status": {
+    "label": "Poison Lizard — Poison gas (poisoned)",
+    "monsterId": 39,
+    "actionName": "Poison gas",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Poison Lizard emits poison gas Ragnar is poisoned",
+    "finalFrame": "poisoned",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 8,
+        "sha256": "6d207467d7d0d59979fddc664a8478f12919aebe57b2f25965271cafc12c0782",
+        "nativeOpaquePixels": 59,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 292
+      },
+      "poisoned": {
+        "w": 32,
+        "h": 8,
+        "sha256": "eee2b42177be740b79b7835c395463466a167ca75a6619b49c36c6040761ca77",
+        "nativeOpaquePixels": 93,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 319
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 8,
+      "sha256": "1dd1fae8cfa129b1e5aaa9420752323cb8dfc3eca8fef6f8f51ef9567be23653",
+      "nativeOpaquePixels": 152,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 27
+        }
+      ],
+      "observedStart": 292,
+      "observedStableFrame": 319
+    },
+    "replay": {
+      "selector": 42,
+      "inputShift": 9,
+      "messageFrame": 322,
+      "messages": [],
+      "displayHashes": {
+        "normal": "b3cf92580e1eeb86ef19ca2084326dcdac64384bae61b8f7e4d6bd81f5180db7",
+        "poisoned": "5719c6a8b8bd47425822b66da505b3c340e1e7ae58dbb1c6b847be3c65768123"
+      },
+      "stableCheckFrames": 10,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "43639eaf6a0ff71446371f8bbdecb7c71cc9812d13ee36571efe980c5d567448"
+      }
+    }
+  },
+  "monster-39-poison-gas-dodge": {
+    "label": "Poison Lizard — Poison gas (dodged)",
+    "monsterId": 39,
+    "actionName": "Poison gas",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Poison Lizard emits poison gas Ragnar dodges the breath",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 144,
+        "h": 16,
+        "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 68
+      },
+      "line": {
+        "w": 144,
+        "h": 16,
+        "sha256": "4591a997ac618f82ca72e8db9e55412f175ca7026904d582ec67002f23bcdbc2",
+        "nativeOpaquePixels": 375,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 100
+      },
+      "dodged": {
+        "w": 144,
+        "h": 16,
+        "sha256": "463e428ff377a8cfd1ea0fce716a0b26e9e1075cdc132a7842418e6d51fc481a",
+        "nativeOpaquePixels": 539,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 101
+      }
+    },
+    "sheet": {
+      "w": 144,
+      "h": 48,
+      "sha256": "6f6f338e31e8c390f315c234894aa63ce7ca57ebe99bf61d4da64bd027e7f7f3",
+      "nativeOpaquePixels": 914,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 32
+        },
+        {
+          "key": "line",
+          "durationFrames": 1
+        },
+        {
+          "key": "dodged",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 68,
+      "observedStableFrame": 118
+    },
+    "replay": {
+      "selector": 42,
+      "inputShift": 9,
+      "messageFrame": 110,
+      "messages": [],
+      "displayHashes": {
+        "normal": "953212b52efc5ce84adf1cb0390b5999e3385784ee10a66a13f00ab0b4524ade",
+        "line": "ad3d150e9fabc6bffad71c89e69f3327fc0418e3ea164c19342297b115c0d461",
+        "dodged": "31a6facb1fe3e0dcab8c31bd180167ed13d4c190bfbfcd27803efe337b06a108"
+      },
+      "stableCheckFrames": 4,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "43639eaf6a0ff71446371f8bbdecb7c71cc9812d13ee36571efe980c5d567448"
+      }
+    }
+  },
+  "monster-105-sweet-breath-status": {
+    "label": "Bebanbar — Sweet breath (asleep and awake)",
+    "monsterId": 105,
+    "actionName": "Sweet breath",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Bebanbar emits gales of sweet breath Ragnar falls asleep",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 8,
+        "sha256": "6d207467d7d0d59979fddc664a8478f12919aebe57b2f25965271cafc12c0782",
+        "nativeOpaquePixels": 59,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 860
+      },
+      "asleep": {
+        "w": 32,
+        "h": 8,
+        "sha256": "2131214572bdf74d6adb451d58bd0c1b5e79cb56fa40b683fb14209b42f6cc7a",
+        "nativeOpaquePixels": 87,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 880
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 8,
+      "sha256": "808e57908cc1dc130a71998608e6cc8363c452ca57df36f3ae2a15d89b933dec",
+      "nativeOpaquePixels": 146,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 20
+        },
+        {
+          "key": "asleep",
+          "durationFrames": 32
+        }
+      ],
+      "observedStart": 860,
+      "observedStableFrame": 912
+    },
+    "replay": {
+      "selector": 122,
+      "inputShift": 0,
+      "messageFrame": 880,
+      "messages": [
+        [
+          920,
+          "Ragnar wakes up"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "b3cf92580e1eeb86ef19ca2084326dcdac64384bae61b8f7e4d6bd81f5180db7",
+        "asleep": "e0c17e4e7f0f2856de3aa34a2027bea870ca1439f85b0f80ddccb667fd00f487"
+      },
+      "stableCheckFrames": 8,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "37fa119f946bf6d2c6fab323be419a1e9bfd5c3c41aa6b91b7f7003d77a3514a"
+      }
+    }
+  },
+  "monster-105-sweet-breath-dodge": {
+    "label": "Bebanbar — Sweet breath (dodged)",
+    "monsterId": 105,
+    "actionName": "Sweet breath",
+    "nativeActionKind": "breath",
+    "effect": "outcome",
+    "nativeActionMessage": "Bebanbar emits gales of sweet breath Ragnar dodges the breath",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 144,
+        "h": 16,
+        "sha256": "2d07a41ae992770085117e9815300bfd0730745883e60b24aaad5e69dfc087ae",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 571
+      },
+      "line": {
+        "w": 144,
+        "h": 16,
+        "sha256": "4591a997ac618f82ca72e8db9e55412f175ca7026904d582ec67002f23bcdbc2",
+        "nativeOpaquePixels": 375,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 607
+      },
+      "dodged": {
+        "w": 144,
+        "h": 16,
+        "sha256": "463e428ff377a8cfd1ea0fce716a0b26e9e1075cdc132a7842418e6d51fc481a",
+        "nativeOpaquePixels": 539,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 608
+      }
+    },
+    "sheet": {
+      "w": 144,
+      "h": 48,
+      "sha256": "6f6f338e31e8c390f315c234894aa63ce7ca57ebe99bf61d4da64bd027e7f7f3",
+      "nativeOpaquePixels": 914,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 36
+        },
+        {
+          "key": "line",
+          "durationFrames": 1
+        },
+        {
+          "key": "dodged",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 571,
+      "observedStableFrame": 625
+    },
+    "replay": {
+      "selector": 122,
+      "inputShift": 0,
+      "messageFrame": 620,
+      "messages": [],
+      "displayHashes": {
+        "normal": "953212b52efc5ce84adf1cb0390b5999e3385784ee10a66a13f00ab0b4524ade",
+        "line": "ad3d150e9fabc6bffad71c89e69f3327fc0418e3ea164c19342297b115c0d461",
+        "dodged": "31a6facb1fe3e0dcab8c31bd180167ed13d4c190bfbfcd27803efe337b06a108"
+      },
+      "stableCheckFrames": 5,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "37fa119f946bf6d2c6fab323be419a1e9bfd5c3c41aa6b91b7f7003d77a3514a"
+      }
+    }
+  },
+  "monster-49-lethargy-sleep": {
+    "label": "Necrodain — Sword of Lethargy (asleep)",
+    "monsterId": 49,
+    "actionName": "Sword of Lethargy",
+    "nativeActionKind": "weapon",
+    "effect": "outcome",
+    "nativeActionMessage": "Necrodain swings the Sword of Lethargy Eerie mists surround the enemy",
+    "finalFrame": "asleep",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 8,
+        "sha256": "6d207467d7d0d59979fddc664a8478f12919aebe57b2f25965271cafc12c0782",
+        "nativeOpaquePixels": 59,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 1758
+      },
+      "asleep": {
+        "w": 32,
+        "h": 8,
+        "sha256": "2131214572bdf74d6adb451d58bd0c1b5e79cb56fa40b683fb14209b42f6cc7a",
+        "nativeOpaquePixels": 87,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          64
+        ],
+        "observedFrame": 1850
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 8,
+      "sha256": "808e57908cc1dc130a71998608e6cc8363c452ca57df36f3ae2a15d89b933dec",
+      "nativeOpaquePixels": 146,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 92
+        }
+      ],
+      "observedStart": 1758,
+      "observedStableFrame": 1850
+    },
+    "replay": {
+      "selector": 132,
+      "inputShift": 9,
+      "messageFrame": 1798,
+      "messages": [
+        [
+          1858,
+          "Ragnar falls asleep"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "b3cf92580e1eeb86ef19ca2084326dcdac64384bae61b8f7e4d6bd81f5180db7",
+        "asleep": "e0c17e4e7f0f2856de3aa34a2027bea870ca1439f85b0f80ddccb667fd00f487"
+      },
+      "stableCheckFrames": 10,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "901464cc6a7ad01d0eac159a860056a1ddd4a32bf574e06ef39ecf1d2a70bb1f"
+      }
+    }
+  },
+  "monster-49-lethargy-resisted": {
+    "label": "Necrodain — Sword of Lethargy (mists and resistance)",
+    "monsterId": 49,
+    "actionName": "Sword of Lethargy",
+    "nativeActionKind": "weapon",
+    "effect": "outcome",
+    "nativeActionMessage": "Necrodain swings the Sword of Lethargy Eerie mists surround the enemy",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 16,
+        "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 750
+      },
+      "line": {
+        "w": 192,
+        "h": 16,
+        "sha256": "8efe25c0583e90cf8bfe3ccc1efd982c60ff66d44403f39fc5d096d437a3d320",
+        "nativeOpaquePixels": 514,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 774
+      },
+      "mists": {
+        "w": 192,
+        "h": 16,
+        "sha256": "51f6e1d4248f179196de17058c64d9b297a3757c6ec6dcc801efdcfeaf84dfa4",
+        "nativeOpaquePixels": 668,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 775
+      },
+      "resisted": {
+        "w": 192,
+        "h": 16,
+        "sha256": "82c3c6ccb8c62c97e6b371259b120f7937708feec35e7f37e6e9534385613c28",
+        "nativeOpaquePixels": 485,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          168
+        ],
+        "observedFrame": 839
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 64,
+      "sha256": "5e8b7efed2243119cba280f6867f495748ab4c168a1361edabf24acdd6d4e187",
+      "nativeOpaquePixels": 1667,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 24
+        },
+        {
+          "key": "line",
+          "durationFrames": 1
+        },
+        {
+          "key": "mists",
+          "durationFrames": 53
+        },
+        {
+          "key": "normal",
+          "durationFrames": 11
+        },
+        {
+          "key": "resisted",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 750,
+      "observedStableFrame": 856
+    },
+    "replay": {
+      "selector": 132,
+      "inputShift": 0,
+      "messageFrame": 780,
+      "messages": [
+        [
+          841,
+          "Doesn t work on Ragnar"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "0eb4204a54fcaa9ab344c5ee3151a473454a9458de10a9f849b1aea2072e175e",
+        "line": "cab2b967a9a18afc16bc7394749a78a89abeccdde0fd9ff99e3acae849211521",
+        "mists": "fc6f06776e8e262267e48c417bcd4ac529993cd016e08249511529703d1753be",
+        "resisted": "fa26ace568ee750ba86183620b613b2e1279919b132d09b90c14aaac02f0b008"
+      },
+      "stableCheckFrames": 2,
+      "enemyField": {
+        "box": [
+          88,
+          80,
+          136,
+          64
+        ],
+        "sha256": "901464cc6a7ad01d0eac159a860056a1ddd4a32bf574e06ef39ecf1d2a70bb1f"
+      }
+    }
+  },
+  "monster-8-reinforcement-b": {
+    "label": "Troglodyte — Reinforcements (Troglodyte-B appears)",
+    "monsterId": 8,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Troglodyte calls for reinforcements Troglodyte B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 88,
+        "h": 48,
+        "sha256": "6a85151c3462af4a18f4bb2f360aeca5bdc4d4efed3a38629b0bd4fcb0540bf5",
+        "nativeOpaquePixels": 657,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 311
+      },
+      "joined": {
+        "w": 88,
+        "h": 48,
+        "sha256": "c8aa7d784f4c3ba75aad90950e7cdfe2a49b00916e831c72c54eb9eb37f9ac95",
+        "nativeOpaquePixels": 1314,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 312
+      }
+    },
+    "sheet": {
+      "w": 176,
+      "h": 48,
+      "sha256": "4a717eb45e8c5bcfb765a28ac3d3011c2e3a879ab7ab5f28c935ec8f38367ff3",
+      "nativeOpaquePixels": 1971,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 311,
+      "observedStableFrame": 312
+    },
+    "replay": {
+      "selector": 11,
+      "inputShift": 0,
+      "messageFrame": 331,
+      "messages": [],
+      "displayHashes": {
+        "normal": "a897978903c2d66e8214339c3388f6ae5accaee2588ed62268ee9aea8e643fa8",
+        "joined": "08523109eed4dbcdfd3764e6b0984ca6ede47fa130381c116277596b59a2539d"
+      },
+      "stableCheckFrames": 25
+    }
+  },
+  "monster-8-reinforcement-c": {
+    "label": "Troglodyte — Reinforcements (Troglodyte-C appears)",
+    "monsterId": 8,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Troglodyte B calls for reinforcements Troglodyte C appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 88,
+        "h": 48,
+        "sha256": "87639456b7337a21ed4eb84e13605362b6ecd885bebf1773a1396a43199ff4ba",
+        "nativeOpaquePixels": 657,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 558
+      },
+      "joined": {
+        "w": 88,
+        "h": 48,
+        "sha256": "c8aa7d784f4c3ba75aad90950e7cdfe2a49b00916e831c72c54eb9eb37f9ac95",
+        "nativeOpaquePixels": 1314,
+        "framebufferMismatches": 0,
+        "origin": [
+          112,
+          88
+        ],
+        "observedFrame": 559
+      }
+    },
+    "sheet": {
+      "w": 176,
+      "h": 48,
+      "sha256": "75ac891f8db38f91b54256f4a0eb25904a002fd7099dbff90b2baa8e8f40999e",
+      "nativeOpaquePixels": 1971,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 558,
+      "observedStableFrame": 559
+    },
+    "replay": {
+      "selector": 11,
+      "inputShift": 0,
+      "messageFrame": 580,
+      "messages": [],
+      "displayHashes": {
+        "normal": "66f62b984c9da38d518fb918967b63093ed97db577da40e641b701c1c518237b",
+        "joined": "08523109eed4dbcdfd3764e6b0984ca6ede47fa130381c116277596b59a2539d"
+      },
+      "stableCheckFrames": 25
+    }
+  },
+  "monster-126-transform-ragnar": {
+    "label": "Impostor — Transform (Ragnar’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Ragnar",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "7154347cdf3143126123f0738325b32dcc75c6c1164ce1965e7f2ea596ffa478",
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "905986e5275c7e2d81b28c9cdfb6565679bec5b0bcd4f2a6ae9b55ccc2dd19b1",
+        "nativeOpaquePixels": 816,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "2dd6df7c8d62ab7bf6a1131cfb74cbe6ae06ea130d94811935b15790b1fb5673",
+        "nativeOpaquePixels": 760,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "e2d27527a1625b8e8ab932e1b0cc19f5edbf50ef672ed24610385ea43b4130ad",
+      "nativeOpaquePixels": 5345,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 142,
+      "messages": [],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "ecd6b0280be5cd1f376cf72845d8cd9039277c1dbc48bbae4d1139dacf1f1092",
+        "sparks": "d4dc69747fdfc97fd43efdcd67830e2e2206e9f2fa73383e41d664143c4f2791",
+        "fading": "f1a65d42ea5b8744247a949e941c5a29617ce72b2c2ff1564eea3af9d0ad5ae8"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          246
+        ],
+        [
+          152,
+          246
+        ]
+      ]
+    }
+  },
+  "monster-126-transform-hero-male": {
+    "label": "Impostor — Transform (Hero’s double, male)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of A",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "61ec22dcb746fa7b8079b13bf066e4484e7169e1fb7a0972ca8b0aa3db0fad8d",
+        "nativeOpaquePixels": 760,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "a76c70bbd359fac61efa35c2d077f26842a94f6f4636519919fae1eb00039c53",
+        "nativeOpaquePixels": 864,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "e1c241cd87f140f6b6f0786ab2846cc009bb171ca4c90bdf64c06fed528870a2",
+        "nativeOpaquePixels": 808,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "c54b45e4d67b6a89dc071c0e0d275c8ecf87f974d959c52bc704d7bbff2e0bf2",
+      "nativeOpaquePixels": 5489,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 141,
+      "messages": [
+        [
+          207,
+          "A s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "333de1eec8888e32cf6caf67f584f06cf1ad6c7c24bca61354a828eae0ef8f8b",
+        "sparks": "0830722cba65ac52adb28e8666dad9d6bc10bb522cf606e481a7f4eab08bb758",
+        "fading": "d726144d8329a47f10b05df47d71c71c483a915bf8a3f76c38d890119fb19db1"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          240
+        ],
+        [
+          207,
+          240
+        ]
+      ],
+      "transformTarget": 0
+    }
+  },
+  "monster-126-transform-cristo": {
+    "label": "Impostor — Transform (Cristo’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Cristo",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 287
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 288
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 291
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 294
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 297
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "11feceb4cbf68c129f72f4297b6c9822848f48888b794dceb25594a7034e3742",
+        "nativeOpaquePixels": 656,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 302
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "8e6ffb7e6012917bbe78e421d802c52c25cbd0fd18372d8766ad3aac69f8f85a",
+        "nativeOpaquePixels": 760,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 303
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4c01ba17675acbf084639d1df4cc3c99ead9c6b6c67fc0cef1040b9c91916519",
+        "nativeOpaquePixels": 704,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 306
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "e66d2fcd63be28434334080f5b5a6fe45c8955d03c5a4cf3d7c3fbab524c719d",
+      "nativeOpaquePixels": 5177,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 287,
+      "observedStableFrame": 317
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 331,
+      "messages": [
+        [
+          397,
+          "Cristo s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "b2653732721daab229389b2fef9015319d74368bd6b59d5a61d5d3fff78fde60",
+        "sparks": "5d0e37017e36b6615c7a1038ec47a5b927cbe465501bc1e48f79bc159c117cd2",
+        "fading": "75c4649aa33ec689ac65107ecc0801465fd1ab3a87194a63036be0c829d883d3"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          287,
+          126
+        ],
+        [
+          302,
+          241
+        ],
+        [
+          397,
+          241
+        ]
+      ],
+      "transformTarget": 1
+    }
+  },
+  "monster-126-transform-nara": {
+    "label": "Impostor — Transform (Nara’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Nara",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 96
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 100
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 103
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 106
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "03c2fd20da817543ab8d9a120b454d02e3b3c66fe2df8b40defeb59ba0710a14",
+        "nativeOpaquePixels": 612,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 111
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "c666003f360bced6adf92e27cb48febed695fc8718ab3f6173d878af7ce46f5a",
+        "nativeOpaquePixels": 716,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "48944e38aa9c5c36a156af9703b75763906cf993e75cc2d5da1479e2672fb0c2",
+        "nativeOpaquePixels": 660,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 115
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "2f17595e41b3203aa8f9acb30f3a18413d7332dbc9dbbe7cbd3e46c253237d47",
+      "nativeOpaquePixels": 5045,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 96,
+      "observedStableFrame": 126
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 140,
+      "messages": [
+        [
+          206,
+          "Nara s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "43793ef5d68146b7561a4db026822db42b5d0a7f4d7702282f5f500e5a628d6b",
+        "sparks": "bb5104b1b5efea2dc83005471e4f66a07263ff5e57228f7fae440369f911f1dc",
+        "fading": "453ca70539dfa0932acdd134ad65747d73b46bdcc7d1147ebcca1900fad725b1"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          96,
+          126
+        ],
+        [
+          111,
+          242
+        ],
+        [
+          206,
+          242
+        ]
+      ],
+      "transformTarget": 2
+    }
+  },
+  "monster-126-transform-mara": {
+    "label": "Impostor — Transform (Mara’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Mara",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 249
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 250
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 253
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 256
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 260
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "a23f01a07a3fed30c95ec7c77e8b7c32584e23795e69a585d9e8510c6895bbf1",
+        "nativeOpaquePixels": 576,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 265
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "035b47c7fa1d07e3c6cc0e8dd2a2b5d84f4650880d0e823f7d2b2d3ff5c0d15f",
+        "nativeOpaquePixels": 680,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 266
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "8458a9edde8577d6e67c16b4a2cb5307d37da5866baec3fbfd6b1e3b7a1e4bce",
+        "nativeOpaquePixels": 624,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 269
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "c0ab783588cf46cddb7b5ff353353fb7cfd5b0ff1472e8dc32c2f7c8af382773",
+      "nativeOpaquePixels": 4937,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 4
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 249,
+      "observedStableFrame": 280
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 294,
+      "messages": [
+        [
+          360,
+          "Mara s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "4fbb64da7ffaafc96c37865eda0f1381fa2d151e0adc2716eccb9810de1ddd02",
+        "sparks": "644a009fbc5a56ed62f00f2fbb6b6c4fa33a0bc06ac40a2acb7e8717929b8472",
+        "fading": "8f9dacca10a2c45b30a8da97ab827cc5c9f4161d7d74d4a085460b58862c9772"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          249,
+          126
+        ],
+        [
+          265,
+          243
+        ],
+        [
+          360,
+          243
+        ]
+      ],
+      "transformTarget": 3
+    }
+  },
+  "monster-126-transform-brey": {
+    "label": "Impostor — Transform (Brey’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Brey",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "22294fdcd6a75c17e73b6155ada9288f3d1eea4768fd4e467706a4a30698a457",
+        "nativeOpaquePixels": 812,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "0f26d5729d6f7393f61ec69dee471df5524bfb9cff8a0c29b04d75310c2a7c35",
+        "nativeOpaquePixels": 916,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "60d8f6931b1b49594e11eada8726493fb95dab86c7c6b797cc7a1a12521deb66",
+        "nativeOpaquePixels": 860,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "8b015d29b50d100f5d43f336e265880409fdd902f229ccf6e45c4155b36c8911",
+      "nativeOpaquePixels": 5645,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 141,
+      "messages": [
+        [
+          207,
+          "Brey s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "48d30f3e5a673eba2ff69ea4883cc2aa03139801a2a49a9bf361233dd1f4a7dc",
+        "sparks": "7471f2c3c75b09d4b1f142741746ec86258b09e8684e95ed961406fc22d1153b",
+        "fading": "85e9adca74b78a7b06a234989889a22c1071b40f8e7975ef6c1fbdbad7b4f1e3"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          244
+        ],
+        [
+          207,
+          244
+        ]
+      ],
+      "transformTarget": 4
+    }
+  },
+  "monster-126-transform-taloon": {
+    "label": "Impostor — Transform (Taloon’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Taloon",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "09ec633d1c400670df5783fb13e3e8b0893241a1f8ca390c85fdc95718f21011",
+        "nativeOpaquePixels": 728,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "1bc480778ee1f4a5a9e581885f20cc35147171e553347b73aa6167dc5eef23a2",
+        "nativeOpaquePixels": 832,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "dd6548daefa39cb0864143d97708826303d2b7b4ba9a87857cf8f12fae5579a2",
+        "nativeOpaquePixels": 776,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "f7ba5839e9b31f85196af41c73458675fad1654c7a2066190bb3eba1c6ea3152",
+      "nativeOpaquePixels": 5393,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 141,
+      "messages": [
+        [
+          207,
+          "Taloon s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "4ca2da7a3f090d79603dfee7a151be0ad4430ad3ed3c021af83da6cd10384452",
+        "sparks": "6e3e751ca56cc7eb059e7109da832659bb9a956435dce08c843f8e7053b7b398",
+        "fading": "dd97b8fc8fe4e3becf8e221046312e757db993ec13798b22ef1ad0c684ff4f8e"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          245
+        ],
+        [
+          207,
+          245
+        ]
+      ],
+      "transformTarget": 5
+    }
+  },
+  "monster-126-transform-alena": {
+    "label": "Impostor — Transform (Alena’s double)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of Alena",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "e79c443d34ea2f2145880c1d8e8c197e3891977abb4d30581e8d18d932070860",
+        "nativeOpaquePixels": 668,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "eb4a4e6d20d574e8e259e399ede538e100bee77e6977465a8c673067e73eb926",
+        "nativeOpaquePixels": 772,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "96e78fecac967d52f9a9fa4625ca2a62a1a5c8048d51492ec9f2fde83864780d",
+        "nativeOpaquePixels": 716,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "4f902b965eff25d3686096b86e9ea5da63a45cbbde437ea3404870bb9fbc8c19",
+      "nativeOpaquePixels": 5213,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 141,
+      "messages": [
+        [
+          207,
+          "Alena s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "87d591914d371944caf842717997f1c47e344acdcf5bd4bc96b646b1bb715362",
+        "sparks": "cc01254cb0c1b86aa55981522e03865f243c3515326b4b20be8c8cf64b88065e",
+        "fading": "e184d25ace540c6d00c79faf176719d017f711c0ede62959f0cd193d0738e8e2"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          247
+        ],
+        [
+          207,
+          247
+        ]
+      ],
+      "transformTarget": 7
+    }
+  },
+  "monster-126-transform-hero-female": {
+    "label": "Impostor — Transform (Hero’s double, female)",
+    "monsterId": 126,
+    "actionName": "Transform",
+    "nativeActionKind": "transformation",
+    "effect": "outcome",
+    "nativeActionMessage": "Impostor casts Transform Impostor assumes the shape of A",
+    "finalFrame": "double",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 56,
+        "sha256": "4ece88d7547003734e751a416f3fd44b29ff0994d47e0939d47937c512f8e5a6",
+        "nativeOpaquePixels": 530,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 97
+      },
+      "cloudSmall": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9ba6ae7b562772e55adc50e3237491160ff4cb34f0d0884c0b0c9021b0fe03b4",
+        "nativeOpaquePixels": 577,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 98
+      },
+      "cloudMedium": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ce121b7d5af316531b3579a59aeb7c28563c72313ce0978b86dabaf48d2c12fa",
+        "nativeOpaquePixels": 813,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 101
+      },
+      "cloudLarge": {
+        "w": 48,
+        "h": 56,
+        "sha256": "9aa8cf15b21218efabc19db7719392a7c0ae0cece3f6748e78ddd547c5a72bdc",
+        "nativeOpaquePixels": 1137,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 104
+      },
+      "hidden": {
+        "w": 48,
+        "h": 56,
+        "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 107
+      },
+      "double": {
+        "w": 48,
+        "h": 56,
+        "sha256": "a15ce440877170d573b9ddd2d570313434bfff8d9c3f2c65f6f00991c2f9591a",
+        "nativeOpaquePixels": 732,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 112
+      },
+      "sparks": {
+        "w": 48,
+        "h": 56,
+        "sha256": "1004a46c1f1ea6738051f5744e9dab8b7217fe65f1b4996db5589a1f95a58881",
+        "nativeOpaquePixels": 836,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 113
+      },
+      "fading": {
+        "w": 48,
+        "h": 56,
+        "sha256": "d8e6307b3f42717bdceab8d5732cb066c728db288630aafd904a56c56af9d778",
+        "nativeOpaquePixels": 780,
+        "framebufferMismatches": 0,
+        "origin": [
+          104,
+          88
+        ],
+        "observedFrame": 116
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 112,
+      "sha256": "892e85849a3d22a1a1c768231e73e8ae837c211ec6cf59fac3839b2da87eb6c3",
+      "nativeOpaquePixels": 5405,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "cloudSmall",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudMedium",
+          "durationFrames": 3
+        },
+        {
+          "key": "cloudLarge",
+          "durationFrames": 3
+        },
+        {
+          "key": "hidden",
+          "durationFrames": 5
+        },
+        {
+          "key": "double",
+          "durationFrames": 1
+        },
+        {
+          "key": "sparks",
+          "durationFrames": 3
+        },
+        {
+          "key": "fading",
+          "durationFrames": 11
+        }
+      ],
+      "observedStart": 97,
+      "observedStableFrame": 127
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 9,
+      "messageFrame": 141,
+      "messages": [
+        [
+          207,
+          "A s Double"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "c93fa7f602cb2adee858b9e56adb3362337a6442d937837a29e8becfb9ea806a",
+        "cloudSmall": "70080d91af083798fa93a371fd7099dbd10167e275067e693bdc34f4cf43841b",
+        "cloudMedium": "1ec54aff806723dc2c3e4c1a9746ad62ba0873a0fe2d257e7041808d4b25fd20",
+        "cloudLarge": "b7efb98d57879f66648e65774b697c69ef3c3a6cd50c27fe5b0690f7c0d5a2b7",
+        "hidden": "0afda88e89744c5c7ece2c01bd61c4858e6b4e307d49a3d26fdc16d506b297a1",
+        "double": "8a65ffe62a5476dd065858de2a757825e0e8d7c2550ea8baec03bc3793b2d998",
+        "sparks": "6ad8cf3430a95ebe5a75f939c275b97c39f663be303efc99d9575afe5afeb954",
+        "fading": "6024218b0c2159cf766bbe68f154e4d58cd0929c94badc634de7c934543bde76"
+      },
+      "stableCheckFrames": 25,
+      "enemyRecords": [
+        [
+          97,
+          126
+        ],
+        [
+          112,
+          248
+        ],
+        [
+          207,
+          248
+        ]
+      ],
+      "transformTarget": 0,
+      "femaleHero": true
+    }
+  },
+  "monster-142-group-mist": {
+    "label": "Spite Spirit — Mysterious mists (group summons)",
+    "monsterId": 142,
+    "actionName": "Mysterious mists",
+    "nativeActionKind": "special",
+    "effect": "outcome",
+    "nativeActionMessage": "Together Spite Spirit B s Party summons mysterious mists",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 32,
+        "sha256": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 1563
+      },
+      "text-1": {
+        "w": 192,
+        "h": 32,
+        "sha256": "c990c316e2488a09636f970c18fbd3681a9412ce1b377f88ee86011f80e59133",
+        "nativeOpaquePixels": 202,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 1564
+      },
+      "text-2": {
+        "w": 192,
+        "h": 32,
+        "sha256": "755f4cbefc6af17abba6aa87ce99855a032793d35197387492452eb44fc938f8",
+        "nativeOpaquePixels": 645,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 1565
+      },
+      "text-3": {
+        "w": 192,
+        "h": 32,
+        "sha256": "0c9b9070199c769688f5c8afdee74949e5648991b7bbc8f9935d4691497ea78c",
+        "nativeOpaquePixels": 1081,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 1566
+      },
+      "text-4": {
+        "w": 192,
+        "h": 32,
+        "sha256": "d0ed07d03beccf7f6877635acfcd083f8c15056d88e2e9fbd79de6801e07d529",
+        "nativeOpaquePixels": 1226,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 1567
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 160,
+      "sha256": "2b8a467d07d23dc49bf27c0a56fe6d0873809b06e7faf806c8353372569a483d",
+      "nativeOpaquePixels": 3154,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-3",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-4",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 1563,
+      "observedStableFrame": 1584
+    },
+    "replay": {
+      "selector": 170,
+      "inputShift": 0,
+      "messageFrame": 1568,
+      "messages": [],
+      "displayHashes": {
+        "normal": "f44fba6446f5af2a6f6ec728aff823c8b719dfda8ca3409ddc4d938b3c318aaa",
+        "text-1": "2d7721bac5a312792bb9e4f37219d8a8e3699803690422f06c7db721f3319b2e",
+        "text-2": "3712d93de5d4edcbec48bd41517138ffe230617e3615f5ffd0cae53afd484998",
+        "text-3": "2df9943069f325d98378012d490275872bdb79a462cf86f7232b5888c4fd268f",
+        "text-4": "b96c90cf8ea49e31b0c7cb1da27512c4223a28c083a451ac1aae63705d5f3f01"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "35f82c1a7b352af03c6a13f454df938a0b6ed4361a089a811fbffceaeeb9f28d"
+      }
+    }
+  },
+  "monster-125-eerie-mist": {
+    "label": "Noctabat — Eerie mists (engulfs the area)",
+    "monsterId": 125,
+    "actionName": "Eerie mists",
+    "nativeActionKind": "special",
+    "effect": "outcome",
+    "nativeActionMessage": "Eerie mists stream out of Noctabat and engulf the area",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 24,
+        "sha256": "f7b586904e3678145aa47e4232587c913139cef0102d6d8e9276fc80c35cbad3",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 55
+      },
+      "text-1": {
+        "w": 192,
+        "h": 24,
+        "sha256": "049b83abe3f28b10b7efbc013cd2f685ed8ca80597cb95fc82f362badd5f0bab",
+        "nativeOpaquePixels": 471,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 56
+      },
+      "text-2": {
+        "w": 192,
+        "h": 24,
+        "sha256": "08a5828d9552e01a9d55ff214453df40bd205b76bf8907e12d3fc7ca3ef4798a",
+        "nativeOpaquePixels": 930,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 58
+      },
+      "text-3": {
+        "w": 192,
+        "h": 24,
+        "sha256": "1fff0aa51496aca65d78da51bc2f636b0036398f1798d5021e7d1ff19aab180d",
+        "nativeOpaquePixels": 1122,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 59
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 96,
+      "sha256": "19b180e3e707cef540dcfe010b7aa53e10cf14bc02f69a3be89d5c9be5a045e5",
+      "nativeOpaquePixels": 2523,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 2
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-3",
+          "durationFrames": 77
+        }
+      ],
+      "observedStart": 55,
+      "observedStableFrame": 136
+    },
+    "replay": {
+      "selector": 149,
+      "inputShift": 0,
+      "messageFrame": 60,
+      "messages": [],
+      "displayHashes": {
+        "normal": "3670a0d9f35ee70b6d264470f6e6b7a061d8f0a0f56779eae81d712c8a528d37",
+        "text-1": "508718a808880a6e56e28d31169c1e0efecc23b894c2292d3175671dd395e84b",
+        "text-2": "963645c636f818202a35659e0ae92fdb24f51bf009e70b2569866e71fbbfd3fd",
+        "text-3": "beb5b857fa1ac84e2e281994b176ac1e19d76e6f098781301d1b4026b7a10ed2"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "8215c159618d464afeeeb178333233f1a48d3ea94d4b5a3a7003ea2ae1e622b4"
+      }
+    }
+  },
+  "monster-142-roar-fear": {
+    "label": "Spite Spirit — Shrieking roar (Ragnar freezes in fear)",
+    "monsterId": 142,
+    "actionName": "Shrieking roar",
+    "nativeActionKind": "special",
+    "effect": "outcome",
+    "nativeActionMessage": "Spite Spirit A gives a hideous shrieking roar Ragnar cowers",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 24,
+        "sha256": "f7b586904e3678145aa47e4232587c913139cef0102d6d8e9276fc80c35cbad3",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 2184
+      },
+      "text-1": {
+        "w": 192,
+        "h": 24,
+        "sha256": "8857ae2af793d47ab9274e272d992c1514586fbbb3a8a8d764edaaf78796ab6e",
+        "nativeOpaquePixels": 431,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 2185
+      },
+      "text-2": {
+        "w": 192,
+        "h": 24,
+        "sha256": "34dd04926a49ad500abe5744b7004209e9d5585ff8fee65e5a7f256ed98dbc73",
+        "nativeOpaquePixels": 941,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 2187
+      },
+      "text-3": {
+        "w": 192,
+        "h": 24,
+        "sha256": "d150b165d27337c070af5b04dc5074e0beccd424d2bb3ac49fa6eaeb436109d1",
+        "nativeOpaquePixels": 1264,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 2241
+      },
+      "text-4": {
+        "w": 192,
+        "h": 24,
+        "sha256": "84040cb9bd240d248d1252940174997361f05cba14596131d115cfc4102c5e3d",
+        "nativeOpaquePixels": 480,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 2270
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 120,
+      "sha256": "eb919ebe94429b069ac4a9b9954b5909a15d48e745a429ec857baf7e4457387b",
+      "nativeOpaquePixels": 3116,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 2
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 54
+        },
+        {
+          "key": "text-3",
+          "durationFrames": 17
+        },
+        {
+          "key": "normal",
+          "durationFrames": 12
+        },
+        {
+          "key": "text-4",
+          "durationFrames": 53
+        }
+      ],
+      "observedStart": 2184,
+      "observedStableFrame": 2323
+    },
+    "replay": {
+      "selector": 170,
+      "inputShift": 0,
+      "messageFrame": 2242,
+      "messages": [
+        [
+          2272,
+          "Ragnar freezes in fear"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "3670a0d9f35ee70b6d264470f6e6b7a061d8f0a0f56779eae81d712c8a528d37",
+        "text-1": "54d082bb454685400e7d802c1866a65f0bfa452538f7723e228e4521df702e02",
+        "text-2": "156466de701897bc8a54a70f5a77514e1b1db4afffb6a3f88292eb2bc47698d2",
+        "text-3": "8c287b49303a447ce02fcfba84fe5d2ac6dedb0a595d821ccfac6bb17bd5f932",
+        "text-4": "4e9ec46f2caa4bafe41459d43174c1e0b556f441d428701c352037e011bc1e1f"
+      },
+      "stableCheckFrames": 1,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "35f82c1a7b352af03c6a13f454df938a0b6ed4361a089a811fbffceaeeb9f28d"
+      }
+    }
+  },
+  "monster-147-roar-resist": {
+    "label": "Infurnus Shadow — Shrieking roar (resisted)",
+    "monsterId": 147,
+    "actionName": "Shrieking roar",
+    "nativeActionKind": "special",
+    "effect": "outcome",
+    "nativeActionMessage": "Infurnus Shadow gives a hideous shrieking roar It doesn t work on Ragnar",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 32,
+        "sha256": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 412
+      },
+      "text-1": {
+        "w": 192,
+        "h": 32,
+        "sha256": "98285840fc286fc93f48318736b09f652a1c9cde5459bb940485dc69f30cb3f2",
+        "nativeOpaquePixels": 494,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 413
+      },
+      "text-2": {
+        "w": 192,
+        "h": 32,
+        "sha256": "dcaa742aeedacae8f1852eb1aede69a3431b0f2ac4664799911597486fadbfea",
+        "nativeOpaquePixels": 1004,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 415
+      },
+      "text-3": {
+        "w": 192,
+        "h": 32,
+        "sha256": "840f6206195ab77d0803c907036eedc7df7f516a5cdf90507b8242cf3c6c7bf7",
+        "nativeOpaquePixels": 1364,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 469
+      },
+      "text-4": {
+        "w": 192,
+        "h": 32,
+        "sha256": "d714bbd57ec3bdba16f1ba1bfdec507846ded90f7e20e24b781f77ea1bed165d",
+        "nativeOpaquePixels": 1535,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 470
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 160,
+      "sha256": "c8fc39ef3f95b0efd4c89a78993c8a43cb2a8b2a5caf57897f263dbeffeee17b",
+      "nativeOpaquePixels": 4397,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 2
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 54
+        },
+        {
+          "key": "text-3",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-4",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 412,
+      "observedStableFrame": 487
+    },
+    "replay": {
+      "selector": 183,
+      "inputShift": 0,
+      "messageFrame": 472,
+      "messages": [],
+      "displayHashes": {
+        "normal": "f44fba6446f5af2a6f6ec728aff823c8b719dfda8ca3409ddc4d938b3c318aaa",
+        "text-1": "854bebfc425e08154c80b6b47b39c95aca5cc6928b0e26c09a4e8c19745794c4",
+        "text-2": "5585b5c6ff6033fe69c5db249664c81b778f22b51eef7af64289336c8665295f",
+        "text-3": "a3e501e77d7375241d7403723cee19a7ea67065017de7c78ac3c06d6154e3e22",
+        "text-4": "d8b8a9496e0b071830840da8820c708a94fdd79275c99c09c94afd870c4115ec"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "4ea8e89753faaa311c9c3648ca3cf61f460b20416407a452bc68547486755d05"
+      }
+    }
+  },
+  "monster-192-sphere-resist": {
+    "label": "Saroknight — Sphere of Silence (resisted)",
+    "monsterId": 192,
+    "actionName": "Sphere of Silence",
+    "nativeActionKind": "item",
+    "effect": "outcome",
+    "nativeActionMessage": "Saroknight holds the Sphere of Silence overhead Doesn t work on Ragnar",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 32,
+        "sha256": "de676bae28a480011d3d012db14bef539324e62a841a9627863c689bea168af3",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 368
+      },
+      "text-1": {
+        "w": 192,
+        "h": 32,
+        "sha256": "2684642c4ec1e59c0ce2b4216eac5f9b1258807b746f452ee4919512b53a630a",
+        "nativeOpaquePixels": 439,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 369
+      },
+      "text-2": {
+        "w": 192,
+        "h": 32,
+        "sha256": "5a1d8340f9c9a764e9177bb30bfb063e87f07fb97116c7ed7ca8880eb0bd1852",
+        "nativeOpaquePixels": 805,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 370
+      },
+      "text-3": {
+        "w": 192,
+        "h": 32,
+        "sha256": "55d83ee87695e27fc2137eccf74db0fcd21f0a80909a2c182d431165498cecc9",
+        "nativeOpaquePixels": 1021,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 371
+      },
+      "text-4": {
+        "w": 192,
+        "h": 32,
+        "sha256": "3024c490621de781cad35aad6bbc3ac76cc579b572934d8908f4865920f569e1",
+        "nativeOpaquePixels": 1506,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 405
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 160,
+      "sha256": "7e8c66d2ef2fd7275c4728dfc5ab514d144bed92aa24c43172dfbd3705f2c699",
+      "nativeOpaquePixels": 3771,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-3",
+          "durationFrames": 34
+        },
+        {
+          "key": "text-4",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 368,
+      "observedStableFrame": 422
+    },
+    "replay": {
+      "selector": 193,
+      "inputShift": 0,
+      "messageFrame": 406,
+      "messages": [],
+      "displayHashes": {
+        "normal": "f44fba6446f5af2a6f6ec728aff823c8b719dfda8ca3409ddc4d938b3c318aaa",
+        "text-1": "e310c006c6b31f93d468f2bdb22e6f3dde1f488b2f5c976a67d90c7c0e6b4079",
+        "text-2": "dcc767f69a3787e7c24a08da0b515012b44c83617c5f91cec58d2731acd151eb",
+        "text-3": "9604d17a99298a6230d8ad9e8f845fc2bbfc1777db97fd1f5090044d683fafc9",
+        "text-4": "b7a3b202c3c549611772abb79db43f23a1e1ed4f2f39da231e9fc6ec813fb7d1"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "ccf58ac06ed139adaf0f724366412d64c1578642a319429a5720f3a766eb4383"
+      }
+    }
+  },
+  "monster-76-deep-breath": {
+    "label": "Bisonbear — Deep breath (preparation)",
+    "monsterId": 76,
+    "actionName": "Deep breath",
+    "nativeActionKind": "special",
+    "effect": "outcome",
+    "nativeActionMessage": "Bisonbear takes a deep breath",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 16,
+        "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 288
+      },
+      "text-1": {
+        "w": 192,
+        "h": 16,
+        "sha256": "96b73b077a45350366afaf43dbd0e120afff0cac3238013fd739e21cdc539163",
+        "nativeOpaquePixels": 479,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 289
+      },
+      "text-2": {
+        "w": 192,
+        "h": 16,
+        "sha256": "011b5461dbfdf0216eb6c6d6e7749219e0a3f9c41300fec3d5de5dda5ebbddcb",
+        "nativeOpaquePixels": 643,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 290
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 48,
+      "sha256": "955f895a0ca5c937419eb6e39bac50dea85f92d4f6817abdba50969500ca5508",
+      "nativeOpaquePixels": 1122,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 288,
+      "observedStableFrame": 307
+    },
+    "replay": {
+      "selector": 85,
+      "inputShift": 0,
+      "messageFrame": 292,
+      "messages": [],
+      "displayHashes": {
+        "normal": "0eb4204a54fcaa9ab344c5ee3151a473454a9458de10a9f849b1aea2072e175e",
+        "text-1": "e0cf56e1f0be1f65f1f2f4ee280d0aab4279905a4063f727fda220c643c2642b",
+        "text-2": "4634f04f6fdce8b4cf15bafae851af26224447c4df12641ca2a5eb5efd4bfddf"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "4ed8cd29af882c941fd8e624086d4170ae199eb2f182bf6312c80a2c85f8e846"
+      }
+    }
+  },
+  "monster-106-build-power": {
+    "label": "Leaonar — Build up power (preparation)",
+    "monsterId": 106,
+    "actionName": "Build up power",
+    "nativeActionKind": "special",
+    "effect": "outcome",
+    "nativeActionMessage": "Leaonar is building up power",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 16,
+        "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 842
+      },
+      "text-1": {
+        "w": 192,
+        "h": 16,
+        "sha256": "7fcbfed194d2e229f6ce91b5480928410c519b28d271625128d640843dbc54f4",
+        "nativeOpaquePixels": 450,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 843
+      },
+      "text-2": {
+        "w": 192,
+        "h": 16,
+        "sha256": "3b804ce98a8962bf1551712dc4d2dd13b2599b77a07ce332ea4849d1aff227df",
+        "nativeOpaquePixels": 578,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 844
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 48,
+      "sha256": "077f0bf531d0cc7f0942fb7753ab19e61763e2c283f90030386763ea2731c7a4",
+      "nativeOpaquePixels": 1028,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 842,
+      "observedStableFrame": 861
+    },
+    "replay": {
+      "selector": 123,
+      "inputShift": 0,
+      "messageFrame": 844,
+      "messages": [],
+      "displayHashes": {
+        "normal": "0eb4204a54fcaa9ab344c5ee3151a473454a9458de10a9f849b1aea2072e175e",
+        "text-1": "6b5039ae88482e24c7283e7919b8e0a510caf2fc46ff5b5dd771b15e65cf0f15",
+        "text-2": "88995415c232900ab4eee404aef5a3877b418de14cc15033c4949aa3d8470f1f"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "466ba992cd1649f67ecf7090cead2230ce3b67ffae152cbce907681aa84b4083"
+      }
+    }
+  },
+  "monster-126-double-evade": {
+    "label": "Impostor — Ragnar’s Double attacks (evaded)",
+    "monsterId": 126,
+    "actionName": "Ragnar’s Double attacks",
+    "nativeActionKind": "attack",
+    "effect": "outcome",
+    "nativeActionMessage": "Ragnar s Double attacks Ragnar eludes nimbly",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 192,
+        "h": 16,
+        "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+        "nativeOpaquePixels": 0,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 814
+      },
+      "text-1": {
+        "w": 192,
+        "h": 16,
+        "sha256": "640bebb94aed5218ac3a9e029b50931020643599cbd07f28856487f92ddb9bbb",
+        "nativeOpaquePixels": 520,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 815
+      },
+      "text-2": {
+        "w": 192,
+        "h": 16,
+        "sha256": "6e8f96570cd4c3efc0bca5a96740f9857eacf271a04c646de216123ee8363fdf",
+        "nativeOpaquePixels": 986,
+        "framebufferMismatches": 0,
+        "origin": [
+          32,
+          152
+        ],
+        "observedFrame": 837
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 48,
+      "sha256": "126edd579e9ad750d1cb2789f0ad9a712a915c133c3647debf742b8d13a701c3",
+      "nativeOpaquePixels": 1506,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "text-1",
+          "durationFrames": 22
+        },
+        {
+          "key": "text-2",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 814,
+      "observedStableFrame": 854
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 0,
+      "messageFrame": 839,
+      "messages": [
+        [
+          132,
+          "Impostor casts Transform Impostor assumes the shape of Ragnar"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "0eb4204a54fcaa9ab344c5ee3151a473454a9458de10a9f849b1aea2072e175e",
+        "text-1": "3483f62e27facc87157a93a7813ab38508db999386fabe7dbaf4ce77de248766",
+        "text-2": "fab123c9326f04c4fac855ab85946d92300dabdd1e857c35d86fea59c54d403a"
+      },
+      "stableCheckFrames": 6,
+      "enemyField": {
+        "box": [
+          80,
+          0,
+          176,
+          144
+        ],
+        "sha256": "486a05f8d8eb644dc1988f3ba2457139760ebdf4dde3f6cf100c33a75d5c43fd"
+      },
+      "enemyGroups": [
+        [
+          80,
+          "7effffff"
+        ],
+        [
+          142,
+          "f6ffffff"
+        ],
+        [
+          814,
+          "f6ffffff"
+        ]
+      ]
+    }
+  },
+  "monster-126-double-hit": {
+    "label": "Impostor — Ragnar’s Double attacks (damage shake)",
+    "monsterId": 126,
+    "actionName": "Ragnar’s Double attacks",
+    "nativeActionKind": "attack",
+    "effect": "outcome",
+    "nativeActionMessage": "Ragnar s Double attacks Ragnar gets 6 Damage Points",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 36,
+        "sha256": "5c8eda59ccbb872ec9fd9289216c9b5957f6792de6490735ce8d08a090517348",
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0,
+        "origin": [
+          108,
+          100
+        ],
+        "observedFrame": 448
+      },
+      "up": {
+        "w": 36,
+        "h": 36,
+        "sha256": "011bf3e59b697d4aad7aa9172e5f562ad72b4956cd0f3a184d670097ae419575",
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0,
+        "origin": [
+          108,
+          100
+        ],
+        "observedFrame": 449
+      },
+      "left": {
+        "w": 36,
+        "h": 36,
+        "sha256": "b97ac0fe494788d9ec8e6fcb749b0268bd32e979eb3420f3984ebeea7b91fb54",
+        "nativeOpaquePixels": 712,
+        "framebufferMismatches": 0,
+        "origin": [
+          108,
+          100
+        ],
+        "observedFrame": 455
+      }
+    },
+    "sheet": {
+      "w": 108,
+      "h": 36,
+      "sha256": "7cc53b62a6780dcdc8797e68fc25ccda15af5a7ce55ed1c4cd189f7c0e4e8b13",
+      "nativeOpaquePixels": 2136,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "up",
+          "durationFrames": 3
+        },
+        {
+          "key": "normal",
+          "durationFrames": 3
+        },
+        {
+          "key": "left",
+          "durationFrames": 3
+        },
+        {
+          "key": "normal",
+          "durationFrames": 3
+        },
+        {
+          "key": "up",
+          "durationFrames": 3
+        },
+        {
+          "key": "normal",
+          "durationFrames": 3
+        },
+        {
+          "key": "left",
+          "durationFrames": 3
+        },
+        {
+          "key": "normal",
+          "durationFrames": 3
+        },
+        {
+          "key": "up",
+          "durationFrames": 3
+        },
+        {
+          "key": "normal",
+          "durationFrames": 3
+        },
+        {
+          "key": "left",
+          "durationFrames": 3
+        }
+      ],
+      "observedStart": 448,
+      "observedStableFrame": 482
+    },
+    "replay": {
+      "selector": 153,
+      "inputShift": 0,
+      "messageFrame": 447,
+      "messages": [
+        [
+          132,
+          "Impostor casts Transform Impostor assumes the shape of Ragnar"
+        ]
+      ],
+      "displayHashes": {
+        "normal": "2b4280cf178805fc1cbbb1e6cf295a352b69e423261ef5f1cebef31b78cd7f00",
+        "up": "ee6b4320641077e8fec4a4138bb44a614eb234a22d8c43a305bc01a1fa7e0fa7",
+        "left": "6fa2dcb702676d329c1ae6aafcf2a5f1d3a2bc6fd87dc9c9f3d297197ddfdc30"
+      },
+      "stableCheckFrames": 12,
+      "enemyGroups": [
+        [
+          80,
+          "7effffff"
+        ],
+        [
+          142,
+          "f6ffffff"
+        ],
+        [
+          448,
+          "f6ffffff"
+        ]
+      ]
+    }
+  }
+}

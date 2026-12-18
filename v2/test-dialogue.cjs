@@ -1,0 +1,36 @@
+const {readFileSync}=require('node:fs');
+const assert=require('node:assert/strict');
+const {open}=require('./dialogue.js');
+(async()=>{
+  const bytes=readFileSync(process.argv[2]);
+  const base=bytes.subarray(-1048576);
+  const game=await open(base);
+  const {rows}=game;
+  assert.equal(rows.length,397);
+  assert.deepEqual(Buffer.from(game.build().output),base);
+  const header=Buffer.concat([Buffer.alloc(512,0xab),base]);
+  const full=await open(header);
+  assert.deepEqual(Buffer.from(full.build().output),header);
+  const bad=Buffer.from(base);bad[123]^=1;
+  await assert.rejects(open(bad),/Unsupported/);
+  await assert.rejects(open(base.slice(1)),/1 MB/);
+  if(process.argv[3])assert.equal(game.restore(JSON.parse(readFileSync(process.argv[3]))).size,0);
+  for(const r of rows)assert.ok(game.encode(r,r.tagged,true).length<=r.hex.length/2);
+  const edits=new Map([13,359].map(i=>[i,rows[i].tagged+'!']));
+  const {output,project}=full.build(edits);
+  assert.deepEqual(full.restore(project),edits);
+  assert.deepEqual(Buffer.from(output.slice(0,512)),header.subarray(0,512));
+  const b=Buffer.from(output.subarray(512));
+  assert.equal(b.readUInt16LE(0x7fde),b.reduce((a,v)=>a+v,0)&65535);
+  assert.equal(b.readUInt16LE(0x7fdc)^b.readUInt16LE(0x7fde),65535);
+  for(let i=0;i<b.length;i++)if(b[i]!==base[i])
+    assert.ok((i>=0x7fdc&&i<0x7fe0)||(i>=0xe0000&&i<=0xe7f29)||(i>=0x75f40&&i<=0x76e21));
+  const reject=(id,s,re)=>assert.throws(()=>game.build(new Map([[id,s]])),re);
+  reject(13,'Oops',/codes/);reject(0,'oops',/Reserved/);
+  reject(359,'@',/Unsupported|codes/);
+  reject(13,rows[13].tagged+'Z'.repeat(40),/Shorten/);
+  assert.throws(()=>game.restore({...project,messages:rows.slice(1)}));
+  const huge=new Map(rows.filter(r=>r.id>12).map(r=>[r.id,r.tagged.replace(/\[[^\]]*\]|[^\[]+/g,t=>t.startsWith('[')?t:'Z'.repeat(t.length))]));
+  assert.throws(()=>game.build(huge),/limit/);
+  console.log('PASS',rows.length,'records, both banks, ROM and JSON checks');
+})();

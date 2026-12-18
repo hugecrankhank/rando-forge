@@ -1,0 +1,16 @@
+name: Dialogue browser check
+on:
+  push:
+    branches: [dev/alttp-dialogue]
+    paths: ['v2/dialogue.*', 'v2/test-dialogue-browser.cjs', '.github/workflows/dialogue-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node v2/test-dialogue-browser.cjs

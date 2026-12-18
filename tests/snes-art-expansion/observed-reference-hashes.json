@@ -1,0 +1,848 @@
+{
+  "mmx2/Characters/X": {
+    "w": 30,
+    "h": 34,
+    "sha256": "172859edbe9b02ef9a567a9ab4f55fa2238d2d652dd67ffd26d7ef59c8b78c86",
+    "reference": "3000 object-layer selection"
+  },
+  "mmx2/Characters/X title stance": {
+    "w": 30,
+    "h": 34,
+    "sha256": "60ce1d38cecf107ccb41c65db38b3e207e7a6cbc65a02447e9520c1e2cae5523",
+    "reference": "900 object-layer selection"
+  },
+  "mmx2/Characters/X running": {
+    "w": 32,
+    "h": 34,
+    "sha256": "eacc0c3abe75c84859194e673046e214adcc109f534bb1912c694cfe740f2eff",
+    "reference": "run2-240 object-layer selection"
+  },
+  "mmx2/Characters/X Ride Chaser": {
+    "w": 51,
+    "h": 41,
+    "sha256": "26b4140ef5bfbde3302e8b10dab19912a96ca285f5ba3792dd19bf78319bf315",
+    "reference": "1500 object-layer selection"
+  },
+  "mmx2/Enemies/Cannon Driver": {
+    "w": 53,
+    "h": 39,
+    "sha256": "0e396f1e6644170341e2f92ae42bf01ea36b57d0349a93e940c46003d7a2de1f",
+    "reference": "2700 object-layer selection"
+  },
+  "mmx2/Enemies/Factory sentry": {
+    "w": 32,
+    "h": 44,
+    "sha256": "166098e7bdd3f83285384b591993af49cf516b90284e90dfa9685a1eee181000",
+    "reference": "run3-60 object-layer selection"
+  },
+  "mmx2/Items/Small life energy": {
+    "w": 16,
+    "h": 12,
+    "sha256": "e45b17d4cb0cbfbdc9a39226e23c108df1fc1f46652c0ed128854bde94f620ab",
+    "reference": "run3-180 object-layer selection"
+  },
+  "smw/Characters/Mario small stance": {
+    "w": 14,
+    "h": 20,
+    "sha256": "8e4df17e44a3fbf83668b485916e8f92a99f3baba520458dd43159dfe7fc7dfd",
+    "reference": "900 object-layer selection"
+  },
+  "smw/Characters/Mario jump": {
+    "w": 16,
+    "h": 22,
+    "sha256": "a8ddfe0561bcefaf805c29e0a03e8326726586ca06a762088b068cb482b36a5e",
+    "reference": "play-300 object-layer selection"
+  },
+  "smw/Enemies/Shell-less Koopa": {
+    "w": 16,
+    "h": 15,
+    "sha256": "bd54f3326bf2bc3b790fcfe8269b590d92893cbb4a585d9bff301343fc4ed24b",
+    "reference": "play-300 object-layer selection"
+  },
+  "smw/Enemies/Rex": {
+    "w": 20,
+    "h": 31,
+    "sha256": "dce213438ad657fbf795e2da4f23bfbac204d291b27b7963aae96d1dc5939e73",
+    "reference": "play-540 object-layer selection"
+  },
+  "smw/Enemies/Banzai Bill": {
+    "w": 64,
+    "h": 64,
+    "sha256": "1c0d0bda2d786a1f74ed9270f73d91b146f2fa826677b68380019017b76f7795",
+    "reference": "play-540 object-layer selection"
+  },
+  "smw/Enemies/Chargin Chuck jump": {
+    "w": 28,
+    "h": 27,
+    "sha256": "644917b8c0dbc62074b860c06770a4bba589da05c88447675d69cbc7df78dfe9",
+    "reference": "roy-more-120 object-layer selection"
+  },
+  "smw/Bosses/Wendy pipe pose": {
+    "w": 30,
+    "h": 21,
+    "sha256": "bdf0b36da8bdd64c0a9decaebeeff3e7709fa3e100bcd8b0f698fd900ef8d193",
+    "reference": "wendy-more-840 object-layer selection"
+  },
+  "mmx2/Boss portraits/Wire Sponge stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "74972ce16cd116d859d5183809393f8d19e5e1c2cb02ec039ce9c2c739c67f4e",
+    "reference": "stage-select2 framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Flame Stag stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "fc70115c18c2275898aeac48edd9ed1c603a80a1a56cb4b76ba218dd09ae4087",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Magna Centipede stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "08fb999b45a9758a8b62c022bf6dc685b6acbd6a70dc6278cca44af9e06b906b",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Overdrive Ostrich stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "bb72eb0ae30f77bdff89b7d3512874c1ad15601e23f2529c06ec7c34202caa85",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Bubble Crab stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "e37520f992ea6d303ce348e046dc301d4e0708a9e5ab5e1a56525a01c4554628",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Wheel Gator stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "464b1bdaba70ae54c67b30af4d67a9becb232a48fef9c35792a53cd0b642f56e",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Crystal Snail stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "d422c9b707409494cac5b15b86497b3399af898c1ab3738a9928403ae53e0c76",
+    "reference": "stage-select framebuffer interior crop (32x32)"
+  },
+  "mmx2/Boss portraits/Morph Moth stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "6af4752dc37df638f3def17b30f11a60aa65f254d96507b685bf93963fd6d87f",
+    "reference": "stage-select framebuffer interior crop; one underlying native BG pixel"
+  },
+  "mmx2/Items/Extra life menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "eed82bb211249c92e5f4ef0b9a72660c64a1c0974e1cd547b9906bf58679a2b6",
+    "reference": "3000 framebuffer menu tile match, green backdrop masked"
+  },
+  "ct/Characters/Crono": {
+    "w": 16,
+    "h": 35,
+    "sha256": "72995a430655db600826d8e7d761a4e10f71d4c4a3455abe295c927097c4e6d5",
+    "reference": "wake-420 native object-layer selection"
+  },
+  "ct/Equipment menu icons/Katana": {
+    "w": 8,
+    "h": 8,
+    "sha256": "3f967b7d8943436f1120807e894a6130d2c9431d195bac0e5f52b1d6e0cfe268",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Bow": {
+    "w": 8,
+    "h": 8,
+    "sha256": "f9248f715d5ec340c9fd5249b016cda3da247ba3f97c9fbad34bf54c94cb793c",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Gun": {
+    "w": 8,
+    "h": 8,
+    "sha256": "a0b10bd96d75668a7e17a5a3a502d7b088ca8efbcc302627aef44167c83e5a1c",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Arm": {
+    "w": 8,
+    "h": 8,
+    "sha256": "209819295651fc5904164d3e0ec84db88137c6d336647bab9a71928c5ce7929e",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Sword": {
+    "w": 8,
+    "h": 8,
+    "sha256": "7c4dc099a0ba7e08f4314781301286cd27c62f6f2a09f4258a90fa887b3645b7",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Fist": {
+    "w": 8,
+    "h": 8,
+    "sha256": "915227f1853a82d733317d607dff1307a2f4f6810706be8980e1bf88acaf3197",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Scythe": {
+    "w": 8,
+    "h": 8,
+    "sha256": "400995dbaa6a97af254ac649a71bdd28e2993b36387e126378c1e6103ef5f0a1",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Helmet": {
+    "w": 8,
+    "h": 8,
+    "sha256": "e0d1192b98350c686f364311685423b17901b7e1737ab329255e1f0684a68afe",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Armor": {
+    "w": 8,
+    "h": 8,
+    "sha256": "3db63640a21d2831854218d72419f10c5886dcb61276c4a624074005ce8ded8f",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "ct/Equipment menu icons/Accessory": {
+    "w": 8,
+    "h": 8,
+    "sha256": "211e67a536c5267b7c198150f1f71f2226cad57aa6f136d17422db13e6e1552c",
+    "reference": "600 native VRAM tile + PPU palette (not framebuffer glyph crop)"
+  },
+  "mmx/Characters/X": {
+    "w": 30,
+    "h": 34,
+    "sha256": "286f4edc2a59e95966b6ebadf1ea6807b5e2c53532362518a5ca55185d0cfd73",
+    "reference": "1800 isolated native object-layer crop"
+  },
+  "mmx/HUD/Life energy meter": {
+    "w": 14,
+    "h": 52,
+    "sha256": "a09ddf871435d7b6a741dc4c8f39ad9a271ea8d423b6a14aa51762b387debc64",
+    "reference": "1800 isolated native object-layer crop"
+  },
+  "mmx/Characters/X jump": {
+    "w": 19,
+    "h": 46,
+    "sha256": "646a21a2ae060214bd45711aed2c07e16a1941c932e55fca7dbeb8db3c53d74c",
+    "reference": "run-120 isolated native object-layer crop"
+  },
+  "mmx/Characters/X running": {
+    "w": 29,
+    "h": 34,
+    "sha256": "e9d0aee2d39fcf023e3e05e9be3ee94764ceaa175381067634481da1f3b34dc2",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mmx/Enemies/Gun Volt": {
+    "w": 44,
+    "h": 62,
+    "sha256": "121489997358c50f4e61cccb16cf1383f188e4898aa589d8bbd3d821d3ecf668",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mmx/Enemies/Crusher": {
+    "w": 29,
+    "h": 35,
+    "sha256": "5438d5f5b51c1479e7be7497d0bc85e7263d006ea0e6bdb2a785a3306061caa9",
+    "reference": "run-720 isolated native object-layer crop"
+  },
+  "mmx/Enemies/Chill Penguin stage ground mechaniloid": {
+    "w": 39,
+    "h": 38,
+    "sha256": "6d7d0c48be3682ebe4e14f671e4703955cdc5bd167fc222aec876dd9db7228db",
+    "reference": "penguin-540 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X": {
+    "w": 30,
+    "h": 34,
+    "sha256": "e633e2f88565814b0375aa2a5355922d6c2599cfcbd5bcb8830d34eef0bbfc0f",
+    "reference": "4200 isolated native object-layer crop"
+  },
+  "mmx3/Characters/Zero": {
+    "w": 38,
+    "h": 44,
+    "sha256": "98522a02ecf55b9ca26c7af8ae2efd2e179d7b07e6ddeffe4fd8774e621a549d",
+    "reference": "2700 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X intro stance": {
+    "w": 30,
+    "h": 34,
+    "sha256": "09bb3cc3a44ef7ed035dea39082111b1fda4b3345a88f1b2bf35d2c5023c91ce",
+    "reference": "2700 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X wall jump": {
+    "w": 28,
+    "h": 42,
+    "sha256": "43b0bba0d8c3e3bc1544aa2523d7b3f92335af87d620e40d91a9eb32013c74ab",
+    "reference": "walljump selected OAM reference; unrelated objects excluded"
+  },
+  "mmx3/HUD/Extra life": {
+    "w": 16,
+    "h": 16,
+    "sha256": "97a5093715435c6f8241bcb9cabbf0778cc8005efcfe75f31811dff52ea1df67",
+    "reference": "4200 isolated native object-layer crop"
+  },
+  "mmx3/Items/Small life energy": {
+    "w": 16,
+    "h": 12,
+    "sha256": "bc179fdb4dd86a3808314a9248330b6a96d0cb91eac66d03fdcf06fd55c104c7",
+    "reference": "run-240 isolated native object-layer crop"
+  },
+  "mmx3/HUD/Life energy meter": {
+    "w": 14,
+    "h": 52,
+    "sha256": "a09ddf871435d7b6a741dc4c8f39ad9a271ea8d423b6a14aa51762b387debc64",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mmx3/Enemies/Blizzard Buffalo stage suspended mechaniloid": {
+    "w": 39,
+    "h": 37,
+    "sha256": "f767c2693bdaaeacb7ca3ccc359a848ef11c53ccd334dddc70f78c62c86653b1",
+    "reference": "buffalo-420 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X airborne running pose": {
+    "w": 31,
+    "h": 34,
+    "sha256": "54e718ecedfc301d46d8db93b380841e6db972de2102a0950fe581ab44270407",
+    "reference": "buffalo-420 isolated native object-layer crop"
+  },
+  "mmx3/Characters/X jump": {
+    "w": 19,
+    "h": 46,
+    "sha256": "912633fbf64bd37e37eefc3429b56cd5fdc63f89036530a1cf0f9e55a24b35c1",
+    "reference": "run-420 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man": {
+    "w": 34,
+    "h": 40,
+    "sha256": "2db854be5fe9837ad0dcc3504d3b43d721c94c507d950e956b81bb6c9ddda6b2",
+    "reference": "run-900 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man crouching": {
+    "w": 34,
+    "h": 40,
+    "sha256": "e097183ba77523de03b85ef7f2e0382a5ebba120f8b0bb018bb376a9772e6658",
+    "reference": "mega-intro selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Characters/Rush": {
+    "w": 36,
+    "h": 35,
+    "sha256": "b9243243713b869794d13c5651f239d4589670200786e894f7fc5e8c9e8b1355",
+    "reference": "5400 isolated native object-layer crop"
+  },
+  "mm7/Characters/Dr. Light (crouching)": {
+    "w": 48,
+    "h": 30,
+    "sha256": "a17285c04f1f015b045e141e177b702c70babc407154ef107461b0fa3f9d0aef",
+    "reference": "light-crouch selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Characters/Mega Man intro stance": {
+    "w": 34,
+    "h": 40,
+    "sha256": "d190d0b87536a355001191692c98681a859f3587a52726dcedc5bb9f1866f1e4",
+    "reference": "run-1800 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man running": {
+    "w": 44,
+    "h": 37,
+    "sha256": "cbff74b467db8d02fcd9a693d8b2e324c1406c75b74cfaae049f3a5ad421c21a",
+    "reference": "stage0-300 isolated native object-layer crop"
+  },
+  "mm7/Characters/Mega Man airborne": {
+    "w": 25,
+    "h": 35,
+    "sha256": "ad4d32c32df1d09827dbc295e4475d242fe8a3a48238ff7cdad8aa46c60cc4c9",
+    "reference": "stage2-300 isolated native object-layer crop"
+  },
+  "mm7/Characters/Dr. Light": {
+    "w": 42,
+    "h": 46,
+    "sha256": "601060cdb8488b44b959754005f9106849acff75661b3056960b118855cb6f7b",
+    "reference": "light-stand selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Characters/Rush alternate pose": {
+    "w": 36,
+    "h": 35,
+    "sha256": "7d7dfe688db36c28d27dece28e160455ac4aab2bce601c99b517a6823aa6d733",
+    "reference": "rush-alt selected OAM reference; unrelated objects excluded"
+  },
+  "mmx/Bosses/Boomer Kuwanger stage-intro pose": {
+    "w": 55,
+    "h": 49,
+    "sha256": "47e2d9c4b06f9241a253533e489aee35ed3ebd99385bf2b21b76fe38a7112fb2",
+    "reference": "title-5 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Blast Hornet stage-intro pose": {
+    "w": 79,
+    "h": 90,
+    "sha256": "e08233493c94c975ec4e4beb88cb0f7fac98c3b5d97c273e54225ad1f82fa6bb",
+    "reference": "named-0 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Blizzard Buffalo stage-intro pose": {
+    "w": 72,
+    "h": 67,
+    "sha256": "013be33b55c83fa85992e8be2534526b33550d147088bc5c0e26c50648e0cc99",
+    "reference": "named-1 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Gravity Beetle stage-intro pose": {
+    "w": 48,
+    "h": 61,
+    "sha256": "fcfd2d805082fe43f37902cccd5dfc2babdf8299fec5acc79a064f944eac4e42",
+    "reference": "named-2 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Toxic Seahorse stage-intro pose": {
+    "w": 79,
+    "h": 61,
+    "sha256": "0a75d8ed9e371e543e2628045fa24f20d8184be25fd9c34fde9fcd675da19915",
+    "reference": "named-3 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Volt Catfish stage-intro pose": {
+    "w": 75,
+    "h": 46,
+    "sha256": "52f27406e8c3ead1f8eb7bb2c21ced44341ff78caca7b15eab16bbc7d75954b8",
+    "reference": "named-4 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Crush Crawfish stage-intro pose": {
+    "w": 66,
+    "h": 68,
+    "sha256": "b3d4068836d051853678092eb975b2a98745c9e7c8da22ff5855cd0e6e6d8e4e",
+    "reference": "named-5 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Neon Tiger stage-intro pose": {
+    "w": 66,
+    "h": 55,
+    "sha256": "277a2e0951cadf4d117040645d6fa5cac37a9baa30d2a95aa6acef1b8d9d8870",
+    "reference": "named-6 isolated native object-layer crop"
+  },
+  "mmx3/Bosses/Tunnel Rhino stage-intro pose": {
+    "w": 97,
+    "h": 59,
+    "sha256": "0e81ff0f5281c229d06658a84f6dbf1f07d33e04b83ec41c172ce311e980717f",
+    "reference": "named-rhino isolated native object-layer crop"
+  },
+  "mm7/Enemies/Freeze Man stage flying robot": {
+    "w": 50,
+    "h": 52,
+    "sha256": "b72226ceeb777ede73ef02767442d34b44d02847cba44e8c602399fcf585d53f",
+    "reference": "freeze-fly selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Bosses/Shirokumachine GTV attack pose with effect": {
+    "w": 104,
+    "h": 67,
+    "sha256": "1df1b32da48da7f940f37bd8f4f70cd069cb28ab98008e44a3c71e51c7af00d5",
+    "reference": "freeze-snow selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/Enemies/Cloud Man stage flying robot": {
+    "w": 31,
+    "h": 22,
+    "sha256": "07e89f98cbc93ffbfa0ea093bd40c20a599992beb02b63ad05b699e08b207ae5",
+    "reference": "play1-180 isolated native object-layer crop"
+  },
+  "mm7/Enemies/Junk Man stage flying robot": {
+    "w": 31,
+    "h": 45,
+    "sha256": "6daca1975cad44e0f6470ce9f82b727535416c64445025f4c47dcf124daf4ea1",
+    "reference": "play2-180 isolated native object-layer crop"
+  },
+  "mm7/Enemies/Burst Man stage standing robot": {
+    "w": 38,
+    "h": 47,
+    "sha256": "92dc09316caaf35ff0f34e0b8cfbef7665b7ca85efa7ee82f7c27bba0dea813f",
+    "reference": "play3-180 isolated native object-layer crop"
+  },
+  "mm7/Objects/Timed bomb hazard (3)": {
+    "w": 29,
+    "h": 35,
+    "sha256": "a8299513bdae2e05cbae286499c93fc7004c666e7ea176a57745b979e87fa4d1",
+    "reference": "burst-round selected OAM reference; unrelated objects excluded"
+  },
+  "mm7/HUD/Life energy meter": {
+    "w": 13,
+    "h": 79,
+    "sha256": "175f634b93e8bc63b650765d66b6ee1d4f6fcf0633064e3949f125912aa96ba5",
+    "reference": "later-0 isolated native object-layer crop"
+  },
+  "mmx/Boss portraits/Launch Octopus stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "f42407f9292cde3bbf2c6517399d96cb6b2776cba7d9d6f4de9f8eaa3cfb9448",
+    "reference": "stage-alt framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Chill Penguin stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "2ae2c426b6149e87b2b2273bf7bd2e433668db8291890da7a1e6c44493d09a4a",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Armored Armadillo stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "55f9e12cddd416e65399519d8b1fd6fc2a12528ec2ed6eec7bdba7bc1328325c",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Flame Mammoth stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "d5287b014c3de87fec3c84ecf251504e8050e9e1cb84edaeae822f80773dd340",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Storm Eagle stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "1aaafb614fd4e90d23a9edd5f024f1b48c4ec31a24a91baf81b7139f44ccfe1f",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Boomer Kuwanger stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "c29655f367e8f45198afd2fe901604286e01c9561c34d5cf6b58a0cc0091d5bc",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Spark Mandrill stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "b3d7ba99784926aed64742d072d48de9d91e7871a437a4f6e2824ddfbcef71e1",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx/Boss portraits/Sting Chameleon stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "48357193e04b1ab3f9f140df558dc93993cd6a0509d331ca28e4f0aa8a5c520a",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Blast Hornet stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "1f5ab9d530962910e495d4e15e860f139e913891fda18630f4e06fd7bf3c7f71",
+    "reference": "stage-alt framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Blizzard Buffalo stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "227e7597528aeb80d08ec879fb12365d6ea12bb0c2e9f1d86f76b2abfef35a1f",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Gravity Beetle stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "9792001e1216db00d96f55088e05ed3354bd46ce58f833b85503a5bd6068eaf9",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Toxic Seahorse stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "5c8887d3ee1c9565ba2ebdf531368d7ac003505670933058c77256fac1c6dca0",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Volt Catfish stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "bcabca097981051e5c099809b943e2316bc1325663bb896a49599d5fe572b774",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Crush Crawfish stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "fa479cdba3dc4e9ccebbf8e29c5e219a77ed3f509dddc8e5f0b52b223ff10168",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Tunnel Rhino stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "e655ce7c3d309e77a40ec69f3532e03a9a497584fecce85a4766698ff279ff00",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mmx3/Boss portraits/Neon Tiger stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "1febde14c06274782505b0a58d18444a7a9c1fea2ede3caabb7466241f46ce6c",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Freeze Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "386c42d811eaf9cfa5932ce224db5ba7bc83513b06e9857fd7e70fdc8cd2d908",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Cloud Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "d336e6e55ffadb4bbb2994dece5114e6887ec9da09de20f8a4db8cfeab9cec57",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Junk Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "3c5c79e10dda8c2f6cdda847396827afa8305a68f07bedb2632a699611949938",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Burst Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "046714fa9b6ec6547991b2325243fdec1887027cbcc783d6ed1dbad0bc355f5f",
+    "reference": "stage framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Spring Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "e339d67f88bdd0c5141dc1a4ea2a84c2b75519522fa6bd35fdc7a681a4cee576",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Slash Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "68f71e654d3467adbbb25e9f2396a48c747b681bb7bca46ca92ae580fd2fdc8d",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Turbo Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "89b5fc072654a4bca9bf5a0cf9a9db0e6be7dd9e852d3d806c15c4badc4c519d",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Boss portraits/Shade Man stage-select portrait": {
+    "w": 32,
+    "h": 32,
+    "sha256": "814c46c4dc63384ec647c08d73a42f8972ca4075215021154ab5b7bbd5a1e22f",
+    "reference": "stage2 framebuffer interior crop (32x32)"
+  },
+  "mm7/Items/Energy tank menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "f87365faf97f9622e9a307c94b8f3e1b549d578b0143820b3c690cbf3ebf542a",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "mm7/Items/Weapon tank menu icon": {
+    "w": 14,
+    "h": 16,
+    "sha256": "9ce76c723808857b6201bc868e4fd07a96993477e282fa51062e10a036580c1f",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "mm7/Items/Super tank menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "19f2fa47925014aa4777645c97f3e2bf5b461b788ce2030249117f59110b5bf2",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "mm7/Items/Extra life menu icon": {
+    "w": 16,
+    "h": 16,
+    "sha256": "04778d2994bc253b519aead1c40353d5008be1862e185153eb69f61b81384f9c",
+    "reference": "menu-R native tilemap, VRAM and PPU palette (before display color math)"
+  },
+  "cvdx/Characters/Richter Belmont": {
+    "w": 21,
+    "h": 44,
+    "sha256": "d56325e1f1d53ebe230eedcfd4f4543388abb82703db47ab587c78961fdf20d4",
+    "reference": "2400 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter jump ascent": {
+    "w": 23,
+    "h": 45,
+    "sha256": "1b6cf0d37c483a77406123d83a2fb5288ea2aa9ea87af60f417e1177909f4ff3",
+    "reference": "poses-1 OAM 0,1,2,3,4 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter jump apex": {
+    "w": 23,
+    "h": 38,
+    "sha256": "9d34f3c274dd769ff828ee5d25ea453277177a46eb2b4441269f1d1bea24c6bc",
+    "reference": "poses-2 OAM 0,1,2,3,4 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter airborne whip preparation": {
+    "w": 32,
+    "h": 44,
+    "sha256": "ff4462126b61342f5f855a309fb6e0948a55b29116a1dd320d0748658f2cdb3e",
+    "reference": "poses-3 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter airborne whip backswing": {
+    "w": 42,
+    "h": 43,
+    "sha256": "c14352ee42e49ba029327641d163f46d227457eacb3549218ecf7acdc037d0de",
+    "reference": "poses-4 OAM 0,1,2,3,4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter airborne whip extension": {
+    "w": 82,
+    "h": 40,
+    "sha256": "10ebfa4e984fe08ca21e491664527280d8c47c8ddf017ec4d70da78298118d59",
+    "reference": "poses-5 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter landing pose": {
+    "w": 24,
+    "h": 43,
+    "sha256": "b802f844163328b38d9fa870c397c8e0dc51a8a5051bbd8bb2a254bd526004c3",
+    "reference": "poses-6 OAM 0,1,2,3,4,5,6,7,8 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter whip ready stance": {
+    "w": 21,
+    "h": 43,
+    "sha256": "1fd0ff79d7bc58a83ee00573d885fcb25becc78331c9f66326cd2e13c48f5b11",
+    "reference": "poses-8 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter ground whip backswing": {
+    "w": 43,
+    "h": 44,
+    "sha256": "7d5f9c2a768b4caa261a016e521f29cff7778e61ec7aa9e989af1f823191c042",
+    "reference": "poses-9 OAM 0,1,2,3,4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stride": {
+    "w": 26,
+    "h": 43,
+    "sha256": "fa59ab00c48261b3710e3a8949406f367f921454c1f5715db60a4e42bacfc597",
+    "reference": "poses-11 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter second whip backswing": {
+    "w": 32,
+    "h": 43,
+    "sha256": "fe34a749f08d55b1bf27e846cd22a9bde238516f19df8886aebca0764ee59393",
+    "reference": "poses-12 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter ground whip recoil": {
+    "w": 66,
+    "h": 40,
+    "sha256": "2c0aa04fd59b140ad06e74341272d0614ff25a1fcd59b752bfa8ffb18220d05b",
+    "reference": "poses-13 OAM 0,1,2,3,4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark": {
+    "w": 17,
+    "h": 31,
+    "sha256": "901e552a91186e6c545c929e19abf8b2b07e9d9b818c2ccd975c9d79e57eb8c9",
+    "reference": "4200 OAM 4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Elle": {
+    "w": 15,
+    "h": 31,
+    "sha256": "c8f33dea6512cb1c28e5d32ae3539904a33fbc7b230664d92e959add3928b433",
+    "reference": "4200 OAM 12,13,14,15 isolated native object-layer crop"
+  },
+  "terra/Characters/Elle walking": {
+    "w": 16,
+    "h": 30,
+    "sha256": "6d91de40ffe95c3a0436e3fa52feafd06673c1fdff2bc224415271bd93fb3a75",
+    "reference": "5400 OAM 0,1,2,3 isolated native object-layer crop"
+  },
+  "terra/Characters/Elle departure pose": {
+    "w": 16,
+    "h": 30,
+    "sha256": "a8fe07c862f608d675a2d8a121951853ee51bfa808b26f37f797609183cdc3ca",
+    "reference": "poses-1 OAM 0,1,2,3,4,5,6 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark left-facing pose": {
+    "w": 16,
+    "h": 30,
+    "sha256": "9f58b3aacf6d0801e6a2d485cb479d8957c4651e824a89da992d308921c80d6a",
+    "reference": "poses-2 OAM 8,9,10,11,12,13 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark rear-facing": {
+    "w": 19,
+    "h": 29,
+    "sha256": "2495f25a4f55772a4f929101bb9d5c932bb5f315ca1c08a2a6a67c8fbaf539e3",
+    "reference": "poses-3 OAM 7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark front movement": {
+    "w": 19,
+    "h": 29,
+    "sha256": "ea630a2ad9c3c3d3cf15e8f4dd035b8f984d56e5ce8b6754fb091caaa8405386",
+    "reference": "poses-4 OAM 5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark right-facing stride": {
+    "w": 22,
+    "h": 31,
+    "sha256": "98eeb6961643c823d448d99765a3917cbccd5a75d3a6484e6fb866b940ed8470",
+    "reference": "poses-5 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark front stance": {
+    "w": 20,
+    "h": 29,
+    "sha256": "6f1e5dc2eab5171d6101f9dda3c6ff0522c9dee9bbc292c5206a61896a7344f2",
+    "reference": "poses-6 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark left-facing stride": {
+    "w": 22,
+    "h": 31,
+    "sha256": "03dc7321d79d5a47165a37514991ddc015a45b66e49b92589a17189074382cf9",
+    "reference": "poses-7 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark rear movement": {
+    "w": 20,
+    "h": 30,
+    "sha256": "3d52e3cc53ff140b3e341ad4d214ebf236c5c108d8005b48b95b8ef58a99de92",
+    "reference": "poses-8 OAM 4,5,6,7,8,9,10 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark front pose alternate": {
+    "w": 17,
+    "h": 31,
+    "sha256": "9a1a05e1cd173afb2350f66bbdc564a7c4b7b693ba610fd5b8b5cdd9f9851964",
+    "reference": "poses-9 OAM 4,5,6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta villager": {
+    "w": 15,
+    "h": 31,
+    "sha256": "f82644fd28967a25cf340062619048b46ebe73f7ce6d73701f74c5eda19fcd06",
+    "reference": "wake-10 OAM 0,1,2,3 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta resident": {
+    "w": 14,
+    "h": 32,
+    "sha256": "6bcb7ea357fffd77795685482f85bc6c72d01a94935821eecff35929385d0369",
+    "reference": "wake-10 OAM 4,5 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark doorway stride": {
+    "w": 15,
+    "h": 30,
+    "sha256": "31cab86997b4f200e18dc72654b0040f2788419becf5b45341d0d382fe7cbc63",
+    "reference": "wake-11 OAM 6,7,8,9,10,11 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark forward stride": {
+    "w": 18,
+    "h": 30,
+    "sha256": "2c13271db841af3a6cb621fb7a077be8e68fcc0fc0acdd35fc4fea683491e2e6",
+    "reference": "wake-12 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta house resident": {
+    "w": 16,
+    "h": 29,
+    "sha256": "a7c78cbb17cb25375a768ef8208ddd9463dc23e97ad512a2c33147b02c2fec96",
+    "reference": "village-3 OAM 0,1,2,3,4,5,6,7,8,9 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark moving right": {
+    "w": 20,
+    "h": 31,
+    "sha256": "51605ea86ff3d90ec39487fdc5ecf728296ee07e7f78609938318a596c143d17",
+    "reference": "village-4 OAM 10,11,12,13,14,15,16,17 isolated native object-layer crop"
+  },
+  "terra/Characters/Ark moving down": {
+    "w": 19,
+    "h": 29,
+    "sha256": "7071bb17f5cf667d3d0fbee757be83a602eb58781ea9f4269f7e17e2cb6a63e9",
+    "reference": "village-5 OAM 0,1,2,3,4,5,6 isolated native object-layer crop"
+  },
+  "terra/Characters/Crysta house resident (alternate)": {
+    "w": 16,
+    "h": 29,
+    "sha256": "6eeec421ebaaafdeaed1d9c6f47b2a911456608d74bd5083ffb4e09490f9c55e",
+    "reference": "village-6 OAM 8,9,10,11,12,13,14,15 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 3": {
+    "w": 18,
+    "h": 45,
+    "sha256": "a51000a1bfd1618dfa46d0f1dc7d049763e61792e9771772f1b2d0f2237f9824",
+    "reference": "stairs-3 OAM 0,1,2,3,4 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 4": {
+    "w": 19,
+    "h": 45,
+    "sha256": "967d1288521f3589ecc81b50cf9e50182e001197952c8ab04053de4b02911e02",
+    "reference": "stairs-4 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 5": {
+    "w": 16,
+    "h": 45,
+    "sha256": "2ff7565ee46b5b85cd83c89affdebf57230b9477bdc6068be75f3c80236eb430",
+    "reference": "stairs-5 OAM 0,1,2 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 6": {
+    "w": 19,
+    "h": 45,
+    "sha256": "955aab45d1d0ac496bc1aa11cad7ad4967239597ecde0b1b0e83295b470a129f",
+    "reference": "stairs-6 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  },
+  "cvdx/Characters/Richter stair climb 7": {
+    "w": 18,
+    "h": 45,
+    "sha256": "97ebeae334c3bcde51688ff8010bf8e912f2b64f655dc6e6dfabc46dbb45558b",
+    "reference": "stairs-7 OAM 0,1,2,3,4,5 isolated native object-layer crop"
+  }
+}

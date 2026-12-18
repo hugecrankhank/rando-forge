@@ -1,0 +1,2526 @@
+{
+  "monster-169-summon-169-b": {
+    "label": "Slime — Reinforcements (Slime-B appears)",
+    "monsterId": 169,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Slime calls for reinforcements Slime B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 15,
+        "h": 16,
+        "observedFrame": 64,
+        "origin": [
+          144,
+          120
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "3dc463a76fc170607c07b104c3cb531362ce7d6e10c1a34e0c0f370aeae08ce8",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 15,
+        "h": 16,
+        "observedFrame": 65,
+        "origin": [
+          144,
+          120
+        ],
+        "nativeOpaquePixels": 142,
+        "sha256": "7765b6202b09709f33c3c0f2c386cd599c2b56cffd7375d09a6bfc41e60aee33",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 30,
+      "h": 16,
+      "sha256": "7e2a8b2c836840b920f34d7aed8445ed35f60380a4f31182368979d3e9a1778e",
+      "nativeOpaquePixels": 142,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 64,
+      "observedStableFrame": 65
+    },
+    "replay": {
+      "selector": 4,
+      "inputShift": 0,
+      "messageFrame": 86,
+      "displayHashes": {
+        "normal": "9eac214883a66de240528e4fbe93a38305b547b4bacf3a6157d5926754d94752",
+        "joined": "35dc71737d3a8fcbedefa44bf1699715106887cee832c1e36d9515723004ce95"
+      },
+      "stableCheckFrames": 23,
+      "enemyGroups": [
+        [
+          63,
+          "a9ffffff"
+        ],
+        [
+          86,
+          "a9ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 169
+  },
+  "monster-26-summon-26-b": {
+    "label": "Diverat — Reinforcements (Diverat-B appears)",
+    "monsterId": 26,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Diverat calls for reinforcements Diverat B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 40,
+        "observedFrame": 161,
+        "origin": [
+          152,
+          84
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 32,
+        "h": 40,
+        "observedFrame": 162,
+        "origin": [
+          152,
+          84
+        ],
+        "nativeOpaquePixels": 446,
+        "sha256": "3e8d279e943f8964ea11cce81701807749f7d53c9393a69073249fc11155629b",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 40,
+      "sha256": "de533125739ba7575bcc2825faa4ce55baf2a10465d7e891dc034f265ac68601",
+      "nativeOpaquePixels": 446,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 161,
+      "observedStableFrame": 162
+    },
+    "replay": {
+      "selector": 9,
+      "inputShift": 0,
+      "messageFrame": 179,
+      "displayHashes": {
+        "normal": "875606a9107f325f2c7db3adcd2645e1c4d76abd00b9e144ac689fe9056c03ec",
+        "joined": "50b3b0123e8fd4f749876a72a7693f9fef7b7707cc54796b98e13cf0f95e1d3b"
+      },
+      "stableCheckFrames": 19,
+      "enemyGroups": [
+        [
+          160,
+          "1affffff"
+        ],
+        [
+          179,
+          "1affffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 26
+  },
+  "monster-20-summon-15": {
+    "label": "Rogue Knight — Reinforcements (Healer appears)",
+    "monsterId": 20,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Rogue Knight calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 16,
+        "h": 23,
+        "observedFrame": 309,
+        "origin": [
+          88,
+          104
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "9232cc04ab27b5a912314608cd84190ca7954206063f2706b393f80d0e74ff3f",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 16,
+        "h": 23,
+        "observedFrame": 310,
+        "origin": [
+          88,
+          104
+        ],
+        "nativeOpaquePixels": 186,
+        "sha256": "576998bdf2d2886b3f6d166191b17270efff1616fcbdd2af3ec60015efab2d47",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 32,
+      "h": 23,
+      "sha256": "232d619fecbc624e662082f3d8919029a9b67b0c0ccea1d85eb44f96a67dd445",
+      "nativeOpaquePixels": 186,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 309,
+      "observedStableFrame": 310
+    },
+    "replay": {
+      "selector": 70,
+      "inputShift": 0,
+      "messageFrame": 329,
+      "displayHashes": {
+        "normal": "517959bfe0c4ffae3cc45ce8b96ded17bce75b3ca2f1fd5061e7c81a36b904d8",
+        "joined": "763bb46cb935e58d7974a4cb92d3570d392e0b5588f6735a10d1ad16fb861902"
+      },
+      "stableCheckFrames": 21,
+      "enemyGroups": [
+        [
+          308,
+          "140fffff"
+        ],
+        [
+          329,
+          "140fffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 15
+  },
+  "monster-62-summon-15": {
+    "label": "Conjurer — Reinforcements (Healer appears)",
+    "monsterId": 62,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Conjurer calls for reinforcements Healer appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 16,
+        "h": 23,
+        "observedFrame": 526,
+        "origin": [
+          88,
+          104
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "9232cc04ab27b5a912314608cd84190ca7954206063f2706b393f80d0e74ff3f",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 16,
+        "h": 23,
+        "observedFrame": 527,
+        "origin": [
+          88,
+          104
+        ],
+        "nativeOpaquePixels": 186,
+        "sha256": "576998bdf2d2886b3f6d166191b17270efff1616fcbdd2af3ec60015efab2d47",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 32,
+      "h": 23,
+      "sha256": "232d619fecbc624e662082f3d8919029a9b67b0c0ccea1d85eb44f96a67dd445",
+      "nativeOpaquePixels": 186,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 526,
+      "observedStableFrame": 527
+    },
+    "replay": {
+      "selector": 79,
+      "inputShift": 0,
+      "messageFrame": 546,
+      "displayHashes": {
+        "normal": "517959bfe0c4ffae3cc45ce8b96ded17bce75b3ca2f1fd5061e7c81a36b904d8",
+        "joined": "763bb46cb935e58d7974a4cb92d3570d392e0b5588f6735a10d1ad16fb861902"
+      },
+      "stableCheckFrames": 21,
+      "enemyGroups": [
+        [
+          525,
+          "3e2d0fff"
+        ],
+        [
+          546,
+          "3e2d0fff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 15
+  },
+  "monster-62-summon-45": {
+    "label": "Conjurer — Reinforcements (Thevro appears)",
+    "monsterId": 62,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Conjurer calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 38,
+        "h": 38,
+        "observedFrame": 335,
+        "origin": [
+          153,
+          88
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "f440d6087e5a50c4aef861dbe0f0dd7752e43e8d6fb7b0a6393f704d359bba12",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 38,
+        "h": 38,
+        "observedFrame": 336,
+        "origin": [
+          153,
+          88
+        ],
+        "nativeOpaquePixels": 614,
+        "sha256": "b62ae17431d8f90afa6a90c82d3a9d75df852c4cdc2f5a902cccf2fea615ef6e",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 76,
+      "h": 38,
+      "sha256": "aa5ca853ed1a98d9f5ae0ec8edd2a990d7ccb661f1bf5280375d1a0f1f05814f",
+      "nativeOpaquePixels": 614,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 335,
+      "observedStableFrame": 336
+    },
+    "replay": {
+      "selector": 79,
+      "inputShift": 0,
+      "messageFrame": 354,
+      "displayHashes": {
+        "normal": "8104fb913d2116a310404a6aa93a2313a6bdc9149865d5259fc5020a201aa3c2",
+        "joined": "bd562eb8d4538671117fd8a6762bc2afe27066fb50f424dd918f554db981c1f1"
+      },
+      "stableCheckFrames": 20,
+      "enemyGroups": [
+        [
+          334,
+          "3e2dffff"
+        ],
+        [
+          354,
+          "3e2dffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 45
+  },
+  "monster-149-summon-149-b": {
+    "label": "Sea Worm — Reinforcements (Sea Worm-B appears)",
+    "monsterId": 149,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Sea Worm calls for reinforcements Sea Worm B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 33,
+        "h": 32,
+        "observedFrame": 307,
+        "origin": [
+          151,
+          104
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "0d71643bfaa0cd6f10b638daa12819f01a0f6a53a07835eb11532b45ed90a244",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 33,
+        "h": 32,
+        "observedFrame": 308,
+        "origin": [
+          151,
+          104
+        ],
+        "nativeOpaquePixels": 383,
+        "sha256": "dfa78d2e35d3c56362d0427ed5271a3ac458a81e132d2676ebde183b0f31ae2c",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 66,
+      "h": 32,
+      "sha256": "00e5c50ab2275252df1fae51ef35612d6c862d763cb45ec9f6498faaa7b0df3c",
+      "nativeOpaquePixels": 383,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 307,
+      "observedStableFrame": 308
+    },
+    "replay": {
+      "selector": 87,
+      "inputShift": 0,
+      "messageFrame": 326,
+      "displayHashes": {
+        "normal": "f5a7f73cc05d0926ebfd16e572c50db254cfe5742d69d40b83cce5cc78e81c22",
+        "joined": "6bff256a6e1cb22d4db8e9a67351b459fb39598418d88a17bb14ea05a2d07ae7"
+      },
+      "stableCheckFrames": 20,
+      "enemyGroups": [
+        [
+          306,
+          "95ffffff"
+        ],
+        [
+          326,
+          "95ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 149
+  },
+  "monster-83-summon-55": {
+    "label": "Dragonpup — Reinforcements (Butterfly Dragon appears)",
+    "monsterId": 83,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Dragonpup calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 43,
+        "observedFrame": 841,
+        "origin": [
+          56,
+          83
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "365759dbea6f25e45ac46b3115a705974811f4cb2912df697390b9b8e3ce60ce",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 48,
+        "h": 43,
+        "observedFrame": 842,
+        "origin": [
+          56,
+          83
+        ],
+        "nativeOpaquePixels": 73,
+        "sha256": "d7ef71e87e098fae7809c419232a4f7efb62dfb11d09789aa09b46adfd9b487d",
+        "framebufferMismatches": 0
+      },
+      "partial-2": {
+        "w": 48,
+        "h": 43,
+        "observedFrame": 843,
+        "origin": [
+          56,
+          83
+        ],
+        "nativeOpaquePixels": 491,
+        "sha256": "f3a6ea813616476675ab12959a106c913f9c6e099af1238a8a5fad2b28c6cbab",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 48,
+        "h": 43,
+        "observedFrame": 844,
+        "origin": [
+          56,
+          83
+        ],
+        "nativeOpaquePixels": 569,
+        "sha256": "a9f832865979c79feb145aa9eab8d842774e8beb736e98e46e63657c203ab03b",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 43,
+      "sha256": "22d7bfde99af4c8bb7200ebb296e67973b0f5b33777e0009e5501eec5ffec496",
+      "nativeOpaquePixels": 1133,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-2",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 841,
+      "observedStableFrame": 844
+    },
+    "replay": {
+      "selector": 90,
+      "inputShift": 0,
+      "messageFrame": 858,
+      "displayHashes": {
+        "normal": "7af7deb0acb397d2193e6660ec0ef4f969f89c6ef8bc6f886ed4b8ccda7cdc31",
+        "partial-1": "ccb94ebb4a1db6e349898fa98e153736c482fb0449db6b045f4107f9df52d107",
+        "partial-2": "68ac906954130adab36d15f104eb0d79c5a37dc36e8cebb751783b3d8b7710e0",
+        "joined": "c7b4b66d5688fd3a76614e49361126e095865e5ec5d70441a5c96dc962a553f5"
+      },
+      "stableCheckFrames": 16,
+      "enemyGroups": [
+        [
+          840,
+          "5337ffff"
+        ],
+        [
+          858,
+          "5337ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 55
+  },
+  "monster-84-summon-82": {
+    "label": "Phantom Messenger — Reinforcements (Phantom Knight appears)",
+    "monsterId": 84,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Phantom Messenger calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 52,
+        "observedFrame": 135,
+        "origin": [
+          163,
+          87
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "815a644a03ed0297e45c2df07fc6a18026d963c1d422289cbd2c00af626c61dd",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 36,
+        "h": 52,
+        "observedFrame": 136,
+        "origin": [
+          163,
+          87
+        ],
+        "nativeOpaquePixels": 166,
+        "sha256": "48bef22190e6455e9477087ca1115db4687206ba984ff8b19769e0b6068a17b8",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 52,
+        "observedFrame": 137,
+        "origin": [
+          163,
+          87
+        ],
+        "nativeOpaquePixels": 639,
+        "sha256": "1d4cdfca01ab82a088bd8e11f3b8687be19cf7e1e49122918bb1ca5c3995944e",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 108,
+      "h": 52,
+      "sha256": "ca2acf45539a42344fe91e9997708cbe11566748a9a435862a69a1aaa2b265a7",
+      "nativeOpaquePixels": 805,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 135,
+      "observedStableFrame": 137
+    },
+    "replay": {
+      "selector": 100,
+      "inputShift": 0,
+      "messageFrame": 148,
+      "displayHashes": {
+        "normal": "868e84f871f3b31985db6c8ae6d07759aa5d5e5c30b63ef728deed71e1d7e829",
+        "partial-1": "a93464b84a92f427bd7080a308371a9718001cd756398c6c00e83650612e689e",
+        "joined": "e8dabce0dd37697aac3ac06cc7f2fa6d4b3afd6a48ca26f34dd3f22767e9d208"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          134,
+          "5452ffff"
+        ],
+        [
+          148,
+          "5452ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 82
+  },
+  "monster-123-summon-82": {
+    "label": "Skullknight — Reinforcements (Phantom Knight appears)",
+    "monsterId": 123,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Skullknight calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 52,
+        "observedFrame": 2310,
+        "origin": [
+          171,
+          87
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "815a644a03ed0297e45c2df07fc6a18026d963c1d422289cbd2c00af626c61dd",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 36,
+        "h": 52,
+        "observedFrame": 2311,
+        "origin": [
+          171,
+          87
+        ],
+        "nativeOpaquePixels": 166,
+        "sha256": "48bef22190e6455e9477087ca1115db4687206ba984ff8b19769e0b6068a17b8",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 52,
+        "observedFrame": 2312,
+        "origin": [
+          171,
+          87
+        ],
+        "nativeOpaquePixels": 639,
+        "sha256": "1d4cdfca01ab82a088bd8e11f3b8687be19cf7e1e49122918bb1ca5c3995944e",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 108,
+      "h": 52,
+      "sha256": "ca2acf45539a42344fe91e9997708cbe11566748a9a435862a69a1aaa2b265a7",
+      "nativeOpaquePixels": 805,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 2310,
+      "observedStableFrame": 2312
+    },
+    "replay": {
+      "selector": 109,
+      "inputShift": 0,
+      "messageFrame": 2323,
+      "displayHashes": {
+        "normal": "868e84f871f3b31985db6c8ae6d07759aa5d5e5c30b63ef728deed71e1d7e829",
+        "partial-1": "a93464b84a92f427bd7080a308371a9718001cd756398c6c00e83650612e689e",
+        "joined": "e8dabce0dd37697aac3ac06cc7f2fa6d4b3afd6a48ca26f34dd3f22767e9d208"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          2309,
+          "7b52ffff"
+        ],
+        [
+          2323,
+          "7b52ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 82
+  },
+  "monster-111-summon-111-b": {
+    "label": "Maskan — Reinforcements (Maskan-B appears)",
+    "monsterId": 111,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Maskan calls for reinforcements Maskan B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 73,
+        "origin": [
+          162,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 74,
+        "origin": [
+          162,
+          90
+        ],
+        "nativeOpaquePixels": 852,
+        "sha256": "49560e9b3a1beff74afc6088ce905c04746ca1689fc3854caee3b75f92374603",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 72,
+      "h": 50,
+      "sha256": "00233159da10856a817d86003ebb52cf052c711d2e2a645dbbe239d1aa45b62d",
+      "nativeOpaquePixels": 852,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 73,
+      "observedStableFrame": 74
+    },
+    "replay": {
+      "selector": 130,
+      "inputShift": 0,
+      "messageFrame": 89,
+      "displayHashes": {
+        "normal": "9b454a2c23e5546deccef2cb172297b5bcc2afe031ddad2a7db1e51ae05b1b46",
+        "joined": "17b772ca7bd10bdd17ca99ab72c65ea0f9965ac5ad9f5759a6ec3a057efb3626"
+      },
+      "stableCheckFrames": 17,
+      "enemyGroups": [
+        [
+          72,
+          "6fffffff"
+        ],
+        [
+          89,
+          "6fffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 111
+  },
+  "monster-111-summon-111-c": {
+    "label": "Maskan — Reinforcements (Maskan-C appears)",
+    "monsterId": 111,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Maskan calls for reinforcements Maskan C appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 98,
+        "origin": [
+          66,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 99,
+        "origin": [
+          66,
+          90
+        ],
+        "nativeOpaquePixels": 852,
+        "sha256": "49560e9b3a1beff74afc6088ce905c04746ca1689fc3854caee3b75f92374603",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 72,
+      "h": 50,
+      "sha256": "00233159da10856a817d86003ebb52cf052c711d2e2a645dbbe239d1aa45b62d",
+      "nativeOpaquePixels": 852,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 98,
+      "observedStableFrame": 99
+    },
+    "replay": {
+      "selector": 130,
+      "inputShift": 0,
+      "messageFrame": 113,
+      "displayHashes": {
+        "normal": "9b454a2c23e5546deccef2cb172297b5bcc2afe031ddad2a7db1e51ae05b1b46",
+        "joined": "17b772ca7bd10bdd17ca99ab72c65ea0f9965ac5ad9f5759a6ec3a057efb3626"
+      },
+      "stableCheckFrames": 16,
+      "enemyGroups": [
+        [
+          97,
+          "6fffffff"
+        ],
+        [
+          113,
+          "6fffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 111
+  },
+  "monster-111-summon-111-d": {
+    "label": "Maskan — Reinforcements (Maskan-D appears)",
+    "monsterId": 111,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Maskan calls for reinforcements Maskan D appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 125,
+        "origin": [
+          210,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 126,
+        "origin": [
+          210,
+          90
+        ],
+        "nativeOpaquePixels": 852,
+        "sha256": "49560e9b3a1beff74afc6088ce905c04746ca1689fc3854caee3b75f92374603",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 72,
+      "h": 50,
+      "sha256": "00233159da10856a817d86003ebb52cf052c711d2e2a645dbbe239d1aa45b62d",
+      "nativeOpaquePixels": 852,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 125,
+      "observedStableFrame": 126
+    },
+    "replay": {
+      "selector": 130,
+      "inputShift": 0,
+      "messageFrame": 137,
+      "displayHashes": {
+        "normal": "9b454a2c23e5546deccef2cb172297b5bcc2afe031ddad2a7db1e51ae05b1b46",
+        "joined": "17b772ca7bd10bdd17ca99ab72c65ea0f9965ac5ad9f5759a6ec3a057efb3626"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          124,
+          "6fffffff"
+        ],
+        [
+          137,
+          "6fffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 111
+  },
+  "monster-116-summon-41": {
+    "label": "Ryvern — Reinforcements (Podokesaur appears)",
+    "monsterId": 116,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Ryvern calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 1235,
+        "origin": [
+          49,
+          81
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "92b1f7c7a4790de5afc0ff6b4231d2b3765b6c2603ca6d6b423fdce5966c40c4",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 1236,
+        "origin": [
+          49,
+          81
+        ],
+        "nativeOpaquePixels": 67,
+        "sha256": "6171b4c5eeb281d30e9a0a2870ef5aeaaa17fb9562fa3b0447b70c54c4911659",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 1237,
+        "origin": [
+          49,
+          81
+        ],
+        "nativeOpaquePixels": 888,
+        "sha256": "8eca106fc9ee7d3a5f3b8a637bb5aedef512df848a8e2b710a7a74e940888c18",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 138,
+      "h": 61,
+      "sha256": "0df440df2f310f9787569752be48549f287705b9c80cfda7f76c1f4abc9f7d52",
+      "nativeOpaquePixels": 955,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 1235,
+      "observedStableFrame": 1237
+    },
+    "replay": {
+      "selector": 141,
+      "inputShift": 0,
+      "messageFrame": 1249,
+      "displayHashes": {
+        "normal": "3a903f954b0590cdc2828394a728c66ea5ececa567793b4479eeada9662885d2",
+        "partial-1": "cbc9e463293f03888eeb251595221e5cb77bbaca1381eb3347779808265c07eb",
+        "joined": "73f43c650a34e230cd97854c00050ebce12309463359428cd9b3f676e035c446"
+      },
+      "stableCheckFrames": 14,
+      "enemyGroups": [
+        [
+          1234,
+          "7429ffff"
+        ],
+        [
+          1249,
+          "7429ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 41
+  },
+  "monster-121-summon-41": {
+    "label": "Green Dragon — Reinforcements (Podokesaur appears)",
+    "monsterId": 121,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Green Dragon calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 796,
+        "origin": [
+          169,
+          81
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "92b1f7c7a4790de5afc0ff6b4231d2b3765b6c2603ca6d6b423fdce5966c40c4",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 797,
+        "origin": [
+          169,
+          81
+        ],
+        "nativeOpaquePixels": 67,
+        "sha256": "6171b4c5eeb281d30e9a0a2870ef5aeaaa17fb9562fa3b0447b70c54c4911659",
+        "framebufferMismatches": 0
+      },
+      "partial-2": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 798,
+        "origin": [
+          169,
+          81
+        ],
+        "nativeOpaquePixels": 363,
+        "sha256": "fc621bef5185c5174752b198f371f8b68712828e827f90cc4b3c86c0eb62c641",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 46,
+        "h": 61,
+        "observedFrame": 799,
+        "origin": [
+          169,
+          81
+        ],
+        "nativeOpaquePixels": 888,
+        "sha256": "8eca106fc9ee7d3a5f3b8a637bb5aedef512df848a8e2b710a7a74e940888c18",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 184,
+      "h": 61,
+      "sha256": "e99455f72bad5b148905b17ab4941881ea2b0d7d256d33593be5627236369cb2",
+      "nativeOpaquePixels": 1318,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-2",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 796,
+      "observedStableFrame": 799
+    },
+    "replay": {
+      "selector": 147,
+      "inputShift": 0,
+      "messageFrame": 810,
+      "displayHashes": {
+        "normal": "3a903f954b0590cdc2828394a728c66ea5ececa567793b4479eeada9662885d2",
+        "partial-1": "cbc9e463293f03888eeb251595221e5cb77bbaca1381eb3347779808265c07eb",
+        "partial-2": "1499ed01471ae219030c3cef09b9da0d410c01597bd5e6eac15fef102d7c2f30",
+        "joined": "73f43c650a34e230cd97854c00050ebce12309463359428cd9b3f676e035c446"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          795,
+          "7929ffff"
+        ],
+        [
+          810,
+          "7929ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 41
+  },
+  "monster-132-summon-132-b": {
+    "label": "Leaping Maskan — Reinforcements (Leaping Maskan-B appears)",
+    "monsterId": 132,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Leaping Maskan calls for reinforcements Leaping Maskan B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 77,
+        "origin": [
+          162,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 78,
+        "origin": [
+          162,
+          90
+        ],
+        "nativeOpaquePixels": 852,
+        "sha256": "91e225bacb23bfa41288ab41d8803287a1df43ef0a9c5434ed37c05449ead946",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 72,
+      "h": 50,
+      "sha256": "0fbb77481aff8e3badbfbbc90385702c47bb35e6ec413d5fad2cf7a7573b17bd",
+      "nativeOpaquePixels": 852,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 77,
+      "observedStableFrame": 78
+    },
+    "replay": {
+      "selector": 152,
+      "inputShift": 0,
+      "messageFrame": 94,
+      "displayHashes": {
+        "normal": "9b454a2c23e5546deccef2cb172297b5bcc2afe031ddad2a7db1e51ae05b1b46",
+        "joined": "976867fd0773c4af15249917c8170556fd5ded34d6bc7b133902ff74a7eff902"
+      },
+      "stableCheckFrames": 18,
+      "enemyGroups": [
+        [
+          76,
+          "84ffffff"
+        ],
+        [
+          94,
+          "84ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 132
+  },
+  "monster-132-summon-132-c": {
+    "label": "Leaping Maskan — Reinforcements (Leaping Maskan-C appears)",
+    "monsterId": 132,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Leaping Maskan calls for reinforcements Leaping Maskan C appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 103,
+        "origin": [
+          66,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 104,
+        "origin": [
+          66,
+          90
+        ],
+        "nativeOpaquePixels": 852,
+        "sha256": "91e225bacb23bfa41288ab41d8803287a1df43ef0a9c5434ed37c05449ead946",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 72,
+      "h": 50,
+      "sha256": "0fbb77481aff8e3badbfbbc90385702c47bb35e6ec413d5fad2cf7a7573b17bd",
+      "nativeOpaquePixels": 852,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 103,
+      "observedStableFrame": 104
+    },
+    "replay": {
+      "selector": 152,
+      "inputShift": 0,
+      "messageFrame": 119,
+      "displayHashes": {
+        "normal": "9b454a2c23e5546deccef2cb172297b5bcc2afe031ddad2a7db1e51ae05b1b46",
+        "joined": "976867fd0773c4af15249917c8170556fd5ded34d6bc7b133902ff74a7eff902"
+      },
+      "stableCheckFrames": 17,
+      "enemyGroups": [
+        [
+          102,
+          "84ffffff"
+        ],
+        [
+          119,
+          "84ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 132
+  },
+  "monster-132-summon-132-d": {
+    "label": "Leaping Maskan — Reinforcements (Leaping Maskan-D appears)",
+    "monsterId": 132,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Leaping Maskan calls for reinforcements Leaping Maskan D appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 131,
+        "origin": [
+          210,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "e4331b4b5dff91084b34db4018c5905a016cdf9c0d74d02c0d5af88dabfc6bc6",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 36,
+        "h": 50,
+        "observedFrame": 132,
+        "origin": [
+          210,
+          90
+        ],
+        "nativeOpaquePixels": 852,
+        "sha256": "91e225bacb23bfa41288ab41d8803287a1df43ef0a9c5434ed37c05449ead946",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 72,
+      "h": 50,
+      "sha256": "0fbb77481aff8e3badbfbbc90385702c47bb35e6ec413d5fad2cf7a7573b17bd",
+      "nativeOpaquePixels": 852,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 131,
+      "observedStableFrame": 132
+    },
+    "replay": {
+      "selector": 152,
+      "inputShift": 0,
+      "messageFrame": 144,
+      "displayHashes": {
+        "normal": "9b454a2c23e5546deccef2cb172297b5bcc2afe031ddad2a7db1e51ae05b1b46",
+        "joined": "976867fd0773c4af15249917c8170556fd5ded34d6bc7b133902ff74a7eff902"
+      },
+      "stableCheckFrames": 14,
+      "enemyGroups": [
+        [
+          130,
+          "84ffffff"
+        ],
+        [
+          144,
+          "84ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 132
+  },
+  "monster-65-summon-65-b": {
+    "label": "Bharack — Reinforcements (Bharack-B appears)",
+    "monsterId": 65,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Bharack calls for reinforcements Bharack B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 38,
+        "h": 42,
+        "observedFrame": 102,
+        "origin": [
+          161,
+          95
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "f351475188e17e832e571a5224520be2b5fea2153873f22353ec2142bded8925",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 38,
+        "h": 42,
+        "observedFrame": 103,
+        "origin": [
+          161,
+          95
+        ],
+        "nativeOpaquePixels": 576,
+        "sha256": "43bc8aab643abfe9c06de004060ab66aad46bc67cf7255f903ee8c5edc5ada27",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 76,
+      "h": 42,
+      "sha256": "aff1c27719ad879b3d0f498887267516a1f640a82d174dba6430ebce62a2bdc1",
+      "nativeOpaquePixels": 576,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 102,
+      "observedStableFrame": 103
+    },
+    "replay": {
+      "selector": 156,
+      "inputShift": 0,
+      "messageFrame": 114,
+      "displayHashes": {
+        "normal": "cce8c64b36551a97b74fe17b565dc5309b589ea99278a3aaf7ee72771c57eadf",
+        "joined": "61c64d536dbc54555ec5503a32e07840744e55468fdfaab2252b0d2a96783345"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          101,
+          "41ffffff"
+        ],
+        [
+          114,
+          "41ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 65
+  },
+  "monster-141-summon-65": {
+    "label": "Ryvernlord — Reinforcements (Bharack appears)",
+    "monsterId": 141,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Ryvernlord calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 38,
+        "h": 42,
+        "observedFrame": 568,
+        "origin": [
+          169,
+          95
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "f351475188e17e832e571a5224520be2b5fea2153873f22353ec2142bded8925",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 38,
+        "h": 42,
+        "observedFrame": 569,
+        "origin": [
+          169,
+          95
+        ],
+        "nativeOpaquePixels": 182,
+        "sha256": "2d76b1298b8e30eb552d793f0943ad3fb4169b8771ccfdd5625497c1685ac3dc",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 38,
+        "h": 42,
+        "observedFrame": 570,
+        "origin": [
+          169,
+          95
+        ],
+        "nativeOpaquePixels": 576,
+        "sha256": "43bc8aab643abfe9c06de004060ab66aad46bc67cf7255f903ee8c5edc5ada27",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 114,
+      "h": 42,
+      "sha256": "f097e742f87edb4c9ed9ffa48f91687ca52077789759462934788c22e3634eed",
+      "nativeOpaquePixels": 758,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 568,
+      "observedStableFrame": 570
+    },
+    "replay": {
+      "selector": 169,
+      "inputShift": 0,
+      "messageFrame": 584,
+      "displayHashes": {
+        "normal": "cce8c64b36551a97b74fe17b565dc5309b589ea99278a3aaf7ee72771c57eadf",
+        "partial-1": "f4cae845b0859454affa5a3d16f1ec0e759aeba1174ca235f6f5cce7e5c414a4",
+        "joined": "61c64d536dbc54555ec5503a32e07840744e55468fdfaab2252b0d2a96783345"
+      },
+      "stableCheckFrames": 16,
+      "enemyGroups": [
+        [
+          567,
+          "8d41ffff"
+        ],
+        [
+          584,
+          "8d41ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 65
+  },
+  "monster-142-summon-142-b": {
+    "label": "Spite Spirit — Reinforcements (Spite Spirit-B appears)",
+    "monsterId": 142,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Spite Spirit calls for reinforcements Spite Spirit B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 45,
+        "h": 47,
+        "observedFrame": 120,
+        "origin": [
+          160,
+          88
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "3711a3f19c5118ff0b29c60f442ef738a95c4cd114a6def5b5ba748ab87798da",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 45,
+        "h": 47,
+        "observedFrame": 121,
+        "origin": [
+          160,
+          88
+        ],
+        "nativeOpaquePixels": 855,
+        "sha256": "69a1a849d710981e9dad5c64e70b45b7d885e431f1ad6a7586f75e017f3d469f",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 90,
+      "h": 47,
+      "sha256": "bd2e13d3fe2e79cf6cb782c9fc80bda22dabf24b251bb1e9cb48eb6983a70f1f",
+      "nativeOpaquePixels": 855,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 120,
+      "observedStableFrame": 121
+    },
+    "replay": {
+      "selector": 170,
+      "inputShift": 0,
+      "messageFrame": 132,
+      "displayHashes": {
+        "normal": "1f809a609abbe691206e4eb02066e24a18b265f1342e4e8d95d726a25c93536c",
+        "joined": "7749e3939ac9ddb0e44c848b4a6437fccb6febdfcb844371075a5623a463c015"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          119,
+          "8effffff"
+        ],
+        [
+          132,
+          "8effffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 142
+  },
+  "monster-144-summon-144-b": {
+    "label": "Anderoug — Reinforcements (Anderoug-B appears)",
+    "monsterId": 144,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Anderoug calls for reinforcements Anderoug B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 64,
+        "h": 63,
+        "observedFrame": 96,
+        "origin": [
+          168,
+          81
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "dbd7e2a1e3209b7914264834f82f4463e09ad552c19280705c64a1fb97c86292",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 64,
+        "h": 63,
+        "observedFrame": 97,
+        "origin": [
+          168,
+          81
+        ],
+        "nativeOpaquePixels": 500,
+        "sha256": "f86b05528b52a4c928be425046b86423ceb8064b3bb0ff8a625163f563d52d07",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 64,
+        "h": 63,
+        "observedFrame": 98,
+        "origin": [
+          168,
+          81
+        ],
+        "nativeOpaquePixels": 1377,
+        "sha256": "fb240be232f43edc0f34cbb760806c1323b325f4cbbe859fe8191522a49aa006",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 63,
+      "sha256": "cf7dc4734de7a3a70286a50c60b540ff428ce21eb100006ad39869e0f02ac732",
+      "nativeOpaquePixels": 1877,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 96,
+      "observedStableFrame": 98
+    },
+    "replay": {
+      "selector": 184,
+      "inputShift": 0,
+      "messageFrame": 109,
+      "displayHashes": {
+        "normal": "85da67a37bf03c3f0587d652fd014cdc3f311b9b933b9c9f38e5db72a6310bc0",
+        "partial-1": "456d3ec1f740c1b0c4f930f38a6295e657f28702c226cf2f5965e928831a5db6",
+        "joined": "5ac7d071de569c009c40dbdc06d0ac09a9df4bc91660aede271c96b59a63227b"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          95,
+          "90ffffff"
+        ],
+        [
+          109,
+          "90ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 144
+  },
+  "monster-192-summon-86": {
+    "label": "Saroknight — Reinforcements (Chillanodon appears)",
+    "monsterId": 192,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Saroknight calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 48,
+        "h": 54,
+        "observedFrame": 596,
+        "origin": [
+          56,
+          81
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "3b8b40b17f089bb594741d74ef45006e9f7bdbf1e4c59306cbaceeb5a29285c3",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 48,
+        "h": 54,
+        "observedFrame": 597,
+        "origin": [
+          56,
+          81
+        ],
+        "nativeOpaquePixels": 12,
+        "sha256": "06bfd101a9188981bc1f4397f3f5e0b2d82cab08a187fb7b5891970953097a26",
+        "framebufferMismatches": 0
+      },
+      "partial-2": {
+        "w": 48,
+        "h": 54,
+        "observedFrame": 598,
+        "origin": [
+          56,
+          81
+        ],
+        "nativeOpaquePixels": 659,
+        "sha256": "80ef234f02582aa7287ed55bcb9d870d2319b39cf3697939d7ecbce5f15a4a76",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 48,
+        "h": 54,
+        "observedFrame": 599,
+        "origin": [
+          56,
+          81
+        ],
+        "nativeOpaquePixels": 822,
+        "sha256": "828eaa5128c5605062ef5f454d65740c799cc16a6ded0fa0d00a50ea32067390",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 192,
+      "h": 54,
+      "sha256": "a8c470b7a5b6cc5a1e5b5b63b19132db0c9d67e6a694fa343bc1ce63075e8c5f",
+      "nativeOpaquePixels": 1493,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-2",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 596,
+      "observedStableFrame": 599
+    },
+    "replay": {
+      "selector": 193,
+      "inputShift": 0,
+      "messageFrame": 610,
+      "displayHashes": {
+        "normal": "28790e0b8ff0f2c487c198675b532c5a7872275a33e5538f8708c0a6fc8020a6",
+        "partial-1": "6aea7ff0d17c9c80c7812bde86204adfd1ec847751e88afcf63e2ef7a5cf328b",
+        "partial-2": "cd533c24c13fc87b3e24efed8d2a7d6a5acaaf9a406aa56397ebf5d645fa7b77",
+        "joined": "f8c1bea638344953667c5013d1492f16c7d4033df7bcf8582c48758d8b2ff725"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          595,
+          "c056ffff"
+        ],
+        [
+          610,
+          "c056ffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 86
+  },
+  "monster-48-summon-48-b": {
+    "label": "Viceter — Reinforcements (Viceter-B appears)",
+    "monsterId": 48,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Viceter calls for reinforcements Viceter B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 32,
+        "h": 40,
+        "observedFrame": 2130,
+        "origin": [
+          152,
+          84
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 32,
+        "h": 40,
+        "observedFrame": 2131,
+        "origin": [
+          152,
+          84
+        ],
+        "nativeOpaquePixels": 446,
+        "sha256": "81795a74575e317b028418c0d65e056b89dd47cc3a2394fe8b616804bb8f31f8",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 64,
+      "h": 40,
+      "sha256": "d943a5ed1185d823c606d1b3cff94f8c5330d3e5bd39e9f7814b9540cf1412a6",
+      "nativeOpaquePixels": 446,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 2130,
+      "observedStableFrame": 2131
+    },
+    "replay": {
+      "selector": 50,
+      "inputShift": 9,
+      "messageFrame": 2148,
+      "displayHashes": {
+        "normal": "875606a9107f325f2c7db3adcd2645e1c4d76abd00b9e144ac689fe9056c03ec",
+        "joined": "5d448f7a67f17150201a870679523aa623aaa802c36a605ed69e81487f8133a8"
+      },
+      "stableCheckFrames": 19,
+      "enemyGroups": [
+        [
+          2129,
+          "30ffffff"
+        ],
+        [
+          2148,
+          "30ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 48
+  },
+  "monster-152-summon-152-b": {
+    "label": "Guzzle Ray — Reinforcements (Guzzle Ray-B appears)",
+    "monsterId": 152,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Guzzle Ray calls for reinforcements Guzzle Ray B appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 54,
+        "h": 38,
+        "observedFrame": 1463,
+        "origin": [
+          170,
+          89
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "f2a9630e7917f14f54264504d1f1cf7015deb917377451dc9eca1f0fc3757f05",
+        "framebufferMismatches": 0
+      },
+      "partial-1": {
+        "w": 54,
+        "h": 38,
+        "observedFrame": 1464,
+        "origin": [
+          170,
+          89
+        ],
+        "nativeOpaquePixels": 359,
+        "sha256": "bfe62323b13780c3feb95c3611988d80bf065e56b754bc88ea151cbf7c56a3a5",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 54,
+        "h": 38,
+        "observedFrame": 1465,
+        "origin": [
+          170,
+          89
+        ],
+        "nativeOpaquePixels": 644,
+        "sha256": "70cb0313fcad753abf95e9dcede154a4557f7102f67d1f0aadc6728d336dd383",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 162,
+      "h": 38,
+      "sha256": "eff7128d4ad71174e60f814f11f2657d4e6b9ac6fbdeb993f9757107739d887e",
+      "nativeOpaquePixels": 1003,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        },
+        {
+          "key": "partial-1",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 1463,
+      "observedStableFrame": 1465
+    },
+    "replay": {
+      "selector": 58,
+      "inputShift": 9,
+      "messageFrame": 1476,
+      "displayHashes": {
+        "normal": "49e707c4a6cf6d8f69c2738e317e53ee4ee56dcace754dda3211d2563f763422",
+        "partial-1": "ebbd59331a67aa554945211d8d1871f63b6562231484228dc2085fd64fed5fdc",
+        "joined": "3aac1906262b2f1c9155724fab345c856adadcd5a81be2f673b0efa6b976e23e"
+      },
+      "stableCheckFrames": 13,
+      "enemyGroups": [
+        [
+          1462,
+          "98ffffff"
+        ],
+        [
+          1476,
+          "98ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 152
+  },
+  "monster-97-summon-59": {
+    "label": "Master Necrodain — Reinforcements (Rogue Wisper appears)",
+    "monsterId": 97,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Master Necrodain calls for reinforcements appears",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 23,
+        "h": 44,
+        "observedFrame": 88,
+        "origin": [
+          168,
+          88
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "ffdeec7c4bc830dfc72ba21b75314c8f5351baa15e4a5d0ef1cd431f72eb829f",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 23,
+        "h": 44,
+        "observedFrame": 89,
+        "origin": [
+          168,
+          88
+        ],
+        "nativeOpaquePixels": 530,
+        "sha256": "f0b6ab4870a188822832d59f76ae33e77ce90a6bd12394f8cc07467383bde130",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 46,
+      "h": 44,
+      "sha256": "67e201b2ad3837c5eef21fa3c841013b0df8531b217b61e41b4deb5b60c0f86b",
+      "nativeOpaquePixels": 530,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 88,
+      "observedStableFrame": 89
+    },
+    "replay": {
+      "selector": 143,
+      "inputShift": 9,
+      "messageFrame": 107,
+      "displayHashes": {
+        "normal": "7cb8db0485aba46118e5df514c7d274c5276d84e84c66eb48a693facb5acbb1a",
+        "joined": "5731f877182b2921f9ee1fbde5e92051235815cd7c88ccbb25be3965c118c96f"
+      },
+      "stableCheckFrames": 20,
+      "enemyGroups": [
+        [
+          87,
+          "613bffff"
+        ],
+        [
+          107,
+          "613bffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 59
+  },
+  "monster-37-guard-37-b": {
+    "label": "Arrop — On guard (Arrop-B comes to help)",
+    "monsterId": 37,
+    "actionName": "On guard",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Arrop is on guard Arrop B comes to help",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 34,
+        "h": 37,
+        "observedFrame": 855,
+        "origin": [
+          149,
+          99
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "d38abba91eba9015f99ca2770cf88b4db9b66e8ff1ab1d89f636f37a330e0cd4",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 34,
+        "h": 37,
+        "observedFrame": 856,
+        "origin": [
+          149,
+          99
+        ],
+        "nativeOpaquePixels": 524,
+        "sha256": "bc0e5bdd448b1ede3102ffdca24235f136dd1e863efedfbb1fd53583f9f76d94",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 68,
+      "h": 37,
+      "sha256": "0c6f39ca75a222f033e562b9fa605f204c59c8f2e355a88fc22bc7a79c51e9d4",
+      "nativeOpaquePixels": 524,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 855,
+      "observedStableFrame": 856
+    },
+    "replay": {
+      "selector": 43,
+      "inputShift": 0,
+      "messageFrame": 875,
+      "displayHashes": {
+        "normal": "fd109b6d226d263eca5ece3ccf35e62dd133ef2395f09adf48af815f46f6cc63",
+        "joined": "925f59af887ada43d062246054e642f10b7023d9f71b8422698a39e41d6056fb"
+      },
+      "stableCheckFrames": 21,
+      "enemyGroups": [
+        [
+          854,
+          "25ffffff"
+        ],
+        [
+          875,
+          "25ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 37
+  },
+  "monster-71-guard-71-b": {
+    "label": "Grislysaber — On guard (Grislysaber-B comes to help)",
+    "monsterId": 71,
+    "actionName": "On guard",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Grislysaber is on guard Grislysaber B comes to help",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 37,
+        "h": 40,
+        "observedFrame": 605,
+        "origin": [
+          162,
+          90
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "933b47f7ab85e719e17fec8fb6005a2aa0301ea9bb2a4108df4bdaaae6eb7368",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 37,
+        "h": 40,
+        "observedFrame": 606,
+        "origin": [
+          162,
+          90
+        ],
+        "nativeOpaquePixels": 491,
+        "sha256": "d03dd328a0a2ce5791e68b79144e346b460bcda3dd28671b64933bcc3f212dc7",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 74,
+      "h": 40,
+      "sha256": "dca5c2b7553902bc14738754bb9d473fcae36003822468f7e9df5be911504eff",
+      "nativeOpaquePixels": 491,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 605,
+      "observedStableFrame": 606
+    },
+    "replay": {
+      "selector": 54,
+      "inputShift": 0,
+      "messageFrame": 630,
+      "displayHashes": {
+        "normal": "d384779628aa8b46b67e017a314e2154af5fb4ada26a16a546a7adff201a05c6",
+        "joined": "12de0e5458326f775b53a86fad7ca1669feeefcd54badf476f941d8cad70d3b5"
+      },
+      "stableCheckFrames": 26,
+      "enemyGroups": [
+        [
+          604,
+          "47ffffff"
+        ],
+        [
+          630,
+          "47ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 71
+  },
+  "monster-64-guard-64-b": {
+    "label": "Mantam — On guard (Mantam-B comes to help)",
+    "monsterId": 64,
+    "actionName": "On guard",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Mantam is on guard Mantam B comes to help",
+    "finalFrame": "joined",
+    "frames": {
+      "normal": {
+        "w": 40,
+        "h": 48,
+        "observedFrame": 1190,
+        "origin": [
+          160,
+          81
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "f6e28ad1753237d42be72be187a88f09a269097eeda24bcf12908db6bd361246",
+        "framebufferMismatches": 0
+      },
+      "joined": {
+        "w": 40,
+        "h": 48,
+        "observedFrame": 1191,
+        "origin": [
+          160,
+          81
+        ],
+        "nativeOpaquePixels": 823,
+        "sha256": "4b6ceaf833572c158560c88fdf519ec432a8663f1240f0614bf4a458acf28058",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 80,
+      "h": 48,
+      "sha256": "859a24e1bdc4fa42b96c7996090a2ae15fd3ce997124da752fd619671a8e1b74",
+      "nativeOpaquePixels": 823,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 1
+        }
+      ],
+      "observedStart": 1190,
+      "observedStableFrame": 1191
+    },
+    "replay": {
+      "selector": 101,
+      "inputShift": 9,
+      "messageFrame": 1210,
+      "displayHashes": {
+        "normal": "97484674866a77088c09958a96064cbfe74382dc39932ce11cfa4f3f15a35956",
+        "joined": "0ce4014ff0cb618b21a598402b59ad71c43855dd4d8c6e7a3c13a15586502a66"
+      },
+      "stableCheckFrames": 21,
+      "enemyGroups": [
+        [
+          1189,
+          "40ffffff"
+        ],
+        [
+          1210,
+          "40ffffff"
+        ]
+      ]
+    },
+    "arrivingMonsterId": 64
+  },
+  "monster-149-call-no-arrival": {
+    "label": "Sea Worm — Reinforcements (no ally arrives)",
+    "monsterId": 149,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Sea Worm A calls for reinforcements But nothing happens",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 2397,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+        "framebufferMismatches": 0
+      },
+      "message": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 2430,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 438,
+        "sha256": "fd8278540b3a2b5001a5894960ceb2c7910a44c511cb728fbecc53f28e259a64",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 160,
+      "h": 16,
+      "sha256": "c04444219c862de140330325972cbfd2e6ba6fd9eda857b22fcdb510a41da94e",
+      "nativeOpaquePixels": 438,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 33
+        },
+        {
+          "key": "message",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 2397,
+      "observedStableFrame": 2447
+    },
+    "replay": {
+      "selector": 87,
+      "inputShift": 0,
+      "messageFrame": 2430,
+      "displayHashes": {
+        "normal": "875606a9107f325f2c7db3adcd2645e1c4d76abd00b9e144ac689fe9056c03ec",
+        "message": "e0bcb360f27ba809d1d37b4564a7162f23fdee5c42acc8b09048839046eb3886"
+      },
+      "stableCheckFrames": 2,
+      "enemyGroups": [
+        [
+          2396,
+          "95ffffff"
+        ],
+        [
+          2430,
+          "95ffffff"
+        ]
+      ],
+      "enemyField": {
+        "box": [
+          0,
+          80,
+          256,
+          64
+        ],
+        "sha256": "221227a7297ac2f4c3d13954b56d3a36ad2f312715af1b1ae4665dee43e83b77"
+      }
+    }
+  },
+  "monster-48-call-no-arrival": {
+    "label": "Viceter — Reinforcements (no ally arrives)",
+    "monsterId": 48,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Viceter A calls for reinforcements But nothing happens",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 3186,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+        "framebufferMismatches": 0
+      },
+      "message": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 3220,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 438,
+        "sha256": "fd8278540b3a2b5001a5894960ceb2c7910a44c511cb728fbecc53f28e259a64",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 160,
+      "h": 16,
+      "sha256": "c04444219c862de140330325972cbfd2e6ba6fd9eda857b22fcdb510a41da94e",
+      "nativeOpaquePixels": 438,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 34
+        },
+        {
+          "key": "message",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 3186,
+      "observedStableFrame": 3237
+    },
+    "replay": {
+      "selector": 50,
+      "inputShift": 9,
+      "messageFrame": 3220,
+      "displayHashes": {
+        "normal": "875606a9107f325f2c7db3adcd2645e1c4d76abd00b9e144ac689fe9056c03ec",
+        "message": "e0bcb360f27ba809d1d37b4564a7162f23fdee5c42acc8b09048839046eb3886"
+      },
+      "stableCheckFrames": 2,
+      "enemyGroups": [
+        [
+          3185,
+          "30ffffff"
+        ],
+        [
+          3220,
+          "30ffffff"
+        ]
+      ],
+      "enemyField": {
+        "box": [
+          0,
+          80,
+          256,
+          64
+        ],
+        "sha256": "7099bd5e7e0383d76a56a79062f4d3b3d9649c29683e39fb1fca9e87a048260c"
+      }
+    }
+  },
+  "monster-152-call-no-arrival": {
+    "label": "Guzzle Ray — Reinforcements (no ally arrives)",
+    "monsterId": 152,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Guzzle Ray C calls for reinforcements But nothing happens",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 2479,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+        "framebufferMismatches": 0
+      },
+      "message": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 2519,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 438,
+        "sha256": "fd8278540b3a2b5001a5894960ceb2c7910a44c511cb728fbecc53f28e259a64",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 160,
+      "h": 16,
+      "sha256": "c04444219c862de140330325972cbfd2e6ba6fd9eda857b22fcdb510a41da94e",
+      "nativeOpaquePixels": 438,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 40
+        },
+        {
+          "key": "message",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 2479,
+      "observedStableFrame": 2536
+    },
+    "replay": {
+      "selector": 58,
+      "inputShift": 9,
+      "messageFrame": 2519,
+      "displayHashes": {
+        "normal": "875606a9107f325f2c7db3adcd2645e1c4d76abd00b9e144ac689fe9056c03ec",
+        "message": "e0bcb360f27ba809d1d37b4564a7162f23fdee5c42acc8b09048839046eb3886"
+      },
+      "stableCheckFrames": 2,
+      "enemyGroups": [
+        [
+          2478,
+          "98ffffff"
+        ],
+        [
+          2519,
+          "98ffffff"
+        ]
+      ],
+      "enemyField": {
+        "box": [
+          0,
+          80,
+          256,
+          64
+        ],
+        "sha256": "b61cfb3c2c742899ed4d988b0f880afe65e3955b6d065e251832ebf54e338893"
+      }
+    }
+  },
+  "monster-132-call-no-arrival": {
+    "label": "Leaping Maskan — Reinforcements (no ally arrives)",
+    "monsterId": 132,
+    "actionName": "Reinforcements",
+    "nativeActionKind": "summon",
+    "effect": "outcome",
+    "nativeActionMessage": "Leaping Maskan B calls for reinforcements But nothing happens",
+    "finalFrame": "normal",
+    "frames": {
+      "normal": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 684,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 0,
+        "sha256": "a11937f356a9b0ba592c82f5290bac8016cb33a3f9bc68d3490147c158ebb10d",
+        "framebufferMismatches": 0
+      },
+      "message": {
+        "w": 160,
+        "h": 8,
+        "observedFrame": 718,
+        "origin": [
+          32,
+          168
+        ],
+        "nativeOpaquePixels": 438,
+        "sha256": "fd8278540b3a2b5001a5894960ceb2c7910a44c511cb728fbecc53f28e259a64",
+        "framebufferMismatches": 0
+      }
+    },
+    "sheet": {
+      "w": 160,
+      "h": 16,
+      "sha256": "c04444219c862de140330325972cbfd2e6ba6fd9eda857b22fcdb510a41da94e",
+      "nativeOpaquePixels": 438,
+      "framebufferMismatches": 0,
+      "timeline": [
+        {
+          "key": "normal",
+          "durationFrames": 34
+        },
+        {
+          "key": "message",
+          "durationFrames": 17
+        }
+      ],
+      "observedStart": 684,
+      "observedStableFrame": 735
+    },
+    "replay": {
+      "selector": 152,
+      "inputShift": 9,
+      "messageFrame": 718,
+      "displayHashes": {
+        "normal": "875606a9107f325f2c7db3adcd2645e1c4d76abd00b9e144ac689fe9056c03ec",
+        "message": "e0bcb360f27ba809d1d37b4564a7162f23fdee5c42acc8b09048839046eb3886"
+      },
+      "stableCheckFrames": 2,
+      "enemyGroups": [
+        [
+          683,
+          "84ffffff"
+        ],
+        [
+          718,
+          "84ffffff"
+        ]
+      ],
+      "enemyField": {
+        "box": [
+          0,
+          80,
+          256,
+          64
+        ],
+        "sha256": "9d12e5e617222c71a6b14ebe7ac582445e03630088723753d9ef8b6f3f09e6b8"
+      }
+    }
+  }
+}

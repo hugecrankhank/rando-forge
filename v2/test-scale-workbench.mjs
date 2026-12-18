@@ -50,6 +50,22 @@ async function uiTest(core,ui,html,crossCore,cross,artist){
  await $("scale-delete-project").fire("click");ok(saved.size===0&&$("scale-tools").hidden,"project deletion isolated");
  const high={w:128,h:128,scale:8,rgba:new Uint8ClampedArray(128*128*4)};high.rgba.set([1,2,3,255],0);await window.ForgeScaleEditor.start(meta,base,[high],8);
  ok($("scale-canvas").width===128&&pixel().join(",")==="1,2,3,255","original 8x imported at actual resolution");
+ // Large boss poses legitimately omit 20x under the 1280-pixel cap.
+ const large={w:97,h:59,rgba:new Uint8ClampedArray(97*59*4)};
+ large.rgba.set([91,18,45,255],0);
+ const boss={sourceGame:"mmx3",targetGame:"mmx3",item:"large-boss-fixture",display:"tracker"};
+ await window.ForgeScaleEditor.start(boss,large,[],1);
+ ok($("scale-canvas").width===97,"large base pose opens");
+ await tab(10);ok($("scale-canvas").width===970,"large 10x resolution allowed");
+ await tab(20);ok($("scale-canvas").width===970,"over-limit 20x unavailable");
+ $("scale-color").value="#00ff40";$("scale-alpha").value="255";
+ await $("scale-canvas").fire("pointerdown",{button:0,clientX:0,clientY:0,pointerId:1});await $("scale-canvas").fire("pointerup");await drain();
+ await $("scale-zip").fire("click");const bigZip=lastDownload.blob;
+ await $("scale-reset").fire("click");ok(pixel()[0]===91,"large scale reset");
+ $("scale-restore-zip").files=[bigZip];await $("scale-restore-zip").fire("change");
+ ok($("scale-status").textContent.includes("Restored"),"large ZIP restore with permitted subset");
+ await tab(10);ok(pixel().join(",")==="0,255,64,255","large 10x edit survived ZIP restore");
+ await tab(1);ok(pixel().join(",")==="91,18,45,255","large base unchanged");
  return n;
 }
 console.log("Passed "+await uiTest(...["scale-core.js","scale-workbench.js","index.html","core.js","cross.js","artist-core.js"].map(read))+" simulated multi-resolution editing, export and restore assertions.");
