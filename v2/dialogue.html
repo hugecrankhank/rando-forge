@@ -160,7 +160,7 @@ async function makeJP(){
   const jp=el('language').value==='jp', bilingual=el('english').checked;
   el('namehelp').textContent=(bilingual?
     'A–Z, a–z, digits, punctuation, hiragana and katakana. ':'Original four-character keyboard. ')+
-    (jp?'Keep Japanese dialogue. It uses the first four characters of your name. USA edits are excluded.':
+    (jp?'Keep Japanese dialogue. Text wraps to fit your name. USA edits are excluded.':
     'English dialogue uses uppercase and reserves up to 12 cells for names. Some choices are shortened. Other menus and credits keep their original language.');
   el('mapping').hidden=jp;
   if(!jp&&!game){el('jpstatus').textContent='Open a USA ROM to convert dialogue, or select Japanese to keep the original script.';return;}
@@ -171,7 +171,7 @@ async function makeJP(){
     if(turn!==revision)return;
     ready=built;
     el('exportjp').disabled=false;el('mapping').disabled=jp;
-    el('jpstatus').textContent=jp?(bilingual?'Original Japanese script with bilingual names.':'Unchanged Japanese ROM.'):'397 records ready · 395 game slots + 2 USA-only records · '+built.modified+' USA edits. Review the converted lines below.';
+    el('jpstatus').textContent=jp?(bilingual?'Japanese dialogue ready · 62 messages adapt to names up to 12 characters. The two start menus use a shorter home label.':'Unchanged Japanese ROM.'):'397 records ready · 395 game slots + 2 USA-only records · '+built.modified+' USA edits. Review the converted lines below.';
     jpPreview();
   }catch(e){if(turn===revision)el('jpstatus').textContent=e.message;}
 }
