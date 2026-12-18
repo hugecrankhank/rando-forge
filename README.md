@@ -60,7 +60,7 @@ Dragon Warrior combat animation previews play the observed non-looping effects, 
 
 Drop or paste a file anywhere on the page. Exports open straight in YY-CHR (`.chr`) and Aseprite (indexed PNG with the console palette). Your last session is kept in this browser, and the app works offline once loaded (it can be installed like an app).
 
-Everything runs in your browser. Files never leave your computer.
+Editing and ROM extraction run locally. In **Artist tools → Upload pickup art to Cloudflare**, sign in with the owner email, pick the game and tier, then choose a PNG. The uploader writes the selected file and its checksum entry to the private R2 item-art pack.
 
 **Use it:** https://rando-forge.pages.dev/
 
