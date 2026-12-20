@@ -270,3 +270,20 @@ body[data-workspace=quick] #status,body.choosing #status{display:none}
 .brush-row{gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.brush-row select{min-width:70px}
 .layers-list{display:grid;gap:3px;margin:6px 0}.layer-row{display:flex;gap:4px;align-items:stretch}.layer-row button{min-height:32px}.layer-eye{width:40px;flex:none}.layer-name{flex:1;text-align:left}.layer-row.active .layer-name{border-color:var(--gold);color:var(--gold)}
 #tiled-preview{image-rendering:pixelated;background:repeating-conic-gradient(#222 0 25%,#2b2b2b 0 50%) 0 0/16px 16px;border-radius:6px;max-width:100%}
+/* Characters (sm-characters.js) */
+#workspace-chars .toolbar{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));background:transparent;border:none;padding:0;margin:0}
+#workspace-chars .ch-wide{grid-column:span 2}
+#workspace-chars h3{margin:6px 0 0;font-size:15px;color:var(--gold)}
+#workspace-chars label.btn{display:inline-flex;align-items:center;justify-content:center;flex:1;border:1px solid var(--line);border-radius:7px;background:#1b222c;padding:9px 10px;color:var(--ink);font-size:15px;cursor:pointer}
+.ch-status{color:var(--accent);font-size:13px;min-height:20px}.ch-status.bad{color:#ff9b9b}
+.ch-stage{background:repeating-conic-gradient(#1b222c 0 25%,#2a313c 0 50%) 0/16px 16px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;padding:12px;min-height:200px;overflow:auto}
+.ch-stage canvas{max-width:none}
+#ch-frame{flex:1;min-width:120px}
+.ch-pal{display:flex;flex-wrap:wrap;gap:4px}.ch-pal span{width:22px;height:22px;border-radius:4px;border:1px solid #ffffff30}
+.ch-lib-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:460px;overflow:auto;padding:2px}
+.ch-lib-item{display:flex;gap:9px;align-items:center;text-align:left;padding:6px}
+.ch-lib-item img{width:44px;height:58px;object-fit:contain;image-rendering:pixelated;background:#0b0e12;border-radius:5px;flex:none}
+.ch-lib-item span{display:grid;min-width:0}.ch-lib-item strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-lib-item small{color:var(--muted);font-size:11px}
+@media(max-width:650px){#workspace-chars .ch-wide{grid-column:auto}}
+.ch-lib-item canvas{width:44px;height:58px;object-fit:contain;image-rendering:pixelated;background:#0b0e12;border-radius:5px;flex:none}
+#ch-lib summary .section-note{margin-left:10px;font-weight:400}
