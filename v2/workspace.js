@@ -1,12 +1,13 @@
 (function workspace(){
 "use strict";
-const $=id=>document.getElementById(id), modes=["quick","artist","extract","editor","explorer"].filter(m=>$("workspace-"+m)&&$("mode-"+m)), key="sprite-forge-v2-workspace";
+const $=id=>document.getElementById(id), modes=["quick","artist","extract","editor","explorer","chars"].filter(m=>$("workspace-"+m)&&$("mode-"+m)), key="sprite-forge-v2-workspace";
 const tips={
  quick:"Convert a single sprite SNES ⇄ NES, paste it into an .nes or .chr file, or round-trip a tile sheet through Aseprite.",
  artist:"Import originals, browse the collection and open a sprite in the editor. Nothing here edits a ROM.",
  extract:"Choose the extraction or import tool you need. ROM replacement is optional; the original file is never overwritten.",
  explorer:"Browse ROM and graphics dump tiles, assemble sprites, and export frames without writing to the ROM.",
- editor:"Convert and edit the current sprite, then save a draft or export. Artwork masters and source ROMs remain unchanged."
+ editor:"Convert and edit the current sprite, then save a draft or export. Artwork masters and source ROMs remain unchanged.",
+ chars:"Super Metroid’s Samus, pose by pose, from your own ROM: the game’s own or any sprite. Export sheets, strips or Aseprite files."
 };
 let current="artist";
 function show(mode,{scroll=true,remember=true}={}){
@@ -16,7 +17,7 @@ function show(mode,{scroll=true,remember=true}={}){
    $("mode-"+name).setAttribute("aria-pressed",String(name===mode));
  }
  const settings=$("project-settings");
- settings.hidden=mode==="artist"||mode==="quick"||mode==="explorer";
+ settings.hidden=mode==="artist"||mode==="quick"||mode==="explorer"||mode==="chars";
  // Basic extraction does not need project settings; advanced import opens
  // them below. Keep the current sprite and all tool input state on switches.
  if(mode==="editor")settings.open=true;
