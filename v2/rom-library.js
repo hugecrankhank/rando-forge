@@ -40,5 +40,11 @@ $("rom-forget-all").addEventListener("click",async()=>{for(const r of await all(
 async function restore(){if(!window.ForgeNative)return setTimeout(restore,200);restoring=true;
   try{for(const side of ["src","dst"]){const h=pref[side];if(!h)continue;const r=await get(h);if(r&&!window.ForgeNative.loaded(side))await window.ForgeNative.load(side,new File([r.bytes],r.name))}}catch(e){}finally{restoring=false}draw()}
 window.ForgeROMs=Object.freeze({loaded,use,list:all});
-draw();restore();
+draw();
+// This script is deferred but precedes the named-artwork readers and emulator.
+// IndexedDB can resolve before the remaining deferred scripts execute. Restore
+// only after DOMContentLoaded, otherwise a named-only ROM can be rejected by
+// the fixed-size native reader with no fallback available.
+if(document.readyState==="complete")restore();
+else window.addEventListener("DOMContentLoaded",restore,{once:true});
 })();

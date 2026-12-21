@@ -139,6 +139,13 @@ try:
             assert page.locator("#scale-caption").inner_text().startswith("animations-")
             page.locator("#editor-back-extract").click()
             assert page.locator("#native-src-item").is_enabled()
+            # Bigger art creates an unsaved project, so the app correctly
+            # warns on reload. This disposable test explicitly discards it;
+            # never auto-discard a user's real artwork.
+            def confirm_reload(dialog):
+                if dialog.type=="beforeunload": dialog.accept()
+                else: dialog.dismiss()
+            page.on("dialog",confirm_reload)
             # Reload retained source and select it again from the ROM shelf.
             page.reload(wait_until="load")
             page.locator("#mode-extract").click()
