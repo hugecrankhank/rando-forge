@@ -90,6 +90,7 @@ async function load(file,game){
      $("game").value=identified.game;
      $("native-title").textContent=ForgeCross.profiles[identified.game].name+" · named ROM artwork";
      $("native-art").hidden=false;
+     $("native-discover").hidden=!ForgeCross.profiles[identified.game].nes;
    }
  }
  const metroid=typeof ForgeMetroidBosses!=="undefined" && ForgeMetroidBosses.supports(bytes);
@@ -108,7 +109,7 @@ function clearNamed(){
  cancelNamedPlayback();$("native-play").hidden=$("native-phase-play").hidden=$("native-sheet").hidden=true;
  namedSource=null;namedAssets=[];namedGroup=[];namedRanges=[];
  $("native-asset").replaceChildren();$("native-group").replaceChildren();
- $("native-art").hidden=$("native-results").hidden=true;
+ $("native-art").hidden=$("native-results").hidden=$("native-discover").hidden=true;
  $("native-read").disabled=false;$("native-message").textContent="";
 }
 function selectedNamed(){return namedGroup[Number($("native-asset").value)]}
@@ -196,6 +197,16 @@ async function readNamed(){
 }
 if(typeof ForgeHubROMArt!=="undefined"){
  on("native-read",readNamed);
+ on("native-discover",async()=>{
+   const source=namedSource, token=loadToken;
+   if(!source||!ForgeCross.profiles[source.game]?.nes)throw Error("Choose a recognized NES source.");
+   if(!window.ForgeNESRuntime?.openROM||!window.ForgeWorkspace?.open)throw Error("NES runtime discovery did not initialize. Reload the page.");
+   $("native-discover").disabled=true;cancelNamedPlayback();
+   try{
+     const opened=await window.ForgeNESRuntime.openROM(source.file.slice(),source.game);
+     if(opened&&token===loadToken)window.ForgeWorkspace.open("nd-panel","extract");
+   }finally{$("native-discover").disabled=false;}
+ });
  on("native-page",chooseNamedPage,"change");on("native-group",chooseNamedGroup,"change");on("native-asset",previewNamed,"change");
  on("native-sheet",previewNamed);
  function animationFrame(image,f){
