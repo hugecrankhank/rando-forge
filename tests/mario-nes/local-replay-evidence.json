@@ -634,6 +634,78 @@
           },
           "distinctFrames": 2,
           "observedFrames": 18
+        },
+        {
+          "category": "Items",
+          "name": "Starman from World 1-1 brick",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "59113f3ad7e8db49481717b8379812e28c5c24a8662affeb47ce2763001636cf",
+          "sourceFrame": 2431,
+          "matched": 122,
+          "opaque": 122,
+          "paletteIndices": [
+            34,
+            55,
+            39,
+            22,
+            15,
+            26,
+            48,
+            39,
+            15,
+            22,
+            48,
+            39,
+            15,
+            15,
+            54,
+            23
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Starman bouncing and palette cycling",
+          "width": 64,
+          "height": 16,
+          "pixelSHA256": "e0644343ffbf60a619843aa9f860ba71cd5a6f915230fab4901647028f497a7f",
+          "startFrame": 2432,
+          "endFrame": 2447,
+          "matched": 1952,
+          "opaque": 1952,
+          "screenBounds": {
+            "startX": 127,
+            "startY": 111,
+            "endX": 142,
+            "endY": 89,
+            "minY": 89,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 4,
+          "observedFrames": 16
+        },
+        {
+          "category": "Animations",
+          "name": "Invincible Fire Mario running right",
+          "width": 128,
+          "height": 64,
+          "pixelSHA256": "6b62f556a19ecf7d5107034cb859b2502de7629676e8cd01056363798c995eb0",
+          "startFrame": 2508,
+          "endFrame": 2527,
+          "matched": 6297,
+          "opaque": 6297,
+          "screenBounds": {
+            "startX": 115,
+            "startY": 177,
+            "endX": 115,
+            "endY": 177,
+            "minY": 177,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 11,
+          "observedFrames": 20
         }
       ],
       "hankulator": {
@@ -644,158 +716,236 @@
           "screenOffset": 6,
           "paletteRGBDistance": 125
         },
-        "routes": 9,
+        "routes": 10,
         "entries": [
           {
-            "name": "Fire Mario jumping right",
+            "name": "Invincible Fire Mario running right",
             "group": "Animations",
-            "distinctFrames": 2,
-            "matchedFrames": 2,
+            "distinctFrames": 11,
+            "matchedFrames": 11,
             "frames": [
               {
-                "pixelSHA256": "06256be5ffe9f66403fbaedfe059a5eb72d446eadae35ded4df2cf3ecc2c870b",
+                "pixelSHA256": "5ecebd4ff607d74d15007f6507e934f3d151f3bbcae9087c96935ebd2fab5e5c",
                 "match": {
-                  "sourceFrame": 2265,
-                  "hankulatorFrame": 2262,
-                  "x": 62,
-                  "y": 169,
-                  "dx": -2,
-                  "dy": 0,
-                  "opaquePixels": 353,
-                  "frameSHA256": "c39881521e7327ac9f77e347a3e754e7165abeb4f434a4c31b347816f2fd8e17"
-                }
-              },
-              {
-                "pixelSHA256": "7b7bfb044725ba8eb9de05dbfb0b5555e8fa443feca1daad79ffbd7e5c384796",
-                "match": {
-                  "sourceFrame": 2266,
-                  "hankulatorFrame": 2266,
-                  "x": 65,
-                  "y": 165,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 371,
-                  "frameSHA256": "dee42b1621a0b3c10c731766795fdb5879f62d68f5d2e71a04b5648975466070"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Fire Mario walking right",
-            "group": "Animations",
-            "distinctFrames": 4,
-            "matchedFrames": 4,
-            "frames": [
-              {
-                "pixelSHA256": "5cfff18805c9ec8e8a18142c585f22aa012d2bb5049d7ff3150171ecc3f19f68",
-                "match": {
-                  "sourceFrame": 2245,
-                  "hankulatorFrame": 2242,
-                  "x": 57,
-                  "y": 169,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 353,
-                  "frameSHA256": "b9563e7dac398a2739a1d6e2712ecf0db111904dc58236652571c2022b8b0d18"
-                }
-              },
-              {
-                "pixelSHA256": "5e5c29ca28918d403105891e00bc28fa1b6c5cbd9312b9ab7c4196e4973596b5",
-                "match": {
-                  "sourceFrame": 2246,
-                  "hankulatorFrame": 2246,
-                  "x": 57,
+                  "sourceFrame": 2508,
+                  "hankulatorFrame": 2507,
+                  "x": 115,
                   "y": 169,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 310,
-                  "frameSHA256": "bd0d37376f0524fad7c53172dda6e1b6a6738122c28cd5455bd9de25adec46ff"
+                  "frameSHA256": "95a4eac31b0741f4384109c0ba2b75de71178b3a726a41c715bc480579b6f592"
                 }
               },
               {
                 "pixelSHA256": "7ae2bb8925ce68a0a94f38273c6a2a9b0ca4f9e949a25815a929213eefbedcc1",
                 "match": {
-                  "sourceFrame": 2253,
-                  "hankulatorFrame": 2253,
-                  "x": 58,
+                  "sourceFrame": 2509,
+                  "hankulatorFrame": 2509,
+                  "x": 115,
                   "y": 169,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 287,
-                  "frameSHA256": "f52f1cbd58282ffb536eae3d99c4eaac484f05877ab1c194b317e89af7c752b3"
+                  "frameSHA256": "33e9c02df06bae3f76112bfc45de32719aa94d0d2f31e99467f79ec0fdf7987d"
+                }
+              },
+              {
+                "pixelSHA256": "595b8b7f40645c17affa42db020498f34ad440ab14b922d606a0ea9ea2c86f67",
+                "match": {
+                  "sourceFrame": 2511,
+                  "hankulatorFrame": 2511,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "6ee6cbb2dbf93a6db3356c64f97522e544815911eca33e010006d3af1ac24311"
+                }
+              },
+              {
+                "pixelSHA256": "fd0f9d0a50fdfda4494cc27446ecb2f1ac99594bd985ef0ae43da79d359e3dcd",
+                "match": {
+                  "sourceFrame": 2513,
+                  "hankulatorFrame": 2513,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "0f9c72f61879886b07f49b4e92045299a105ef6b3ebd4470647163f37283cd12"
+                }
+              },
+              {
+                "pixelSHA256": "eb5185c11a0bb09ede838def70c818a6c523bb8a3483912379b77523cefbd35f",
+                "match": {
+                  "sourceFrame": 2515,
+                  "hankulatorFrame": 2515,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "0fa40d851d512284ab29019616529faae7ee2ce6e721b7d9d3f620340ad56f23"
                 }
               },
               {
                 "pixelSHA256": "06256be5ffe9f66403fbaedfe059a5eb72d446eadae35ded4df2cf3ecc2c870b",
                 "match": {
-                  "sourceFrame": 2260,
-                  "hankulatorFrame": 2260,
-                  "x": 61,
+                  "sourceFrame": 2517,
+                  "hankulatorFrame": 2517,
+                  "x": 115,
                   "y": 169,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 353,
-                  "frameSHA256": "50211774607737bb2332583364578e214fabb8596a6db86da3305c56b60f53af"
+                  "frameSHA256": "41663c7a3b20a72ce522dcbb1494e95828470b02d04c510fe64a9e8e17612cb3"
+                }
+              },
+              {
+                "pixelSHA256": "40c30e967fa934617bc5fec0a307df060b1e6810331323eb0806bb6575520479",
+                "match": {
+                  "sourceFrame": 2519,
+                  "hankulatorFrame": 2519,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "a38d040fd475bc8d102a0ed3a8b12405cd41bb8cef82b7f9bcb8ba99a511debb"
+                }
+              },
+              {
+                "pixelSHA256": "79e416d6066676352ce65366a7571d31e584e7096039397f053eab8592c4de65",
+                "match": {
+                  "sourceFrame": 2521,
+                  "hankulatorFrame": 2521,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "5de5dfbca37b1f0d4844944fef3ca6ffdb880cd359e84aef9fb295c807c56f87"
+                }
+              },
+              {
+                "pixelSHA256": "cb440fc27c9f56d39076b81f83493c01c9597e2312386c520e80ae65366505ff",
+                "match": {
+                  "sourceFrame": 2523,
+                  "hankulatorFrame": 2523,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "4fa8e79305d0d3ca155681289313f8123d77c344ac787f332865965bbfda14d5"
+                }
+              },
+              {
+                "pixelSHA256": "5e5c29ca28918d403105891e00bc28fa1b6c5cbd9312b9ab7c4196e4973596b5",
+                "match": {
+                  "sourceFrame": 2525,
+                  "hankulatorFrame": 2525,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "ee28e9d5b5655da28f16c28acaca5d324c72bfbc2ecf54e9512d9c6a0f690efe"
+                }
+              },
+              {
+                "pixelSHA256": "b4857f3cf62706d7fc8ba502dea27f53014687d9141e11f6211fa04e469f4c63",
+                "match": {
+                  "sourceFrame": 2527,
+                  "hankulatorFrame": 2527,
+                  "x": 115,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "1df8419a5f2c1870d34d09a36582159576067112b80aa98ae891e7df93ad8542"
                 }
               }
             ]
           },
           {
-            "name": "Fire Mario walking left",
+            "name": "Starman bouncing and palette cycling",
             "group": "Animations",
             "distinctFrames": 4,
             "matchedFrames": 4,
             "frames": [
               {
-                "pixelSHA256": "b38bf774684772d54d00c09dc726be71f37445b1fd90c0aef61613e91a59ce15",
+                "pixelSHA256": "0fabe278bf1e1fdda4a78d40835e5fbed11b59068e5253588372f3ea2d74b240",
                 "match": {
-                  "sourceFrame": 2190,
-                  "hankulatorFrame": 2187,
-                  "x": 91,
-                  "y": 169,
+                  "sourceFrame": 2432,
+                  "hankulatorFrame": 2432,
+                  "x": 127,
+                  "y": 103,
                   "dx": 0,
                   "dy": 0,
-                  "opaquePixels": 372,
-                  "frameSHA256": "d06535363dd895ce9f440483c20000c507e5ec8713f2276b6fee2a38eecb13d2"
+                  "opaquePixels": 122,
+                  "frameSHA256": "18a1c44a9b3bcd547587ae8f089d85d44e637aae9770a1f2a16582fffdb921ec"
                 }
               },
               {
-                "pixelSHA256": "5cfff18805c9ec8e8a18142c585f22aa012d2bb5049d7ff3150171ecc3f19f68",
+                "pixelSHA256": "d953bdb82eea1c4f86e86bb9ae2bc30fdf174b7d70c0d3d8782fdd1b8d1e57f7",
                 "match": {
-                  "sourceFrame": 2191,
-                  "hankulatorFrame": 2191,
-                  "x": 91,
-                  "y": 169,
+                  "sourceFrame": 2434,
+                  "hankulatorFrame": 2434,
+                  "x": 129,
+                  "y": 98,
                   "dx": 0,
                   "dy": 0,
-                  "opaquePixels": 353,
-                  "frameSHA256": "5e47d11d91239eef68949d9082fa75b92631256b4c6cd50e78c91d7ddca96966"
+                  "opaquePixels": 122,
+                  "frameSHA256": "383d36ffd5891cfd7f97a489944b4e3d59b31722d7b1dcdfd2a5c59ca2d1bf75"
                 }
               },
               {
-                "pixelSHA256": "8a37c9408ae93a79e08c794d3e702ace49e31a49da45c0a512d2d00f7ada2004",
+                "pixelSHA256": "3b026328613684655d59ae88c657b0be55b13ce20b2ca39465e6f6b1e5e51af2",
                 "match": {
-                  "sourceFrame": 2192,
-                  "hankulatorFrame": 2192,
-                  "x": 91,
-                  "y": 169,
+                  "sourceFrame": 2436,
+                  "hankulatorFrame": 2436,
+                  "x": 131,
+                  "y": 94,
                   "dx": 0,
                   "dy": 0,
-                  "opaquePixels": 310,
-                  "frameSHA256": "deac9091c87e7daef3f80ad0832d65768a2786b3ad87fe127a398f71bab8af39"
+                  "opaquePixels": 122,
+                  "frameSHA256": "5c1511924eff66c6d928b7edb2217be52f9fdae01af135ef36cb208ba82e964a"
                 }
               },
               {
-                "pixelSHA256": "35432ce8ee372e6d6150cbc3c0f2c5cd87d3b8157d7ff7c3165d8d06ba4e490f",
+                "pixelSHA256": "59113f3ad7e8db49481717b8379812e28c5c24a8662affeb47ce2763001636cf",
                 "match": {
-                  "sourceFrame": 2199,
-                  "hankulatorFrame": 2199,
-                  "x": 89,
-                  "y": 169,
+                  "sourceFrame": 2438,
+                  "hankulatorFrame": 2438,
+                  "x": 133,
+                  "y": 91,
                   "dx": 0,
                   "dy": 0,
-                  "opaquePixels": 287,
-                  "frameSHA256": "6b233ffffba553bc1fc45ebbfdaaa34623d86fca8db7f4a8d65c58861ec512f5"
+                  "opaquePixels": 122,
+                  "frameSHA256": "9794f3f703cab26db7fff1a14870ed19f3bc11cc015b8cf97d6f96338b5178dc"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Starman from World 1-1 brick",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "59113f3ad7e8db49481717b8379812e28c5c24a8662affeb47ce2763001636cf",
+                "match": {
+                  "sourceFrame": 2431,
+                  "hankulatorFrame": 2430,
+                  "x": 125,
+                  "y": 107,
+                  "dx": -1,
+                  "dy": 2,
+                  "opaquePixels": 122,
+                  "frameSHA256": "5ea659e98ff64d11fe2b6d6557321e621c70fbb6932777ee343ea90c1ee94d63"
                 }
               }
             ]
@@ -1157,6 +1307,160 @@
                   "dy": 0,
                   "opaquePixels": 143,
                   "frameSHA256": "c1f08a14d8cb6ad7950130dfd84d08b86a5d7abaf53022345e4984b877677489"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire Mario jumping right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "06256be5ffe9f66403fbaedfe059a5eb72d446eadae35ded4df2cf3ecc2c870b",
+                "match": {
+                  "sourceFrame": 2265,
+                  "hankulatorFrame": 2262,
+                  "x": 62,
+                  "y": 169,
+                  "dx": -2,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "c39881521e7327ac9f77e347a3e754e7165abeb4f434a4c31b347816f2fd8e17"
+                }
+              },
+              {
+                "pixelSHA256": "7b7bfb044725ba8eb9de05dbfb0b5555e8fa443feca1daad79ffbd7e5c384796",
+                "match": {
+                  "sourceFrame": 2266,
+                  "hankulatorFrame": 2266,
+                  "x": 65,
+                  "y": 165,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 371,
+                  "frameSHA256": "dee42b1621a0b3c10c731766795fdb5879f62d68f5d2e71a04b5648975466070"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire Mario walking right",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "5cfff18805c9ec8e8a18142c585f22aa012d2bb5049d7ff3150171ecc3f19f68",
+                "match": {
+                  "sourceFrame": 2245,
+                  "hankulatorFrame": 2242,
+                  "x": 57,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "b9563e7dac398a2739a1d6e2712ecf0db111904dc58236652571c2022b8b0d18"
+                }
+              },
+              {
+                "pixelSHA256": "5e5c29ca28918d403105891e00bc28fa1b6c5cbd9312b9ab7c4196e4973596b5",
+                "match": {
+                  "sourceFrame": 2246,
+                  "hankulatorFrame": 2246,
+                  "x": 57,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "bd0d37376f0524fad7c53172dda6e1b6a6738122c28cd5455bd9de25adec46ff"
+                }
+              },
+              {
+                "pixelSHA256": "7ae2bb8925ce68a0a94f38273c6a2a9b0ca4f9e949a25815a929213eefbedcc1",
+                "match": {
+                  "sourceFrame": 2253,
+                  "hankulatorFrame": 2253,
+                  "x": 58,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "f52f1cbd58282ffb536eae3d99c4eaac484f05877ab1c194b317e89af7c752b3"
+                }
+              },
+              {
+                "pixelSHA256": "06256be5ffe9f66403fbaedfe059a5eb72d446eadae35ded4df2cf3ecc2c870b",
+                "match": {
+                  "sourceFrame": 2260,
+                  "hankulatorFrame": 2260,
+                  "x": 61,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "50211774607737bb2332583364578e214fabb8596a6db86da3305c56b60f53af"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire Mario walking left",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "b38bf774684772d54d00c09dc726be71f37445b1fd90c0aef61613e91a59ce15",
+                "match": {
+                  "sourceFrame": 2190,
+                  "hankulatorFrame": 2187,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "d06535363dd895ce9f440483c20000c507e5ec8713f2276b6fee2a38eecb13d2"
+                }
+              },
+              {
+                "pixelSHA256": "5cfff18805c9ec8e8a18142c585f22aa012d2bb5049d7ff3150171ecc3f19f68",
+                "match": {
+                  "sourceFrame": 2191,
+                  "hankulatorFrame": 2191,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "5e47d11d91239eef68949d9082fa75b92631256b4c6cd50e78c91d7ddca96966"
+                }
+              },
+              {
+                "pixelSHA256": "8a37c9408ae93a79e08c794d3e702ace49e31a49da45c0a512d2d00f7ada2004",
+                "match": {
+                  "sourceFrame": 2192,
+                  "hankulatorFrame": 2192,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "deac9091c87e7daef3f80ad0832d65768a2786b3ad87fe127a398f71bab8af39"
+                }
+              },
+              {
+                "pixelSHA256": "35432ce8ee372e6d6150cbc3c0f2c5cd87d3b8157d7ff7c3165d8d06ba4e490f",
+                "match": {
+                  "sourceFrame": 2199,
+                  "hankulatorFrame": 2199,
+                  "x": 89,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "6b233ffffba553bc1fc45ebbfdaaa34623d86fca8db7f4a8d65c58861ec512f5"
                 }
               }
             ]
@@ -1984,21 +2288,21 @@
           "width": 64,
           "height": 32,
           "pixelSHA256": "bbc9bcaf4e70363217fc489f59cd4b4ddb4ce9e95c99ee7a425648e48d87fe64",
-          "startFrame": 978,
-          "endFrame": 1001,
-          "matched": 7677,
-          "opaque": 7677,
+          "startFrame": 993,
+          "endFrame": 1032,
+          "matched": 12885,
+          "opaque": 12885,
           "screenBounds": {
             "startX": 120,
             "startY": 176,
             "endX": 120,
-            "endY": 116,
-            "minY": 116,
+            "endY": 73,
+            "minY": 73,
             "minHeight": 16,
             "maxHeight": 32
           },
           "distinctFrames": 4,
-          "observedFrames": 24
+          "observedFrames": 40
         },
         {
           "category": "Characters",
@@ -2122,21 +2426,21 @@
           "width": 32,
           "height": 32,
           "pixelSHA256": "35f20dc968ed8d663c34acf7830d66df6c07798977a4e4dc427b1f55f18e03b6",
-          "startFrame": 994,
-          "endFrame": 1017,
-          "matched": 8147,
-          "opaque": 8147,
+          "startFrame": 1009,
+          "endFrame": 1048,
+          "matched": 13667,
+          "opaque": 13667,
           "screenBounds": {
             "startX": 120,
             "startY": 176,
             "endX": 120,
-            "endY": 111,
-            "minY": 110,
+            "endY": 93,
+            "minY": 73,
             "minHeight": 16,
             "maxHeight": 32
           },
           "distinctFrames": 2,
-          "observedFrames": 24
+          "observedFrames": 40
         },
         {
           "category": "Characters",
@@ -2260,17 +2564,83 @@
           "width": 32,
           "height": 32,
           "pixelSHA256": "ad231cd817d5273986c913a57057c37f9d1b2d5a79f09d1966553304a31d3e2d",
-          "startFrame": 1010,
-          "endFrame": 1033,
-          "matched": 7796,
-          "opaque": 7796,
+          "startFrame": 1025,
+          "endFrame": 1064,
+          "matched": 13076,
+          "opaque": 13076,
           "screenBounds": {
             "startX": 120,
             "startY": 176,
             "endX": 120,
-            "endY": 111,
-            "minY": 111,
+            "endY": 75,
+            "minY": 73,
             "minHeight": 16,
+            "maxHeight": 32
+          },
+          "distinctFrames": 2,
+          "observedFrames": 40
+        },
+        {
+          "category": "Animations",
+          "name": "Princess hovering",
+          "width": 16,
+          "height": 32,
+          "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+          "startFrame": 979,
+          "endFrame": 1008,
+          "matched": 9900,
+          "opaque": 9900,
+          "screenBounds": {
+            "startX": 120,
+            "startY": 116,
+            "endX": 120,
+            "endY": 114,
+            "minY": 114,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 1,
+          "observedFrames": 30
+        },
+        {
+          "category": "Animations",
+          "name": "Princess hovering right",
+          "width": 16,
+          "height": 32,
+          "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+          "startFrame": 979,
+          "endFrame": 1002,
+          "matched": 7920,
+          "opaque": 7920,
+          "screenBounds": {
+            "startX": 120,
+            "startY": 116,
+            "endX": 146,
+            "endY": 116,
+            "minY": 114,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 1,
+          "observedFrames": 24
+        },
+        {
+          "category": "Animations",
+          "name": "Princess hovering left",
+          "width": 32,
+          "height": 32,
+          "pixelSHA256": "14d145f358be58bec393c625c08060beb6da434d4ddefae625fa1cd1bb78ffe3",
+          "startFrame": 979,
+          "endFrame": 1002,
+          "matched": 7920,
+          "opaque": 7920,
+          "screenBounds": {
+            "startX": 120,
+            "startY": 116,
+            "endX": 94,
+            "endY": 116,
+            "minY": 114,
+            "minHeight": 32,
             "maxHeight": 32
           },
           "distinctFrames": 2,
@@ -2304,21 +2674,21 @@
           "width": 32,
           "height": 32,
           "pixelSHA256": "0e9cabc057c8eec315a2a942476a563d6554cfea9c2b650e1bb0bf0fa591946a",
-          "startFrame": 962,
-          "endFrame": 985,
-          "matched": 7269,
-          "opaque": 7269,
+          "startFrame": 977,
+          "endFrame": 1016,
+          "matched": 12181,
+          "opaque": 12181,
           "screenBounds": {
             "startX": 120,
             "startY": 176,
             "endX": 120,
-            "endY": 109,
-            "minY": 108,
+            "endY": 93,
+            "minY": 73,
             "minHeight": 16,
             "maxHeight": 32
           },
           "distinctFrames": 2,
-          "observedFrames": 24
+          "observedFrames": 40
         },
         {
           "category": "Items",
@@ -2451,7 +2821,7 @@
           "screenOffset": 6,
           "paletteRGBDistance": 125
         },
-        "routes": 17,
+        "routes": 20,
         "entries": [
           {
             "name": "Small vegetable from second grass sprout",
@@ -2732,8 +3102,8 @@
               {
                 "pixelSHA256": "ab7930cf0ffdfe5fa2436a96a57ee32b4a325b8524cc7b3bd178fda585dc6e07",
                 "match": {
-                  "sourceFrame": 1010,
-                  "hankulatorFrame": 1007,
+                  "sourceFrame": 1025,
+                  "hankulatorFrame": 1022,
                   "x": 120,
                   "y": 168,
                   "dx": 0,
@@ -2745,14 +3115,14 @@
               {
                 "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
                 "match": {
-                  "sourceFrame": 1011,
-                  "hankulatorFrame": 1011,
+                  "sourceFrame": 1026,
+                  "hankulatorFrame": 1026,
                   "x": 120,
-                  "y": 148,
+                  "y": 146,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 330,
-                  "frameSHA256": "7fa96e40e40a1aadc78e0d3972f68a9d5640f10a021a63f0f07e68c298ea4e41"
+                  "frameSHA256": "d2dc37a7f3b3f88b49ac53e186c509215a7718e5b6507882c9dff5ff7b559c88"
                 }
               }
             ]
@@ -2821,8 +3191,8 @@
               {
                 "pixelSHA256": "344c97c45bce954e09f7ccb7bce193f8fa346e7ba6ab2242b14e6d1341f7935d",
                 "match": {
-                  "sourceFrame": 994,
-                  "hankulatorFrame": 991,
+                  "sourceFrame": 1009,
+                  "hankulatorFrame": 1006,
                   "x": 120,
                   "y": 168,
                   "dx": 0,
@@ -2834,14 +3204,14 @@
               {
                 "pixelSHA256": "48acdc9c4b32af592865c39e9cf13926c34e561c7dce1637a920ec69122639bd",
                 "match": {
-                  "sourceFrame": 995,
-                  "hankulatorFrame": 995,
+                  "sourceFrame": 1010,
+                  "hankulatorFrame": 1010,
                   "x": 120,
-                  "y": 148,
+                  "y": 146,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 345,
-                  "frameSHA256": "8eae272be43d37d77928dd7d154585c757b80406c74437c203bb1b8657d9c574"
+                  "frameSHA256": "c09c8d92745563b204392b67bdd631b3a5f7d93441bb5f80f7466594ec1d5763"
                 }
               }
             ]
@@ -2910,8 +3280,8 @@
               {
                 "pixelSHA256": "88673256d3939330bb65b85a2f9a84b41fcb3d23507978df57671f788e640643",
                 "match": {
-                  "sourceFrame": 978,
-                  "hankulatorFrame": 975,
+                  "sourceFrame": 993,
+                  "hankulatorFrame": 990,
                   "x": 120,
                   "y": 168,
                   "dx": 0,
@@ -2923,40 +3293,40 @@
               {
                 "pixelSHA256": "d921948cb7123de4609504e006c054be225388675e66e47d5d170e46dc817c3f",
                 "match": {
-                  "sourceFrame": 979,
-                  "hankulatorFrame": 979,
+                  "sourceFrame": 994,
+                  "hankulatorFrame": 994,
                   "x": 120,
-                  "y": 150,
+                  "y": 149,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 335,
-                  "frameSHA256": "4fcb4ba2c4ebf2ad7f1b89c9c7942b83c2b3dd840770c478c8519f6f4bdc76b7"
+                  "frameSHA256": "b9578b827e770a66583dc53062cbcbeadb57fb0dc53c6b8db9fee74a0208eab6"
                 }
               },
               {
                 "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
                 "match": {
-                  "sourceFrame": 980,
-                  "hankulatorFrame": 980,
+                  "sourceFrame": 995,
+                  "hankulatorFrame": 995,
                   "x": 120,
-                  "y": 147,
+                  "y": 146,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 312,
-                  "frameSHA256": "ceb9e67a9a1c37f106d0f32b03f0d80a2233b0efb23484f4ae56967af928e575"
+                  "frameSHA256": "ee51977a09ab0bab8198352632dea7e92ed643d8d61d138a896126a9a6b73097"
                 }
               },
               {
                 "pixelSHA256": "bc54f01bcb5bc16195a49cc24e70340ee9dea2c43d9cd8291ec355feec03064d",
                 "match": {
-                  "sourceFrame": 982,
-                  "hankulatorFrame": 982,
+                  "sourceFrame": 997,
+                  "hankulatorFrame": 997,
                   "x": 120,
-                  "y": 141,
+                  "y": 138,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 339,
-                  "frameSHA256": "91a0c22cf2fbce4419ed9b5674a0c1e8a31eed0b8cb01d1d20243f821d1ff525"
+                  "frameSHA256": "5e7b2dd170fbecfcd1e6329164ec024b88d7253a53fc1c38f22d2d48506db331"
                 }
               }
             ]
@@ -3017,40 +3387,6 @@
             ]
           },
           {
-            "name": "Princess jumping",
-            "group": "Animations",
-            "distinctFrames": 2,
-            "matchedFrames": 2,
-            "frames": [
-              {
-                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
-                "match": {
-                  "sourceFrame": 965,
-                  "hankulatorFrame": 962,
-                  "x": 120,
-                  "y": 152,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 342,
-                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
-                }
-              },
-              {
-                "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
-                "match": {
-                  "sourceFrame": 966,
-                  "hankulatorFrame": 966,
-                  "x": 120,
-                  "y": 148,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 330,
-                  "frameSHA256": "7fa96e40e40a1aadc78e0d3972f68a9d5640f10a021a63f0f07e68c298ea4e41"
-                }
-              }
-            ]
-          },
-          {
             "name": "Mario charged jump",
             "group": "Animations",
             "distinctFrames": 2,
@@ -3059,8 +3395,8 @@
               {
                 "pixelSHA256": "8d335849d6e4aaf084c675fe447318d7aa39ca240f0c2b78cb645e34598bf090",
                 "match": {
-                  "sourceFrame": 962,
-                  "hankulatorFrame": 959,
+                  "sourceFrame": 977,
+                  "hankulatorFrame": 974,
                   "x": 120,
                   "y": 168,
                   "dx": 0,
@@ -3072,14 +3408,14 @@
               {
                 "pixelSHA256": "147e9c1c3f3c24f667b3fd499a4ca3196eef09427a89f5f9c4979dd04007e2f5",
                 "match": {
-                  "sourceFrame": 963,
-                  "hankulatorFrame": 963,
+                  "sourceFrame": 978,
+                  "hankulatorFrame": 978,
                   "x": 120,
-                  "y": 147,
+                  "y": 146,
                   "dx": 0,
                   "dy": 0,
                   "opaquePixels": 307,
-                  "frameSHA256": "973a4f7f2467c72d4424068e6c060c8c32e6ab7558a3ff1e367a64c6c21ec932"
+                  "frameSHA256": "46824d5660fc36d3aa7999ee2d67cc9dca80914d9808f0c98d1df7f0b81c875f"
                 }
               }
             ]
@@ -3114,6 +3450,116 @@
                   "dy": 0,
                   "opaquePixels": 208,
                   "frameSHA256": "635f4db7de02004284e5e471e862b4929ef9a0d6eaf6476b7c6073cca4155b00"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess hovering",
+            "group": "Animations",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+                "match": {
+                  "sourceFrame": 979,
+                  "hankulatorFrame": 976,
+                  "x": 120,
+                  "y": 113,
+                  "dx": 0,
+                  "dy": 5,
+                  "opaquePixels": 330,
+                  "frameSHA256": "dcd805085e0fea4a598cd479ec97467ec976b784bcc99d2b93d0a341448f5a43"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess hovering right",
+            "group": "Animations",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+                "match": {
+                  "sourceFrame": 979,
+                  "hankulatorFrame": 976,
+                  "x": 120,
+                  "y": 113,
+                  "dx": 0,
+                  "dy": 5,
+                  "opaquePixels": 330,
+                  "frameSHA256": "dcd805085e0fea4a598cd479ec97467ec976b784bcc99d2b93d0a341448f5a43"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess hovering left",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+                "match": {
+                  "sourceFrame": 979,
+                  "hankulatorFrame": 976,
+                  "x": 120,
+                  "y": 113,
+                  "dx": 0,
+                  "dy": 5,
+                  "opaquePixels": 330,
+                  "frameSHA256": "dcd805085e0fea4a598cd479ec97467ec976b784bcc99d2b93d0a341448f5a43"
+                }
+              },
+              {
+                "pixelSHA256": "3bb3676060fdd7febfe4ffed47bb323b747f692653bbf1fd5a7a9370824ed5d7",
+                "match": {
+                  "sourceFrame": 980,
+                  "hankulatorFrame": 980,
+                  "x": 120,
+                  "y": 107,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 330,
+                  "frameSHA256": "497e01940c4135872b623a093cbb9f12e15425d57e1507a65dcee632968425f7"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess jumping",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
+                "match": {
+                  "sourceFrame": 965,
+                  "hankulatorFrame": 962,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
+                }
+              },
+              {
+                "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+                "match": {
+                  "sourceFrame": 966,
+                  "hankulatorFrame": 966,
+                  "x": 120,
+                  "y": 148,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 330,
+                  "frameSHA256": "7fa96e40e40a1aadc78e0d3972f68a9d5640f10a021a63f0f07e68c298ea4e41"
                 }
               }
             ]
@@ -3877,6 +4323,56 @@
           ]
         },
         {
+          "category": "Items",
+          "name": "Super Leaf from World 1-1 question block",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "9ea5b0cdc47f5fed4563bcbf67753b8d4546128b856329ad60119a9d84d3dac3",
+          "sourceFrame": 1353,
+          "matched": 79,
+          "opaque": 79,
+          "paletteIndices": [
+            60,
+            22,
+            54,
+            15,
+            60,
+            15,
+            48,
+            22,
+            60,
+            15,
+            48,
+            42,
+            60,
+            15,
+            54,
+            39
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Super Leaf rising",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "9ea5b0cdc47f5fed4563bcbf67753b8d4546128b856329ad60119a9d84d3dac3",
+          "startFrame": 1354,
+          "endFrame": 1369,
+          "matched": 1264,
+          "opaque": 1264,
+          "screenBounds": {
+            "startX": 118,
+            "startY": 78,
+            "endX": 118,
+            "endY": 67,
+            "minY": 67,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 1,
+          "observedFrames": 16
+        },
+        {
           "category": "Animations",
           "name": "Super Mario World 1-1 running right",
           "width": 80,
@@ -4039,7 +4535,7 @@
           "screenOffset": 6,
           "paletteRGBDistance": 125
         },
-        "routes": 3,
+        "routes": 4,
         "entries": [
           {
             "name": "Super Mario World 1-1 jumping left",
@@ -4604,6 +5100,48 @@
             ]
           },
           {
+            "name": "Super Leaf rising",
+            "group": "Animations",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "9ea5b0cdc47f5fed4563bcbf67753b8d4546128b856329ad60119a9d84d3dac3",
+                "match": {
+                  "sourceFrame": 1354,
+                  "hankulatorFrame": 1351,
+                  "x": 118,
+                  "y": 73,
+                  "dx": 0,
+                  "dy": 3,
+                  "opaquePixels": 79,
+                  "frameSHA256": "b65b02cc740f28ee7015185eefe74dcad05ceb8daa9ae3e34c71ec8f8193624a"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Leaf from World 1-1 question block",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "9ea5b0cdc47f5fed4563bcbf67753b8d4546128b856329ad60119a9d84d3dac3",
+                "match": {
+                  "sourceFrame": 1353,
+                  "hankulatorFrame": 1350,
+                  "x": 118,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 3,
+                  "opaquePixels": 79,
+                  "frameSHA256": "da2fd219f957647506101a89509c22de21d1f5869f21e52b910475d3ffd9bef0"
+                }
+              }
+            ]
+          },
+          {
             "name": "Super Mario World 1-1 skid turning left",
             "group": "Animations",
             "distinctFrames": 2,
@@ -4848,6 +5386,23 @@
           }
         ]
       }
+    }
+  ],
+  "verificationRuns": [
+    {
+      "games": [
+        "smb1",
+        "smb3"
+      ],
+      "reaMode": "learning",
+      "note": "Full input-driven run; use these unchanged SMB1/SMB3 results."
+    },
+    {
+      "games": [
+        "smb2"
+      ],
+      "reaMode": "learning",
+      "note": "Independent repeat of corrected 60-frame charged jump recipes; replaces earlier SMB2 results."
     }
   ]
 }

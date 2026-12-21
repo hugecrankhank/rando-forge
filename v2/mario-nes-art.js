@@ -197,6 +197,18 @@ const ForgeMarioNESArt = (() => {
       core.fromJSON(structuredClone(leftFireState));frameNo=leftFireFrame;
       await motion("Fire Mario walking right",bigSlots,20,[7],big);
       await motion("Fire Mario jumping right",bigSlots,18,[7,0],big);
+      // Fresh branch from the genuine Fire Flower collection. Cross the
+      // second pit and strike the right brick of the lower two-brick pair.
+      core.fromJSON(structuredClone(fireState));frameNo=fireFrame;
+      await advance(55,[7,1]);await advance(60,[7,0,1]);await advance(1);
+      await advance(10,[7,1]);await advance(1,[7]);await advance(30,[7,1]);
+      await advance(18,[7]);await advance(10,[6]);await advance(12);
+      await advance(25,[0]);await advance(55);
+      still("Items","Starman from World 1-1 brick",rotatingItem,p=>p.w===16&&p.h===16&&p.y<119);
+      await motion("Starman bouncing and palette cycling",rotatingItem,16,[],p=>p.w===16&&p.h===16&&p.y<119);
+      await advance(60,[7,0,1]);
+      if(core.cpu.mem[0x79f]===0)throw Error("Starman was not collected.");
+      await motion("Invincible Fire Mario running right",bigSlots,20,[7,1],big);
     }else if(game==="smb2"){
       await advance(120);await advance(8,[3]);await advance(180);
       for(const [name,slots,x] of [["Mario",[4,5,6,7],72],["Luigi",[8,9,10,11],104],["Toad",[12,13,14,15],136],["Princess",[16,17,18,19],168]])still("Characters",name+" selection pose",slots,p=>p.x===x&&p.w===16&&p.h===32);
@@ -236,16 +248,24 @@ const ForgeMarioNESArt = (() => {
         restore();
         await motion(character+" crouching",actor,16,[5],p=>p.w===16&&[16,32].includes(p.h),false);
         restore();
-        await advance(45,[5]);
-        await motion(character+" charged jump",actor,24,[0],p=>p.w===16&&[16,32].includes(p.h),false);
+        await advance(60,[5]);
+        await motion(character+" charged jump",actor,40,[0],p=>p.w===16&&[16,32].includes(p.h),false);
+        if(character==="Princess"){
+          restore();await advance(12,[0]);await advance(2);
+          await motion("Princess hovering",actor,30,[0],tall);
+          restore();await advance(12,[0]);await advance(2);
+          await motion("Princess hovering right",actor,24,[0,7],tall);
+          restore();await advance(12,[0]);await advance(2);
+          await motion("Princess hovering left",actor,24,[0,6],tall);
+        }
       }
       core.reloadROM();frameNo=0;
       await advance(120);await advance(8,[3]);await advance(180);await advance(8,[0]);await advance(600);
       const marioStart=structuredClone(core.toJSON()),marioFrame=frameNo;
       await motion("Mario walking left",actor,18,[6],tall);
       core.fromJSON(structuredClone(marioStart));frameNo=marioFrame;
-      await advance(45,[5]);
-      await motion("Mario charged jump",actor,24,[0],p=>p.w===16&&[16,32].includes(p.h),false);
+      await advance(60,[5]);
+      await motion("Mario charged jump",actor,40,[0],p=>p.w===16&&[16,32].includes(p.h),false);
       // Traverse the opening descent and enter the first exterior door.
       // Pull the first grass sprout, then wait until the vegetable is held
       // above the player's head (complete and unobscured).
@@ -305,6 +325,14 @@ const ForgeMarioNESArt = (() => {
       // Test the running acceleration and opposite input from the same
       // genuinely grown character. Restore the raster observer after state load.
       const superState=structuredClone(core.toJSON()),superFrame=frameNo;
+      // Reveal a Super Leaf from the next question block while big.
+      // The leaf uses changing OAM pairs, not the Mario character slots.
+      await advance(36,[7]);await advance(12);await advance(24,[0]);await advance(30);
+      still("Items","Super Leaf from World 1-1 question block",[16,17],p=>small(p)&&p.y===79);
+      const leafSlots=[28,52,28,16,34,16,58,46,22,28,58,52,52,40,16,16].map(i=>[i,i+1]);
+      await motion("Super Leaf rising",f=>leafSlots[f-1354],16,[],p=>small(p)&&p.y>=67&&p.y<=78);
+      core.fromJSON(structuredClone(superState));frameNo=superFrame;
+      watchRaster([actor,bigActor,[28],[22],[16],[58],[52],[40],[34],...rotatingPairs]);
       await motion("Super Mario World 1-1 running right",bigActor,30,[7,1],big);
       await motion("Super Mario World 1-1 skid turning left",bigActor,12,[6,1],big);
       core.fromJSON(structuredClone(superState));frameNo=superFrame;

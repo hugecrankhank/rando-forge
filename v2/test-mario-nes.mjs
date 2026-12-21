@@ -59,7 +59,16 @@ async function verify(){
         if(name.endsWith("walking right"))assert.ok(b.endX>b.startX,name+" actual rightward movement");
         if(name.endsWith("jumping"))assert.ok(b.minY<b.startY-10,name+" actual upward movement");
         if(name.endsWith("crouching"))assert.equal(b.minHeight,16,name+" actual crouch bounds");
-        if(name.endsWith("charged jump"))assert.ok(b.minY<b.startY-50,name+" actual charged takeoff height");
+        if(name.endsWith("charged jump")){
+          const ordinary=entries.find(e=>e.name===name.replace("charged jump","jumping"));
+          assert.ok(ordinary?.screenBounds,name+" ordinary jump reference");
+          assert.ok(b.minY<b.startY-80&&b.minY<=ordinary.screenBounds.minY-20,name+" fully charged jump exceeds ordinary height");
+        }
+        if(name.startsWith("Princess hovering")){
+          assert.ok(Math.abs(b.endY-b.startY)<=4&&b.startY-b.minY<=4,name+" actual sustained hover");
+          if(name.endsWith("right"))assert.ok(b.endX>b.startX+10);
+          if(name.endsWith("left"))assert.ok(b.endX<b.startX-10);
+        }
       }
     }
     entries.push({category,name,width:a.w,height:a.h,pixelSHA256:hash(a.rgba),...evidence,
@@ -68,7 +77,7 @@ async function verify(){
    runs.push(entries);
   }
   assert.deepEqual(runs[0],runs[1]);assert.equal(hash(rom),before);assert.equal(hash(src.r),src.hash);
-  const expected={smb1:26,smb2:33,smb3:21}[src.game];assert.equal(runs[0].length,expected);
+  const expected={smb1:29,smb2:36,smb3:23}[src.game];assert.equal(runs[0].length,expected);
   const independent=hank?verifyHankulator(hank,src.file,cases):undefined;
   if(independent){
    assert.equal(independent.entries.length,runs[0].length,"Hankulator entry coverage");

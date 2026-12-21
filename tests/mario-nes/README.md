@@ -6,25 +6,34 @@ distribute ROMs, original sprite pixels, save states, or renderings.
 
 ## Automated named captures
 
-- SMB1 (26): Small and Super Mario standing, walks, jumps and crouch,
+- SMB1 (29): Small and Super Mario standing, walks, jumps and crouch,
   question-block coin and mushroom; follow the actual collected mushroom,
   traverse the pipes, reveal the hidden 1-up, and cross the first pit.
   Strike the lower question block, capture the Fire Flower and its palette
   cycle, collect it, and capture the Fire Mario stance, firing, walking and
   jumping in both directions, crouching and the fired projectile. Preserve
-  the observed Super Mushroom and 1-up movement timing.
-- SMB2 (33): four character-select poses; opening stances and right/left walk,
-  jump, crouch and charged-jump segments for all four characters. Traverse the opening
+  the observed Super Mushroom and 1-up movement timing. Cross the second
+  pit, reveal a Starman from the lower brick pair, capture its bounce and
+  palette changes, collect it, verify the live invincibility timer, and
+  capture invincible Fire Mario.
+- SMB2 (36): four character-select poses; opening stances and right/left walk,
+  jump, crouch and charged-jump segments for all four characters. The
+  prior 45-frame crouch did not fully charge the jump; the corrected clips
+  use 60-frame charges and 40-frame jumps with at least 20 pixels higher
+  ascent than each ordinary jump, verified by the test. Princess also has
+  stationary and directional hovering with measured stable height. Traverse the opening
   descent and exterior door, pluck the first large vegetable, capture Mario
   walking with it, throw it at the approaching enemy, then pluck the smaller
   vegetable from the second grass sprout. Capture the unobscured throw
   follow-through and separated projectile in flight.
-- SMB3 (21): title-demo actor poses and movement segments; actual World 1-1
+- SMB3 (23): title-demo actor poses and movement segments; actual World 1-1
   Small Mario stance, walking/jumping right, walking/jump facing left, coin
   still plus spinning animation, and Super Mushroom, then Super Mario stance,
   walking and jumping both ways and crouching after collecting the mushroom.
   Observe mushroom movement through eight rotating OAM pairs, plus Super
-  Mario running and skid-turn inputs.
+  Mario running and skid-turn inputs. Reveal the Super Leaf while big,
+  capture its unobscured pose and rising movement. Collection and Raccoon
+  Mario remain unverified.
 
 The NES MMC3 raster split changes the graphics bank at the status bar in SMB3.
 End-of-frame OAM decoding can therefore read the wrong graphics. The level
@@ -47,7 +56,7 @@ revision mismatch rejection, and frame timing.
 
 ## Independent Hankulator/REA gate
 
-All 80 named entries (172 distinct visual frames across 1,289 sampled animation frames per run) matched the first-party
+All 88 named entries (194 distinct visual frames across 1,483 sampled animation frames per run) matched the first-party
 Hankulator NES WASM core on local ROMs, using the same controller inputs from
 fresh boot. Hankulator's composite palette model differs from JSNES, so the
 independent comparison requires an exact per-color-class foreground pattern
@@ -56,8 +65,8 @@ and position tolerance (±3 frames and ±6 pixels). It is **not** a claim that
 the two RGB palettes or all gameplay pixels are byte-identical. A solid
 background and incorrect or merged color classes fail the matcher fixtures.
 The original JSNES gate still requires exact rendered opaque RGB and two
-identical replay hashes. The individual Hankulator results were SMB1 61/61,
-SMB2 62/62, and SMB3 49/49 distinct frames; there is no cross-core save-state conversion or
+identical replay hashes. The individual Hankulator results were SMB1 77/77,
+SMB2 66/66, and SMB3 51/51 distinct frames; there is no cross-core save-state conversion or
 artwork written into the repository.
 
 Hankulator source: private `retro-platform` commit
@@ -75,6 +84,8 @@ paths when given `--rea-core` and `--hank-wasm`. REA still labels its learning
 adapter result **adapter-reported-unverified**, because its built-in
 autonomous NES campaign is not yet a separate certifying engine. The
 independent Hankulator replay is real and is recorded separately.
+The SMB2 evidence was regenerated with both cores after the charge-duration
+correction; the report records the two verification runs.
 No production ROMs, tracker assets, REA datasets, or live builds were changed.
 
 ## Run
@@ -91,11 +102,11 @@ metadata, not the images or ROM contents.
 
 ## Remaining release blockers
 
-- Verify the Starman and remaining gameplay scenes in SMB1.
+- Verify remaining gameplay scenes and character actions in SMB1.
 - Verify SMB2 mushroom, 1-up, cherry, heart, coin, potion, POW, bomb, key,
   star and remaining character actions (other playable characters carrying
-  and throwing, Princess floating, etc.).
-- Verify SMB3 1-up, Fire Flower, Super Leaf, star, rarer suits and inventory
+  and throwing, remaining small/star forms, etc.).
+- Verify SMB3 1-up, Fire Flower, Super Leaf collection/Raccoon Mario, star, rarer suits and inventory
   items; remaining in-level directions/forms, enemies and bosses.
 - Extend coverage to other ROM revisions only after hash-bound testing.
 - Continue cross-core replay as new recipes are discovered; validate manual
