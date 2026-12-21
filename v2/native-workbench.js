@@ -25,7 +25,7 @@ async function load(side,file){const token=++versions[side];state[side]=null;if(
   }
   if(versions.src!==token)return;
   state.src=null;
-  explorerSource={file,recognized};
+  explorerSource={file,recognized,bytes};
   const profile=recognized&&ForgeCross.profiles[recognized.game];
   info.textContent=profile?profile.name+" · named artwork available in ROM Explorer. Select Extract ROM sprites in ROM Explorer.":"This revision has no named artwork recipe. Open ROM Explorer for manual tile extraction.";
   display("src");
@@ -34,7 +34,7 @@ async function load(side,file){const token=++versions[side];state[side]=null;if(
   if(versions.src===token)status(profile?"Recognized "+profile.name+". Ready to extract from the local ROM.":"No automatic extraction recipe for this ROM revision. Manual tile extraction is available.");
   return;
 }if(versions[side]===token){state[side]=null;select.replaceChildren();select.disabled=true;info.textContent="ROM rejected: "+e.message;display(side);status(e.message,true)}}}
-on("native-src-rom","change",e=>load("src",e.target.files[0]));on("native-dst-rom","change",e=>load("dst",e.target.files[0]));window.ForgeNative=Object.freeze({load:(side,file)=>load(side,file),romBytes:side=>state[side]?state[side].stores.rom:null,loaded:side=>state[side]?{game:state[side].game,revision:state[side].revision,filename:state[side].filename}:side==="src"&&explorerSource?.recognized?{game:explorerSource.recognized.game,revision:explorerSource.recognized.revision||"",filename:explorerSource.file.name}:null});on("native-src-item","change",()=>display("src"));on("native-dst-item","change",()=>display("dst"));on("native-art","change",clearPlan);on("native-shared","change",clearPlan);on("native-confirm","change",gate);
+on("native-src-rom","change",e=>load("src",e.target.files[0]));on("native-dst-rom","change",e=>load("dst",e.target.files[0]));window.ForgeNative=Object.freeze({load:(side,file)=>load(side,file),romBytes:side=>state[side]?state[side].stores.rom:side==="src"&&explorerSource?.recognized&&ForgeCross.profiles[explorerSource.recognized.game]?.nes?explorerSource.recognized.file.slice():side==="src"&&explorerSource?.bytes?.length>=16&&explorerSource.bytes.subarray(0,4).every((v,i)=>v===[78,69,83,26][i])?explorerSource.bytes.slice():null,loaded:side=>state[side]?{game:state[side].game,revision:state[side].revision,filename:state[side].filename}:side==="src"&&explorerSource?.recognized?{game:explorerSource.recognized.game,revision:explorerSource.recognized.revision||"",filename:explorerSource.file.name}:null});on("native-src-item","change",()=>display("src"));on("native-dst-item","change",()=>display("dst"));on("native-art","change",clearPlan);on("native-shared","change",clearPlan);on("native-confirm","change",gate);
 on("native-pose","change",()=>{const r=record("src");if(r?.poses){paint("native-src-preview",N.render(state.src,r,sourceFrame(r)));clearPlan()}});
 on("native-open","click",async()=>{
  if(explorerSource){
@@ -50,7 +50,7 @@ on("native-open","click",async()=>{
      window.ForgeWorkspace.show("explorer");
      if(source.recognized){
        const count=await window.ForgeExplorer.readNamed();
-       if(versions.src===token)status(count?"Extracted "+count+" named artwork entries in ROM Explorer.":"Named artwork could not be read. See the ROM Explorer message.",!count);
+       if(versions.src===token)status(count?"Extracted "+count+" named artwork entries in ROM Explorer.":"Named artwork read did not complete. See ROM Explorer to retry.",!count);
      }
    }finally{if(versions.src===token){explorerBusy=false;$("native-open").disabled=false;}}
    return;

@@ -90,6 +90,7 @@ async function load(file,game){
      $("game").value=identified.game;
      $("native-title").textContent=ForgeCross.profiles[identified.game].name+" · named ROM artwork";
      $("native-art").hidden=false;
+     $("native-discover").hidden=!ForgeCross.profiles[identified.game].nes;
    }
  }
  const metroid=typeof ForgeMetroidBosses!=="undefined" && ForgeMetroidBosses.supports(bytes);
@@ -100,16 +101,35 @@ async function load(file,game){
  $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
  $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);return true;
 }
-let namedSource=null, namedAssets=[], namedGroup=[], namedRanges=[], namedPlayback=0, namedPlaying=false;
+let namedSource=null, namedAssets=[], namedGroup=[], namedRanges=[], namedPlayback=0, namedPlaying=false, namedJob=null;
 function cancelNamedPlayback(){
  namedPlayback++;namedPlaying=false;$("native-play").textContent="Play effect";$("native-phase-play").textContent="Play full phase";
 }
-function clearNamed(){
- cancelNamedPlayback();$("native-play").hidden=$("native-phase-play").hidden=$("native-sheet").hidden=true;
- namedSource=null;namedAssets=[];namedGroup=[];namedRanges=[];
+function resetNamedResults(){
+ cancelNamedPlayback();
+ $("native-play").hidden=$("native-phase-play").hidden=$("native-sheet").hidden=true;
+ namedAssets=[];namedGroup=[];namedRanges=[];
  $("native-asset").replaceChildren();$("native-group").replaceChildren();
- $("native-art").hidden=$("native-results").hidden=true;
- $("native-read").disabled=false;$("native-message").textContent="";
+ $("native-results").hidden=true;
+}
+function namedReadUI(busy,label="Read named artwork"){
+ $("native-read").disabled=busy;
+ $("native-read").textContent=busy?"Reading artwork…":label;
+ $("native-cancel").hidden=!busy;
+ $("native-progress-bar").hidden=!busy;
+ $("native-results").setAttribute("aria-busy",String(busy));
+}
+function clearNamed(){
+ namedJob=null;namedSource=null;
+ resetNamedResults();namedReadUI(false);
+ $("native-art").hidden=$("native-discover").hidden=true;
+ $("native-progress").textContent=$("native-message").textContent="";
+}
+function cancelNamedRead(){
+ if(!namedJob)return;
+ namedJob=null;resetNamedResults();namedReadUI(false,"Read again");
+ $("native-progress").textContent="Read canceled. No partial results were kept.";
+ $("native-message").textContent="Select Read again to retry with the same local ROM.";
 }
 function selectedNamed(){return namedGroup[Number($("native-asset").value)]}
 function phaseSegments(asset){
@@ -176,26 +196,56 @@ function chooseNamedGroup(){
  chooseNamedPage();
 }
 async function readNamed(){
-   const source=namedSource, token=loadToken;
-   if(!source||$("native-read").disabled)return 0;
-   $("native-read").disabled=true;
-   $("native-message").textContent="Reading artwork from this ROM…";
+   const source=namedSource,token=loadToken;
+   if(!source||namedJob)return 0;
+   const job={count:0};namedJob=job;
+   const current=()=>namedJob===job&&loadToken===token&&source===namedSource;
+   const ensureCurrent=()=>{if(!current())throw Error("Named read canceled or source changed.");};
+   resetNamedResults();namedReadUI(true);
+   $("native-progress").textContent="Reading local ROM · 0 entries found";
+   $("native-message").textContent="Checking captured artwork. Larger games may take a moment.";
    try {
      const checkpoint=async()=>{
        await new Promise(resolve=>setTimeout(resolve,0));
-       if(token!==loadToken)throw Error("Source changed.");
+       ensureCurrent();
      };
-     const assets=await ForgeHubROMArt.assets(source,{jsnes:window.jsnes,snes:window.Snes9xCore,wasm:"./emu/snes9x.wasm",checkpoint});
-     if(token!==loadToken)return;
+     const onProgress=({count})=>{
+       ensureCurrent();job.count=count;
+       $("native-progress").textContent="Reading local ROM · "+count+" "+(count===1?"entry":"entries")+" found";
+     };
+     // Yield before invoking a potentially CPU-heavy local reader so the
+     // progress indicator and Cancel button can paint on slower devices.
+     await checkpoint();
+     const assets=await ForgeHubROMArt.assets(source,{jsnes:window.jsnes,snes:window.Snes9xCore,wasm:"./emu/snes9x.wasm",checkpoint,onProgress});
+     ensureCurrent();
      if(!assets.length)throw Error("No named artwork was decoded.");
      namedAssets=assets;
      const groups=[...new Set(assets.map(a=>a.group))];
      $("native-group").replaceChildren(...groups.map(g=>new Option(g+" ("+assets.filter(a=>a.group===g).length+")",g)));
-     $("native-results").hidden=false;chooseNamedGroup();return assets.length;
-   }catch(e){if(token===loadToken){$("native-message").textContent=e.message;$("native-read").disabled=false}return 0;}
+     $("native-results").hidden=false;chooseNamedGroup();
+     $("native-progress").textContent="Read complete · "+assets.length+" entries in "+groups.length+" "+(groups.length===1?"category":"categories")+".";
+     namedReadUI(false,"Read again");return assets.length;
+   }catch(e){
+     if(current()){
+       resetNamedResults();namedReadUI(false,"Read again");
+       $("native-progress").textContent="Read did not complete.";
+       $("native-message").textContent=(e.message||String(e))+" Select Read again to retry.";
+     }
+     return 0;
+   }finally{if(current())namedJob=null;}
 }
 if(typeof ForgeHubROMArt!=="undefined"){
- on("native-read",readNamed);
+ on("native-read",readNamed);on("native-cancel",cancelNamedRead);
+ on("native-discover",async()=>{
+   const source=namedSource, token=loadToken;
+   if(!source||!ForgeCross.profiles[source.game]?.nes)throw Error("Choose a recognized NES source.");
+   if(!window.ForgeNESRuntime?.openROM||!window.ForgeWorkspace?.open)throw Error("NES runtime discovery did not initialize. Reload the page.");
+   $("native-discover").disabled=true;cancelNamedRead();cancelNamedPlayback();
+   try{
+     const opened=await window.ForgeNESRuntime.openROM(source.file.slice(),source.game);
+     if(opened&&token===loadToken)window.ForgeWorkspace.open("nd-panel","extract");
+   }finally{$("native-discover").disabled=false;}
+ });
  on("native-page",chooseNamedPage,"change");on("native-group",chooseNamedGroup,"change");on("native-asset",previewNamed,"change");
  on("native-sheet",previewNamed);
  function animationFrame(image,f){

@@ -66,7 +66,14 @@ const Option=class extends El{constructor(text,value){super("option");this.textC
 let imported=null,downloaded,namedEditor=null;
 const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]},ForgeScaleEditor:{start:async(meta,base)=>{namedEditor={meta,base}}}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","mario-nes-art.js","hub-rom-art.js","explorer.js","native-workbench.js"].map(read).join("\n"))(document,window,Option,fakeURL,(fn,ms)=>{mockTimers.push(ms);capturePhaseFrame?.();queueMicrotask(fn)});
+// Test-only reader seam: a marked synthetic cartridge uses an artificial
+// catalog. This keeps cancellation/race tests independent of commercial ROMs.
+const namedReadFixtureSource=`
+const realIdentify=ForgeHubROMArt.identify,realAssets=ForgeHubROMArt.assets;
+ForgeHubROMArt.identify=async bytes=>bytes[16]===0x91&&window.testNamedReader?{game:"smb1",synthetic:true}:realIdentify(bytes);
+ForgeHubROMArt.assets=(source,options)=>source.synthetic?window.testNamedReader(source,options):realAssets(source,options);
+`;
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","mario-nes-art.js","hub-rom-art.js","explorer.js","native-workbench.js"].map(name=>read(name)+(name==="hub-rom-art.js"?namedReadFixtureSource:"")).join("\n"))(document,window,Option,fakeURL,(fn,ms)=>{mockTimers.push(ms);capturePhaseFrame?.();queueMicrotask(fn)});
 const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;fileBytes.set([0,24,60,126,126,60,24,0],16464);
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
@@ -99,6 +106,54 @@ assert.ok(rx("scan-selected").textContent.startsWith("1 selected"));
 await rx("scan-export").fire("click");assert.equal(exported.at(-1),"whole-rom-candidates.zip");
 assert.ok(new TextDecoder().decode(await downloaded.arrayBuffer()).includes("manifest.json"));
 assert.deepEqual(fileBytes,original);
+// A successful retry must never be overwritten by an older canceled read.
+const syntheticNamed=fileBytes.slice();syntheticNamed[16]=0x91;
+const namedFile={name:"named-fixture.nes",size:syntheticNamed.length,arrayBuffer:async()=>syntheticNamed.buffer};
+const syntheticAsset=label=>({id:label,group:"Fixtures",label,render:()=>({w:2,h:2,rgba:new Uint8ClampedArray([21,42,63,255,0,0,0,0,0,0,0,0,21,42,63,255])})});
+let releaseOld,oldStarted;
+const oldStart=new Promise(resolve=>oldStarted=resolve);
+window.testNamedReader=async (_,options)=>{
+ options.onProgress({count:1});oldStarted();
+ await new Promise(resolve=>releaseOld=resolve);
+ await options.checkpoint();return [syntheticAsset("stale-result")];
+};
+await window.ForgeExplorer.load(namedFile);
+const oldRead=window.ForgeExplorer.readNamed();await oldStart;
+assert.equal(rx("native-read").disabled,true);assert.equal(rx("native-cancel").hidden,false);
+assert.equal(rx("native-progress-bar").hidden,false);assert.match(rx("native-progress").textContent,/1 entry found/);
+assert.equal(await window.ForgeExplorer.readNamed(),0,"double-click should not start a second job");
+await rx("native-cancel").fire("click");
+assert.match(rx("native-progress").textContent,/canceled/i);
+assert.equal(rx("native-results").hidden,true);assert.equal(rx("native-read").disabled,false);
+assert.equal(rx("native-progress-bar").hidden,true);
+window.testNamedReader=async (_,options)=>{
+ options.onProgress({count:1});await options.checkpoint();options.onProgress({count:2});
+ return [syntheticAsset("new-result"),syntheticAsset("new-result-2")];
+};
+assert.equal(await window.ForgeExplorer.readNamed(),2);
+releaseOld();assert.equal(await oldRead,0);
+assert.equal(rx("native-results").hidden,false);
+assert.match(rx("native-progress").textContent,/Read complete · 2 entries/);
+assert.equal(rx("native-asset").children[0].textContent,"new-result");
+assert.equal(rx("native-read").disabled,false,"successful read is repeatable");
+assert.equal(rx("native-cancel").hidden,true);
+// Read failures clear partial entries and permit a clean retry.
+window.testNamedReader=async (_,options)=>{options.onProgress({count:1});throw Error("Synthetic reader failure");};
+assert.equal(await window.ForgeExplorer.readNamed(),0);
+assert.equal(rx("native-results").hidden,true);
+assert.match(rx("native-message").textContent,/Synthetic reader failure/);
+assert.equal(rx("native-read").disabled,false);
+// Source switch must cancel the previous job, including late result delivery.
+let releaseSwitch,switchStarted;
+const switchStart=new Promise(resolve=>switchStarted=resolve);
+window.testNamedReader=async (_,options)=>{options.onProgress({count:1});switchStarted();await new Promise(resolve=>releaseSwitch=resolve);return [syntheticAsset("late-result")];};
+const switchedRead=window.ForgeExplorer.readNamed();await switchStart;
+await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
+releaseSwitch();assert.equal(await switchedRead,0);
+assert.equal(rx("native-art").hidden,true);assert.equal(rx("native-results").hidden,true);
+assert.equal(rx("native-progress").textContent,"");
+delete window.testNamedReader;
+console.log("Named read progress, duplicate click, cancel, retry, reader failure and source-switch races passed.");
 console.log("ROM Explorer simulated UI tests passed");
 const romDir=process.argv.indexOf("--rom-dir");
 if(romDir!==-1){
@@ -313,7 +368,9 @@ const marioRouteDir=process.argv.indexOf("--mario-route-dir");
 if(marioRouteDir!==-1){
  const require=createRequire(import.meta.url);
  window.jsnes=require("./emu/jsnes/jsnes.min.js");
- window.ForgeWorkspace={current:"extract",show(mode){this.current=mode;return true;}};
+ window.ForgeWorkspace={current:"extract",show(mode){this.current=mode;return true;},open(section,mode){assert.equal(section,"nd-panel");this.current=mode;return true;}};
+ let runtimeBytes,runtimeGame;
+ window.ForgeNESRuntime={openROM:async (bytes,game)=>{runtimeBytes=bytes.slice();runtimeGame=game;return true;}};
  const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
  for(const game of ["smb1","smb2","smb3"]){
    const filename=game+".nes",bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],filename))),before=digest(bytes);
@@ -321,6 +378,10 @@ if(marioRouteDir!==-1){
    window.ForgeWorkspace.current="extract";
    $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
    assert.equal(window.ForgeNative.loaded("src")?.game,game,$("native-src-info").textContent);
+   const runtimeSource=window.ForgeNative.romBytes("src");
+   assert.ok(runtimeSource instanceof Uint8Array);
+   assert.equal(digest(runtimeSource),before);
+   runtimeSource[16]^=1;assert.equal(digest(window.ForgeNative.romBytes("src")),before,"runtime cannot mutate the cached source");
    assert.equal($("native-open").disabled,false);
    assert.match($("native-open").textContent,/Extract ROM sprites/);
    assert.equal($("native-png").disabled,true);
@@ -334,6 +395,13 @@ if(marioRouteDir!==-1){
    assert.ok(count>0);
    assert.ok(rx("native-asset").children.length>0);
    assert.match($("native-open-status").textContent,/Extracted \d+ named artwork entries/);
+   assert.match(rx("native-progress").textContent,new RegExp("Read complete · "+count+" entries"));
+   assert.equal(rx("native-read").disabled,false);assert.equal(rx("native-cancel").hidden,true);
+   assert.equal(rx("native-discover").hidden,false);
+   await rx("native-discover").fire("click");
+   assert.equal(window.ForgeWorkspace.current,"extract");
+   assert.equal(digest(runtimeBytes),before);
+   assert.equal(runtimeGame,game);
    assert.equal(digest(bytes),before);
    console.log(game,count,"named entries reachable from Extract original ROM sprites");
  }
@@ -341,6 +409,7 @@ if(marioRouteDir!==-1){
  const bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],"smb1.nes")));bytes[bytes.length-1]^=1;
  await window.ForgeNative.load("src",{name:"changed.nes",size:bytes.length,arrayBuffer:async()=>bytes.buffer});
  assert.equal(window.ForgeNative.loaded("src"),null);
+ assert.equal(digest(window.ForgeNative.romBytes("src")),digest(bytes),"unrecognized iNES remains available for manual runtime inspection");
  assert.match($("native-open").textContent,/Open in ROM Explorer/);
  assert.equal($("native-plan").disabled,true);
  window.ForgeWorkspace.current="extract";
