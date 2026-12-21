@@ -45,7 +45,7 @@ const ForgeNESDiscovery = (() => {
     const x=Math.min(...g.map(s=>s.left)),y=Math.min(...g.map(s=>s.top)),w=Math.max(...g.map(s=>s.right))-x+1,h=Math.max(...g.map(s=>s.bottom))-y+1;
     const rgba=new Uint8ClampedArray(w*h*4);
     for(const s of [...g].sort((a,b)=>b.i-a.i))for(const p of s.pixels)rgba.set(color(p.c),((p.y-y)*w+p.x-x)*4);
-    return {x,y,w,h,rgba,tiles:g.length,kind:"sprite"};
+    return {x,y,w,h,rgba,tiles:g.length,slots:g.map(s=>s.i),kind:"sprite"};
   }
   // Compare two user-selected frames with the same camera/background. Only pixels
   // different in the current image are retained; these are candidates, not semantic objects.

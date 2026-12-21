@@ -39,6 +39,9 @@ const snesTitles = [
   ["mmx3", "Mega Man X3", "acid-burst frost-shield heart-tank sub-tank"],
 ];
 const nesTitles = [
+  ["smb1", "Super Mario Bros.", "super-mushroom 1-up-mushroom fire-flower super-star coin fireball"],
+  ["smb2", "Super Mario Bros. 2", "mushroom 1-up-mushroom vegetable pow-block bomb key cherry heart coin magic-potion super-star"],
+  ["smb3", "Super Mario Bros. 3", "super-mushroom 1-up-mushroom fire-flower super-leaf super-star frog-suit tanooki-suit hammer-suit p-wing magic-whistle music-box cloud anchor hammer coin fireball"],
   ["ff1", "Final Fantasy", "lute crown crystal herb key tnt adamant slab ruby rod floater chime tail cube bottle oxyale canoe"],
   ["glr", "The Guardian Legend", "laser-saber fireball enemy-eraser"],
   ["bm", "Blaster Master", "hyper-crusher crusher-beam hover"],

@@ -98,7 +98,7 @@ async function load(file,game){
  $("boss-row").hidden=!(metroid||zelda);
  $("bosses").hidden=!metroid;
  $("enemies").textContent="Extract "+(zelda?ForgeZeldaEnemies.titles[zelda]:"Metroid")+" enemies";
- $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);
+ $("controls").hidden=false;raw();board();frameUI();say(file.name+" · "+info.note);return true;
 }
 let namedSource=null, namedAssets=[], namedGroup=[], namedRanges=[], namedPlayback=0, namedPlaying=false;
 function cancelNamedPlayback(){
@@ -175,10 +175,9 @@ function chooseNamedGroup(){
  $("native-zip").textContent=namedGroup[0]?.animation?(pages.length===1?"Download animation ZIP":"Download animation range ZIP"):pages.length===1?"Download category ZIP":"Download selected range ZIP";
  chooseNamedPage();
 }
-if(typeof ForgeHubROMArt!=="undefined"){
- on("native-read",async()=>{
+async function readNamed(){
    const source=namedSource, token=loadToken;
-   if(!source)return;
+   if(!source||$("native-read").disabled)return 0;
    $("native-read").disabled=true;
    $("native-message").textContent="Reading artwork from this ROM…";
    try {
@@ -192,9 +191,11 @@ if(typeof ForgeHubROMArt!=="undefined"){
      namedAssets=assets;
      const groups=[...new Set(assets.map(a=>a.group))];
      $("native-group").replaceChildren(...groups.map(g=>new Option(g+" ("+assets.filter(a=>a.group===g).length+")",g)));
-     $("native-results").hidden=false;chooseNamedGroup();
-   }catch(e){if(token===loadToken){$("native-message").textContent=e.message;$("native-read").disabled=false}}
- });
+     $("native-results").hidden=false;chooseNamedGroup();return assets.length;
+   }catch(e){if(token===loadToken){$("native-message").textContent=e.message;$("native-read").disabled=false}return 0;}
+}
+if(typeof ForgeHubROMArt!=="undefined"){
+ on("native-read",readNamed);
  on("native-page",chooseNamedPage,"change");on("native-group",chooseNamedGroup,"change");on("native-asset",previewNamed,"change");
  on("native-sheet",previewNamed);
  function animationFrame(image,f){
@@ -431,6 +432,6 @@ on("layout-export",async()=>{
 });
 window.addEventListener("forge-workspace",e=>{if(e.detail==="explorer")guard(shelf)();else{stop();if(scanBusy){scanEpoch++;scanBusy=false;$("scan-status").textContent="Scan canceled when leaving ROM Explorer.";drawScan()}}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
-window.ForgeExplorer=Object.freeze({load});
+window.ForgeExplorer=Object.freeze({load,readNamed});
 if(window.ForgeWorkspace?.current==="explorer")guard(shelf)();
 })();
