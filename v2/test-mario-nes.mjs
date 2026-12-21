@@ -26,6 +26,17 @@ assert.deepEqual([...sample.rgba.slice(0,4)],[20,30,40,255]);assert.deepEqual([.
 const screen=new Uint32Array(256*240);screen[40*256+40]=screen[40*256+55]=0x281e14;
 assert.deepEqual(M.match(sample,screen),{matched:2,opaque:2});
 assert.throws(()=>M.capture(ppu,[1,1]),/distinct/);assert.throws(()=>M.capture(ppu,[0,2]),/not all visible/);
+const bgFrame=new Uint32Array(256*240).fill(0x302010);
+bgFrame[41*256+41]=0x281e14;
+const rect={x:40,y:40,w:3,h:3},bg=[16,32,48];
+const bgSample=M.captureBackground(bgFrame,rect,bg);
+assert.equal(bgSample.captureKind,"background-color-keyed");
+assert.deepEqual(M.match(bgSample,bgFrame),{matched:1,opaque:1});
+assert.deepEqual([...bgSample.rgba.slice(16,20)],[20,30,40,255]);
+assert.deepEqual([...bgSample.rgba.slice(0,4)],[0,0,0,0]);
+assert.throws(()=>M.captureBackground(bgFrame,rect,bg,[{pixels:[{x:41,y:41}]}]),/OAM overlaps/);
+assert.throws(()=>M.captureBackground(bgFrame,{...rect,x:0},bg),/clipped/);
+bgFrame[39*256+40]=0;assert.throws(()=>M.captureBackground(bgFrame,rect,bg),/border/);
 console.log("Synthetic capture guards, transparency, flip, pixel match and motion timing passed.");
 
 const args=process.argv.slice(2),ri=args.indexOf("--rea-core"),oi=args.indexOf("--report"),hi=args.indexOf("--hank-wasm");
@@ -50,9 +61,11 @@ async function verify(){
     assert.deepEqual(a.rgba,b.rgba);
     const evidence=details.nativeCapture;
     assert.equal(evidence.matched,evidence.opaque,name+" exact original framebuffer comparison");
+    if(name==="Cherry in World 1-1"){assert.equal(evidence.captureKind,"background-color-keyed");assert.equal(evidence.opaque,96);}
     if(details.animation){const anim=details.animation;
       assert.equal(anim.timeline.reduce((s,x)=>s+x.durationFrames,0),anim.observedFrames);
       assert.ok(anim.timeline.every(t=>anim.frames.some(f=>f.key===t.key)));
+      if(name==="Mario mushroom growth transformation"){assert.equal(evidence.screenBounds.minHeight,16);assert.equal(evidence.screenBounds.maxHeight,32);assert.ok(anim.frames.some(f=>f.nativeHeight===24));}
       if(src.game==="smb2"){
         const b=evidence.screenBounds;
         if(name.endsWith("walking left"))assert.ok(b.endX<b.startX,name+" actual leftward movement");
@@ -84,7 +97,7 @@ async function verify(){
    runs.push(entries);
   }
   assert.deepEqual(runs[0],runs[1]);assert.equal(hash(rom),before);assert.equal(hash(src.r),src.hash);
-  const expected={smb1:31,smb2:41,smb3:31}[src.game];assert.equal(runs[0].length,expected);
+  const expected={smb1:32,smb2:42,smb3:32}[src.game];assert.equal(runs[0].length,expected);
   const independent=hank?verifyHankulator(hank,src.file,cases):undefined;
   if(independent){
    assert.equal(independent.entries.length,runs[0].length,"Hankulator entry coverage");

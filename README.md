@@ -41,9 +41,9 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 
 | New NES game | Named artwork available |
 |---|---|
-| Super Mario Bros. | Development: 4 character poses (including two-player Luigi), 21 animation clips (including invincible Fire Mario, mushroom movement and death bounce), 6 observed items (coin, Super Mushroom, 1-up, Fire Flower, Fireball, Starman) |
-| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, 6 in-level character poses, 24 movement clips across all four playable characters (including charged jumps, small Luigi and Princess hovering), 5 carrying/throwing clips, 2 distinct vegetable pickups |
-| Super Mario Bros. 3 | Development: 4 title-demo poses (including Raccoon Mario), 2 World 1-1 stances, 21 animation clips (including Raccoon slow fall and tail attack, Super Leaf drift and Super Star bounce), 4 observed items (coin, Super Mushroom, Super Leaf, Super Star) |
+| Super Mario Bros. | Development: 4 character poses (including two-player Luigi), 22 animation clips (including mushroom growth, invincible Fire Mario, mushroom movement and death bounce), 6 observed items (coin, Super Mushroom, 1-up, Fire Flower, Fireball, Starman) |
+| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, 6 in-level character poses, 24 movement clips across all four playable characters (including charged jumps, small Luigi and Princess hovering), 5 carrying/throwing clips, 3 item appearances (2 distinct vegetables, World 1-1 cherry) |
+| Super Mario Bros. 3 | Development: 4 title-demo poses (including Raccoon Mario), 2 World 1-1 stances, 21 animation clips (including Raccoon slow fall and tail attack, Super Leaf drift and Super Star bounce), 4 observed items (coin, Super Mushroom, title-demo Super Leaf and Super Star), 1 in-level score-popup effect |
 | Final Fantasy | 12 character classes and 5 world-map objects |
 | The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
 | Blaster Master | SOPHIA III and the power gauge |

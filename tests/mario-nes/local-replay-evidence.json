@@ -210,6 +210,28 @@
           "observedFrames": 12
         },
         {
+          "category": "Animations",
+          "name": "Mario mushroom growth transformation",
+          "width": 96,
+          "height": 32,
+          "pixelSHA256": "684c7cf24e9cba0ab6d47c8430dd1a7f2313f0a0a9f052f987420c890c216efc",
+          "startFrame": 845,
+          "endFrame": 893,
+          "matched": 10683,
+          "opaque": 10683,
+          "screenBounds": {
+            "startX": 106,
+            "startY": 193,
+            "endX": 106,
+            "endY": 177,
+            "minY": 177,
+            "minHeight": 16,
+            "maxHeight": 32
+          },
+          "distinctFrames": 6,
+          "observedFrames": 49
+        },
+        {
           "category": "Characters",
           "name": "Super Mario standing",
           "width": 16,
@@ -1255,6 +1277,92 @@
                   "dy": 0,
                   "opaquePixels": 372,
                   "frameSHA256": "4b75ce9d8c75139480ef16393e11e2e5a4ee82c1f53ccbaed3f90dda31059de8"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario mushroom growth transformation",
+            "group": "Animations",
+            "distinctFrames": 6,
+            "matchedFrames": 6,
+            "frames": [
+              {
+                "pixelSHA256": "02341a5df09adfc74b67cec7915b264bb6cb1a1f858c4c611f9a1fb31eb550ca",
+                "match": {
+                  "sourceFrame": 845,
+                  "hankulatorFrame": 843,
+                  "x": 105,
+                  "y": 185,
+                  "dx": -1,
+                  "dy": 0,
+                  "opaquePixels": 145,
+                  "frameSHA256": "bb2aba0ed4ff89370cbd9df71943796d5d0f153512df1d94ce9cd19ab50f2a09"
+                }
+              },
+              {
+                "pixelSHA256": "3af8f17f6262e7b5010d6c349f5bee681feb5dce72320319bd66aa6a2cf77e24",
+                "match": {
+                  "sourceFrame": 847,
+                  "hankulatorFrame": 847,
+                  "x": 106,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 124,
+                  "frameSHA256": "02184c1a5c6c0affe3d8efa01cd3d20c207f5ed6ac60910a2045bd7c52a3b974"
+                }
+              },
+              {
+                "pixelSHA256": "7d69582b7fe8fcc40cfb48313dfd18c250a8f9ca6b2ce295a12f5c646d879aa8",
+                "match": {
+                  "sourceFrame": 853,
+                  "hankulatorFrame": 853,
+                  "x": 106,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 143,
+                  "frameSHA256": "34dffbe1fdf2d901a01bcf4ac063fb5abeca5f7f90f93a8ea4a79ebfea17dd62"
+                }
+              },
+              {
+                "pixelSHA256": "498464e21972d02ef6cb6257895b2f33a88f04ecc2b188b9493f8e74630a399e",
+                "match": {
+                  "sourceFrame": 856,
+                  "hankulatorFrame": 856,
+                  "x": 106,
+                  "y": 177,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 252,
+                  "frameSHA256": "b8201e820710e8e5992b4593679037917e4601b9712321240fc7e5f977e75bc7"
+                }
+              },
+              {
+                "pixelSHA256": "545aa1c2e6e1f0e91a2c887f5d19690d44af54409e07cde0033855c9e03fd2fb",
+                "match": {
+                  "sourceFrame": 876,
+                  "hankulatorFrame": 876,
+                  "x": 106,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "e254a8e994baa920a246e34d056c2c44a405591333700c709f1acfcf1b58a707"
+                }
+              },
+              {
+                "pixelSHA256": "bd6f861066d0ad5b382e69f0c2e1bff4aecaaa22392bd84bbf2f7b99c6616930",
+                "match": {
+                  "sourceFrame": 893,
+                  "hankulatorFrame": 893,
+                  "x": 106,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "b30bc0e5effd54e9dbe0342b8f27990bfb53d92e88b2f4804fa57ea43f6720fb"
                 }
               }
             ]
@@ -2977,6 +3085,22 @@
           "observedFrames": 14
         },
         {
+          "category": "Items",
+          "name": "Cherry in World 1-1",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "a2e81f0234d9a2fafdd1b03ff53a948f95218a5093d55a88697e8be922cae2dd",
+          "sourceFrame": 2870,
+          "matched": 96,
+          "opaque": 96,
+          "captureKind": "background-color-keyed",
+          "backgroundRGB": [
+            60,
+            171,
+            255
+          ]
+        },
+        {
           "category": "Characters",
           "name": "Small Luigi after damage",
           "width": 16,
@@ -3035,59 +3159,25 @@
           "screenOffset": 6,
           "paletteRGBDistance": 125
         },
-        "routes": 20,
+        "routes": 21,
         "entries": [
           {
-            "name": "Small Luigi left-facing walk cycle",
-            "group": "Animations",
-            "distinctFrames": 2,
-            "matchedFrames": 2,
-            "frames": [
-              {
-                "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
-                "match": {
-                  "sourceFrame": 2727,
-                  "hankulatorFrame": 2724,
-                  "x": 120,
-                  "y": 176,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 211,
-                  "frameSHA256": "34aa60142e9770391830b006cbb559116bca9ad62f04c3ffa2305e97ff7b5cd7"
-                }
-              },
-              {
-                "pixelSHA256": "b55e77b4e18b19999d83a7e9fae1714355965992d02d8975ba75ee5d0961ba31",
-                "match": {
-                  "sourceFrame": 2728,
-                  "hankulatorFrame": 2728,
-                  "x": 120,
-                  "y": 175,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 220,
-                  "frameSHA256": "08bd8bd70610302595dfc7cb8016d11baa0984f07a9f98fa9f4da3f374d3fda6"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Small Luigi after damage",
-            "group": "Characters",
+            "name": "Cherry in World 1-1",
+            "group": "Items",
             "distinctFrames": 1,
             "matchedFrames": 1,
             "frames": [
               {
-                "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
+                "pixelSHA256": "a2e81f0234d9a2fafdd1b03ff53a948f95218a5093d55a88697e8be922cae2dd",
                 "match": {
-                  "sourceFrame": 2726,
-                  "hankulatorFrame": 2723,
-                  "x": 120,
-                  "y": 176,
+                  "sourceFrame": 2870,
+                  "hankulatorFrame": 2867,
+                  "x": 154,
+                  "y": 104,
                   "dx": 0,
                   "dy": 0,
-                  "opaquePixels": 211,
-                  "frameSHA256": "4fce932e66fc79815634e13e87139903d812d947b2f3d70760f84cd045437de6"
+                  "opaquePixels": 96,
+                  "frameSHA256": "14ee42178fb7e085aa112d32408eb5e96868782f0e4e119529464f93ba285692"
                 }
               }
             ]
@@ -3316,6 +3406,61 @@
                   "dy": 0,
                   "opaquePixels": 390,
                   "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Luigi left-facing walk cycle",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
+                "match": {
+                  "sourceFrame": 2727,
+                  "hankulatorFrame": 2724,
+                  "x": 120,
+                  "y": 176,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 211,
+                  "frameSHA256": "34aa60142e9770391830b006cbb559116bca9ad62f04c3ffa2305e97ff7b5cd7"
+                }
+              },
+              {
+                "pixelSHA256": "b55e77b4e18b19999d83a7e9fae1714355965992d02d8975ba75ee5d0961ba31",
+                "match": {
+                  "sourceFrame": 2728,
+                  "hankulatorFrame": 2728,
+                  "x": 120,
+                  "y": 175,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 220,
+                  "frameSHA256": "08bd8bd70610302595dfc7cb8016d11baa0984f07a9f98fa9f4da3f374d3fda6"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Luigi after damage",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
+                "match": {
+                  "sourceFrame": 2726,
+                  "hankulatorFrame": 2723,
+                  "x": 120,
+                  "y": 176,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 211,
+                  "frameSHA256": "4fce932e66fc79815634e13e87139903d812d947b2f3d70760f84cd045437de6"
                 }
               }
             ]
@@ -4509,6 +4654,34 @@
           "observedFrames": 50
         },
         {
+          "category": "Items",
+          "name": "Super Leaf title demo",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "484e99098059fc76ffab9bbeeb34f52ddea5dd26f2a26927ad04bc5020269759",
+          "sourceFrame": 535,
+          "matched": 126,
+          "opaque": 126,
+          "paletteIndices": [
+            55,
+            22,
+            54,
+            15,
+            55,
+            42,
+            54,
+            15,
+            55,
+            39,
+            48,
+            15,
+            55,
+            42,
+            48,
+            15
+          ]
+        },
+        {
           "category": "Characters",
           "name": "Raccoon Mario title demo airborne",
           "width": 24,
@@ -4875,8 +5048,8 @@
           ]
         },
         {
-          "category": "Items",
-          "name": "Super Leaf from World 1-1 question block",
+          "category": "Effects",
+          "name": "100-point popup from World 1-1 question block",
           "width": 16,
           "height": 16,
           "pixelSHA256": "9ea5b0cdc47f5fed4563bcbf67753b8d4546128b856329ad60119a9d84d3dac3",
@@ -4904,7 +5077,7 @@
         },
         {
           "category": "Animations",
-          "name": "Super Leaf rising",
+          "name": "100-point popup rising",
           "width": 16,
           "height": 16,
           "pixelSHA256": "9ea5b0cdc47f5fed4563bcbf67753b8d4546128b856329ad60119a9d84d3dac3",
@@ -5652,7 +5825,7 @@
             ]
           },
           {
-            "name": "Super Leaf rising",
+            "name": "100-point popup rising",
             "group": "Animations",
             "distinctFrames": 1,
             "matchedFrames": 1,
@@ -5673,8 +5846,8 @@
             ]
           },
           {
-            "name": "Super Leaf from World 1-1 question block",
-            "group": "Items",
+            "name": "100-point popup from World 1-1 question block",
+            "group": "Effects",
             "distinctFrames": 1,
             "matchedFrames": 1,
             "frames": [
@@ -6026,6 +6199,27 @@
                   "dy": 0,
                   "opaquePixels": 126,
                   "frameSHA256": "be2d50f9a297c888b6ce5f5db960c8eaa479056405bc8eb2b9c8f23f7d266b3e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Leaf title demo",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "484e99098059fc76ffab9bbeeb34f52ddea5dd26f2a26927ad04bc5020269759",
+                "match": {
+                  "sourceFrame": 535,
+                  "hankulatorFrame": 532,
+                  "x": 97,
+                  "y": 54,
+                  "dx": -3,
+                  "dy": -3,
+                  "opaquePixels": 126,
+                  "frameSHA256": "4dae0132ced5059016d1213c8cb7a0f5cf6aa57cdbd59853d43828f6edfc9d13"
                 }
               }
             ]

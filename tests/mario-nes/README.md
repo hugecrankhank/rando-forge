@@ -6,8 +6,9 @@ distribute ROMs, original sprite pixels, save states, or renderings.
 
 ## Automated named captures
 
-- SMB1 (31): Small and Super Mario standing, walks, jumps and crouch,
-  question-block coin and mushroom; follow the actual collected mushroom,
+- SMB1 (32): Small and Super Mario standing, walks, jumps and crouch,
+  question-block coin and mushroom; preserve the 16-, 24- and 32-pixel
+  growth transformation immediately after the actual mushroom collection,
   traverse the pipes, reveal the hidden 1-up, and cross the first pit.
   Strike the lower question block, capture the Fire Flower and its palette
   cycle, collect it, and capture the Fire Mario stance, firing, walking and
@@ -19,7 +20,7 @@ distribute ROMs, original sprite pixels, save states, or renderings.
   death bounce and Luigi’s genuine turn in World 1-1. Only the first input
   port is exposed by the current independent replay API, so Luigi movement
   remains pending rather than being simulated.
-- SMB2 (41): four character-select poses; opening stances and right/left walk,
+- SMB2 (42): four character-select poses; opening stances and right/left walk,
   jump, crouch and charged-jump segments for all four characters. The
   prior 45-frame crouch did not fully charge the jump; the corrected clips
   use 60-frame charges and 40-frame jumps with at least 20 pixels higher
@@ -31,16 +32,22 @@ distribute ROMs, original sprite pixels, save states, or renderings.
   follow-through and separated projectile in flight. A separate Luigi input
   history opens the exterior door, plucks a vegetable, carries and throws it,
   then demonstrates the actual small Luigi form after damage and a left-facing
-  walk cycle; camera scrolling keeps the actor centered.
-- SMB3 (31): title-demo actor poses and movement segments; actual World 1-1
+  walk cycle; camera scrolling keeps the actor centered. A separate branch
+  uses Luigi’s charged jump to reach a genuine World 1-1 cherry. The cherry
+  is rendered as a background tile; the capture preserves exact foreground
+  RGB, verifies a flat sky-color border and rejects overlapping OAM pixels.
+  Appearance is verified; collection remains unverified.
+- SMB3 (32): title-demo actor poses and movement segments; actual World 1-1
   Small Mario stance, walking/jumping right, walking/jump facing left, coin
   still plus spinning animation, and Super Mushroom, then Super Mario stance,
   walking and jumping both ways and crouching after collecting the mushroom.
   Observe mushroom movement through eight rotating OAM pairs, plus Super
-  Mario running and skid-turn inputs. Reveal the Super Leaf while big,
-  capture its unobscured pose and rising movement. Collection and Raccoon
-  Mario in-level collection remain unverified. The distinct built-in title
-  demonstration reveals the Super Star and its bounce, the drifting leaf,
+  Mario running and skid-turn inputs. The prior claimed in-level Super Leaf
+  was actually a rising 100-point score popup; correct the item label and
+  retain it as an effect. In-level Super Leaf and Raccoon Mario collection
+  remain unverified. The distinct built-in title
+  demonstration reveals the Super Star and its bounce, the genuine leaf
+  still and drifting clip,
   and Raccoon Mario’s airborne/standing poses, slow fall, right walk and
   tail attack. No demo scene is represented as an in-level capture.
 
@@ -53,9 +60,10 @@ modified. The SMB2 animation recipes branch from an in-memory emulator
 checkpoint taken at the grounded opening stance, so the left walk and crouch
 aren't mislabeled rightward inertia or midair poses. No checkpoint is shipped.
 
-**Total: 65 named entries (14 additional entries over the previous gate).**
+**Total: 106 named entries (3 additional entries over the previous gate).**
 
-Each entry is captured by isolated OAM indices from the original cartridge.
+Each entry is captured locally from the original cartridge by isolated OAM
+indices or a guarded flat-background capture.
 Frames are aligned to hardware tile origins, transparent index zero is retained,
 and every accepted opaque pixel must agree exactly with the rendered scene.
 Frame durations are observed rather than fabricated. Clips are bounded segments
@@ -65,7 +73,7 @@ revision mismatch rejection, and frame timing.
 
 ## Independent Hankulator/REA gate
 
-All 103 named entries (220 distinct visual frames across 1,739 sampled animation frames per run) matched the first-party
+All 106 named entries (228 distinct visual frames across 1,788 sampled animation frames per run) matched the first-party
 Hankulator NES WASM core on local ROMs, using the same controller inputs from
 fresh boot. Hankulator's composite palette model differs from JSNES, so the
 independent comparison requires an exact per-color-class foreground pattern
@@ -74,8 +82,8 @@ and position tolerance (±3 frames and ±6 pixels). It is **not** a claim that
 the two RGB palettes or all gameplay pixels are byte-identical. A solid
 background and incorrect or merged color classes fail the matcher fixtures.
 The original JSNES gate still requires exact rendered opaque RGB and two
-identical replay hashes. The individual Hankulator results were SMB1 79/79,
-SMB2 74/74, and SMB3 67/67 distinct frames; there is no cross-core save-state conversion or
+identical replay hashes. The individual Hankulator results were SMB1 85/85,
+SMB2 75/75, and SMB3 68/68 distinct frames; there is no cross-core save-state conversion or
 artwork written into the repository.
 
 Hankulator source: private `retro-platform` commit
@@ -113,7 +121,7 @@ metadata, not the images or ROM contents.
 ## Remaining release blockers
 
 - Verify remaining gameplay scenes and Luigi movement (requires second-port replay support) in SMB1.
-- Verify SMB2 mushroom, 1-up, cherry, heart, coin, potion, POW, bomb, key,
+- Verify SMB2 mushroom, 1-up, cherry collection, heart, coin, potion, POW, bomb, key,
   star and remaining character actions (other playable characters carrying
   and throwing, remaining small/star forms, etc.).
 - Verify SMB3 1-up, Fire Flower, in-level Super Leaf collection/Raccoon Mario, in-level star, rarer suits and inventory

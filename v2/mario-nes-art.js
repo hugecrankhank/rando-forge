@@ -1,5 +1,5 @@
 // Local ROM-only NES capture profiles. No cartridge graphics, save states or
-// pixel data are distributed. Every candidate is captured from live OAM.
+// pixel data are distributed. Candidates are captured from live OAM or an isolated rendered tile.
 const ForgeMarioNESArt = (() => {
   "use strict";
   const profiles = Object.freeze({
@@ -36,6 +36,27 @@ const ForgeMarioNESArt = (() => {
     const rgba=new Uint8ClampedArray(w*h*4);
     for(const s of [...sp].sort((a,b)=>b.i-a.i))for(const p of s.pixels){const k=((p.y-top)*w+p.x-left)*4;rgba.set([p.c&255,p.c>>8&255,p.c>>16&255,255],k);}
     return {w,h,rgba,x:left,y:top,slots:sp.map(s=>s.i),paletteIndices:Array.from({length:16},(_,i)=>ppu.vramMem[0x3f10+i]&63)};
+  }
+  // Background items are not necessarily hardware sprites. Key only a
+  // known flat background, require a full surrounding border of that color,
+  // and reject every overlapping opaque OAM pixel before accepting the crop.
+  function captureBackground(frame,rect,bg,sprites=[]){
+    const {x,y,w,h}=rect;
+    if(!frame||frame.length!==256*240||![x,y,w,h].every(Number.isInteger)||w<1||h<1||w>64||h>64||x<1||y<1||x+w>=256||y+h>=240)throw Error("Background capture is clipped or invalid.");
+    if(!Array.isArray(bg)||bg.length!==3||bg.some(c=>!Number.isInteger(c)||c<0||c>255))throw Error("Choose an exact background RGB.");
+    const key=bg[0]|bg[1]<<8|bg[2]<<16;
+    for(let row=y-1;row<=y+h;row++)for(let col=x-1;col<=x+w;col++){
+      if(row!==y-1&&row!==y+h&&col!==x-1&&col!==x+w)continue;
+      if((frame[row*256+col]&0xffffff)!==key)throw Error("Background border is not flat.");
+    }
+    if(sprites.some(s=>s.pixels.some(p=>p.x>=x&&p.x<x+w&&p.y>=y&&p.y<y+h)))throw Error("OAM overlaps the background capture.");
+    const rgba=new Uint8ClampedArray(w*h*4);let opaque=0;
+    for(let row=0;row<h;row++)for(let col=0;col<w;col++){
+      const c=frame[(y+row)*256+x+col]&0xffffff;if(c===key)continue;
+      rgba.set([c&255,c>>8&255,c>>16&255,255],(row*w+col)*4);opaque++;
+    }
+    if(!opaque||opaque===w*h)throw Error("Background crop has no isolated foreground.");
+    return {x,y,w,h,rgba,slots:[],captureKind:"background-color-keyed",backgroundRGB:bg.slice()};
   }
   function match(p,frame){
     if(!frame||frame.length!==256*240)return {matched:0,opaque:0};
@@ -116,8 +137,15 @@ const ForgeMarioNESArt = (() => {
     function still(group,name,slots,expected,maxSize=32){
       const p=pose(slots,expected,true,maxSize);observe(name,group,[p]);register(group,name,()=>clone(p),undefined,{nativeCapture:{sourceFrame:p.sourceFrame,matched:p.evidence.matched,opaque:p.evidence.opaque,paletteIndices:p.paletteIndices}});
     }
+    function stillBackground(group,name,rect,bg,expectedOpaque){
+      const p=captureBackground(framebuffer,rect,bg,ForgeNESDiscovery.sprites(core.ppu));
+      const evidence=match(p,framebuffer);
+      if(evidence.opaque!==expectedOpaque||evidence.matched!==evidence.opaque)throw Error("Unexpected background object at frame "+frameNo);
+      observe(name,group,[{...p,sourceFrame:frameNo,evidence}]);
+      register(group,name,()=>clone(p),undefined,{nativeCapture:{sourceFrame:frameNo,...evidence,captureKind:p.captureKind,backgroundRGB:p.backgroundRGB}});
+    }
     async function motion(name,slots,frames,keys,expected,required=true,maxSize=32){
-      const samples=[];for(let i=0;i<frames;i++){await advance(1,keys);samples.push(pose(slots,expected,required,maxSize));}
+      const samples=[];for(let i=0;i<frames;i++){await advance(1,typeof keys==="function"?keys(i):keys);samples.push(pose(slots,expected,required,maxSize));}
       observe(name,"Animations",samples);
       const built=sheet(samples);
       register("Animations",name,()=>clone(built.image),undefined,{animation:built.animation,nativeCapture:{startFrame:samples[0].sourceFrame,endFrame:samples.at(-1).sourceFrame,matched:samples.reduce((n,p)=>n+p.evidence.matched,0),opaque:samples.reduce((n,p)=>n+p.evidence.opaque,0),
@@ -150,8 +178,10 @@ const ForgeMarioNESArt = (() => {
       await motion("Super mushroom moving",rotatingItem,12,[],p=>p.w===16&&p.h===16);
       core.fromJSON(structuredClone(mushroomState));frameNo=mushroomFrame;
       // Follow the moving mushroom and wait for the growth animation to end.
-      await advance(90,[7]);await advance(60);
       const bigSlots=[1,2,3,4,5,6,7,8],big=p=>p.w===16&&p.h===32;
+      await advance(76,[7]);
+      await motion("Mario mushroom growth transformation",bigSlots,49,i=>i<14?[7]:[],p=>p.w===16&&[16,24,32].includes(p.h),false);
+      await advance(25);
       if(core.cpu.mem[0x756]!==1)throw Error("Super Mushroom did not increase Mario's size.");
       still("Characters","Super Mario standing",bigSlots,big);
       const grownState=structuredClone(core.toJSON()),grownFrame=frameNo;
@@ -315,7 +345,15 @@ const ForgeMarioNESArt = (() => {
       await motion("Luigi carrying vegetable walking right",carried,30,[7],held,true,48);
       await advance(1,[1]);
       await motion("Luigi vegetable throw follow-through",actor,14,[],tall);
-      await advance(11);await advance(20,[7]);await advance(40,[7,0]);await advance(15,[7]);
+      await advance(11);
+      const threwState=structuredClone(core.toJSON()),threwFrame=frameNo;
+      // Continue the live Luigi route with a charged jump over the wall.
+      // The cherry is a background tile against isolated flat sky, not OAM.
+      await advance(65,[7,0]);await advance(30,[7]);await advance(60,[7,0]);await advance(20,[7]);await advance(50);
+      await advance(60,[5]);await advance(60,[0,7]);await advance(40,[7]);await advance(12);
+      stillBackground("Items","Cherry in World 1-1",{x:154,y:112,w:16,h:16},[60,171,255],96);
+      core.fromJSON(structuredClone(threwState));frameNo=threwFrame;
+      await advance(20,[7]);await advance(40,[7,0]);await advance(15,[7]);
       await advance(30,[7]);await advance(40,[7,0]);await advance(20,[7]);
       await advance(48,[7]);await advance(40);
       const smallLuigi=p=>p.w===16&&p.h===32&&p.rgba.reduce((n,c,i)=>n+(i%4===3&&c===255?1:0),0)<300;
@@ -339,6 +377,7 @@ const ForgeMarioNESArt = (() => {
       await motion("Super Star title demo bounce",[16,17],18,[],titleStar);
       await advance(47);
       await motion("Super Leaf title demo drifting",[20,21],50,[],p=>p.w===16&&p.h===16);
+      still("Items","Super Leaf title demo",[20,21],p=>p.w===16&&p.h===16);
       await advance(60);
       const raccoon=[4,5,6,7,8],raccoonBounds=p=>p.w===24&&p.h===32;
       still("Characters","Raccoon Mario title demo airborne",raccoon,raccoonBounds);
@@ -376,12 +415,12 @@ const ForgeMarioNESArt = (() => {
       // Test the running acceleration and opposite input from the same
       // genuinely grown character. Restore the raster observer after state load.
       const superState=structuredClone(core.toJSON()),superFrame=frameNo;
-      // Reveal a Super Leaf from the next question block while big.
-      // The leaf uses changing OAM pairs, not the Mario character slots.
+      // Hit the next question block while big. The rising object is the
+      // 100-point score popup (not a leaf); preserve it as an effect.
       await advance(36,[7]);await advance(12);await advance(24,[0]);await advance(30);
-      still("Items","Super Leaf from World 1-1 question block",[16,17],p=>small(p)&&p.y===79);
-      const leafSlots=[28,52,28,16,34,16,58,46,22,28,58,52,52,40,16,16].map(i=>[i,i+1]);
-      await motion("Super Leaf rising",f=>leafSlots[f-1354],16,[],p=>small(p)&&p.y>=67&&p.y<=78);
+      still("Effects","100-point popup from World 1-1 question block",[16,17],p=>small(p)&&p.y===79);
+      const scoreSlots=[28,52,28,16,34,16,58,46,22,28,58,52,52,40,16,16].map(i=>[i,i+1]);
+      await motion("100-point popup rising",f=>scoreSlots[f-1354],16,[],p=>small(p)&&p.y>=67&&p.y<=78);
       core.fromJSON(structuredClone(superState));frameNo=superFrame;
       watchRaster([actor,bigActor,[28],[22],[16],[58],[52],[40],[34],...rotatingPairs]);
       await motion("Super Mario World 1-1 running right",bigActor,30,[7,1],big);
@@ -396,5 +435,5 @@ const ForgeMarioNESArt = (() => {
       await motion("Super Mario World 1-1 jumping left",bigActor,12,[6,0],big);
     }
   }
-  return Object.freeze({profiles,supports,identify,capture,match,sheet,add});
+  return Object.freeze({profiles,supports,identify,capture,captureBackground,match,sheet,add});
 })();
