@@ -29,6 +29,7 @@ function namedFrame(asset,sheet,choice){
  for(let y=0;y<f.h;y++)rgba.set(sheet.rgba.subarray(((f.y+y)*sheet.w+f.x)*4,((f.y+y)*sheet.w+f.x+f.w)*4),y*f.w*4);
  return {w:f.w,h:f.h,rgba};
 }
+const fitsSpriteEditor=image=>!!image&&image.w<=32&&image.h<=32;
 function namedView(reset=false){
  const asset=selectedNamed(),frame=$("native-named-frame");
  if(reset){frame.replaceChildren();if(asset?.animation){frame.append(option("sheet","Full animation sheet"),...asset.animation.frames.map((f,i)=>option(String(i),"Frame "+(i+1)+" · "+f.w+" × "+f.h)));frame.value="0";}}
@@ -40,8 +41,10 @@ function namedView(reset=false){
    $("native-named-details").textContent=asset.label+" · "+w+" × "+h+" pixels"+(asset.animation?" · "+asset.animation.frames.length+" distinct frames; select a frame or full sheet":"")+".";
  }else{paint("native-src-preview",null);$("native-named-details").textContent="";}
  const ready=!!namedImage&&!namedBusy;
- $("native-open").textContent=namedBusy?"Extracting sprites…":ready?"Open in Bigger art ↓":"Extract ROM sprites";
- $("native-open").disabled=namedBusy;
+ $("native-open").textContent=namedBusy?"Extracting sprites…":ready?"Open in sprite editor ↓":"Extract ROM sprites";
+ $("native-open").disabled=namedBusy||(ready&&!fitsSpriteEditor(namedImage));
+ $("native-named-bigger").disabled=!ready||namedImage.w>320||namedImage.h>320;
+ $("native-named-help").textContent=ready?(fitsSpriteEditor(namedImage)?"Sprite editor: edit pixels and console palettes. Bigger art: full-resolution and HD artwork.":"This sheet is too large for the 32 × 32 sprite editor. Choose an individual frame or use Bigger art."): "";
  $("native-src-item").disabled=!ready;
  $("native-png").disabled=$("native-png8").disabled=!ready;
  $("native-extract-all").disabled=!ready;
@@ -69,7 +72,7 @@ async function extractNamed(){
  finally{if(token===versions.src){namedBusy=false;namedView(true);}}
 }
 function namedId(asset){const f=$("native-named-frame").value;return asset.animation&&f!=="sheet"?asset.id+"-frame-"+(Number(f)+1):asset.id;}
-function display(side){if(side==="src"){const direct=directNamed();$("native-named-explorer").hidden=!direct;$("native-named-details").hidden=!direct;if(direct){poseMenu(null);namedView(true);return;}$("native-named-frame-label").hidden=true;$("native-extract-all").textContent="Extract all item artwork (JSON)";}const c=state[side],r=record(side);if(side==="src")poseMenu(r);paint(side==="src"?"native-src-preview":"native-before",r?N.render(c,r,side==="src"?sourceFrame(r):0):null);if(side==="src"){$("native-open").textContent=explorerSource?(explorerSource.recognized?"Extract ROM sprites in ROM Explorer →":"Open in ROM Explorer →"):"Open in sprite editor ↓";$("native-open").disabled=!(r||explorerSource)||explorerBusy;$("native-png").disabled=!r;$("native-png8").disabled=!r;$("native-extract-all").disabled=!c}else{$("native-dst-note").textContent=r?r.note+(r.writable?"":" — extraction only.")+(N.aliases(c,r).length?" Shared item slots: "+N.aliases(c,r).join(", ")+".":""):""}clearPlan()}
+function display(side){if(side==="src"){const direct=directNamed();$("native-named-explorer").hidden=!direct;$("native-named-details").hidden=!direct;$("native-named-bigger").hidden=!direct;$("native-named-help").hidden=!direct;if(direct){poseMenu(null);namedView(true);return;}$("native-named-frame-label").hidden=true;$("native-extract-all").textContent="Extract all item artwork (JSON)";}const c=state[side],r=record(side);if(side==="src")poseMenu(r);paint(side==="src"?"native-src-preview":"native-before",r?N.render(c,r,side==="src"?sourceFrame(r):0):null);if(side==="src"){$("native-open").textContent=explorerSource?(explorerSource.recognized?"Extract ROM sprites in ROM Explorer →":"Open in ROM Explorer →"):"Open in sprite editor ↓";$("native-open").disabled=!(r||explorerSource)||explorerBusy;$("native-png").disabled=!r;$("native-png8").disabled=!r;$("native-extract-all").disabled=!c}else{$("native-dst-note").textContent=r?r.note+(r.writable?"":" — extraction only.")+(N.aliases(c,r).length?" Shared item slots: "+N.aliases(c,r).join(", ")+".":""):""}clearPlan()}
 async function load(side,file){const token=++versions[side];state[side]=null;if(side==="src"){explorerSource=null;explorerBusy=false;namedAssets=[];namedBusy=false;namedImage=null;}const select=$("native-"+side+"-item"),info=$("native-"+side+"-info");select.replaceChildren();select.disabled=true;info.textContent=file?"Checking ROM fingerprint…":"No ROM loaded.";display(side);if(!file)return;let bytes;try{if(file.size>16*1024*1024+512)throw Error("ROM file too large");bytes=new Uint8Array(await file.arrayBuffer());const c=await N.identify(bytes,digest);if(versions[side]!==token)return;state[side]={...c,filename:file.name};try{dispatchEvent(new CustomEvent("forge-native-loaded",{detail:{side,game:c.game}}))}catch(e){};try{window.ForgeGameColours?.learn(c)}catch(e){}try{window.ForgeROMs?.loaded(side,file,c)}catch(e){}for(const r of c.named){const o=document.createElement("option");o.value=r.id;o.textContent=label(r.id)+(side==="dst"&&!r.writable?" (extraction only)":"");select.append(o)}if(side==="src"&&c.enemies?.length){const group=document.createElement("optgroup");group.label="Enemies";for(const enemy of c.enemies){const o=document.createElement("option");o.value=enemy.id;o.textContent=label(enemy.id).replace("octorok","Octorok");group.append(o)}select.append(group)}if(!c.named.length)throw Error("No supported native item graphics found");if(side==="dst"){const first=c.named.find(x=>x.writable);if(first)select.value=first.id}select.disabled=false;info.textContent=c.revision+" · "+c.named.length+" item sprites"+(side==="src"&&c.enemies?.length?" · "+c.enemies.length+" enemies":"")+" · "+c.hash.slice(0,12)+"…";display(side);status("Recognized "+c.revision+". Original file will not be modified.")}catch(e){if(side==="src"&&bytes&&typeof ForgeHubROMArt!=="undefined"){
   let recognized=null;
   try{recognized=await ForgeHubROMArt.identify(bytes)}catch(error){
@@ -102,16 +105,31 @@ async function openExplorer(){
      window.ForgeWorkspace.show("explorer");
      if(source.recognized){
        const count=await window.ForgeExplorer.readNamed();
-       if(versions.src===token)status(count?"Extracted "+count+" named artwork entries in ROM Explorer.":"Named artwork could not be read. See the ROM Explorer message.",!count);
+       if(versions.src===token)status(count?"Extracted "+count+" named artwork entries"+(directNamed()?". Return to Extraction / Import to open the sprite editor.":" in ROM Explorer."):"Named artwork could not be read. See the ROM Explorer message.",!count);
      }
-   }finally{if(versions.src===token){explorerBusy=false;$("native-open").disabled=false;$("native-named-explorer").disabled=false;}}
+   }finally{if(versions.src===token){explorerBusy=false;if(directNamed())namedView(false);else $("native-open").disabled=false;$("native-named-explorer").disabled=false;}}
    return;
  }
 }
 on("native-named-explorer","click",openExplorer);
 on("native-named-frame","change",()=>namedView(false));
+on("native-named-bigger","click",async()=>{
+ const asset=selectedNamed(),image=namedImage;
+ if(!asset||!image||!directNamed())throw Error("Choose an extracted sprite");
+ if(!window.ForgeScaleEditor?.start)throw Error("Reload to initialize Bigger art");
+ const game=explorerSource.recognized.game;
+ await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:namedId(asset),display:"tracker"},image,[],1);
+});
 on("native-open","click",async()=>{
- if(directNamed()){if(!namedImage){await extractNamed();return;}const asset=selectedNamed(),id=namedId(asset),game=explorerSource.recognized.game;if(!window.ForgeScaleEditor?.start)throw Error("Reload to initialize Bigger art");await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:id,display:"tracker"},namedImage,[],1);return;}
+ if(directNamed()){
+   if(!namedImage){await extractNamed();return;}
+   if(!fitsSpriteEditor(namedImage))throw Error("Choose a sprite or animation frame up to 32 × 32 or open Bigger art.");
+   const asset=selectedNamed(),id=namedId(asset),game=explorerSource.recognized.game;
+   if(!window.ForgeEditor?.importNativeArtwork)throw Error("Sprite editor did not initialize. Refresh and try again.");
+   const opened=window.ForgeEditor.importNativeArtwork(game,id,namedImage,ForgeCross.profiles[game].name);
+   if(opened?.item!==id)throw Error("Editor did not confirm the import.");
+   status("Opened "+asset.label+" in sprite editor. Original ROM unchanged.");return;
+ }
  if(explorerSource){await openExplorer();return;}
  const r=record("src"),c=state.src;if(!r||!c)throw Error("Choose a source item");if(typeof window.ForgeEditor?.importNative!=="function")throw Error("Sprite editor did not initialize. Reload this page and try again. You can still download the extracted PNG.");const opened=window.ForgeEditor.importNative(c.game,sourceId(r),N.render(c,r,sourceFrame(r)),c.revision);if(!opened||opened.item!==sourceId(r))throw Error("Editor did not confirm the import. Reload the page.");status("Opened "+label(sourceId(r))+" in the editor below. The source ROM is unchanged.")});
 async function exportNativePng(scale){if(directNamed()){const source=explorerSource,token=versions.src,asset=selectedNamed(),image=namedImage;if(!asset||!image)throw Error("Choose an extracted sprite");const id=namedId(asset),{w,h,rgba}=image,cv=document.createElement("canvas");cv.width=w;cv.height=h;const g=cv.getContext("2d"),im=g.createImageData(w,h);im.data.set(rgba);g.putImageData(im,0,0);const out=document.createElement("canvas");out.width=w*scale;out.height=h*scale;const ctx=out.getContext("2d");ctx.imageSmoothingEnabled=false;ctx.drawImage(cv,0,0,out.width,out.height);const png=await new Promise(resolve=>out.toBlob(resolve,"image/png"));if(token!==versions.src)return;if(!png)throw Error("PNG encoding failed");save(source.recognized.game+"-"+id+"-"+scale+"x.png",png,"image/png");status("Downloaded "+asset.label+" · "+out.width+" × "+out.height+" pixels.");return;}const c=state.src,r=record("src");if(!c||!r)throw Error("Choose a source item");const id=sourceId(r),rgba=N.render(c,r,sourceFrame(r));if(!rgba.some((v,i)=>i%4===3&&v))throw Error("Selected graphics are transparent");const source=document.createElement("canvas");source.width=source.height=16;const g=source.getContext("2d"),im=g.createImageData(16,16);im.data.set(rgba);g.putImageData(im,0,0);const out=document.createElement("canvas");out.width=out.height=16*scale;const p=out.getContext("2d");p.imageSmoothingEnabled=false;p.drawImage(source,0,0,out.width,out.height);const png=await new Promise(resolve=>out.toBlob(resolve,"image/png"));if(!png)throw Error("PNG encoding failed");save(c.game+"-"+id+(scale===8?"-8x":"-1x")+".png",png,"image/png");status("Downloaded "+label(id)+" · "+out.width+" × "+out.height+" · exact extracted frame"+(scale===8?", nearest-neighbor enlargement.":"."))}

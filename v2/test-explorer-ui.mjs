@@ -322,7 +322,8 @@ if(marioRouteDir!==-1){
    $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
    assert.equal(window.ForgeNative.loaded("src")?.game,game,$("native-src-info").textContent);
    assert.equal($("native-open").disabled,false);
-   assert.match($("native-open").textContent,/Open in Bigger art/);
+   assert.match($("native-open").textContent,/Open in sprite editor/);
+   assert.equal($("native-named-bigger").disabled,false);
    assert.equal($("native-png").disabled,false);
    assert.equal($("native-extract-all").disabled,false);
    assert.ok($("native-src-item").children.length>0);

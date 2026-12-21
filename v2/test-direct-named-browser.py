@@ -88,10 +88,56 @@ try:
             page.locator("#native-named-frame").select_option("0")
             fr=preview(page);check_png(page,1,fr)
             assert fr["w"]<=sh["w"] and fr["h"]<=sh["h"]
-            # Existing editor keeps native dimensions and selected art.
-            page.locator("#native-open").click()
+            # Primary action must open the normal sprite editor, not Bigger art.
+            # Native dimensions below 32 are padded to tile boundaries without
+            # rescaling, and the game remains the matching source/destination.
+            def open_sprite(expected):
+                assert page.locator("#native-open").inner_text().startswith("Open in sprite editor")
+                assert page.locator("#native-open").is_enabled()
+                page.locator("#native-open").click()
+                page.wait_for_function('ForgeWorkspace.current==="editor" && document.activeElement.id==="editor"')
+                meta=page.evaluate('ForgeEditor.meta()')
+                assert meta["source"]==f"smb{i}" and meta["target"]==f"smb{i}",meta
+                art=page.evaluate('()=>{const a=ForgeEditor.artwork();return {w:a.w,h:a.h,visible:a.rgba.some((v,i)=>i%4===3&&v)}}')
+                assert art["visible"] and art["w"]==((expected["w"]+7)//8)*8 and art["h"]==((expected["h"]+7)//8)*8,art
+                assert page.locator("#fit").input_value()=="native"
+                # Draw a pixel with the regular pencil, then undo, to verify
+                # the restored button reaches a writable editor, not a preview.
+                old=page.evaluate("ForgeEditor.sprite()")
+                pos=next(k for k,v in enumerate(old["pixels"]) if v!=1)
+                canvas=page.locator("#editor")
+                box=canvas.bounding_box()
+                canvas.click(position={"x":(pos%old["w"]+.5)*box["width"]/old["w"],"y":(pos//old["w"]+.5)*box["height"]/old["h"]})
+                assert page.evaluate("ForgeEditor.sprite().pixels")!=old["pixels"]
+                page.locator("#undo").click()
+                assert page.evaluate("ForgeEditor.sprite().pixels")==old["pixels"]
+                page.locator("#editor-back-extract").click()
+                assert page.locator("#native-src-item").is_enabled()
+            open_sprite(fr)
+            # Real selected item from each game (Fire flower specifically in SMB1).
+            item=next(j for j,e in enumerate(entries) if e.startswith("Items") and (i!=1 or "Fire flower" in e))
+            page.locator("#native-src-item").select_option(index=item)
+            open_sprite(preview(page))
+            # Bigger art remains a distinct action, and larger sheets clearly
+            # disable the normal editor rather than silently shrinking artwork.
+            oversized=False
+            for j,e in enumerate(entries):
+                if not e.startswith("Animations"): continue
+                page.locator("#native-src-item").select_option(index=j)
+                page.locator("#native-named-frame").select_option("sheet")
+                pp=preview(page)
+                if pp["w"]>32 or pp["h"]>32:
+                    assert page.locator("#native-open").is_disabled()
+                    assert "too large" in page.locator("#native-named-help").inner_text()
+                    oversized=True
+                    page.locator("#native-named-frame").select_option("0")
+                    assert page.locator("#native-open").is_enabled()
+                    break
+            assert oversized
+            page.locator("#native-named-bigger").click()
             page.wait_for_function('ForgeWorkspace.current==="editor" && document.querySelector("#scale-section").open')
-            page.locator("#mode-extract").click()
+            assert page.locator("#scale-caption").inner_text().startswith("animations-")
+            page.locator("#editor-back-extract").click()
             assert page.locator("#native-src-item").is_enabled()
             # Reload retained source and select it again from the ROM shelf.
             page.reload(wait_until="load")
@@ -107,7 +153,7 @@ try:
             assert page.locator("#native-png").is_disabled()
             assert not errors,errors
             assert hashlib.sha256(file.read_bytes()).hexdigest()==before
-            print(f"SMB{i}: {count} direct nonempty sprite previews; exact 1x/8x PNG, animation frame/sheet, editor, retained source, modified-ROM guard passed",flush=True)
+            print(f"SMB{i}: {count} direct nonempty sprite previews; exact 1x/8x PNG, animation frame/sheet, primary sprite editor + distinct Bigger art, retained source, modified-ROM guard passed",flush=True)
             context.close()
         browser.close()
 finally:
