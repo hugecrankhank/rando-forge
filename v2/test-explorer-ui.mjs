@@ -322,11 +322,14 @@ if(marioRouteDir!==-1){
    $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
    assert.equal(window.ForgeNative.loaded("src")?.game,game,$("native-src-info").textContent);
    assert.equal($("native-open").disabled,false);
-   assert.match($("native-open").textContent,/Extract ROM sprites/);
-   assert.equal($("native-png").disabled,true);
-   assert.equal($("native-extract-all").disabled,true);
+   assert.match($("native-open").textContent,/Open in Bigger art/);
+   assert.equal($("native-png").disabled,false);
+   assert.equal($("native-extract-all").disabled,false);
+   assert.ok($("native-src-item").children.length>0);
+   assert.equal(window.ForgeWorkspace.current,"extract");
+   assert.match($("native-open-status").textContent,/Extracted \d+ named artwork entries/);
    assert.equal($("native-plan").disabled,true);
-   await $("native-open").fire("click");
+   await $("native-named-explorer").fire("click");
    assert.equal(window.ForgeWorkspace.current,"explorer");
    assert.equal(rx("native-results").hidden,false,rx("native-message").textContent);
    assert.equal(rx("native-art").hidden,false);
@@ -335,7 +338,7 @@ if(marioRouteDir!==-1){
    assert.ok(rx("native-asset").children.length>0);
    assert.match($("native-open-status").textContent,/Extracted \d+ named artwork entries/);
    assert.equal(digest(bytes),before);
-   console.log(game,count,"named entries reachable from Extract original ROM sprites");
+   console.log(game,count,"direct named entries and advanced Explorer handoff");
  }
  // A modified ROM must not be advertised as automatically recognized.
  const bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],"smb1.nes")));bytes[bytes.length-1]^=1;
@@ -353,7 +356,7 @@ if(marioRouteDir!==-1){
  const clean=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],"smb1.nes")));
  await window.ForgeNative.load("src",{name:"smb1.nes",size:clean.length,arrayBuffer:async()=>clean.buffer});
  window.ForgeWorkspace.current="extract";window.confirm=()=>false;
- await $("native-open").fire("click");
+ await $("native-named-explorer").fire("click");
  assert.equal(window.ForgeWorkspace.current,"extract");
  assert.match($("native-open-status").textContent,/canceled/);
  assert.equal($("native-open").disabled,false);

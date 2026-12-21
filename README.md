@@ -16,6 +16,8 @@ A browser tool for moving item sprites between NES and SNES games, part of [Rand
 
 Forge includes 20 SNES and 23 NES games from Rando Hub and the NES Mario development profiles. Open **ROM Explorer**, choose your local cartridge, then choose **Read named artwork**. Select a category and an asset to preview its native pixels, edit it in **Bigger art**, or download a 1× PNG, 8× PNG or category ZIP. Large categories offer a range selector. The five original Rando Cross games retain their existing extraction controls.
 
+For the three supported clean NES Mario cartridges, **Extraction / Import** now reads named artwork directly when a source ROM is chosen (including from Your ROMs). Select a sprite or animation in Native source sprite, choose an animation frame or its full sheet, and download native or 8× PNGs, export the named-artwork JSON, or open the selection in Bigger art. Advanced ROM Explorer remains available. Recognition and extraction are local, read-only, and limited to the current revision-bound recipes.
+
 Named artwork depends on the cartridge revision. Patched ROMs and other revisions can use manual tile browsing or saved layouts. Editor projects and artwork folders work across all 43 games. The 38 additions use your own screenshots for gameplay backgrounds. Their extraction profiles read artwork and export images. ROM replacement and the five-destination Rando Cross pack continue to use the original profiles.
 
 | New SNES game | Named artwork available |
