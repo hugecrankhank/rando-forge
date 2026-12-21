@@ -66,7 +66,7 @@ const Option=class extends El{constructor(text,value){super("option");this.textC
 let imported=null,downloaded,namedEditor=null;
 const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]},ForgeScaleEditor:{start:async(meta,base)=>{namedEditor={meta,base}}}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","mario-nes-art.js","hub-rom-art.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,(fn,ms)=>{mockTimers.push(ms);capturePhaseFrame?.();queueMicrotask(fn)});
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","mario-nes-art.js","hub-rom-art.js","explorer.js","native-workbench.js"].map(read).join("\n"))(document,window,Option,fakeURL,(fn,ms)=>{mockTimers.push(ms);capturePhaseFrame?.();queueMicrotask(fn)});
 const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;fileBytes.set([0,24,60,126,126,60,24,0],16464);
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
@@ -308,6 +308,57 @@ if(romDir!==-1){
 }
 
 // Local, authorized Mario cartridge tests. No commercial imagery in fixtures.
+// Verify the actual source-ROM entry point using the locally provided files.
+const marioRouteDir=process.argv.indexOf("--mario-route-dir");
+if(marioRouteDir!==-1){
+ const require=createRequire(import.meta.url);
+ window.jsnes=require("./emu/jsnes/jsnes.min.js");
+ window.ForgeWorkspace={current:"extract",show(mode){this.current=mode;return true;}};
+ const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
+ for(const game of ["smb1","smb2","smb3"]){
+   const filename=game+".nes",bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],filename))),before=digest(bytes);
+   const file={name:filename,size:bytes.length,arrayBuffer:async()=>bytes.buffer};
+   window.ForgeWorkspace.current="extract";
+   $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
+   assert.equal(window.ForgeNative.loaded("src")?.game,game,$("native-src-info").textContent);
+   assert.equal($("native-open").disabled,false);
+   assert.match($("native-open").textContent,/Extract ROM sprites/);
+   assert.equal($("native-png").disabled,true);
+   assert.equal($("native-extract-all").disabled,true);
+   assert.equal($("native-plan").disabled,true);
+   await $("native-open").fire("click");
+   assert.equal(window.ForgeWorkspace.current,"explorer");
+   assert.equal(rx("native-results").hidden,false,rx("native-message").textContent);
+   assert.equal(rx("native-art").hidden,false);
+   const count=rx("native-group").children.reduce((n,o)=>n+Number(o.textContent.match(/\((\d+)\)$/)?.[1]||0),0);
+   assert.ok(count>0);
+   assert.ok(rx("native-asset").children.length>0);
+   assert.match($("native-open-status").textContent,/Extracted \d+ named artwork entries/);
+   assert.equal(digest(bytes),before);
+   console.log(game,count,"named entries reachable from Extract original ROM sprites");
+ }
+ // A modified ROM must not be advertised as automatically recognized.
+ const bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],"smb1.nes")));bytes[bytes.length-1]^=1;
+ await window.ForgeNative.load("src",{name:"changed.nes",size:bytes.length,arrayBuffer:async()=>bytes.buffer});
+ assert.equal(window.ForgeNative.loaded("src"),null);
+ assert.match($("native-open").textContent,/Open in ROM Explorer/);
+ assert.equal($("native-plan").disabled,true);
+ window.ForgeWorkspace.current="extract";
+ await $("native-open").fire("click");
+ assert.equal(window.ForgeWorkspace.current,"explorer");
+ assert.equal(rx("native-art").hidden,true);
+ assert.equal(rx("controls").hidden,false);
+ // Canceling a ROM switch must preserve the current assembly and workspace.
+ await rx("tiles").children[0].click();await rx("board").children[0].click();
+ const clean=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],"smb1.nes")));
+ await window.ForgeNative.load("src",{name:"smb1.nes",size:clean.length,arrayBuffer:async()=>clean.buffer});
+ window.ForgeWorkspace.current="extract";window.confirm=()=>false;
+ await $("native-open").fire("click");
+ assert.equal(window.ForgeWorkspace.current,"extract");
+ assert.match($("native-open-status").textContent,/canceled/);
+ assert.equal($("native-open").disabled,false);
+ window.confirm=()=>true;
+}
 const marioDir=process.argv.indexOf("--mario-rom-dir");
 if(marioDir!==-1){
  const require=createRequire(import.meta.url);
