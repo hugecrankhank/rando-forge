@@ -6,18 +6,21 @@ distribute ROMs, original sprite pixels, save states, or renderings.
 
 ## Automated named captures
 
-- SMB1 (12): Small Mario standing, right/left walk and jump segments, question-block
-  coin and Super Mushroom; follow the mushroom until Mario grows, then capture
-  Super Mario standing, walking left/right, jumping right and crouching.
-- SMB2 (25): four character-select poses; opening stances and right/left walk,
-  jump and crouch segments for Mario, Luigi, Toad and Princess. Select each
-  character through the actual menu and check their palettes. Traverse the
-  opening descent, enter the exterior door, pluck the first vegetable and
-  capture it when fully visible above Mario's head.
-- SMB3 (14): two title-demo actor poses and two title-demo movement segments;
-  actual World 1-1 Small Mario stance, walking and jumping right, question-block
-  coin and Super Mushroom, then Super Mario stance, walking right/left,
-  jumping right and crouching after collecting the tracked mushroom.
+- SMB1 (20): Small and Super Mario standing, walks, jumps and crouch,
+  question-block coin and mushroom; follow the actual collected mushroom,
+  traverse the pipes, reveal the hidden 1-up, and cross the first pit.
+  Strike the lower question block, capture the Fire Flower and its palette
+  cycle, collect it, and capture the Fire Mario stance, firing, walk/jump
+  left and the fired projectile.
+- SMB2 (27): four character-select poses; opening stances and right/left walk,
+  jump and crouch segments for all four characters. Traverse the opening
+  descent and exterior door, pluck the first large vegetable, capture Mario
+  walking with it, throw it at the approaching enemy, then pluck the smaller
+  vegetable from the second grass sprout.
+- SMB3 (18): title-demo actor poses and movement segments; actual World 1-1
+  Small Mario stance, walking/jumping right, walking/jump facing left, coin
+  still plus spinning animation, and Super Mushroom, then Super Mario stance,
+  walking and jumping both ways and crouching after collecting the mushroom.
 
 The NES MMC3 raster split changes the graphics bank at the status bar in SMB3.
 End-of-frame OAM decoding can therefore read the wrong graphics. The level
@@ -28,7 +31,7 @@ modified. The SMB2 animation recipes branch from an in-memory emulator
 checkpoint taken at the grounded opening stance, so the left walk and crouch
 aren't mislabeled rightward inertia or midair poses. No checkpoint is shipped.
 
-**Total: 51 named entries (32 additional entries over the previous gate).**
+**Total: 65 named entries (14 additional entries over the previous gate).**
 
 Each entry is captured by isolated OAM indices from the original cartridge.
 Frames are aligned to hardware tile origins, transparent index zero is retained,
@@ -38,19 +41,43 @@ Frame durations are observed rather than fabricated. Clips are bounded segments
 runs of the same JSNES core and verify output hashes, unchanged local ROM,
 revision mismatch rejection, and frame timing.
 
-The available REA ALTTP campaign exposes the generic Workstation learning
-adapter; the NES tests actually run via this adapter when `--rea-core` is
-supplied. REA classifies the result **adapter-reported-unverified**. It does not
-have a native NES autonomous replay core in this campaign, so this is independent
-deterministic replay in one emulator, not independent emulator certification.
-No existing REA knowledge dataset or production tracker is modified.
+## Independent Hankulator/REA gate
+
+All 65 named entries (138 distinct visual frames) matched the first-party
+Hankulator NES WASM core on local ROMs, using the same controller inputs from
+fresh boot. Hankulator's composite palette model differs from JSNES, so the
+independent comparison requires an exact per-color-class foreground pattern
+with a nearby, distinct color mapping, overscan adjustment, and bounded timing
+and position tolerance (±3 frames and ±6 pixels). It is **not** a claim that
+the two RGB palettes or all gameplay pixels are byte-identical. A solid
+background and incorrect or merged color classes fail the matcher fixtures.
+The original JSNES gate still requires exact rendered opaque RGB and two
+identical replay hashes; there is no cross-core save-state conversion or
+artwork written into the repository.
+
+Hankulator source: private `retro-platform` commit
+`6078e70c533934d9cec008c922ef9cc9d1fe953a`; isolated branch
+`test/forge-nes-hankulator-replay`, build commit
+`564ae47001fd4ea9d7313e9be4e8b94312811110`, Actions run 50850504089,
+artifact 17458044004 (ZIP SHA-256
+`bff850d441eb186709fa2b28dd7a41c8021ffea3ed397681272fd600eada224c`).
+Only the emulator WASM was built in CI; the ROMs and gameplay analysis stayed
+local. The compiled core is not bundled in Forge. Pass an authorized local
+WASM file to the optional verification command.
+
+The actual REA Workstation learning adapter executes both local verification
+paths when given `--rea-core` and `--hank-wasm`. REA still labels its learning
+adapter result **adapter-reported-unverified**, because its built-in
+autonomous NES campaign is not yet a separate certifying engine. The
+independent Hankulator replay is real and is recorded separately.
+No production ROMs, tracker assets, REA datasets, or live builds were changed.
 
 ## Run
 
 ```sh
 node v2/test-mario-nes.mjs
 node v2/test-hub-rom-art.mjs /path/to/smb1.nes /path/to/smb2.nes /path/to/smb3.nes
-node v2/test-mario-nes.mjs /path/to/smb1.nes /path/to/smb2.nes /path/to/smb3.nes --rea-core /path/to/REA/dev/app/core.mjs --report /tmp/mario-evidence.json
+node v2/test-mario-nes.mjs /path/to/smb1.nes /path/to/smb2.nes /path/to/smb3.nes --rea-core /path/to/REA/dev/app/core.mjs --hank-wasm /path/to/hankulator.wasm --report /tmp/mario-evidence.json
 ```
 
 No private source code from REA is committed; the external core path is
@@ -59,13 +86,12 @@ metadata, not the images or ROM contents.
 
 ## Remaining release blockers
 
-- Verify native 1-up, Fire Flower, star and other remaining power-up/item
-  appearances in SMB1; more character forms and movements.
+- Verify the Starman, remaining scenes, and more Fire Mario directions/actions in SMB1.
 - Verify SMB2 mushroom, 1-up, cherry, heart, coin, potion, POW, bomb, key,
   star and remaining character actions (carrying, throwing, floating etc.).
 - Verify SMB3 1-up, Fire Flower, Super Leaf, star, rarer suits and inventory
   items; remaining in-level directions/forms, enemies and bosses.
 - Extend coverage to other ROM revisions only after hash-bound testing.
-- Independently replay with a NES-capable REA/Hankulator backend; validate
-  manual named draft capture in a real browser. Do not claim an exhaustive
-  sprite or animation catalog or move production until these pass.
+- Continue cross-core replay as new recipes are discovered; validate manual
+  named draft capture in a real browser. Do not claim an exhaustive sprite or
+  animation catalog or move production until these pass.

@@ -302,8 +302,1004 @@
           },
           "distinctFrames": 2,
           "observedFrames": 20
+        },
+        {
+          "category": "Items",
+          "name": "1-up mushroom from hidden block",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "585da94fa66bb1b0c22f09ef19f7bfe4e81953471ab0e07b879ab04cef34f6bd",
+          "sourceFrame": 1483,
+          "matched": 180,
+          "opaque": 180,
+          "paletteIndices": [
+            34,
+            22,
+            39,
+            24,
+            15,
+            26,
+            48,
+            39,
+            15,
+            22,
+            48,
+            39,
+            15,
+            15,
+            54,
+            23
+          ]
+        },
+        {
+          "category": "Items",
+          "name": "Fire flower",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "c5d26f0c51b1e70a36b59901e4b4c419625aa93f5055287f95391e74e47eed7b",
+          "sourceFrame": 1944,
+          "matched": 162,
+          "opaque": 162,
+          "paletteIndices": [
+            34,
+            22,
+            39,
+            24,
+            15,
+            26,
+            48,
+            39,
+            15,
+            22,
+            48,
+            39,
+            15,
+            15,
+            54,
+            23
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Fire flower palette cycling",
+          "width": 64,
+          "height": 16,
+          "pixelSHA256": "78108b0be0ccb5ab8541b327eef7a38b90ce32456ea12b8ac9ee8969e606af78",
+          "startFrame": 1945,
+          "endFrame": 1964,
+          "matched": 3240,
+          "opaque": 3240,
+          "screenBounds": {
+            "startX": 95,
+            "startY": 128,
+            "endX": 95,
+            "endY": 128,
+            "minY": 128,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 4,
+          "observedFrames": 20
+        },
+        {
+          "category": "Animations",
+          "name": "Fire Mario firing right",
+          "width": 80,
+          "height": 32,
+          "pixelSHA256": "8d896a36f3e0d43c01a3b6aea359bfa4a3c387209641fd7a24a46e65ecbf159f",
+          "startFrame": 2135,
+          "endFrame": 2154,
+          "matched": 6326,
+          "opaque": 6326,
+          "screenBounds": {
+            "startX": 91,
+            "startY": 162,
+            "endX": 91,
+            "endY": 177,
+            "minY": 162,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 5,
+          "observedFrames": 20
+        },
+        {
+          "category": "Characters",
+          "name": "Fire Mario stance",
+          "width": 16,
+          "height": 32,
+          "pixelSHA256": "b38bf774684772d54d00c09dc726be71f37445b1fd90c0aef61613e91a59ce15",
+          "sourceFrame": 2154,
+          "matched": 372,
+          "opaque": 372,
+          "paletteIndices": [
+            34,
+            55,
+            39,
+            22,
+            15,
+            26,
+            48,
+            39,
+            15,
+            22,
+            48,
+            39,
+            15,
+            15,
+            54,
+            23
+          ]
+        },
+        {
+          "category": "Items",
+          "name": "Fireball in flight",
+          "width": 8,
+          "height": 8,
+          "pixelSHA256": "797fcc845a222de1c294babf8bedab7431494f04ebd6ccc6c94df8cfac9b17e9",
+          "sourceFrame": 2154,
+          "matched": 43,
+          "opaque": 43,
+          "paletteIndices": [
+            34,
+            55,
+            39,
+            22,
+            15,
+            26,
+            48,
+            39,
+            15,
+            22,
+            48,
+            39,
+            15,
+            15,
+            54,
+            23
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Fire Mario walking left",
+          "width": 64,
+          "height": 32,
+          "pixelSHA256": "bc41d5c1b95181e9cdea749bdc2e56a969379b4c7f5972a3f19462240a743d71",
+          "startFrame": 2190,
+          "endFrame": 2219,
+          "matched": 9545,
+          "opaque": 9545,
+          "screenBounds": {
+            "startX": 91,
+            "startY": 177,
+            "endX": 74,
+            "endY": 177,
+            "minY": 177,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 4,
+          "observedFrames": 30
+        },
+        {
+          "category": "Animations",
+          "name": "Fire Mario jumping left",
+          "width": 64,
+          "height": 32,
+          "pixelSHA256": "3dd09acd1a46b409eb77fae131dc2fc94180e0882dba6ecabc6f817c60f12a91",
+          "startFrame": 2245,
+          "endFrame": 2268,
+          "matched": 8273,
+          "opaque": 8273,
+          "screenBounds": {
+            "startX": 57,
+            "startY": 177,
+            "endX": 41,
+            "endY": 177,
+            "minY": 154,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 4,
+          "observedFrames": 24
         }
-      ]
+      ],
+      "hankulator": {
+        "wasmSHA256": "1d84b67e93a63d6809d39f43c04ccd139a37bbb4dd1dcafa633d3961c9033686",
+        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",
+        "tolerance": {
+          "frameOffset": 3,
+          "screenOffset": 6,
+          "paletteRGBDistance": 125
+        },
+        "routes": 5,
+        "entries": [
+          {
+            "name": "Fire Mario jumping left",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "5cfff18805c9ec8e8a18142c585f22aa012d2bb5049d7ff3150171ecc3f19f68",
+                "match": {
+                  "sourceFrame": 2245,
+                  "hankulatorFrame": 2242,
+                  "x": 57,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "b9563e7dac398a2739a1d6e2712ecf0db111904dc58236652571c2022b8b0d18"
+                }
+              },
+              {
+                "pixelSHA256": "61cd5fd20b6147994a7b27ef618a90d89f2c53e0567dce7885684f6b161238da",
+                "match": {
+                  "sourceFrame": 2246,
+                  "hankulatorFrame": 2246,
+                  "x": 56,
+                  "y": 165,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 371,
+                  "frameSHA256": "fbc517da4be884d6f3882b88ae82407b58c74dada2a18ecaee6edbb3314f553e"
+                }
+              },
+              {
+                "pixelSHA256": "8a37c9408ae93a79e08c794d3e702ace49e31a49da45c0a512d2d00f7ada2004",
+                "match": {
+                  "sourceFrame": 2260,
+                  "hankulatorFrame": 2260,
+                  "x": 49,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "0884a3b09e06d253341936bbcb0d8656985f33b9d0118cd919070c8cb2f4f092"
+                }
+              },
+              {
+                "pixelSHA256": "35432ce8ee372e6d6150cbc3c0f2c5cd87d3b8157d7ff7c3165d8d06ba4e490f",
+                "match": {
+                  "sourceFrame": 2267,
+                  "hankulatorFrame": 2267,
+                  "x": 42,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "e8568d0727467e07c62eed99743fcbbdadb2af1ddcec4b30907c77a39da283e3"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire Mario walking left",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "b38bf774684772d54d00c09dc726be71f37445b1fd90c0aef61613e91a59ce15",
+                "match": {
+                  "sourceFrame": 2190,
+                  "hankulatorFrame": 2187,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "d06535363dd895ce9f440483c20000c507e5ec8713f2276b6fee2a38eecb13d2"
+                }
+              },
+              {
+                "pixelSHA256": "5cfff18805c9ec8e8a18142c585f22aa012d2bb5049d7ff3150171ecc3f19f68",
+                "match": {
+                  "sourceFrame": 2191,
+                  "hankulatorFrame": 2191,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "5e47d11d91239eef68949d9082fa75b92631256b4c6cd50e78c91d7ddca96966"
+                }
+              },
+              {
+                "pixelSHA256": "8a37c9408ae93a79e08c794d3e702ace49e31a49da45c0a512d2d00f7ada2004",
+                "match": {
+                  "sourceFrame": 2192,
+                  "hankulatorFrame": 2192,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "deac9091c87e7daef3f80ad0832d65768a2786b3ad87fe127a398f71bab8af39"
+                }
+              },
+              {
+                "pixelSHA256": "35432ce8ee372e6d6150cbc3c0f2c5cd87d3b8157d7ff7c3165d8d06ba4e490f",
+                "match": {
+                  "sourceFrame": 2199,
+                  "hankulatorFrame": 2199,
+                  "x": 89,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "6b233ffffba553bc1fc45ebbfdaaa34623d86fca8db7f4a8d65c58861ec512f5"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire Mario firing right",
+            "group": "Animations",
+            "distinctFrames": 5,
+            "matchedFrames": 5,
+            "frames": [
+              {
+                "pixelSHA256": "5e5c29ca28918d403105891e00bc28fa1b6c5cbd9312b9ab7c4196e4973596b5",
+                "match": {
+                  "sourceFrame": 2135,
+                  "hankulatorFrame": 2134,
+                  "x": 91,
+                  "y": 149,
+                  "dx": 0,
+                  "dy": -5,
+                  "opaquePixels": 310,
+                  "frameSHA256": "ee985fdc12b5be53ea2b27c930cfd3cb4eb021ba57558dc6a08a8a9474a68a4f"
+                }
+              },
+              {
+                "pixelSHA256": "7871f2d0823b071e170cf74e80cc4ee60422a2c65c5e9de2e0ebd869e601aa53",
+                "match": {
+                  "sourceFrame": 2136,
+                  "hankulatorFrame": 2136,
+                  "x": 91,
+                  "y": 158,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "3596c97b854bb590ea4ec7f1ad17244d55e707350e0c092e1ae05e85891d08e2"
+                }
+              },
+              {
+                "pixelSHA256": "7ae2bb8925ce68a0a94f38273c6a2a9b0ca4f9e949a25815a929213eefbedcc1",
+                "match": {
+                  "sourceFrame": 2143,
+                  "hankulatorFrame": 2143,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "6f3a4313716f978f855c150d5c26cdb310bb1471902439ea48d36c2c707c4b15"
+                }
+              },
+              {
+                "pixelSHA256": "06256be5ffe9f66403fbaedfe059a5eb72d446eadae35ded4df2cf3ecc2c870b",
+                "match": {
+                  "sourceFrame": 2147,
+                  "hankulatorFrame": 2147,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "2ef7a3b5d1fdf50f3492c0f499151f13840d2c0178a002948a793a10e6e18c53"
+                }
+              },
+              {
+                "pixelSHA256": "b38bf774684772d54d00c09dc726be71f37445b1fd90c0aef61613e91a59ce15",
+                "match": {
+                  "sourceFrame": 2153,
+                  "hankulatorFrame": 2153,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "9cba3373b1ca5800bc202cdcf640470608fedd6170bde8ca3d008a154c73a9bb"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire Mario stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "b38bf774684772d54d00c09dc726be71f37445b1fd90c0aef61613e91a59ce15",
+                "match": {
+                  "sourceFrame": 2154,
+                  "hankulatorFrame": 2153,
+                  "x": 91,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "9cba3373b1ca5800bc202cdcf640470608fedd6170bde8ca3d008a154c73a9bb"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fireball in flight",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "797fcc845a222de1c294babf8bedab7431494f04ebd6ccc6c94df8cfac9b17e9",
+                "match": {
+                  "sourceFrame": 2154,
+                  "hankulatorFrame": 2153,
+                  "x": 153,
+                  "y": 181,
+                  "dx": -4,
+                  "dy": 1,
+                  "opaquePixels": 43,
+                  "frameSHA256": "9cba3373b1ca5800bc202cdcf640470608fedd6170bde8ca3d008a154c73a9bb"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire flower palette cycling",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "c5d26f0c51b1e70a36b59901e4b4c419625aa93f5055287f95391e74e47eed7b",
+                "match": {
+                  "sourceFrame": 1945,
+                  "hankulatorFrame": 1944,
+                  "x": 95,
+                  "y": 120,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 162,
+                  "frameSHA256": "5d557d7b89bd0106f28b920c9af0d8363574f25d75b2f451a7fb965a6c8dd494"
+                }
+              },
+              {
+                "pixelSHA256": "56f4affc19526ef6c1ced5efa348c825040f2e74905968a8779423daf2fab237",
+                "match": {
+                  "sourceFrame": 1946,
+                  "hankulatorFrame": 1946,
+                  "x": 95,
+                  "y": 120,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 162,
+                  "frameSHA256": "1f2700ae04d97bd90f1a220146f63ab91ec6ab051b0ba99a5287d70f6b4e8fda"
+                }
+              },
+              {
+                "pixelSHA256": "f68eee27184bffc0718854fbbc00e2f361a96f268c9a5bbef60b254dd9cd88ff",
+                "match": {
+                  "sourceFrame": 1948,
+                  "hankulatorFrame": 1948,
+                  "x": 95,
+                  "y": 120,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 162,
+                  "frameSHA256": "24cde6acb2aef040934a8a863c61b0e3f39078970f5327cf7d51d2914ef6e07b"
+                }
+              },
+              {
+                "pixelSHA256": "3c8c5e9b3b1fcb69e2837ffbd2456457781807dee19284d1d21a449b33cb5084",
+                "match": {
+                  "sourceFrame": 1950,
+                  "hankulatorFrame": 1950,
+                  "x": 95,
+                  "y": 120,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 162,
+                  "frameSHA256": "dc761e521c729653294262e36660957307220848da7bcd0e90adf4f5a7bcd660"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Fire flower",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "c5d26f0c51b1e70a36b59901e4b4c419625aa93f5055287f95391e74e47eed7b",
+                "match": {
+                  "sourceFrame": 1944,
+                  "hankulatorFrame": 1944,
+                  "x": 95,
+                  "y": 120,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 162,
+                  "frameSHA256": "5d557d7b89bd0106f28b920c9af0d8363574f25d75b2f451a7fb965a6c8dd494"
+                }
+              }
+            ]
+          },
+          {
+            "name": "1-up mushroom from hidden block",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "585da94fa66bb1b0c22f09ef19f7bfe4e81953471ab0e07b879ab04cef34f6bd",
+                "match": {
+                  "sourceFrame": 1483,
+                  "hankulatorFrame": 1480,
+                  "x": 100,
+                  "y": 105,
+                  "dx": -3,
+                  "dy": 0,
+                  "opaquePixels": 180,
+                  "frameSHA256": "37239e93793914ab8bcefa35da8df3c7b900f334f70cbc897ffac3b2f9728303"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario standing",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "545aa1c2e6e1f0e91a2c887f5d19690d44af54409e07cde0033855c9e03fd2fb",
+                "match": {
+                  "sourceFrame": 918,
+                  "hankulatorFrame": 918,
+                  "x": 109,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "4b75ce9d8c75139480ef16393e11e2e5a4ee82c1f53ccbaed3f90dda31059de8"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super mushroom",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "40accab9ae2320b84c99ad67aea24667d6b454cf915021cfd586f37d2173b9c2",
+                "match": {
+                  "sourceFrame": 768,
+                  "hankulatorFrame": 765,
+                  "x": 87,
+                  "y": 120,
+                  "dx": -3,
+                  "dy": 0,
+                  "opaquePixels": 180,
+                  "frameSHA256": "a92a32f762f0767bd3d07fba29ac32aa3b6bee826281eff66ed2cd8ce9ee8502"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario walking right",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "7d69582b7fe8fcc40cfb48313dfd18c250a8f9ca6b2ce295a12f5c646d879aa8",
+                "match": {
+                  "sourceFrame": 282,
+                  "hankulatorFrame": 279,
+                  "x": 40,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 143,
+                  "frameSHA256": "2649055aec8b3962ecc696c182cf439e0d116282b65fcd4250e7fcdafe5f0093"
+                }
+              },
+              {
+                "pixelSHA256": "8ffb1c51cc64fabb11aa00270db3a976e3dc6116a9956c5a017875f67a9a6331",
+                "match": {
+                  "sourceFrame": 283,
+                  "hankulatorFrame": 283,
+                  "x": 40,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 120,
+                  "frameSHA256": "f6b6862183453ffe80255602611e5da6fdb83242f432dbb5a68a9d5009e8f67b"
+                }
+              },
+              {
+                "pixelSHA256": "02341a5df09adfc74b67cec7915b264bb6cb1a1f858c4c611f9a1fb31eb550ca",
+                "match": {
+                  "sourceFrame": 284,
+                  "hankulatorFrame": 284,
+                  "x": 40,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 145,
+                  "frameSHA256": "1db57845754c14bf8c4c683c192e39a32bd495ba2c9b67f5b0bda938cdb1234a"
+                }
+              },
+              {
+                "pixelSHA256": "3af8f17f6262e7b5010d6c349f5bee681feb5dce72320319bd66aa6a2cf77e24",
+                "match": {
+                  "sourceFrame": 291,
+                  "hankulatorFrame": 291,
+                  "x": 41,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 124,
+                  "frameSHA256": "8d3679314573d6944402a0f8054b04d2585abbd3ad7e97f4238259d59869ce11"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario standing",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "7d69582b7fe8fcc40cfb48313dfd18c250a8f9ca6b2ce295a12f5c646d879aa8",
+                "match": {
+                  "sourceFrame": 281,
+                  "hankulatorFrame": 278,
+                  "x": 40,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 143,
+                  "frameSHA256": "c1f08a14d8cb6ad7950130dfd84d08b86a5d7abaf53022345e4984b877677489"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario crouching",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "bd6f861066d0ad5b382e69f0c2e1bff4aecaaa22392bd84bbf2f7b99c6616930",
+                "match": {
+                  "sourceFrame": 1109,
+                  "hankulatorFrame": 1109,
+                  "x": 103,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "1425358f507da1fd0be2bf399f0746ed200064b81d30efb4d039e0ea266e7835"
+                }
+              },
+              {
+                "pixelSHA256": "15c668a67d893902193bab3e9b24d804da6b13531a8df8d6a6cffbbb9c8961d1",
+                "match": {
+                  "sourceFrame": 1110,
+                  "hankulatorFrame": 1110,
+                  "x": 103,
+                  "y": 177,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 275,
+                  "frameSHA256": "34e76d3ecd26a4b66690326d67f2bb5b3b4a286c7266ddcd8cee50ff8a468301"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario jumping right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "b92580bbbfcefa14e313863717d3f7c86457f6655f0abe0abec322c978c89db1",
+                "match": {
+                  "sourceFrame": 1024,
+                  "hankulatorFrame": 1021,
+                  "x": 59,
+                  "y": 169,
+                  "dx": -4,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "bb5bfde9e26de077da4111c3b6af30cbd0a6251eb4838d7df38b68a182ababde"
+                }
+              },
+              {
+                "pixelSHA256": "fc201a282eb4b5d47002fd0884c6bbaef41150ace530c19d7f116c3630abfed1",
+                "match": {
+                  "sourceFrame": 1025,
+                  "hankulatorFrame": 1025,
+                  "x": 64,
+                  "y": 165,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 371,
+                  "frameSHA256": "8ad16348f9553d8e3008c37c475edee7aaa0c0d552a463e710026af595d15d31"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario walking right",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "33b87713438dd926ca38cff7a200ea6883d78a0a29c448ac66de14247cae7bd5",
+                "match": {
+                  "sourceFrame": 994,
+                  "hankulatorFrame": 991,
+                  "x": 47,
+                  "y": 169,
+                  "dx": 1,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "bee1b07f1c9ddcd658bd583b0b397cb031ea94665ca64d565cdd89717c3ec62f"
+                }
+              },
+              {
+                "pixelSHA256": "bd6f861066d0ad5b382e69f0c2e1bff4aecaaa22392bd84bbf2f7b99c6616930",
+                "match": {
+                  "sourceFrame": 995,
+                  "hankulatorFrame": 995,
+                  "x": 46,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "8d5ada12763059312b127ae036ada8263e19808e87cd9a22d564d83a59199ed6"
+                }
+              },
+              {
+                "pixelSHA256": "b92580bbbfcefa14e313863717d3f7c86457f6655f0abe0abec322c978c89db1",
+                "match": {
+                  "sourceFrame": 997,
+                  "hankulatorFrame": 997,
+                  "x": 46,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "ba1eda0df1f803f9d5237e2738ff1a1e71dcb8cb10ca49b76741213c7cddae3d"
+                }
+              },
+              {
+                "pixelSHA256": "131ee84935ae5df9b20f702bac0d58703dfca920d0ec08e524a6764a0f624fd7",
+                "match": {
+                  "sourceFrame": 1004,
+                  "hankulatorFrame": 1004,
+                  "x": 48,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "af7e1b33d3f9d7e9a5042794c4da530cbc72578fb67bb020e18d30320e47a431"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario walking left",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "545aa1c2e6e1f0e91a2c887f5d19690d44af54409e07cde0033855c9e03fd2fb",
+                "match": {
+                  "sourceFrame": 919,
+                  "hankulatorFrame": 918,
+                  "x": 109,
+                  "y": 169,
+                  "dx": 1,
+                  "dy": 0,
+                  "opaquePixels": 372,
+                  "frameSHA256": "4b75ce9d8c75139480ef16393e11e2e5a4ee82c1f53ccbaed3f90dda31059de8"
+                }
+              },
+              {
+                "pixelSHA256": "33b87713438dd926ca38cff7a200ea6883d78a0a29c448ac66de14247cae7bd5",
+                "match": {
+                  "sourceFrame": 920,
+                  "hankulatorFrame": 920,
+                  "x": 107,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 353,
+                  "frameSHA256": "a97e614eaea352bc8fea6def977d8717ea14ae7621dcf7dadcc461db1657dd23"
+                }
+              },
+              {
+                "pixelSHA256": "dc868c34807f3b6ce1f69f507e12b35bb24b2157aeed1740adda568feb7ed343",
+                "match": {
+                  "sourceFrame": 922,
+                  "hankulatorFrame": 922,
+                  "x": 107,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "96e0922c4230604f4905317ecec494a8ffe09258fe94fec518ca8d476a59aaa8"
+                }
+              },
+              {
+                "pixelSHA256": "2032e3ace3ccb9dd90a0277577fbaccd8546ce14baba349013cd774045f3d137",
+                "match": {
+                  "sourceFrame": 929,
+                  "hankulatorFrame": 929,
+                  "x": 105,
+                  "y": 169,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "8f817cb07b8c65342f5b61577538bf91b27eb6dc3845a98de5362ad561682547"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Coin from question block",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "605155b2eda47c6749aa7ef7dfe6774ca2b63d6c5f3843e52a6c0c91f431af70",
+                "match": {
+                  "sourceFrame": 461,
+                  "hankulatorFrame": 460,
+                  "x": 104,
+                  "y": 86,
+                  "dx": 1,
+                  "dy": 2,
+                  "opaquePixels": 84,
+                  "frameSHA256": "42a06bcb684ac630794443fb3c76f9e07351fc92ad0e3ae22ac9a12194bf6d46"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario jumping left",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "e0867563acba90dcbc21eef22ed496b29b02b87b52f577da3c352767fd3a6c89",
+                "match": {
+                  "sourceFrame": 395,
+                  "hankulatorFrame": 394,
+                  "x": 65,
+                  "y": 185,
+                  "dx": 1,
+                  "dy": 0,
+                  "opaquePixels": 145,
+                  "frameSHA256": "1c1814db7734dd13ceeb74bff17573578ae35c5343fc58cc28ec395372e6536d"
+                }
+              },
+              {
+                "pixelSHA256": "d88bcb5a10577115c6c7350d85d49959b1dd5df1453a913d8b18148993091c25",
+                "match": {
+                  "sourceFrame": 396,
+                  "hankulatorFrame": 396,
+                  "x": 63,
+                  "y": 181,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 171,
+                  "frameSHA256": "776b173388377578b2c77a4b31b717a5dc50467feed0bf17aa9a7593cad34319"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario walking left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "2798e7f81ea2663732a7fe122d77bb39ec26ad9d45c9e49c6872a76b08d5a7a4",
+                "match": {
+                  "sourceFrame": 377,
+                  "hankulatorFrame": 375,
+                  "x": 85,
+                  "y": 185,
+                  "dx": 1,
+                  "dy": 0,
+                  "opaquePixels": 120,
+                  "frameSHA256": "7e658f9cdcfe2b03319f906d61e64e7995179fe147e428a512c4af6ff84b3692"
+                }
+              },
+              {
+                "pixelSHA256": "e0867563acba90dcbc21eef22ed496b29b02b87b52f577da3c352767fd3a6c89",
+                "match": {
+                  "sourceFrame": 382,
+                  "hankulatorFrame": 382,
+                  "x": 79,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 145,
+                  "frameSHA256": "6e955982c03a6e696207bd0fddd4a3ae6d570dbf03e9eba05d4245af1c945629"
+                }
+              },
+              {
+                "pixelSHA256": "950e115acc7f6a3ce08f8243ab61722e4814fb0d882d157032b43d0018213dab",
+                "match": {
+                  "sourceFrame": 386,
+                  "hankulatorFrame": 386,
+                  "x": 75,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 124,
+                  "frameSHA256": "5af45ca8b2806a68a427c411d33a36889375fd9ac49733bf18b7c9d5099321c1"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario jumping right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "02341a5df09adfc74b67cec7915b264bb6cb1a1f858c4c611f9a1fb31eb550ca",
+                "match": {
+                  "sourceFrame": 357,
+                  "hankulatorFrame": 356,
+                  "x": 94,
+                  "y": 185,
+                  "dx": -1,
+                  "dy": 0,
+                  "opaquePixels": 145,
+                  "frameSHA256": "e88bba2d46db945c964eaac70a2c88633fa07d146a8a083f95a8b1f9e2feebb7"
+                }
+              },
+              {
+                "pixelSHA256": "4610f76e539456960c26f712bbd170aa466ab56cf88d4a2b6ae842d8dd214b54",
+                "match": {
+                  "sourceFrame": 358,
+                  "hankulatorFrame": 358,
+                  "x": 95,
+                  "y": 181,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 171,
+                  "frameSHA256": "ffe568f0eb45e2f895cf3a8871cf7df0358c73209a83fcc8160301bf4a18b2fe"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "game": "smb2",
@@ -914,8 +1910,923 @@
             37,
             15
           ]
+        },
+        {
+          "category": "Animations",
+          "name": "Mario carrying vegetable walking right",
+          "width": 32,
+          "height": 38,
+          "pixelSHA256": "42477e92f5ddf4bc4a8cc43e259f2195fcfa0f43b5b079c92027063e4419dd2c",
+          "startFrame": 1577,
+          "endFrame": 1600,
+          "matched": 10788,
+          "opaque": 10788,
+          "screenBounds": {
+            "startX": 80,
+            "startY": 170,
+            "endX": 106,
+            "endY": 170,
+            "minY": 169,
+            "minHeight": 38,
+            "maxHeight": 38
+          },
+          "distinctFrames": 2,
+          "observedFrames": 24
+        },
+        {
+          "category": "Items",
+          "name": "Small vegetable from second grass sprout",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "b435be830438c450d6c2729edd21d1d41a4ee3954e4757621e1f78a9676b5243",
+          "sourceFrame": 1685,
+          "matched": 70,
+          "opaque": 70,
+          "paletteIndices": [
+            33,
+            1,
+            22,
+            39,
+            33,
+            48,
+            22,
+            15,
+            33,
+            56,
+            16,
+            15,
+            33,
+            48,
+            37,
+            15
+          ]
         }
-      ]
+      ],
+      "hankulator": {
+        "wasmSHA256": "1d84b67e93a63d6809d39f43c04ccd139a37bbb4dd1dcafa633d3961c9033686",
+        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",
+        "tolerance": {
+          "frameOffset": 3,
+          "screenOffset": 6,
+          "paletteRGBDistance": 125
+        },
+        "routes": 17,
+        "entries": [
+          {
+            "name": "Small vegetable from second grass sprout",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "b435be830438c450d6c2729edd21d1d41a4ee3954e4757621e1f78a9676b5243",
+                "match": {
+                  "sourceFrame": 1685,
+                  "hankulatorFrame": 1682,
+                  "x": 120,
+                  "y": 162,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 70,
+                  "frameSHA256": "625765df3f14dcc82616cad66bbf019d8d0aa882c13ee06695559132ce8f0240"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario carrying vegetable walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "36b7d08e85e2f2e9cde9ca4b0f423f0bc71bd8c63c95779118b1ef2efd6d7220",
+                "match": {
+                  "sourceFrame": 1577,
+                  "hankulatorFrame": 1574,
+                  "x": 80,
+                  "y": 162,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 441,
+                  "frameSHA256": "6ec38ec04c64b444a96228eb398426fd7f5410dfe47a11bff7cc9e7186e9d2d1"
+                }
+              },
+              {
+                "pixelSHA256": "dcce7039dab32a4167885f90b01a78e3dec1fc5ae4f1c3abb6db69a7ca2b33f3",
+                "match": {
+                  "sourceFrame": 1578,
+                  "hankulatorFrame": 1578,
+                  "x": 80,
+                  "y": 161,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 453,
+                  "frameSHA256": "6dbe38022c1ebba78149a0003f5f0caa31268290afe2001c883ba729dfab05fd"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "42c5426ee984696753155332ffeaaabbce7fa0b08a268042eaceef7318d5850e",
+                "match": {
+                  "sourceFrame": 917,
+                  "hankulatorFrame": 914,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "ff02d8e0f27f34b62428662d11185d16552e77d663773f8c2495e60dfef1ef5a"
+                }
+              },
+              {
+                "pixelSHA256": "0f5fee602da20228d388ed77f35233828f9cbdb855368e4d61d5400f13f1c3a0",
+                "match": {
+                  "sourceFrame": 918,
+                  "hankulatorFrame": 918,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "ca20a906583a0fe38957742d9a61be6f9f19b89a0e1fe5c09f6ab3a603a4cc40"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario opening stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "42c5426ee984696753155332ffeaaabbce7fa0b08a268042eaceef7318d5850e",
+                "match": {
+                  "sourceFrame": 916,
+                  "hankulatorFrame": 913,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "ff02d8e0f27f34b62428662d11185d16552e77d663773f8c2495e60dfef1ef5a"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "e228600dd21ec5cba8dfd6d17a03693dbbb19a5d4464e70a67359591bee43a54",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 72,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "ebc5e8b3915465c9212d9fe53937c127a3b6dfa309f42fa3954aa688baf47629",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 104,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 358,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "d52103c2a44ace2ef8d7df5b4888a119e3bdd6dd482a300b5a318eb99fae46d7",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 136,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 284,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "5a95fa46de4493f08bd25898c9627acb469bd311b46de64399d099acc988fffa",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 168,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 390,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Vegetable from first grass sprout",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "594ff0b69997df36f4397b2d900ea2d938437fae3a17923aea1e7b27eb62bdad",
+                "match": {
+                  "sourceFrame": 1580,
+                  "hankulatorFrame": 1577,
+                  "x": 80,
+                  "y": 162,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 172,
+                  "frameSHA256": "7ce092daeac4df7ec3697680c2645d79892cd2a1cd09ee94da4c3e35bb95cce8"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess jumping",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
+                "match": {
+                  "sourceFrame": 965,
+                  "hankulatorFrame": 962,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
+                }
+              },
+              {
+                "pixelSHA256": "33020d61ca3aeecfd6857ea6ba1fa9899bc30ee05bde562a8e1b2862259c2068",
+                "match": {
+                  "sourceFrame": 966,
+                  "hankulatorFrame": 966,
+                  "x": 120,
+                  "y": 148,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 330,
+                  "frameSHA256": "7fa96e40e40a1aadc78e0d3972f68a9d5640f10a021a63f0f07e68c298ea4e41"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess opening stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
+                "match": {
+                  "sourceFrame": 964,
+                  "hankulatorFrame": 961,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
+                "match": {
+                  "sourceFrame": 965,
+                  "hankulatorFrame": 962,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
+                }
+              },
+              {
+                "pixelSHA256": "c10c826ba857af4fbe4c1dd32cc0594a01614f2eefda1d96ffaffa969671a56b",
+                "match": {
+                  "sourceFrame": 966,
+                  "hankulatorFrame": 966,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 349,
+                  "frameSHA256": "3386106c40248e7660ecbb6cf0b988cfdeb3a403026cc42ef05d68b168542cde"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess walking left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
+                "match": {
+                  "sourceFrame": 965,
+                  "hankulatorFrame": 962,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
+                }
+              },
+              {
+                "pixelSHA256": "2096ca8aef4e2efe37e9eda1fa5b9b87c78b1e077b5e432976a122ab41ba4b91",
+                "match": {
+                  "sourceFrame": 966,
+                  "hankulatorFrame": 966,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 349,
+                  "frameSHA256": "7b6fc97a3865e0d9649a1ebe4d7eaadc964e8eb6db09762ea6985551e32615f1"
+                }
+              },
+              {
+                "pixelSHA256": "fa0dab904626b1c78064f4e029db8956996bf75e96e2488004a9d464efc5aa13",
+                "match": {
+                  "sourceFrame": 978,
+                  "hankulatorFrame": 978,
+                  "x": 109,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "05c65311c7fc76562631334a4cfe0645712ae66ed90160da1181cbbec403c76d"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess crouching",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "63145e649145da8ce61b08ebbb123889d7e4560fba24046cd6537f1d719d290e",
+                "match": {
+                  "sourceFrame": 965,
+                  "hankulatorFrame": 962,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "835800e972d1a5de4d30d07efaa539ebffa6cb87a16ad5846fc3f9dc9848ce6b"
+                }
+              },
+              {
+                "pixelSHA256": "ab7930cf0ffdfe5fa2436a96a57ee32b4a325b8524cc7b3bd178fda585dc6e07",
+                "match": {
+                  "sourceFrame": 966,
+                  "hankulatorFrame": 966,
+                  "x": 120,
+                  "y": 168,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 206,
+                  "frameSHA256": "4f2855a4c9610a6ff1cad53f793f82d8156d5a2431c3d3e3026da110a55a3ebe"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad jumping",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "aaf27605f8dc347f2595e5ee41a1cbc2d45f0803254861427bbb320071427bae",
+                "match": {
+                  "sourceFrame": 949,
+                  "hankulatorFrame": 946,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 344,
+                  "frameSHA256": "3041f6ca521c5beab6feb2039e70ccd2b13ba6f6ba012a20424a9d76bdffdd4f"
+                }
+              },
+              {
+                "pixelSHA256": "48acdc9c4b32af592865c39e9cf13926c34e561c7dce1637a920ec69122639bd",
+                "match": {
+                  "sourceFrame": 950,
+                  "hankulatorFrame": 950,
+                  "x": 120,
+                  "y": 148,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 345,
+                  "frameSHA256": "8eae272be43d37d77928dd7d154585c757b80406c74437c203bb1b8657d9c574"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad opening stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "aaf27605f8dc347f2595e5ee41a1cbc2d45f0803254861427bbb320071427bae",
+                "match": {
+                  "sourceFrame": 948,
+                  "hankulatorFrame": 945,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 344,
+                  "frameSHA256": "3041f6ca521c5beab6feb2039e70ccd2b13ba6f6ba012a20424a9d76bdffdd4f"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "aaf27605f8dc347f2595e5ee41a1cbc2d45f0803254861427bbb320071427bae",
+                "match": {
+                  "sourceFrame": 949,
+                  "hankulatorFrame": 946,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 344,
+                  "frameSHA256": "3041f6ca521c5beab6feb2039e70ccd2b13ba6f6ba012a20424a9d76bdffdd4f"
+                }
+              },
+              {
+                "pixelSHA256": "30ab25f58529713bc477cac5dac0b7c5df632dd19f38e59a7002d12989fb67f5",
+                "match": {
+                  "sourceFrame": 950,
+                  "hankulatorFrame": 950,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 337,
+                  "frameSHA256": "40ee5241508c6df6ae406071ae2fd987cc37b5d8828bdbbcc8164fd7132628eb"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad walking left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "aaf27605f8dc347f2595e5ee41a1cbc2d45f0803254861427bbb320071427bae",
+                "match": {
+                  "sourceFrame": 949,
+                  "hankulatorFrame": 946,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 344,
+                  "frameSHA256": "3041f6ca521c5beab6feb2039e70ccd2b13ba6f6ba012a20424a9d76bdffdd4f"
+                }
+              },
+              {
+                "pixelSHA256": "8ad114769a3cb79e9e1ed1485fe31261380d042b0f0f0a30e7cbf13296a418c6",
+                "match": {
+                  "sourceFrame": 950,
+                  "hankulatorFrame": 950,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 337,
+                  "frameSHA256": "b167c82fb841048c1f28941fd41424f8cdd7154b1c6a14ebf4fb8bd60a633703"
+                }
+              },
+              {
+                "pixelSHA256": "c361e09c68cac6c2e01c3153c55036b7cc61125f84cd9f8af1c71c0de8287bb2",
+                "match": {
+                  "sourceFrame": 962,
+                  "hankulatorFrame": 962,
+                  "x": 109,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 344,
+                  "frameSHA256": "9f4d15d765996b3bce830fb13618e277c5f839721fca899048c34bc14cc7cb98"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad crouching",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "aaf27605f8dc347f2595e5ee41a1cbc2d45f0803254861427bbb320071427bae",
+                "match": {
+                  "sourceFrame": 949,
+                  "hankulatorFrame": 946,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 344,
+                  "frameSHA256": "3041f6ca521c5beab6feb2039e70ccd2b13ba6f6ba012a20424a9d76bdffdd4f"
+                }
+              },
+              {
+                "pixelSHA256": "344c97c45bce954e09f7ccb7bce193f8fa346e7ba6ab2242b14e6d1341f7935d",
+                "match": {
+                  "sourceFrame": 950,
+                  "hankulatorFrame": 950,
+                  "x": 120,
+                  "y": 168,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 212,
+                  "frameSHA256": "5d69c1b43b1681e2dd91f809f5ec06e97c11b4fc9cabef37e0857f8bf173f675"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi jumping",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 933,
+                  "hankulatorFrame": 930,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              },
+              {
+                "pixelSHA256": "d921948cb7123de4609504e006c054be225388675e66e47d5d170e46dc817c3f",
+                "match": {
+                  "sourceFrame": 934,
+                  "hankulatorFrame": 934,
+                  "x": 120,
+                  "y": 150,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 335,
+                  "frameSHA256": "4fcb4ba2c4ebf2ad7f1b89c9c7942b83c2b3dd840770c478c8519f6f4bdc76b7"
+                }
+              },
+              {
+                "pixelSHA256": "bc54f01bcb5bc16195a49cc24e70340ee9dea2c43d9cd8291ec355feec03064d",
+                "match": {
+                  "sourceFrame": 935,
+                  "hankulatorFrame": 935,
+                  "x": 120,
+                  "y": 146,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 339,
+                  "frameSHA256": "d06cad7e35dce751026f284539266a7f562343bb9242e94bbd52c6027d5424ee"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi opening stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 932,
+                  "hankulatorFrame": 929,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 933,
+                  "hankulatorFrame": 930,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              },
+              {
+                "pixelSHA256": "bc54f01bcb5bc16195a49cc24e70340ee9dea2c43d9cd8291ec355feec03064d",
+                "match": {
+                  "sourceFrame": 934,
+                  "hankulatorFrame": 934,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 339,
+                  "frameSHA256": "f19e338014aacc9ddb5f8b482410ff7feddf561a9123d0aa64c621cc02041d97"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi walking left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 933,
+                  "hankulatorFrame": 930,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              },
+              {
+                "pixelSHA256": "dc9a65886caaea5db17baf64e882c0b5394cc4cd29d5badb0f48491a68aa0fb5",
+                "match": {
+                  "sourceFrame": 934,
+                  "hankulatorFrame": 934,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 339,
+                  "frameSHA256": "ebde92ac9a67bd2abe93a450f1c373990f6a6869b7cefbdcc831e154d1c18ab2"
+                }
+              },
+              {
+                "pixelSHA256": "c357e1c2f2672f25188fbbfdbf71a35a9151d61463dc4d452114e47dad48910d",
+                "match": {
+                  "sourceFrame": 946,
+                  "hankulatorFrame": 946,
+                  "x": 109,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "f493564bc877ae68bd9374b20acb42b289a0d25bf89f223d4cd10e3984ee0d4f"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi crouching",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 933,
+                  "hankulatorFrame": 930,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              },
+              {
+                "pixelSHA256": "88673256d3939330bb65b85a2f9a84b41fcb3d23507978df57671f788e640643",
+                "match": {
+                  "sourceFrame": 934,
+                  "hankulatorFrame": 934,
+                  "x": 120,
+                  "y": 168,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 208,
+                  "frameSHA256": "4a70b0fb2920d208d8da1a00c2e2798c93c132a304d428bd1fd801060b351354"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario jumping",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "42c5426ee984696753155332ffeaaabbce7fa0b08a268042eaceef7318d5850e",
+                "match": {
+                  "sourceFrame": 917,
+                  "hankulatorFrame": 914,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "ff02d8e0f27f34b62428662d11185d16552e77d663773f8c2495e60dfef1ef5a"
+                }
+              },
+              {
+                "pixelSHA256": "147e9c1c3f3c24f667b3fd499a4ca3196eef09427a89f5f9c4979dd04007e2f5",
+                "match": {
+                  "sourceFrame": 918,
+                  "hankulatorFrame": 918,
+                  "x": 120,
+                  "y": 147,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 307,
+                  "frameSHA256": "973a4f7f2467c72d4424068e6c060c8c32e6ab7558a3ff1e367a64c6c21ec932"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario walking left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "42c5426ee984696753155332ffeaaabbce7fa0b08a268042eaceef7318d5850e",
+                "match": {
+                  "sourceFrame": 917,
+                  "hankulatorFrame": 914,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "ff02d8e0f27f34b62428662d11185d16552e77d663773f8c2495e60dfef1ef5a"
+                }
+              },
+              {
+                "pixelSHA256": "24fccece9e1f8263c69dc1686077c56d7680ec43a67f9a0f91dad65fe6c0a6a7",
+                "match": {
+                  "sourceFrame": 918,
+                  "hankulatorFrame": 918,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 310,
+                  "frameSHA256": "0b5b7a8ec2269804d51ab7ca01d68fb6a47e00f1449fc7648d579d54c3c0c23f"
+                }
+              },
+              {
+                "pixelSHA256": "afbb24698d0e348f269540b9c68f032945083b9e27f95916b3650aa1f6324975",
+                "match": {
+                  "sourceFrame": 930,
+                  "hankulatorFrame": 930,
+                  "x": 109,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "4761bcf9eee06324c295de7d98283c0baa47057da6b59820c6b2508984c2991f"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario crouching",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "42c5426ee984696753155332ffeaaabbce7fa0b08a268042eaceef7318d5850e",
+                "match": {
+                  "sourceFrame": 917,
+                  "hankulatorFrame": 914,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 297,
+                  "frameSHA256": "ff02d8e0f27f34b62428662d11185d16552e77d663773f8c2495e60dfef1ef5a"
+                }
+              },
+              {
+                "pixelSHA256": "8d335849d6e4aaf084c675fe447318d7aa39ca240f0c2b78cb645e34598bf090",
+                "match": {
+                  "sourceFrame": 918,
+                  "hankulatorFrame": 918,
+                  "x": 120,
+                  "y": 168,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 208,
+                  "frameSHA256": "635f4db7de02004284e5e471e862b4929ef9a0d6eaf6476b7c6073cca4155b00"
+                }
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "game": "smb3",
@@ -1124,6 +3035,72 @@
           ]
         },
         {
+          "category": "Animations",
+          "name": "World 1-1 question-block coin spinning",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "020e794d704ad69dd257a8a9dcfe621299c290f83119cc276bb52aec2cc25d7b",
+          "startFrame": 979,
+          "endFrame": 984,
+          "matched": 186,
+          "opaque": 186,
+          "screenBounds": {
+            "startX": 126,
+            "startY": 37,
+            "endX": 121,
+            "endY": 19,
+            "minY": 19,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 2,
+          "observedFrames": 6
+        },
+        {
+          "category": "Animations",
+          "name": "Small Mario World 1-1 walking left",
+          "width": 64,
+          "height": 16,
+          "pixelSHA256": "f4dd1bbf5333e1517749121f46faf5570a80036e310eb4c251a0bef93beeb706",
+          "startFrame": 999,
+          "endFrame": 1008,
+          "matched": 1551,
+          "opaque": 1551,
+          "screenBounds": {
+            "startX": 128,
+            "startY": 114,
+            "endX": 128,
+            "endY": 114,
+            "minY": 114,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 4,
+          "observedFrames": 10
+        },
+        {
+          "category": "Animations",
+          "name": "Small Mario World 1-1 jump facing left",
+          "width": 32,
+          "height": 16,
+          "pixelSHA256": "757147ccd649b9e729323b28d6890c35db19dd37f442695f8e80a87089ae13ee",
+          "startFrame": 1017,
+          "endFrame": 1036,
+          "matched": 3824,
+          "opaque": 3824,
+          "screenBounds": {
+            "startX": 125,
+            "startY": 114,
+            "endX": 124,
+            "endY": 112,
+            "minY": 79,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 2,
+          "observedFrames": 20
+        },
+        {
           "category": "Items",
           "name": "Super mushroom from World 1-1",
           "width": 16,
@@ -1266,8 +3243,719 @@
           },
           "distinctFrames": 4,
           "observedFrames": 25
+        },
+        {
+          "category": "Animations",
+          "name": "Super Mario World 1-1 jumping left",
+          "width": 32,
+          "height": 32,
+          "pixelSHA256": "45a1079962e3bdabd56c8fc07320555dc887ca28223a9e75cb256fd2845c85fa",
+          "startFrame": 1413,
+          "endFrame": 1424,
+          "matched": 4015,
+          "opaque": 4015,
+          "screenBounds": {
+            "startX": 112,
+            "startY": 82,
+            "endX": 112,
+            "endY": 40,
+            "minY": 40,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 2,
+          "observedFrames": 12
         }
-      ]
+      ],
+      "hankulator": {
+        "wasmSHA256": "1d84b67e93a63d6809d39f43c04ccd139a37bbb4dd1dcafa633d3961c9033686",
+        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",
+        "tolerance": {
+          "frameOffset": 3,
+          "screenOffset": 6,
+          "paletteRGBDistance": 125
+        },
+        "routes": 2,
+        "entries": [
+          {
+            "name": "Super Mario World 1-1 jumping left",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "683c645f54ba891392f3eeda7b3631848fdf3586d307b09ef61d2d22457150c4",
+                "match": {
+                  "sourceFrame": 1413,
+                  "hankulatorFrame": 1412,
+                  "x": 113,
+                  "y": 74,
+                  "dx": 1,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "2775e560213b6a2c5dd58f8c27cdc1d454d79063b078d348c663601b7a6abbd8"
+                }
+              },
+              {
+                "pixelSHA256": "e34eaa18f74a059ab25bd7cd5cb8d7b25958c2a34075135a24120400fce811b7",
+                "match": {
+                  "sourceFrame": 1414,
+                  "hankulatorFrame": 1414,
+                  "x": 112,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 336,
+                  "frameSHA256": "3e559eb9e862701820569397077bc55ff365f67d9ed7f5d012d5aff255df284e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario World 1-1 walking left",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "4f4418168106e20d419d3a5ff9e7adc0c18f112c6b4821110449c66b36fdf24f",
+                "match": {
+                  "sourceFrame": 1388,
+                  "hankulatorFrame": 1385,
+                  "x": 128,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 193,
+                  "frameSHA256": "e13b8a9aee747e7b419909e01b4cd6d90d3b34b6b73dd8cd028ce8cba812611e"
+                }
+              },
+              {
+                "pixelSHA256": "683c645f54ba891392f3eeda7b3631848fdf3586d307b09ef61d2d22457150c4",
+                "match": {
+                  "sourceFrame": 1389,
+                  "hankulatorFrame": 1389,
+                  "x": 128,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "a755cc297ff84d0c840a3aa8d52f63ce2d710c22e51d7574004b73136bbbda23"
+                }
+              },
+              {
+                "pixelSHA256": "a0e635534b50188d33e0b6c4c33b920ac7596ab0af5211d3fda0c29f342b6fee",
+                "match": {
+                  "sourceFrame": 1396,
+                  "hankulatorFrame": 1396,
+                  "x": 127,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 311,
+                  "frameSHA256": "04c92b53e57db6c6f0d2af5fe724192337d5218b446547db151db24d5b6c5337"
+                }
+              },
+              {
+                "pixelSHA256": "f27dc1130ad0c045e913b9ef04656243998370f787952b1ba407ad5a855b8335",
+                "match": {
+                  "sourceFrame": 1407,
+                  "hankulatorFrame": 1407,
+                  "x": 119,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "78e65adec904496ad3042e3ca4d16cfa779a3201088258443d9666692c4fa47d"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario World 1-1 crouching",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "4f7664cfdc799d4f1380f78aaeb611cbff89ab6f92b2aff5b14379d5e8f7ee14",
+                "match": {
+                  "sourceFrame": 1372,
+                  "hankulatorFrame": 1369,
+                  "x": 128,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "37c04431bbb8559b227ef3946793e349c4d42bf56f50f4756be402ba66fa9942"
+                }
+              },
+              {
+                "pixelSHA256": "4f4418168106e20d419d3a5ff9e7adc0c18f112c6b4821110449c66b36fdf24f",
+                "match": {
+                  "sourceFrame": 1373,
+                  "hankulatorFrame": 1373,
+                  "x": 128,
+                  "y": 74,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 193,
+                  "frameSHA256": "0ba5784ee9be290120ca3dff63796fc1fb241b2a0ea186250c7f90abd117de86"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario World 1-1 jumping right",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "a332e3c462b50102ddc6089bd015ccafbefc77e4ab1e38422f63f479d97f9336",
+                "match": {
+                  "sourceFrame": 1282,
+                  "hankulatorFrame": 1281,
+                  "x": 128,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "9d0e1085dc5e05fea204d5fc3109bbc7cdacb33e6edc73682aecc9250adef283"
+                }
+              },
+              {
+                "pixelSHA256": "589a9e33cf785adfac18e2fac50d2bce0ea107023bc2230440792ebed17b512d",
+                "match": {
+                  "sourceFrame": 1283,
+                  "hankulatorFrame": 1283,
+                  "x": 128,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 336,
+                  "frameSHA256": "06d83f9ca009ec5e34abcebff94ac5a90684d9be8d5eee2beef8984918ce2126"
+                }
+              },
+              {
+                "pixelSHA256": "ecfd754230f07927f06fe249c25dbc67e938188fb2b7fb0a82fe39a3d6c8ffb3",
+                "match": {
+                  "sourceFrame": 1310,
+                  "hankulatorFrame": 1310,
+                  "x": 128,
+                  "y": 57,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 311,
+                  "frameSHA256": "8f0d8b4fbc4a84fbdaa48ef042f794b446c6dd60c6a2934e5743ca1a8a378245"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario World 1-1 walking right",
+            "group": "Animations",
+            "distinctFrames": 5,
+            "matchedFrames": 5,
+            "frames": [
+              {
+                "pixelSHA256": "683c645f54ba891392f3eeda7b3631848fdf3586d307b09ef61d2d22457150c4",
+                "match": {
+                  "sourceFrame": 1252,
+                  "hankulatorFrame": 1249,
+                  "x": 112,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "26a00c1af374719651a0eb0d8032fe244efe0ac9c4349cc956e572b24f3fc16a"
+                }
+              },
+              {
+                "pixelSHA256": "d595863b11c5e691f5e6c8ffc209701f69ab525883ca0d8394a0f7683e4c6b7b",
+                "match": {
+                  "sourceFrame": 1253,
+                  "hankulatorFrame": 1253,
+                  "x": 112,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 302,
+                  "frameSHA256": "353ca77729c53a4467efdfe4a7668a5b3280f17c4e53b8eb7e0d042fa2b7761c"
+                }
+              },
+              {
+                "pixelSHA256": "ecfd754230f07927f06fe249c25dbc67e938188fb2b7fb0a82fe39a3d6c8ffb3",
+                "match": {
+                  "sourceFrame": 1256,
+                  "hankulatorFrame": 1256,
+                  "x": 112,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 311,
+                  "frameSHA256": "e6dfd5a65bf750fd2d9c8bc94e360a8f49776ff21e25a08aeb9886f3b5fa3510"
+                }
+              },
+              {
+                "pixelSHA256": "a332e3c462b50102ddc6089bd015ccafbefc77e4ab1e38422f63f479d97f9336",
+                "match": {
+                  "sourceFrame": 1260,
+                  "hankulatorFrame": 1260,
+                  "x": 113,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "f57df77d072767bd7cde6743a64a49932a08fa47126f9d0fbb652d8f9fe5fbdb"
+                }
+              },
+              {
+                "pixelSHA256": "4f7664cfdc799d4f1380f78aaeb611cbff89ab6f92b2aff5b14379d5e8f7ee14",
+                "match": {
+                  "sourceFrame": 1266,
+                  "hankulatorFrame": 1266,
+                  "x": 116,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "52e1e030ba937a5a403d7adbc9d74d8ffaf2fe438c5d76b36c583d6fb3f06f44"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Mario World 1-1 stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "683c645f54ba891392f3eeda7b3631848fdf3586d307b09ef61d2d22457150c4",
+                "match": {
+                  "sourceFrame": 1251,
+                  "hankulatorFrame": 1248,
+                  "x": 112,
+                  "y": 138,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "3ed252d9af72820970cd8e027c9c9f9c0e677bcc034bceee80f5a48e297fe762"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super mushroom from World 1-1",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "4c184b823d5cab431475613dabbcf15b9c2ca58bea147631704334444f21a8e5",
+                "match": {
+                  "sourceFrame": 1101,
+                  "hankulatorFrame": 1098,
+                  "x": 123,
+                  "y": 42,
+                  "dx": 2,
+                  "dy": 0,
+                  "opaquePixels": 216,
+                  "frameSHA256": "1f51cb02f6a165f2bcaaf8a463d42ce31f02e2e2741c014f969a1477b3e2d27e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario World 1-1 jump facing left",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "452cc396f39196fabb794c540dfdad6f0247230029e30cd08959e672e189a0f4",
+                "match": {
+                  "sourceFrame": 1017,
+                  "hankulatorFrame": 1014,
+                  "x": 126,
+                  "y": 106,
+                  "dx": 1,
+                  "dy": 0,
+                  "opaquePixels": 138,
+                  "frameSHA256": "53986487cc583756a850643b460ba1e1ac3642a3abd96fa3e5b01c94dde7d666"
+                }
+              },
+              {
+                "pixelSHA256": "3202a5892474ca22534261e5c466720d4afb7ce111a0bc116d79384d7c2b048b",
+                "match": {
+                  "sourceFrame": 1018,
+                  "hankulatorFrame": 1018,
+                  "x": 125,
+                  "y": 106,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 194,
+                  "frameSHA256": "a73e22740fe1dc3660e11052e769572e755310c05062a58f0ef370bef0679b99"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario World 1-1 walking left",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "d7804d3e8042e97652218f92d21fbe2f57a32d52c5bc6ebf36da30bc21f9d649",
+                "match": {
+                  "sourceFrame": 999,
+                  "hankulatorFrame": 998,
+                  "x": 128,
+                  "y": 106,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 138,
+                  "frameSHA256": "4873fe5577eedd4a4b8802e66c2f0aed7a94e47bb371f05c64fa942eec1d66ca"
+                }
+              },
+              {
+                "pixelSHA256": "39116ca1ddae74742d6dfae10ac34dbd743f60851af1a168753f0777163a7d8a",
+                "match": {
+                  "sourceFrame": 1000,
+                  "hankulatorFrame": 1000,
+                  "x": 128,
+                  "y": 106,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 147,
+                  "frameSHA256": "1ead9959433109125ced3dc8b29eb347e2057a2b46625d48a9919bfe48d54076"
+                }
+              },
+              {
+                "pixelSHA256": "452cc396f39196fabb794c540dfdad6f0247230029e30cd08959e672e189a0f4",
+                "match": {
+                  "sourceFrame": 1003,
+                  "hankulatorFrame": 1003,
+                  "x": 128,
+                  "y": 106,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 138,
+                  "frameSHA256": "53563cc96fa38f07870bb8602dd73a937ab7e3ca92c4ba76e9ba1f95a68fc447"
+                }
+              },
+              {
+                "pixelSHA256": "8eaf3431e19e98731e5d1eb716dc50fdb128d73a21318aa7d08b6a767971c7d6",
+                "match": {
+                  "sourceFrame": 1005,
+                  "hankulatorFrame": 1005,
+                  "x": 128,
+                  "y": 106,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 174,
+                  "frameSHA256": "980eacd458fa897af85e532e9430232467c778174109ede2c38cd09cbfaa1129"
+                }
+              }
+            ]
+          },
+          {
+            "name": "World 1-1 question-block coin spinning",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "9b20be717e7701b9eca8cfabe51fc59f3a190d238055fd0ba9f00b315cf1591a",
+                "match": {
+                  "sourceFrame": 979,
+                  "hankulatorFrame": 978,
+                  "x": 127,
+                  "y": 33,
+                  "dx": 1,
+                  "dy": 4,
+                  "opaquePixels": 48,
+                  "frameSHA256": "040afac440c2e745668c8ece4d006304732681b003f17bec7708cf7d72bfc3d8"
+                }
+              },
+              {
+                "pixelSHA256": "b60a38646858bd1e33249beca0328e4a6419f5eef121232092625767690c3740",
+                "match": {
+                  "sourceFrame": 982,
+                  "hankulatorFrame": 982,
+                  "x": 123,
+                  "y": 17,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 14,
+                  "frameSHA256": "20581f66f6381f5cdd83df2a07d5810c242a595aa9f40aca9681f5f2514543c0"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Coin from World 1-1 question block",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "9b20be717e7701b9eca8cfabe51fc59f3a190d238055fd0ba9f00b315cf1591a",
+                "match": {
+                  "sourceFrame": 978,
+                  "hankulatorFrame": 978,
+                  "x": 127,
+                  "y": 33,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 48,
+                  "frameSHA256": "040afac440c2e745668c8ece4d006304732681b003f17bec7708cf7d72bfc3d8"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario World 1-1 jumping right",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "d7804d3e8042e97652218f92d21fbe2f57a32d52c5bc6ebf36da30bc21f9d649",
+                "match": {
+                  "sourceFrame": 867,
+                  "hankulatorFrame": 864,
+                  "x": 73,
+                  "y": 154,
+                  "dx": -5,
+                  "dy": 0,
+                  "opaquePixels": 138,
+                  "frameSHA256": "cc33aa149df393cf340644476d7f041373c5b332ef0855f0ff4079d8a9d96008"
+                }
+              },
+              {
+                "pixelSHA256": "e3fcc8b42af18ef86cd4051e5fd982f7057d611b45a330a2d6330e051d2faed2",
+                "match": {
+                  "sourceFrame": 868,
+                  "hankulatorFrame": 868,
+                  "x": 79,
+                  "y": 154,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 194,
+                  "frameSHA256": "e88658839f8ba77f1749432b57fb7df45f66000448976afca63263acc4a4aa85"
+                }
+              },
+              {
+                "pixelSHA256": "3c2898db3c57940bba55088b8919b3a40b7a10956c5ce5e78d9a2dbbbcdf3645",
+                "match": {
+                  "sourceFrame": 919,
+                  "hankulatorFrame": 919,
+                  "x": 128,
+                  "y": 154,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 174,
+                  "frameSHA256": "92e8217c81832201ebdd835adfd4d18d632251a3d396685f003d38885e21372f"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario World 1-1 walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "d7804d3e8042e97652218f92d21fbe2f57a32d52c5bc6ebf36da30bc21f9d649",
+                "match": {
+                  "sourceFrame": 817,
+                  "hankulatorFrame": 814,
+                  "x": 24,
+                  "y": 154,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 138,
+                  "frameSHA256": "e7cf899fcb221986812208a76a64b251736c742d5fec66c20b9a69ceab429ef4"
+                }
+              },
+              {
+                "pixelSHA256": "3c2898db3c57940bba55088b8919b3a40b7a10956c5ce5e78d9a2dbbbcdf3645",
+                "match": {
+                  "sourceFrame": 824,
+                  "hankulatorFrame": 824,
+                  "x": 25,
+                  "y": 154,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 174,
+                  "frameSHA256": "d8dfe86e84a75b3cee1439d2260aab3b2e4a4bfe079e95b6fc040fb0f6123358"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario World 1-1 stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "d7804d3e8042e97652218f92d21fbe2f57a32d52c5bc6ebf36da30bc21f9d649",
+                "match": {
+                  "sourceFrame": 816,
+                  "hankulatorFrame": 813,
+                  "x": 24,
+                  "y": 154,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 138,
+                  "frameSHA256": "d39fbbc286cbc0b183fc1adf90c1f81986df16a962e223099a7568d6032b8d90"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi title demo jumping right",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "9d37d8e475acee01160638edcb03d539f6bfcbb589ab02807ec05a37c812d771",
+                "match": {
+                  "sourceFrame": 211,
+                  "hankulatorFrame": 208,
+                  "x": 39,
+                  "y": 153,
+                  "dx": -4,
+                  "dy": 0,
+                  "opaquePixels": 311,
+                  "frameSHA256": "8d9e3826d9f9b21143d247a41179a44d6c5065368c81cd38681fcd8f356ad095"
+                }
+              },
+              {
+                "pixelSHA256": "cc6f1c26e7ade1797937efec1e0153908ab468b13744a8794e88d6515f0fd53c",
+                "match": {
+                  "sourceFrame": 212,
+                  "hankulatorFrame": 212,
+                  "x": 45,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "55f49e9459d7b6ada7f4ef9a5283770a0ff5916f5ff2a2d89caedfac70f6ffda"
+                }
+              },
+              {
+                "pixelSHA256": "4be4d678392792ac759d2e23dd4ac76466b0f84e366c5c3bd2f05dab481efac0",
+                "match": {
+                  "sourceFrame": 215,
+                  "hankulatorFrame": 215,
+                  "x": 49,
+                  "y": 149,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 336,
+                  "frameSHA256": "de30acefde27c7008ee0ac43d601447ee0c899bca0fc97a4bb14b701adafcd45"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario title demo walking left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "683c645f54ba891392f3eeda7b3631848fdf3586d307b09ef61d2d22457150c4",
+                "match": {
+                  "sourceFrame": 191,
+                  "hankulatorFrame": 188,
+                  "x": 230,
+                  "y": 153,
+                  "dx": 4,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "c2f0b80eaad37099c7cee9e96d3eee204ea863d1833ae4f03841eb1b302ab54b"
+                }
+              },
+              {
+                "pixelSHA256": "a0e635534b50188d33e0b6c4c33b920ac7596ab0af5211d3fda0c29f342b6fee",
+                "match": {
+                  "sourceFrame": 192,
+                  "hankulatorFrame": 192,
+                  "x": 225,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 311,
+                  "frameSHA256": "5f684d921caa470921e043acf731162009858f73439bc6fd9bef7ee014673861"
+                }
+              },
+              {
+                "pixelSHA256": "f27dc1130ad0c045e913b9ef04656243998370f787952b1ba407ad5a855b8335",
+                "match": {
+                  "sourceFrame": 201,
+                  "hankulatorFrame": 201,
+                  "x": 212,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 287,
+                  "frameSHA256": "fd6f8f80178bde5b6bab65b62fba7dd2c440a616e751ee263fa15d32ae5055ec"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario title demo pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "683c645f54ba891392f3eeda7b3631848fdf3586d307b09ef61d2d22457150c4",
+                "match": {
+                  "sourceFrame": 190,
+                  "hankulatorFrame": 187,
+                  "x": 231,
+                  "y": 153,
+                  "dx": 3,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "60fbecf5267b903b9706620eca17f462771faa3631a4d470cb4eeb74f0399e58"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi title demo pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "cc6f1c26e7ade1797937efec1e0153908ab468b13744a8794e88d6515f0fd53c",
+                "match": {
+                  "sourceFrame": 190,
+                  "hankulatorFrame": 187,
+                  "x": 9,
+                  "y": 153,
+                  "dx": -4,
+                  "dy": 0,
+                  "opaquePixels": 319,
+                  "frameSHA256": "60fbecf5267b903b9706620eca17f462771faa3631a4d470cb4eeb74f0399e58"
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

@@ -5,6 +5,7 @@ import {createRequire} from "node:module";
 import {runInThisContext} from "node:vm";
 import {pathToFileURL} from "node:url";
 import {resolve} from "node:path";
+import {loadHankulator,verifyHankulator} from "./mario-hankulator-replay.mjs";
 const require=createRequire(import.meta.url);
 for(const m of ["nes-discovery-core","mario-nes-art"])
   runInThisContext(readFileSync(new URL(m+".js",import.meta.url),"utf8"));
@@ -27,9 +28,10 @@ assert.deepEqual(M.match(sample,screen),{matched:2,opaque:2});
 assert.throws(()=>M.capture(ppu,[1,1]),/distinct/);assert.throws(()=>M.capture(ppu,[0,2]),/not all visible/);
 console.log("Synthetic capture guards, transparency, flip, pixel match and motion timing passed.");
 
-const args=process.argv.slice(2),ri=args.indexOf("--rea-core"),oi=args.indexOf("--report");
+const args=process.argv.slice(2),ri=args.indexOf("--rea-core"),oi=args.indexOf("--report"),hi=args.indexOf("--hank-wasm");
 const reaPath=ri>=0?args[ri+1]:null,output=oi>=0?args[oi+1]:null;
-const paths=args.filter((_,i)=>!(ri>=0&&(i===ri||i===ri+1))&&!(oi>=0&&(i===oi||i===oi+1)));
+const paths=args.filter((_,i)=>!(ri>=0&&(i===ri||i===ri+1))&&!(oi>=0&&(i===oi||i===oi+1))&&!(hi>=0&&(i===hi||i===hi+1)));
+const hank=hi>=0?loadHankulator(args[hi+1]):null;
 const jsnes=require("./emu/jsnes/jsnes.min.js");
 async function verify(){
  const games=[];
@@ -38,7 +40,7 @@ async function verify(){
   // Same named game cannot accept one altered payload byte.
   const wrong=rom.slice();wrong[wrong.length-1]^=1;assert.equal(await M.identify(wrong),null);
   const header=rom.slice();header[6]^=16;assert.equal(await M.identify(header),null);
-  const runs=[];
+  const runs=[],cases=[];
   for(let repeat=0;repeat<2;repeat++){
    const entries=[];
    await M.add(src.game,src.r,(category,name,render,_,details)=>{
@@ -61,12 +63,23 @@ async function verify(){
     }
     entries.push({category,name,width:a.w,height:a.h,pixelSHA256:hash(a.rgba),...evidence,
       ...(details.animation?{distinctFrames:details.animation.frames.length,observedFrames:details.animation.observedFrames}: {})});
-   },{source:src,jsnes,checkpoint:async()=>{}});
+   },{source:src,jsnes,checkpoint:async()=>{},...(hank&&repeat===0?{observeCapture:c=>cases.push(c)}:{})});
    runs.push(entries);
   }
   assert.deepEqual(runs[0],runs[1]);assert.equal(hash(rom),before);assert.equal(hash(src.r),src.hash);
-  const expected={smb1:12,smb2:25,smb3:14}[src.game];assert.equal(runs[0].length,expected);
-  games.push({game:src.game,romPayloadSHA256:src.hash,wholeROMUnchanged:true,replays:2,entries:runs[0]});
+  const expected={smb1:20,smb2:27,smb3:18}[src.game];assert.equal(runs[0].length,expected);
+  const independent=hank?verifyHankulator(hank,src.file,cases):undefined;
+  if(independent){
+   assert.equal(independent.entries.length,runs[0].length,"Hankulator entry coverage");
+   for(const e of runs[0]){
+    const match=independent.entries.find(v=>v.name===e.name&&v.group===e.category);
+    assert.ok(match,e.name+" Hankulator coverage");
+    assert.equal(match.distinctFrames,e.distinctFrames??1,e.name+" distinct frame coverage");
+   }
+   const passed=independent.entries.filter(e=>e.distinctFrames===e.matchedFrames).length;
+   console.log(src.game+": Hankulator "+passed+"/"+independent.entries.length+" complete distinct-frame matches; "+independent.entries.reduce((n,e)=>n+e.matchedFrames,0)+"/"+independent.entries.reduce((n,e)=>n+e.distinctFrames,0)+" individual frames.");
+  }
+  games.push({game:src.game,romPayloadSHA256:src.hash,wholeROMUnchanged:true,replays:2,entries:runs[0],...(independent?{hankulator:independent}:{})});
   console.log(src.game+": "+expected+" entries, exact framebuffer pixels, two identical input-driven replays");
  }
  return {schema:"rando-forge.nes-mario-capture-evidence.v1",emulator:"JSNES 1.2.1",classification:"local input-driven replay and framebuffer comparison",games};
@@ -84,4 +97,5 @@ if(paths.length){
   console.log("REA learning adapter collected actual replay evidence; independent NES REA certification remains pending.");
  }else report=await verify();
  if(output)writeFileSync(output,JSON.stringify(report,null,2)+"\n");
+ if(hank)assert.ok(report.games.every(g=>g.hankulator?.entries.every(e=>e.matchedFrames===e.distinctFrames)),"Hankulator cross-core gate failed; inspect the replay report.");
 }

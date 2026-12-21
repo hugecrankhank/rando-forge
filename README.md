@@ -41,9 +41,9 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 
 | New NES game | Named artwork available |
 |---|---|
-| Super Mario Bros. | Development: 2 standing poses, 8 input-driven movement clips (Small and Super Mario), 2 observed pickups (coin, Super Mushroom) |
-| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, 4 in-level stances, 16 movement clips across all four playable characters, 1 observed vegetable pickup |
-| Super Mario Bros. 3 | Development: 2 title-demo poses, 2 title-demo clips, 2 World 1-1 stances, 6 in-level movement clips, 2 observed pickups (coin, Super Mushroom) |
+| Super Mario Bros. | Development: 3 character poses, 11 character clips, Fire Flower palette animation, 5 observed items (coin, Super Mushroom, 1-up, Fire Flower, Fireball) |
+| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, 4 in-level stances, 16 movement clips across all four playable characters, carrying animation, 2 distinct vegetable pickups |
+| Super Mario Bros. 3 | Development: 2 title-demo poses, 2 title-demo clips, 2 World 1-1 stances, 9 in-level movement clips, coin-spin animation, 2 observed pickups (coin, Super Mushroom) |
 | Final Fantasy | 12 character classes and 5 world-map objects |
 | The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
 | Blaster Master | SOPHIA III and the power gauge |
@@ -71,4 +71,4 @@ Editing and ROM extraction run locally. In **Artist tools → Upload pickup art 
 
 ### NES Mario development profiles
 
-The Mario branch is an unreleased candidate. **ROM Explorer → Read named artwork** reads the exact local cartridge revisions. The NES runtime discovery panel also provides each game's item-name list and a **Capture named draft** action for user-selected sprite groups, with transparent 1×/8× frames and measured timings. A draft label does not establish that the selected sprite is the named item. See [Mario validation](tests/mario-nes/README.md) for verified entries, item coverage still pending, and REA evidence limitations. No ROMs or decoded assets are bundled.
+The Mario branch is an unreleased candidate. **ROM Explorer → Read named artwork** reads the exact local cartridge revisions. The NES runtime discovery panel also provides each game's item-name list and a **Capture named draft** action for user-selected sprite groups, with transparent 1×/8× frames and measured timings. A draft label does not establish that the selected sprite is the named item. See [Mario validation](tests/mario-nes/README.md) for verified entries, item coverage still pending, and the local REA/Hankulator independent replay gate. No ROMs or decoded assets are bundled.
