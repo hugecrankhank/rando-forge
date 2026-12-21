@@ -174,6 +174,19 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   ok(encoded.width===first.w*2&&encoded.height===first.h,"strip export keeps both complete cells");
   $("frames-output-scale").value="8";await $("frames-export-one").fire("click");
   ok(encoded.width===first.w*8&&encoded.height===first.h*8,"single-frame 8x export");
+  // Arbitrary native artwork: keep source game, pad without resizing,
+  // and send the visible sprite to the normal console editor.
+  const small=new Uint8ClampedArray(12*20*4);
+  for(let y=0;y<20;y++)for(let x=0;x<12;x++)small.set([252,188,60,255],(y*12+x)*4);
+  const direct=E.importNativeArtwork("smb1","fixture-frame",{w:12,h:20,rgba:small},"fixture");
+  ok(direct.w===16&&direct.h===24&&W.current==="editor","variable sprite imports to tile-aligned pixel editor");
+  ok(E.meta().source==="smb1"&&E.meta().target==="smb1"&&$("fit").value==="native","same game and no resizing");
+  const nativeArt=E.artwork();
+  let visible=0;for(let i=3;i<nativeArt.rgba.length;i+=4)if(nativeArt.rgba[i])visible++;
+  ok(visible===12*20&&nativeArt.rgba[(2*16+2)*4+3]===255&&nativeArt.rgba[3]===0,"original dimensions centered with transparent padding");
+  const beforeOversize=JSON.stringify(E.sprite());
+  let large=false;try{E.importNativeArtwork("smb1","fixture-sheet",{w:33,h:16,rgba:new Uint8ClampedArray(33*16*4)},"fixture")}catch{large=true}
+  ok(large&&JSON.stringify(E.sprite())===beforeOversize,"oversize sheet rejected without changing editor");
   let bad=false;try{E.importNative("sm","missile",new Uint8ClampedArray(1024),"fixture")}catch{bad=true}
   ok(bad,"transparent rejected");
   await $("mode-extract").fire("click");window.ForgeEditor=null;await $("native-open").fire("click");

@@ -293,22 +293,30 @@ function revealEditor(message){
  panel.scrollIntoView({block:"start",behavior:"auto"});
  try{ed.focus({preventScroll:true})}catch(e){ed.focus()}
 }
-function importNative(game,id,rgba,revision){
- if(!Object.hasOwn(games,game)||!X.validId(id)||!rgba||rgba.length!==1024)throw Error("Invalid extracted native sprite");
+// Named extraction uses variable-size sprite frames; the console pixel editor
+// supports 8-pixel tile-aligned frames up to 32x32. Preserve the source image
+// unchanged and center it without scaling. Larger sheets belong in Bigger art.
+function importNativeArtwork(game,id,image,revision,{named=false}={}){
+ const {w,h,rgba}=image||{};
+ if(!Object.hasOwn(games,game)||!X.validId(id)||![w,h].every(v=>Number.isInteger(v)&&v>=1&&v<=32)||!rgba||rgba.length!==w*h*4)throw Error("Choose a sprite or frame up to 32 × 32 pixels; larger sheets open in Bigger art.");
  if(!Array.from(rgba).some((v,i)=>i%4===3&&v>=128))throw Error("The selected native graphics are transparent; choose another item.");
- const c=document.createElement("canvas");c.width=c.height=16;const g=ctx(c),im=g.createImageData(16,16);im.data.set(rgba);g.putImageData(im,0,0);
- setSource(c,16,16,revision+" / "+id+" · native ROM extraction");
+ const c=document.createElement("canvas");c.width=w;c.height=h;const g=ctx(c),im=g.createImageData(w,h);im.data.set(rgba);g.putImageData(im,0,0);
+ setSource(c,w,h,revision+" / "+id+" · native ROM extraction");
  delete cv.dataset.pick;
- // Start with the source game's own console format. A previous NES
- // destination, crop scaling or alpha cutoff must not affect a new SNES import.
- $("source-game").value=game;$("target").value=game;$("item").value=id;$("frame").value="16x16";$("display").value="pickup";
- $("fit").value="native";$("alpha").value=128;$("multi").checked=false;
+ const fw=Math.ceil(w/8)*8,fh=Math.ceil(h/8)*8;
+ // Retain the source game's format, even after a prior cross-console edit.
+ $("source-game").value=game;$("target").value=game;$("item").value=id;$("frame").value=fw+"x"+fh;$("display").value="pickup";
+ $("fit").value="native";$("alpha").value=128;$("multi").checked=named&&games[game][1];
  selection=null;gesture=null;drag=false;last=-1;setTool("pencil");
  syncCatalog();convert();renderCross();
  undo=[];redo=[];$("undo").disabled=true;$("redo").disabled=true;
- const message=id.replace(/-/g," ")+" · "+games[game][0]+" · 16 × 16. Ready to edit. Choose a different destination game to convert it.";
+ const message=id.replace(/-/g," ")+" · "+games[game][0]+" · "+fw+" × "+fh+". Ready to edit."+((w!==fw||h!==fh)?" Original "+w+" × "+h+" centered without resizing.":"")+" Choose a different destination game to convert it.";
  revealEditor(message);
- return {item:id,sourceGame:game,targetGame:game,w:16,h:16};
+ return {item:id,sourceGame:game,targetGame:game,w:fw,h:fh};
+}
+function importNative(game,id,rgba,revision){
+ if(!rgba||rgba.length!==1024)throw Error("Invalid extracted native sprite");
+ return importNativeArtwork(game,id,{w:16,h:16,rgba},revision);
 }
 window.ForgeEditor=Object.freeze({
  sprite(){return s?clone(s):null},
@@ -321,6 +329,7 @@ window.ForgeEditor=Object.freeze({
  importArtist(p){if(!X.ids.includes(p.game)||!X.validId(p.item)||!X.displays.includes(p.display)||![p.w,p.h].every(v=>Number.isInteger(v)&&v>=1&&v<=64)||p.rgba.length!==p.w*p.h*4)throw Error("Invalid artist artwork");const c=document.createElement("canvas");c.width=p.w;c.height=p.h;const g=ctx(c),im=g.createImageData(p.w,p.h);im.data.set(p.rgba);g.putImageData(im,0,0);setSource(c,p.w,p.h,p.name+" · artist master "+p.scale+"×"+(p.scale===8?" (native-size derived preview)":""));$("source-game").value=p.game;$("item").value=p.item;$("display").value=p.display;$("frame").value=Math.min(32,Math.ceil(p.w/8)*8)+"x"+Math.min(32,Math.ceil(p.h/8)*8);$("fit").value=p.w>32||p.h>32?"fit":"native";$("alpha").value=128;syncCatalog();convert();renderCross();$("native-art").value="editor";$("native-art").dispatchEvent(new Event("change"));revealEditor(p.item.replace(/-/g," ")+" · "+games[p.game][0]+" · artist master loaded. Ready to edit.");},
  batchArtist(masters){if(!Array.isArray(masters)||!masters.length)throw Error("No artist masters selected");const found=new Set(lib.map(X.key)),added=[];let preserved=0;for(const p of masters){if(!X.ids.includes(p.game)||!X.validId(p.item)||!X.displays.includes(p.display)||![p.w,p.h].every(v=>Number.isInteger(v)&&v>=1&&v<=64)||p.rgba.length!==p.w*p.h*4)throw Error("Invalid artist master");const w=Math.min(32,Math.ceil(p.w/8)*8),h=Math.min(32,Math.ceil(p.h/8)*8),z=Math.min(1,w/p.w,h/p.h),dw=Math.max(1,Math.round(p.w*z)),dh=Math.max(1,Math.round(p.h*z)),ox=Math.floor((w-dw)/2),oy=Math.floor((h-dh)/2),colors=Array(w*h).fill(null);for(let y=0;y<dh;y++)for(let x=0;x<dw;x++){const i=(Math.min(p.h-1,Math.floor((y+.5)*p.h/dh))*p.w+Math.min(p.w-1,Math.floor((x+.5)*p.w/dw)))*4;if(p.rgba[i+3]>=128)colors[(oy+y)*w+ox+x]=p.rgba[i]<<16|p.rgba[i+1]<<8|p.rgba[i+2]}if(!colors.some(v=>v!==null))continue;for(const v of X.batch({sourceGame:p.game,item:p.item,display:p.display,w,h,colors,multi:$("batch-multi").checked})){const k=X.key(v);if(found.has(k)){preserved++;continue}found.add(k);added.push(v)}}if(added.length)persistLibrary([...lib,...added]);return {added:added.length,preserved};},
  importNative,
+ importNativeArtwork:(game,id,image,revision)=>importNativeArtwork(game,id,image,revision,{named:true}),
  openImage:f=>guard(image)(f),
  artwork(){ensure();const c=spriteCanvas();return {rgba:ctx(c).getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height,sourceGame:$("source-game").value,targetGame:$("target").value,item:$("item").value,display:$("display").value};}
 });
