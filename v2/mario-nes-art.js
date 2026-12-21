@@ -71,21 +71,44 @@ const ForgeMarioNESArt = (() => {
   async function add(game,_rom,register,opts){
     const src=await identify(opts.source.file);if(!src||src.game!==game||src.hash!==opts.source.hash)throw Error("Mario cartridge revision mismatch.");
     if(!opts.jsnes?.NES)throw Error("NES runtime unavailable.");
-    let raw="", framebuffer, frameNo=0;
+    let raw="", framebuffer, frameNo=0, raster=null;
     for(let i=0;i<src.file.length;i+=16384)raw+=String.fromCharCode(...src.file.subarray(i,i+16384));
     const core=new opts.jsnes.NES({emulateSound:false,onFrame:b=>{framebuffer=Uint32Array.from(b)}});
     core.loadROM(raw);
     async function advance(count,keys=[]){
       for(const k of keys)core.buttonDown(1,k);
-      try{for(let i=0;i<count;i++){core.frame();frameNo++;if(frameNo%60===0)await opts.checkpoint?.();}}
+      try{for(let i=0;i<count;i++){if(raster)raster.clear();core.frame();frameNo++;if(frameNo%60===0)await opts.checkpoint?.();}}
       finally{for(const k of keys)core.buttonUp(1,k);}
     }
     function pose(slots,expected,required=true){
-      const p=capture(core.ppu,slots,{maxSize:32,required});
+      // MMC3 can replace the sprite CHR bank at the HUD split. Only use
+      // render-time snapshots whose complete bounds were in that raster
+      // segment and whose opaque pixels match the completed framebuffer.
+      const candidates=raster?.get(slots.join(","))||[];
+      const p=raster?candidates.find(q=>(!expected||expected(q))&&match(q,framebuffer).opaque>0&&match(q,framebuffer).matched===match(q,framebuffer).opaque):capture(core.ppu,slots,{maxSize:32,required});
+      if(!p)throw Error("No exact render-time sprite match at frame "+frameNo);
       if(expected&&(!expected(p)))throw Error("Unexpected Mario capture bounds at frame "+frameNo);
       const evidence=match(p,framebuffer);
       if(!evidence.opaque||evidence.matched!==evidence.opaque)throw Error("Sprite was obscured or did not match the rendered frame at "+frameNo);
       return {...p,sourceFrame:frameNo,evidence};
+    }
+    function watchRaster(slotGroups){
+      raster=new Map();
+      const ppu=core.ppu,render=ppu.renderFramePartially;
+      if(typeof render!=="function")throw Error("NES runtime lacks raster observation.");
+      ppu.renderFramePartially=function(start,count){
+        if(count>0&&this.f_spVisibility){
+          for(const slots of slotGroups){
+            try{
+              const q=capture(this,slots,{maxSize:32,required:true});
+              if(q.y<start||q.y+q.h>start+count)continue;
+              const k=slots.join(","),list=raster.get(k)||[];
+              list.push(q);raster.set(k,list);
+            }catch{/* No complete sprite in this raster segment. */}
+          }
+        }
+        return render.call(this,start,count);
+      };
     }
     function still(group,name,slots,expected){
       const p=pose(slots,expected);register(group,name,()=>clone(p),undefined,{nativeCapture:{sourceFrame:p.sourceFrame,matched:p.evidence.matched,opaque:p.evidence.opaque,paletteIndices:p.paletteIndices}});
@@ -93,7 +116,8 @@ const ForgeMarioNESArt = (() => {
     async function motion(name,slots,frames,keys,expected,required=true){
       const samples=[];for(let i=0;i<frames;i++){await advance(1,keys);samples.push(pose(slots,expected,required));}
       const built=sheet(samples);
-      register("Animations",name,()=>clone(built.image),undefined,{animation:built.animation,nativeCapture:{startFrame:samples[0].sourceFrame,endFrame:samples.at(-1).sourceFrame,matched:samples.reduce((n,p)=>n+p.evidence.matched,0),opaque:samples.reduce((n,p)=>n+p.evidence.opaque,0)}});
+      register("Animations",name,()=>clone(built.image),undefined,{animation:built.animation,nativeCapture:{startFrame:samples[0].sourceFrame,endFrame:samples.at(-1).sourceFrame,matched:samples.reduce((n,p)=>n+p.evidence.matched,0),opaque:samples.reduce((n,p)=>n+p.evidence.opaque,0),
+        screenBounds:{startX:samples[0].x,startY:samples[0].y,endX:samples.at(-1).x,endY:samples.at(-1).y,minY:Math.min(...samples.map(p=>p.y)),minHeight:Math.min(...samples.map(p=>p.h)),maxHeight:Math.max(...samples.map(p=>p.h))}}});
     }
     if(game==="smb1"){
       const slots=[5,6,7,8],small=p=>p.w===16&&p.h===16&&p.y>=110&&p.y<=193;
@@ -117,6 +141,17 @@ const ForgeMarioNESArt = (() => {
       await advance(140,[7]);await advance(50,[7,0]);await advance(40,[7]);await advance(60);
       await advance(22,[6]);await advance(10);await advance(80,[0]);await advance(5);await advance(80,[0]);
       still("Items","Super mushroom",[10,11,12,13],p=>p.w===16&&p.h===16);
+      // Follow the moving mushroom and wait for the growth animation to end.
+      await advance(90,[7]);await advance(60);
+      const bigSlots=[1,2,3,4,5,6,7,8],big=p=>p.w===16&&p.h===32;
+      if(core.cpu.mem[0x756]!==1)throw Error("Super Mushroom did not increase Mario's size.");
+      still("Characters","Super Mario standing",bigSlots,big);
+      await motion("Super Mario walking left",bigSlots,40,[6],big);
+      await advance(35);
+      await motion("Super Mario walking right",bigSlots,30,[7],big);
+      await motion("Super Mario jumping right",bigSlots,40,[7,0],big);
+      await advance(45);
+      await motion("Super Mario crouching",bigSlots,20,[5],p=>p.w===16&&[16,24,32].includes(p.h),false);
     }else if(game==="smb2"){
       await advance(120);await advance(8,[3]);await advance(180);
       for(const [name,slots,x] of [["Mario",[4,5,6,7],72],["Luigi",[8,9,10,11],104],["Toad",[12,13,14,15],136],["Princess",[16,17,18,19],168]])still("Characters",name+" selection pose",slots,p=>p.x===x&&p.w===16&&p.h===32);
@@ -129,6 +164,45 @@ const ForgeMarioNESArt = (() => {
       core.reloadROM();frameNo=0;
       await advance(120);await advance(8,[3]);await advance(180);await advance(8,[0]);await advance(600);
       await motion("Mario crouching",[8,9,10,11],16,[5],p=>p.w===16&&[16,32].includes(p.h),false);
+      // Each selection is made with actual menu inputs and verified via the
+      // character-specific palette observed in the opening level.
+      const actor=[8,9,10,11],tall=p=>p.w===16&&p.h===32;
+      for(const [character,selection,colors] of [
+        ["Luigi",1,[1,42,54]],["Toad",2,[1,48,39]],["Princess",3,[6,37,54]]
+      ]){
+        core.reloadROM();frameNo=0;
+        await advance(120);await advance(8,[3]);await advance(180);
+        for(let i=0;i<selection;i++){await advance(8,[7]);await advance(8);}
+        await advance(8,[0]);await advance(600);
+        const p=pose(actor,tall);
+        if(colors.some((c,i)=>p.paletteIndices[i+1]!==c))throw Error("Unexpected playable character palette: "+character);
+        still("Characters",character+" opening stance",actor,tall);
+        // Branch each input clip from the same live, grounded opening
+        // state. This is an in-memory emulator checkpoint, not a RAM edit
+        // or distributed save. It avoids direction-change inertia and
+        // attempting to crouch while still airborne.
+        const checkpoint=structuredClone(core.toJSON()),origin=frameNo;
+        const restore=()=>{core.fromJSON(structuredClone(checkpoint));frameNo=origin;};
+        await motion(character+" walking right",actor,18,[7],tall);
+        restore();
+        await motion(character+" walking left",actor,18,[6],tall);
+        restore();
+        await motion(character+" jumping",actor,24,[0],tall);
+        restore();
+        await motion(character+" crouching",actor,16,[5],p=>p.w===16&&[16,32].includes(p.h),false);
+      }
+      core.reloadROM();frameNo=0;
+      await advance(120);await advance(8,[3]);await advance(180);await advance(8,[0]);await advance(600);
+      await motion("Mario walking left",actor,18,[6],tall);
+      // Traverse the opening descent and enter the first exterior door.
+      // Pull the first grass sprout, then wait until the vegetable is held
+      // above the player's head (complete and unobscured).
+      core.reloadROM();frameNo=0;
+      await advance(120);await advance(8,[3]);await advance(180);await advance(8,[0]);await advance(600);
+      await advance(70,[7]);await advance(100);await advance(50,[7]);await advance(100);
+      await advance(112,[7]);await advance(20,[4]);await advance(120);
+      await advance(44,[7]);await advance(12);await advance(32,[1]);await advance(4);
+      still("Items","Vegetable from first grass sprout",[4,5],p=>p.w===16&&p.h===16&&p.y===170);
     }else{
       await advance(190);
       const title=p=>p.w===16&&p.h===32;
@@ -136,6 +210,33 @@ const ForgeMarioNESArt = (() => {
       still("Characters","Luigi title demo pose",[10,11,13,14],title);
       await motion("Mario title demo walking left",[4,5,7,8],20,[],title);
       await motion("Luigi title demo jumping right",[10,11,13,14],45,[],title);
+      // Enter World 1-1 through the live world map, not the title demo.
+      core.reloadROM();frameNo=0;
+      await advance(120);await advance(8,[3]);await advance(180);await advance(8,[3]);await advance(220);
+      await advance(10,[7]);await advance(50);await advance(10,[4]);await advance(50);await advance(10,[0]);await advance(149);
+      const actor=[10,11],small=p=>p.w===16&&p.h===16;
+      const bigActor=[10,11,13,14];
+      watchRaster([actor,bigActor,[28],[28,29]]);
+      await advance(1);
+      still("Characters","Small Mario World 1-1 stance",actor,small);
+      await motion("Small Mario World 1-1 walking right",actor,50,[7],small);
+      await motion("Small Mario World 1-1 jumping right",actor,55,[7,0],small);
+      await advance(15,[7]);await advance(12);
+      await advance(30,[0]);
+      still("Items","Coin from World 1-1 question block",[28],p=>p.w===8&&p.h===16);
+      await advance(20);await advance(10,[6]);await advance(8);await advance(20,[0]);await advance(20);
+      await advance(15,[6]);await advance(10);await advance(20,[0]);
+      still("Items","Super mushroom from World 1-1",[28,29],small);
+      // The same moving item is collected in the level, rather than
+      // substituting the red title-sequence pose for Super Mario.
+      await advance(20);await advance(60,[6]);await advance(70);
+      const big=p=>p.w===16&&p.h===32;
+      still("Characters","Super Mario World 1-1 stance",bigActor,big);
+      await motion("Super Mario World 1-1 walking right",bigActor,30,[7],big);
+      await motion("Super Mario World 1-1 jumping right",bigActor,30,[7,0],big);
+      await advance(60);
+      await motion("Super Mario World 1-1 crouching",bigActor,16,[5],big);
+      await motion("Super Mario World 1-1 walking left",bigActor,25,[6],big);
     }
   }
   return Object.freeze({profiles,supports,identify,capture,match,sheet,add});

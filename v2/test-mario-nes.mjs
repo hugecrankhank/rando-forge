@@ -51,6 +51,13 @@ async function verify(){
     if(details.animation){const anim=details.animation;
       assert.equal(anim.timeline.reduce((s,x)=>s+x.durationFrames,0),anim.observedFrames);
       assert.ok(anim.timeline.every(t=>anim.frames.some(f=>f.key===t.key)));
+      if(src.game==="smb2"){
+        const b=evidence.screenBounds;
+        if(name.endsWith("walking left"))assert.ok(b.endX<b.startX,name+" actual leftward movement");
+        if(name.endsWith("walking right"))assert.ok(b.endX>b.startX,name+" actual rightward movement");
+        if(name.endsWith("jumping"))assert.ok(b.minY<b.startY-10,name+" actual upward movement");
+        if(name.endsWith("crouching"))assert.equal(b.minHeight,16,name+" actual crouch bounds");
+      }
     }
     entries.push({category,name,width:a.w,height:a.h,pixelSHA256:hash(a.rgba),...evidence,
       ...(details.animation?{distinctFrames:details.animation.frames.length,observedFrames:details.animation.observedFrames}: {})});
@@ -58,7 +65,7 @@ async function verify(){
    runs.push(entries);
   }
   assert.deepEqual(runs[0],runs[1]);assert.equal(hash(rom),before);assert.equal(hash(src.r),src.hash);
-  const expected={smb1:7,smb2:8,smb3:4}[src.game];assert.equal(runs[0].length,expected);
+  const expected={smb1:12,smb2:25,smb3:14}[src.game];assert.equal(runs[0].length,expected);
   games.push({game:src.game,romPayloadSHA256:src.hash,wholeROMUnchanged:true,replays:2,entries:runs[0]});
   console.log(src.game+": "+expected+" entries, exact framebuffer pixels, two identical input-driven replays");
  }

@@ -6,12 +6,29 @@ distribute ROMs, original sprite pixels, save states, or renderings.
 
 ## Automated named captures
 
-- SMB1: Small Mario standing, right/left walk and jump segments, question-block
-  coin, Super Mushroom. The pickup paths are controller-driven from fresh boot.
-- SMB2: four character-select poses, Mario opening stance, walk, jump, crouch.
-- SMB3: two title-demo actor poses and two title-demo movement segments. World
-  map capture failed the current-PPU vs framebuffer check; stage entry and
-  in-level animations have not been verified. Excluded rather than guessed.
+- SMB1 (12): Small Mario standing, right/left walk and jump segments, question-block
+  coin and Super Mushroom; follow the mushroom until Mario grows, then capture
+  Super Mario standing, walking left/right, jumping right and crouching.
+- SMB2 (25): four character-select poses; opening stances and right/left walk,
+  jump and crouch segments for Mario, Luigi, Toad and Princess. Select each
+  character through the actual menu and check their palettes. Traverse the
+  opening descent, enter the exterior door, pluck the first vegetable and
+  capture it when fully visible above Mario's head.
+- SMB3 (14): two title-demo actor poses and two title-demo movement segments;
+  actual World 1-1 Small Mario stance, walking and jumping right, question-block
+  coin and Super Mushroom, then Super Mario stance, walking right/left,
+  jumping right and crouching after collecting the tracked mushroom.
+
+The NES MMC3 raster split changes the graphics bank at the status bar in SMB3.
+End-of-frame OAM decoding can therefore read the wrong graphics. The level
+recipes observe the live PPU immediately before its existing partial-frame
+renderer, retaining only complete objects from the appropriate raster segment;
+the final framebuffer equality test still applies. No graphics or RAM are
+modified. The SMB2 animation recipes branch from an in-memory emulator
+checkpoint taken at the grounded opening stance, so the left walk and crouch
+aren't mislabeled rightward inertia or midair poses. No checkpoint is shipped.
+
+**Total: 51 named entries (32 additional entries over the previous gate).**
 
 Each entry is captured by isolated OAM indices from the original cartridge.
 Frames are aligned to hardware tile origins, transparent index zero is retained,
@@ -42,10 +59,12 @@ metadata, not the images or ROM contents.
 
 ## Remaining release blockers
 
-- Verify native 1-up, Fire Flower, star, and other power-up/item appearances in
-  SMB1; all SMB2 and SMB3 item presets still need automatic named recipes.
-- Validate SMB2 other playable characters in-level, and SMB3 level-entry and
-  in-level movement, crouch, transformations, enemies and bosses.
+- Verify native 1-up, Fire Flower, star and other remaining power-up/item
+  appearances in SMB1; more character forms and movements.
+- Verify SMB2 mushroom, 1-up, cherry, heart, coin, potion, POW, bomb, key,
+  star and remaining character actions (carrying, throwing, floating etc.).
+- Verify SMB3 1-up, Fire Flower, Super Leaf, star, rarer suits and inventory
+  items; remaining in-level directions/forms, enemies and bosses.
 - Extend coverage to other ROM revisions only after hash-bound testing.
 - Independently replay with a NES-capable REA/Hankulator backend; validate
   manual named draft capture in a real browser. Do not claim an exhaustive
