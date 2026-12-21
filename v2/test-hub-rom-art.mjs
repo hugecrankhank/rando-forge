@@ -10,7 +10,7 @@ for (const module of ["core", "cross", "explorer-core", "nes-boss-core", "nes-di
   runInThisContext(read(module + ".js").toString());
 }
 const counts = {
-  smb1:29, smb2:36, smb3:23, tq:29, ff4:14, ff5:109, ff6:642, ffmq:64, ct:103, som:90, smrpg:38,
+  smb1:31, smb2:41, smb3:31, tq:29, ff4:14, ff5:109, ff6:642, ffmq:64, ct:103, som:90, smrpg:38,
   smw:12, iog:36, sb:64, terra:20, eb:213, cvdx:18, mm7:28, mmx:16, mmx2:16, mmx3:26,
   ff1:148, glr:26, bm:10, crys:10, dw1:132, dw2:355, dw3:562, dw4:1189, cv1:11, cv2:27,
   cv3:10, mm1:12, mm2:22, mm3:20, mm4:21, mm5:19, mm6:19

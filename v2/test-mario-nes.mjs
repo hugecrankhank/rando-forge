@@ -56,6 +56,7 @@ async function verify(){
       if(src.game==="smb2"){
         const b=evidence.screenBounds;
         if(name.endsWith("walking left"))assert.ok(b.endX<b.startX,name+" actual leftward movement");
+        if(name==="Small Luigi left-facing walk cycle")assert.ok(anim.frames.length>=2,name+" observed moving frames");
         if(name.endsWith("walking right"))assert.ok(b.endX>b.startX,name+" actual rightward movement");
         if(name.endsWith("jumping"))assert.ok(b.minY<b.startY-10,name+" actual upward movement");
         if(name.endsWith("crouching"))assert.equal(b.minHeight,16,name+" actual crouch bounds");
@@ -71,13 +72,19 @@ async function verify(){
         }
       }
     }
+    if(src.game==="smb3"&&details.animation){
+      const b=evidence.screenBounds;
+      if(name==="Raccoon Mario title demo slow fall left")assert.ok(b.endX<b.startX&&b.endY>b.startY);
+      if(name==="Raccoon Mario title demo walking right")assert.ok(b.endX>b.startX);
+      if(name==="Raccoon Mario title demo tail attack")assert.ok(details.animation.frames.length>=2);
+    }
     entries.push({category,name,width:a.w,height:a.h,pixelSHA256:hash(a.rgba),...evidence,
       ...(details.animation?{distinctFrames:details.animation.frames.length,observedFrames:details.animation.observedFrames}: {})});
    },{source:src,jsnes,checkpoint:async()=>{},...(hank&&repeat===0?{observeCapture:c=>cases.push(c)}:{})});
    runs.push(entries);
   }
   assert.deepEqual(runs[0],runs[1]);assert.equal(hash(rom),before);assert.equal(hash(src.r),src.hash);
-  const expected={smb1:29,smb2:36,smb3:23}[src.game];assert.equal(runs[0].length,expected);
+  const expected={smb1:31,smb2:41,smb3:31}[src.game];assert.equal(runs[0].length,expected);
   const independent=hank?verifyHankulator(hank,src.file,cases):undefined;
   if(independent){
    assert.equal(independent.entries.length,runs[0].length,"Hankulator entry coverage");

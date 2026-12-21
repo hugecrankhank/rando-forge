@@ -209,6 +209,15 @@ const ForgeMarioNESArt = (() => {
       await advance(60,[7,0,1]);
       if(core.cpu.mem[0x79f]===0)throw Error("Starman was not collected.");
       await motion("Invincible Fire Mario running right",bigSlots,20,[7,1],big);
+      // Select two players. Let Mario lose a life to the first Goomba;
+      // player two's turn must genuinely be selected by the game.
+      core.reloadROM();frameNo=0;
+      await advance(120);await advance(1,[2]);await advance(10);await advance(1,[3]);await advance(160);
+      await advance(180,[7]);await advance(43);
+      await motion("Small Mario death bounce",slots,32,[],p=>p.w===16&&p.h===16&&p.y>=100&&p.y<181);
+      await advance(360);
+      if(core.cpu.mem[0x753]!==1)throw Error("Two-player Luigi turn did not start.");
+      still("Characters","Small Luigi two-player stance",slots,small);
     }else if(game==="smb2"){
       await advance(120);await advance(8,[3]);await advance(180);
       for(const [name,slots,x] of [["Mario",[4,5,6,7],72],["Luigi",[8,9,10,11],104],["Toad",[12,13,14,15],136],["Princess",[16,17,18,19],168]])still("Characters",name+" selection pose",slots,p=>p.x===x&&p.w===16&&p.h===32);
@@ -290,6 +299,30 @@ const ForgeMarioNESArt = (() => {
       core.fromJSON(structuredClone(carriedState));frameNo=carriedFrame;
       await advance(1,[1]);await advance(24);await advance(10,[7]);await advance(14);await advance(32,[1]);await advance(4);
       still("Items","Small vegetable from second grass sprout",[4,5],p=>p.w===16&&p.h===16&&p.y===170);
+      // Open the exterior door as Luigi, whose movement differs from
+      // Mario. Use a separate input-only replay and retain the complete
+      // carried vegetable plus actor instead of cutting off the item.
+      core.reloadROM();frameNo=0;
+      await advance(120);await advance(8,[3]);await advance(180);await advance(8,[7]);await advance(8);await advance(8,[0]);await advance(600);
+      await advance(70,[7]);await advance(100);await advance(50,[7]);await advance(100);await advance(112,[7]);await advance(20,[4]);await advance(120);
+      await advance(44,[7]);await advance(12);await advance(32,[1]);await advance(24,[7]);await advance(1,[1]);await advance(24);await advance(10,[7]);await advance(14);await advance(32,[1]);await advance(4);
+      await advance(1,[1]);await advance(76,[7]);await advance(12);await advance(32,[1]);await advance(4);
+      await advance(1,[1]);await advance(20,[7]);await advance(40,[7,0]);await advance(20,[7]);await advance(20);await advance(30,[7]);await advance(20);
+      await advance(36,[7]);await advance(14);await advance(20,[4]);await advance(120);await advance(10,[7]);await advance(8);await advance(20,[4]);await advance(120);
+      await advance(44,[7]);await advance(12);await advance(32,[1]);await advance(4);
+      const carried=[4,5,8,9,10,11],held=p=>p.w===16&&p.h>=36&&p.h<=44;
+      still("Characters","Luigi holding vegetable",carried,held,48);
+      await motion("Luigi carrying vegetable walking right",carried,30,[7],held,true,48);
+      await advance(1,[1]);
+      await motion("Luigi vegetable throw follow-through",actor,14,[],tall);
+      await advance(11);await advance(20,[7]);await advance(40,[7,0]);await advance(15,[7]);
+      await advance(30,[7]);await advance(40,[7,0]);await advance(20,[7]);
+      await advance(48,[7]);await advance(40);
+      const smallLuigi=p=>p.w===16&&p.h===32&&p.rgba.reduce((n,c,i)=>n+(i%4===3&&c===255?1:0),0)<300;
+      still("Characters","Small Luigi after damage",actor,smallLuigi);
+      // Camera scroll holds Luigi at screen center during this leftward
+      // movement; label the observed facing/walk cycle, not screen travel.
+      await motion("Small Luigi left-facing walk cycle",actor,12,[6],smallLuigi);
     }else{
       await advance(190);
       const title=p=>p.w===16&&p.h===32;
@@ -297,6 +330,24 @@ const ForgeMarioNESArt = (() => {
       still("Characters","Luigi title demo pose",[10,11,13,14],title);
       await motion("Mario title demo walking left",[4,5,7,8],20,[],title);
       await motion("Luigi title demo jumping right",[10,11,13,14],45,[],title);
+      // The built-in demonstration actually collects a leaf and changes
+      // Mario into Raccoon Mario. Title-demo evidence is explicitly distinct
+      // from the separate World 1-1 item/character captures.
+      await advance(165);
+      const titleStar=p=>p.w===16&&p.h===16&&p.x>=208&&p.x<=228&&p.y>=130&&p.y<=177;
+      still("Items","Super Star title demo",[16,17],titleStar);
+      await motion("Super Star title demo bounce",[16,17],18,[],titleStar);
+      await advance(47);
+      await motion("Super Leaf title demo drifting",[20,21],50,[],p=>p.w===16&&p.h===16);
+      await advance(60);
+      const raccoon=[4,5,6,7,8],raccoonBounds=p=>p.w===24&&p.h===32;
+      still("Characters","Raccoon Mario title demo airborne",raccoon,raccoonBounds);
+      await motion("Raccoon Mario title demo slow fall left",raccoon,55,[],raccoonBounds);
+      await advance(55);
+      await motion("Raccoon Mario title demo walking right",raccoon,30,[],raccoonBounds);
+      await motion("Raccoon Mario title demo tail attack",[4,5,6,7,8,9],15,[],raccoonBounds,false);
+      await advance(100);
+      still("Characters","Raccoon Mario title demo stance",raccoon,raccoonBounds);
       // Enter World 1-1 through the live world map, not the title demo.
       core.reloadROM();frameNo=0;
       await advance(120);await advance(8,[3]);await advance(180);await advance(8,[3]);await advance(220);

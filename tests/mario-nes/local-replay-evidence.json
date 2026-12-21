@@ -706,6 +706,56 @@
           },
           "distinctFrames": 11,
           "observedFrames": 20
+        },
+        {
+          "category": "Animations",
+          "name": "Small Mario death bounce",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "c402391bb11e6bb7c4dca9175e38694bb09fa824ea6442b19d9b1d47eed98668",
+          "startFrame": 516,
+          "endFrame": 547,
+          "matched": 4736,
+          "opaque": 4736,
+          "screenBounds": {
+            "startX": 112,
+            "startY": 177,
+            "endX": 112,
+            "endY": 145,
+            "minY": 139,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 1,
+          "observedFrames": 32
+        },
+        {
+          "category": "Characters",
+          "name": "Small Luigi two-player stance",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "2f571d8e8fdb40256e78500e7e057513da8d2e2b4fcbadb830aaf764b82e1283",
+          "sourceFrame": 907,
+          "matched": 143,
+          "opaque": 143,
+          "paletteIndices": [
+            34,
+            48,
+            39,
+            25,
+            15,
+            26,
+            48,
+            39,
+            15,
+            22,
+            48,
+            39,
+            15,
+            15,
+            54,
+            23
+          ]
         }
       ],
       "hankulator": {
@@ -716,7 +766,7 @@
           "screenOffset": 6,
           "paletteRGBDistance": 125
         },
-        "routes": 10,
+        "routes": 11,
         "entries": [
           {
             "name": "Invincible Fire Mario running right",
@@ -1795,6 +1845,48 @@
             ]
           },
           {
+            "name": "Small Luigi two-player stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "2f571d8e8fdb40256e78500e7e057513da8d2e2b4fcbadb830aaf764b82e1283",
+                "match": {
+                  "sourceFrame": 907,
+                  "hankulatorFrame": 904,
+                  "x": 40,
+                  "y": 185,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 143,
+                  "frameSHA256": "736f43acb8a6e0a790d6921e021daf7d57ec81696d8d7a3606b623b1a2f9dd66"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Mario death bounce",
+            "group": "Animations",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "c402391bb11e6bb7c4dca9175e38694bb09fa824ea6442b19d9b1d47eed98668",
+                "match": {
+                  "sourceFrame": 516,
+                  "hankulatorFrame": 513,
+                  "x": 112,
+                  "y": 173,
+                  "dx": 0,
+                  "dy": 4,
+                  "opaquePixels": 148,
+                  "frameSHA256": "804e65f30630d5a585ccb76b5637f471e54ba3a2a96cb9dc183ea7867fce7302"
+                }
+              }
+            ]
+          },
+          {
             "name": "Super mushroom moving",
             "group": "Animations",
             "distinctFrames": 1,
@@ -2811,6 +2903,128 @@
             37,
             15
           ]
+        },
+        {
+          "category": "Characters",
+          "name": "Luigi holding vegetable",
+          "width": 16,
+          "height": 41,
+          "pixelSHA256": "2be6c592ace4b33b223bb6cedb6ea5e1a7d140f92aee5b47c76a180cda8b00ce",
+          "sourceFrame": 2417,
+          "matched": 456,
+          "opaque": 456,
+          "paletteIndices": [
+            33,
+            1,
+            42,
+            54,
+            33,
+            48,
+            22,
+            15,
+            33,
+            56,
+            16,
+            15,
+            33,
+            48,
+            37,
+            15
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Luigi carrying vegetable walking right",
+          "width": 32,
+          "height": 41,
+          "pixelSHA256": "8b7e6af0b0a2b1ca61056c3a713789f3c800065bfc2f1dc2b3f8af7240f2930e",
+          "startFrame": 2418,
+          "endFrame": 2447,
+          "matched": 14079,
+          "opaque": 14079,
+          "screenBounds": {
+            "startX": 79,
+            "startY": 167,
+            "endX": 114,
+            "endY": 166,
+            "minY": 166,
+            "minHeight": 41,
+            "maxHeight": 41
+          },
+          "distinctFrames": 2,
+          "observedFrames": 30
+        },
+        {
+          "category": "Animations",
+          "name": "Luigi vegetable throw follow-through",
+          "width": 32,
+          "height": 32,
+          "pixelSHA256": "710afc38298b6a6e13fe4ca295c9b89215f880315a2a7149a8273460f2c81aef",
+          "startFrame": 2449,
+          "endFrame": 2462,
+          "matched": 4528,
+          "opaque": 4528,
+          "screenBounds": {
+            "startX": 117,
+            "startY": 176,
+            "endX": 120,
+            "endY": 176,
+            "minY": 176,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 2,
+          "observedFrames": 14
+        },
+        {
+          "category": "Characters",
+          "name": "Small Luigi after damage",
+          "width": 16,
+          "height": 32,
+          "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
+          "sourceFrame": 2726,
+          "matched": 211,
+          "opaque": 211,
+          "paletteIndices": [
+            33,
+            1,
+            42,
+            54,
+            33,
+            48,
+            22,
+            15,
+            33,
+            56,
+            16,
+            15,
+            33,
+            48,
+            37,
+            15
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Small Luigi left-facing walk cycle",
+          "width": 32,
+          "height": 32,
+          "pixelSHA256": "36849c6bdd0a73dfc19eb3228f7f24e1e2fb2298adab2eccde8a9dc3b8816d44",
+          "startFrame": 2727,
+          "endFrame": 2738,
+          "matched": 2631,
+          "opaque": 2631,
+          "screenBounds": {
+            "startX": 120,
+            "startY": 184,
+            "endX": 120,
+            "endY": 183,
+            "minY": 183,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 2,
+          "observedFrames": 12
         }
       ],
       "hankulator": {
@@ -2823,6 +3037,289 @@
         },
         "routes": 20,
         "entries": [
+          {
+            "name": "Small Luigi left-facing walk cycle",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
+                "match": {
+                  "sourceFrame": 2727,
+                  "hankulatorFrame": 2724,
+                  "x": 120,
+                  "y": 176,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 211,
+                  "frameSHA256": "34aa60142e9770391830b006cbb559116bca9ad62f04c3ffa2305e97ff7b5cd7"
+                }
+              },
+              {
+                "pixelSHA256": "b55e77b4e18b19999d83a7e9fae1714355965992d02d8975ba75ee5d0961ba31",
+                "match": {
+                  "sourceFrame": 2728,
+                  "hankulatorFrame": 2728,
+                  "x": 120,
+                  "y": 175,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 220,
+                  "frameSHA256": "08bd8bd70610302595dfc7cb8016d11baa0984f07a9f98fa9f4da3f374d3fda6"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Small Luigi after damage",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "1332b763f7662e42818f7c81651ed0def6fa85df4ef2fc6b34d4e920e3ff48d4",
+                "match": {
+                  "sourceFrame": 2726,
+                  "hankulatorFrame": 2723,
+                  "x": 120,
+                  "y": 176,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 211,
+                  "frameSHA256": "4fce932e66fc79815634e13e87139903d812d947b2f3d70760f84cd045437de6"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi vegetable throw follow-through",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "0f27395815a93896bef2ed78e5d9ed04693c7e994546905721f614f6d5fb711e",
+                "match": {
+                  "sourceFrame": 2449,
+                  "hankulatorFrame": 2449,
+                  "x": 117,
+                  "y": 168,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 328,
+                  "frameSHA256": "f49745e7f3f939abae9926ceb8e87ab04ec651a1400593a9dc510e9aec235275"
+                }
+              },
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 2459,
+                  "hankulatorFrame": 2459,
+                  "x": 120,
+                  "y": 168,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "48c2d840856cf71a04029f0d9747e7d1b9a226d1c03c892cf31a7c60148ee5d9"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi carrying vegetable walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "2be6c592ace4b33b223bb6cedb6ea5e1a7d140f92aee5b47c76a180cda8b00ce",
+                "match": {
+                  "sourceFrame": 2418,
+                  "hankulatorFrame": 2415,
+                  "x": 79,
+                  "y": 159,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 456,
+                  "frameSHA256": "b7451c40fef7f6f0f24e9cb341c358b607ec7c353f521be35a36fda75d686b2a"
+                }
+              },
+              {
+                "pixelSHA256": "1cd3ac2a3b97b372a77d768440957aefea7b6faf1f07c392f13f81106bed1c98",
+                "match": {
+                  "sourceFrame": 2419,
+                  "hankulatorFrame": 2419,
+                  "x": 79,
+                  "y": 158,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 477,
+                  "frameSHA256": "35b586caa67b602d7eebb8077071fc2530bf0c9d41b7530d2b9bef15fa4cc52d"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi holding vegetable",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "2be6c592ace4b33b223bb6cedb6ea5e1a7d140f92aee5b47c76a180cda8b00ce",
+                "match": {
+                  "sourceFrame": 2417,
+                  "hankulatorFrame": 2414,
+                  "x": 79,
+                  "y": 159,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 456,
+                  "frameSHA256": "4311e884ceff95d20a5c1a4d17423e7f786e6b48e1265699ba7af2fae0dcd471"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi walking right",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 933,
+                  "hankulatorFrame": 930,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              },
+              {
+                "pixelSHA256": "bc54f01bcb5bc16195a49cc24e70340ee9dea2c43d9cd8291ec355feec03064d",
+                "match": {
+                  "sourceFrame": 934,
+                  "hankulatorFrame": 934,
+                  "x": 120,
+                  "y": 151,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 339,
+                  "frameSHA256": "f19e338014aacc9ddb5f8b482410ff7feddf561a9123d0aa64c621cc02041d97"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi opening stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
+                "match": {
+                  "sourceFrame": 932,
+                  "hankulatorFrame": 929,
+                  "x": 120,
+                  "y": 152,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 312,
+                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Mario selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "e228600dd21ec5cba8dfd6d17a03693dbbb19a5d4464e70a67359591bee43a54",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 72,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 342,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Luigi selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "ebc5e8b3915465c9212d9fe53937c127a3b6dfa309f42fa3954aa688baf47629",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 104,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 358,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Toad selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "d52103c2a44ace2ef8d7df5b4888a119e3bdd6dd482a300b5a318eb99fae46d7",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 136,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 284,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Princess selection pose",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "5a95fa46de4493f08bd25898c9627acb469bd311b46de64399d099acc988fffa",
+                "match": {
+                  "sourceFrame": 308,
+                  "hankulatorFrame": 305,
+                  "x": 168,
+                  "y": 136,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 390,
+                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
+                }
+              }
+            ]
+          },
           {
             "name": "Small vegetable from second grass sprout",
             "group": "Items",
@@ -2984,90 +3481,6 @@
                   "dy": 0,
                   "opaquePixels": 297,
                   "frameSHA256": "ff02d8e0f27f34b62428662d11185d16552e77d663773f8c2495e60dfef1ef5a"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Mario selection pose",
-            "group": "Characters",
-            "distinctFrames": 1,
-            "matchedFrames": 1,
-            "frames": [
-              {
-                "pixelSHA256": "e228600dd21ec5cba8dfd6d17a03693dbbb19a5d4464e70a67359591bee43a54",
-                "match": {
-                  "sourceFrame": 308,
-                  "hankulatorFrame": 305,
-                  "x": 72,
-                  "y": 136,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 342,
-                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Luigi selection pose",
-            "group": "Characters",
-            "distinctFrames": 1,
-            "matchedFrames": 1,
-            "frames": [
-              {
-                "pixelSHA256": "ebc5e8b3915465c9212d9fe53937c127a3b6dfa309f42fa3954aa688baf47629",
-                "match": {
-                  "sourceFrame": 308,
-                  "hankulatorFrame": 305,
-                  "x": 104,
-                  "y": 136,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 358,
-                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Toad selection pose",
-            "group": "Characters",
-            "distinctFrames": 1,
-            "matchedFrames": 1,
-            "frames": [
-              {
-                "pixelSHA256": "d52103c2a44ace2ef8d7df5b4888a119e3bdd6dd482a300b5a318eb99fae46d7",
-                "match": {
-                  "sourceFrame": 308,
-                  "hankulatorFrame": 305,
-                  "x": 136,
-                  "y": 136,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 284,
-                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Princess selection pose",
-            "group": "Characters",
-            "distinctFrames": 1,
-            "matchedFrames": 1,
-            "frames": [
-              {
-                "pixelSHA256": "5a95fa46de4493f08bd25898c9627acb469bd311b46de64399d099acc988fffa",
-                "match": {
-                  "sourceFrame": 308,
-                  "hankulatorFrame": 305,
-                  "x": 168,
-                  "y": 136,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 390,
-                  "frameSHA256": "9734e4f639c1080b73197c7129c01b4d87424a219a9ef2dfcdc601ef2351eb4e"
                 }
               }
             ]
@@ -3361,27 +3774,6 @@
                   "dy": 0,
                   "opaquePixels": 208,
                   "frameSHA256": "4a70b0fb2920d208d8da1a00c2e2798c93c132a304d428bd1fd801060b351354"
-                }
-              }
-            ]
-          },
-          {
-            "name": "Luigi opening stance",
-            "group": "Characters",
-            "distinctFrames": 1,
-            "matchedFrames": 1,
-            "frames": [
-              {
-                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
-                "match": {
-                  "sourceFrame": 932,
-                  "hankulatorFrame": 929,
-                  "x": 120,
-                  "y": 152,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 312,
-                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
                 }
               }
             ]
@@ -3808,40 +4200,6 @@
             ]
           },
           {
-            "name": "Luigi walking right",
-            "group": "Animations",
-            "distinctFrames": 2,
-            "matchedFrames": 2,
-            "frames": [
-              {
-                "pixelSHA256": "25beb2dbf68bb9b01d42e62383b6e8410012ca9ebd6775d5a736939b6ecbaf53",
-                "match": {
-                  "sourceFrame": 933,
-                  "hankulatorFrame": 930,
-                  "x": 120,
-                  "y": 152,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 312,
-                  "frameSHA256": "156da86d39312763f7bfaa112e010cdc43210366008b87221c74fa2fedab7772"
-                }
-              },
-              {
-                "pixelSHA256": "bc54f01bcb5bc16195a49cc24e70340ee9dea2c43d9cd8291ec355feec03064d",
-                "match": {
-                  "sourceFrame": 934,
-                  "hankulatorFrame": 934,
-                  "x": 120,
-                  "y": 151,
-                  "dx": 0,
-                  "dy": 0,
-                  "opaquePixels": 339,
-                  "frameSHA256": "f19e338014aacc9ddb5f8b482410ff7feddf561a9123d0aa64c621cc02041d97"
-                }
-              }
-            ]
-          },
-          {
             "name": "Luigi walking left",
             "group": "Animations",
             "distinctFrames": 3,
@@ -4077,6 +4435,200 @@
           },
           "distinctFrames": 3,
           "observedFrames": 45
+        },
+        {
+          "category": "Items",
+          "name": "Super Star title demo",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "ff747bd374c617e69b8ed0e1425845170444ca130c2c516a8ea61934fb1436ce",
+          "sourceFrame": 420,
+          "matched": 160,
+          "opaque": 160,
+          "paletteIndices": [
+            39,
+            22,
+            54,
+            15,
+            39,
+            42,
+            54,
+            15,
+            39,
+            39,
+            48,
+            15,
+            39,
+            42,
+            48,
+            15
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Super Star title demo bounce",
+          "width": 16,
+          "height": 16,
+          "pixelSHA256": "ff747bd374c617e69b8ed0e1425845170444ca130c2c516a8ea61934fb1436ce",
+          "startFrame": 421,
+          "endFrame": 438,
+          "matched": 2880,
+          "opaque": 2880,
+          "screenBounds": {
+            "startX": 208,
+            "startY": 136,
+            "endX": 228,
+            "endY": 140,
+            "minY": 136,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 1,
+          "observedFrames": 18
+        },
+        {
+          "category": "Animations",
+          "name": "Super Leaf title demo drifting",
+          "width": 32,
+          "height": 16,
+          "pixelSHA256": "a7b9b3b4ec0ebce9263de67739e8ed47f9c6916bd4a517d6fdd29c1eabb2cb08",
+          "startFrame": 486,
+          "endFrame": 535,
+          "matched": 6300,
+          "opaque": 6300,
+          "screenBounds": {
+            "startX": 123,
+            "startY": 48,
+            "endX": 100,
+            "endY": 65,
+            "minY": 46,
+            "minHeight": 16,
+            "maxHeight": 16
+          },
+          "distinctFrames": 2,
+          "observedFrames": 50
+        },
+        {
+          "category": "Characters",
+          "name": "Raccoon Mario title demo airborne",
+          "width": 24,
+          "height": 32,
+          "pixelSHA256": "f20e8d1865b95a89efca160145aea740c639d38edc615e8ef9c5696ac966249f",
+          "sourceFrame": 595,
+          "matched": 379,
+          "opaque": 379,
+          "paletteIndices": [
+            55,
+            22,
+            54,
+            15,
+            55,
+            42,
+            54,
+            15,
+            55,
+            39,
+            48,
+            15,
+            55,
+            42,
+            48,
+            15
+          ]
+        },
+        {
+          "category": "Animations",
+          "name": "Raccoon Mario title demo slow fall left",
+          "width": 72,
+          "height": 32,
+          "pixelSHA256": "91979193c21708c3a3cf051cce05caf1fc314516bf813a61611bf139084cf15b",
+          "startFrame": 596,
+          "endFrame": 650,
+          "matched": 20555,
+          "opaque": 20555,
+          "screenBounds": {
+            "startX": 115,
+            "startY": 98,
+            "endX": 66,
+            "endY": 127,
+            "minY": 98,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 3,
+          "observedFrames": 55
+        },
+        {
+          "category": "Animations",
+          "name": "Raccoon Mario title demo walking right",
+          "width": 72,
+          "height": 32,
+          "pixelSHA256": "21494f291a4ffd6cb52f7ddcea3127a634387d5fc9784cc49b4356d1c121950f",
+          "startFrame": 706,
+          "endFrame": 735,
+          "matched": 10900,
+          "opaque": 10900,
+          "screenBounds": {
+            "startX": 23,
+            "startY": 161,
+            "endX": 60,
+            "endY": 161,
+            "minY": 161,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 3,
+          "observedFrames": 30
+        },
+        {
+          "category": "Animations",
+          "name": "Raccoon Mario title demo tail attack",
+          "width": 96,
+          "height": 32,
+          "pixelSHA256": "9cef697bdd52c2dfc9747484d2929e8411a46bbd322f4bcff916473acf34a52f",
+          "startFrame": 736,
+          "endFrame": 750,
+          "matched": 5766,
+          "opaque": 5766,
+          "screenBounds": {
+            "startX": 62,
+            "startY": 161,
+            "endX": 82,
+            "endY": 161,
+            "minY": 161,
+            "minHeight": 32,
+            "maxHeight": 32
+          },
+          "distinctFrames": 4,
+          "observedFrames": 15
+        },
+        {
+          "category": "Characters",
+          "name": "Raccoon Mario title demo stance",
+          "width": 24,
+          "height": 32,
+          "pixelSHA256": "603ed3b98646f53ba5441ec63e298c807c37abe4323aa19754829ca012ae24a2",
+          "sourceFrame": 850,
+          "matched": 343,
+          "opaque": 343,
+          "paletteIndices": [
+            55,
+            22,
+            54,
+            15,
+            55,
+            42,
+            54,
+            15,
+            55,
+            39,
+            48,
+            15,
+            55,
+            42,
+            48,
+            15
+          ]
         },
         {
           "category": "Characters",
@@ -5249,6 +5801,278 @@
             ]
           },
           {
+            "name": "Raccoon Mario title demo stance",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "603ed3b98646f53ba5441ec63e298c807c37abe4323aa19754829ca012ae24a2",
+                "match": {
+                  "sourceFrame": 850,
+                  "hankulatorFrame": 847,
+                  "x": 171,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 343,
+                  "frameSHA256": "f543a3c21164d2b9c4c5b8acae55197142b01c0af2aa7e08428425da96b58383"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Raccoon Mario title demo tail attack",
+            "group": "Animations",
+            "distinctFrames": 4,
+            "matchedFrames": 4,
+            "frames": [
+              {
+                "pixelSHA256": "8846da1a120a9185ab2fb907c8e1e012357a7cb758b8bb284658935e759720dd",
+                "match": {
+                  "sourceFrame": 736,
+                  "hankulatorFrame": 735,
+                  "x": 60,
+                  "y": 153,
+                  "dx": -2,
+                  "dy": 0,
+                  "opaquePixels": 366,
+                  "frameSHA256": "667cbb486ab28672d7fed7792a57efb88850f45da44861453f59c141c45e3dc7"
+                }
+              },
+              {
+                "pixelSHA256": "603ed3b98646f53ba5441ec63e298c807c37abe4323aa19754829ca012ae24a2",
+                "match": {
+                  "sourceFrame": 739,
+                  "hankulatorFrame": 739,
+                  "x": 66,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 343,
+                  "frameSHA256": "5e2bec7ba33224ee207e55da0285c4b67f3965ab48e2267b2a36aeb6e696433d"
+                }
+              },
+              {
+                "pixelSHA256": "4e720826eba9c0db5b3fbff38ec6b9eafced23956c04ecd12870020239fcb152",
+                "match": {
+                  "sourceFrame": 740,
+                  "hankulatorFrame": 740,
+                  "x": 76,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 395,
+                  "frameSHA256": "188b63369ae96090acddc0725320e172d4fe8bc1395bc0b7e39d6daa881fb270"
+                }
+              },
+              {
+                "pixelSHA256": "a72af738d2a0c06ab0b7b3601ed7f42e3ba22186a0937b2a64b681935e56717b",
+                "match": {
+                  "sourceFrame": 750,
+                  "hankulatorFrame": 750,
+                  "x": 82,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 375,
+                  "frameSHA256": "7b26cd68b5c5b7539352e9d51f361efa94f3020451a12e17e480de9cf82b3b1c"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Raccoon Mario title demo walking right",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "603ed3b98646f53ba5441ec63e298c807c37abe4323aa19754829ca012ae24a2",
+                "match": {
+                  "sourceFrame": 706,
+                  "hankulatorFrame": 703,
+                  "x": 22,
+                  "y": 153,
+                  "dx": -1,
+                  "dy": 0,
+                  "opaquePixels": 343,
+                  "frameSHA256": "b529953e2c574bcc1fb4ff8f0c6ace34e443428bee9a930546cc0d2e30501499"
+                }
+              },
+              {
+                "pixelSHA256": "8846da1a120a9185ab2fb907c8e1e012357a7cb758b8bb284658935e759720dd",
+                "match": {
+                  "sourceFrame": 709,
+                  "hankulatorFrame": 709,
+                  "x": 26,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 366,
+                  "frameSHA256": "1644c2a2119d37d9ebc839aa95bc5e6314d0223f2b0d6c5d619dc0a2e147f39d"
+                }
+              },
+              {
+                "pixelSHA256": "a72af738d2a0c06ab0b7b3601ed7f42e3ba22186a0937b2a64b681935e56717b",
+                "match": {
+                  "sourceFrame": 714,
+                  "hankulatorFrame": 714,
+                  "x": 30,
+                  "y": 153,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 375,
+                  "frameSHA256": "7631dacab213caa3a0969d4dc28fffc3691b2c59d14c2f033fa5153d7f2a4853"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Raccoon Mario title demo slow fall left",
+            "group": "Animations",
+            "distinctFrames": 3,
+            "matchedFrames": 3,
+            "frames": [
+              {
+                "pixelSHA256": "f20e8d1865b95a89efca160145aea740c639d38edc615e8ef9c5696ac966249f",
+                "match": {
+                  "sourceFrame": 596,
+                  "hankulatorFrame": 593,
+                  "x": 116,
+                  "y": 88,
+                  "dx": 1,
+                  "dy": -2,
+                  "opaquePixels": 379,
+                  "frameSHA256": "6c1507d3dbdd9abe1fe5a9b173f6b3062ef696e7d6d9f1d24540b635b04ebeae"
+                }
+              },
+              {
+                "pixelSHA256": "bb433fbcc3368f16c468cfd6288c36ef27793174c65ce7450b6b843ad3f2c8d7",
+                "match": {
+                  "sourceFrame": 597,
+                  "hankulatorFrame": 597,
+                  "x": 115,
+                  "y": 90,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 365,
+                  "frameSHA256": "506d60b7f167732d90b2cee86d01a4504c70a8e42e5d48bf45f937fd46634ca4"
+                }
+              },
+              {
+                "pixelSHA256": "290a5472de8497caced7ead2ed663981494f8935a8e17f66cfa93df1ec2b3880",
+                "match": {
+                  "sourceFrame": 600,
+                  "hankulatorFrame": 600,
+                  "x": 114,
+                  "y": 92,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 375,
+                  "frameSHA256": "701079c28b5ce443b8c2f8ca5e91d407030fb7d7f64305944c9e58a84e615f57"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Raccoon Mario title demo airborne",
+            "group": "Characters",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "f20e8d1865b95a89efca160145aea740c639d38edc615e8ef9c5696ac966249f",
+                "match": {
+                  "sourceFrame": 595,
+                  "hankulatorFrame": 593,
+                  "x": 116,
+                  "y": 88,
+                  "dx": 0,
+                  "dy": -1,
+                  "opaquePixels": 379,
+                  "frameSHA256": "6c1507d3dbdd9abe1fe5a9b173f6b3062ef696e7d6d9f1d24540b635b04ebeae"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Leaf title demo drifting",
+            "group": "Animations",
+            "distinctFrames": 2,
+            "matchedFrames": 2,
+            "frames": [
+              {
+                "pixelSHA256": "484e99098059fc76ffab9bbeeb34f52ddea5dd26f2a26927ad04bc5020269759",
+                "match": {
+                  "sourceFrame": 486,
+                  "hankulatorFrame": 483,
+                  "x": 119,
+                  "y": 41,
+                  "dx": -4,
+                  "dy": 1,
+                  "opaquePixels": 126,
+                  "frameSHA256": "1c1f54e86c966ce4c0624eb5a01688a3ce729cd378b2d04587cf2908749614de"
+                }
+              },
+              {
+                "pixelSHA256": "4d9c17c22b7bc03d19d0b4266107318ebedfcb6fd6e78ae188583268faebced3",
+                "match": {
+                  "sourceFrame": 496,
+                  "hankulatorFrame": 496,
+                  "x": 127,
+                  "y": 39,
+                  "dx": 0,
+                  "dy": 0,
+                  "opaquePixels": 126,
+                  "frameSHA256": "be2d50f9a297c888b6ce5f5db960c8eaa479056405bc8eb2b9c8f23f7d266b3e"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Star title demo bounce",
+            "group": "Animations",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "ff747bd374c617e69b8ed0e1425845170444ca130c2c516a8ea61934fb1436ce",
+                "match": {
+                  "sourceFrame": 421,
+                  "hankulatorFrame": 420,
+                  "x": 208,
+                  "y": 122,
+                  "dx": 0,
+                  "dy": -6,
+                  "opaquePixels": 160,
+                  "frameSHA256": "512a120de4f54419d2d628ec379c9fc304e4478558056c564c6498be86ac2bd9"
+                }
+              }
+            ]
+          },
+          {
+            "name": "Super Star title demo",
+            "group": "Items",
+            "distinctFrames": 1,
+            "matchedFrames": 1,
+            "frames": [
+              {
+                "pixelSHA256": "ff747bd374c617e69b8ed0e1425845170444ca130c2c516a8ea61934fb1436ce",
+                "match": {
+                  "sourceFrame": 420,
+                  "hankulatorFrame": 419,
+                  "x": 208,
+                  "y": 116,
+                  "dx": 0,
+                  "dy": -6,
+                  "opaquePixels": 160,
+                  "frameSHA256": "ad2c23d5c01d317479cfb83682a48bc6fd6ab388580739c53fb10c5e27a8db93"
+                }
+              }
+            ]
+          },
+          {
             "name": "Luigi title demo jumping right",
             "group": "Animations",
             "distinctFrames": 3,
@@ -5391,18 +6215,24 @@
   "verificationRuns": [
     {
       "games": [
-        "smb1",
-        "smb3"
+        "smb1"
       ],
       "reaMode": "learning",
-      "note": "Full input-driven run; use these unchanged SMB1/SMB3 results."
+      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay."
     },
     {
       "games": [
         "smb2"
       ],
       "reaMode": "learning",
-      "note": "Independent repeat of corrected 60-frame charged jump recipes; replaces earlier SMB2 results."
+      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay."
+    },
+    {
+      "games": [
+        "smb3"
+      ],
+      "reaMode": "learning",
+      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay."
     }
   ]
 }
