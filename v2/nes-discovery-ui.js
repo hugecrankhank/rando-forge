@@ -31,7 +31,8 @@ function gallery(){
    for(const z of [1,8]){const b=document.createElement("button");b.type="button";b.textContent=z+"× PNG";b.onclick=guard(async()=>download(label(i,p)+(z===8?"-8x":"")+".png",await png(p,z)));row.append(b)}
    const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=guard(async()=>{if(!window.ForgeScaleEditor)throw Error("Bigger art editor unavailable.");const game=p.name?(p.game||"m1"):$("game").value;await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:p.name?category(p)+"-"+slug(p.name):slug($("prefix").value)+"-"+String(i+1).padStart(2,"0"),display:"tracker"},{w:p.w,h:p.h,rgba:p.rgba.slice()},[],1)});row.append(edit);
    if(marioSource&&p.slots&&p.kind==="sprite"){
-     const capture=document.createElement("button");capture.type="button";capture.textContent="Capture named draft";capture.onclick=guard(()=>captureMario(p));row.append(capture);
+     const capture=document.createElement("button"), frame=serial, job=bossJob;
+     capture.type="button";capture.textContent="Capture named draft";capture.onclick=guard(()=>captureMario(p,frame,job));row.append(capture);
    }
    card.append(name,cv,detail,row);grid.append(card);
  });controls();
@@ -54,8 +55,10 @@ async function load(bytes){
  controls();say("NES ROM loaded locally. Run or step, then scan the current scene.");
 }
 // A manually selected item/actor is a draft, not a verified semantic ID.
-async function captureMario(candidate){
+async function captureMario(candidate,frame,job){
   if(!marioSource||!nes||extracting)throw Error("Load a recognized Mario cartridge first.");
+  if(frame!==serial||job!==bossJob||timer!==null||!groups.includes(candidate))
+    throw Error("This sprite group is from an earlier scan. Pause and scan the current frame again before capturing a named draft.");
   const token=bossJob, source=marioSource, count=Number($("mario-count").value);
   if(!Number.isInteger(count)||count<1||count>60)throw Error("Choose 1–60 frames.");
   const name=($("mario-custom").value.trim()||$("mario-name").value).slice(0,60);
@@ -107,11 +110,20 @@ async function extractNamed(bytes,enemies){
  finally{if(job===bossJob){extracting=false;controls()}}
 }
 const extractBosses=bytes=>extractNamed(bytes,false), extractEnemies=bytes=>extractNamed(bytes,true);
-window.ForgeNESRuntime=Object.freeze({extractBosses,extractEnemies});
+async function openROM(bytes,game){
+ const token=++epoch;if(ForgeCross.profiles[game]?.nes)$("game").value=game;
+ await load(bytes);return token===epoch;
+}
+window.ForgeNESRuntime=Object.freeze({extractBosses,extractEnemies,openROM});
 on("enemies","click",()=>extractEnemies(zeldaSource||metroidSource));
 on("bosses","click",()=>extractBosses(metroidSource));
 on("file","change",async e=>{const file=e.target.files[0],token=++epoch;if(!file)return;if(file.size>16*1024*1024)throw Error("ROM exceeds 16 MiB.");const bytes=new Uint8Array(await file.arrayBuffer());if(token===epoch)await load(bytes)});
-on("source","click",async()=>{epoch++;const src=window.ForgeNative?.romBytes("src");if(!src)throw Error("Load a NES source ROM in the adjacent native extraction tool first.");const meta=window.ForgeNative.loaded("src");if(["z1","z2","m1"].includes(meta?.game))$("game").value=meta.game;await load(src)});
+on("source","click",async()=>{
+ const src=window.ForgeNative?.romBytes("src");
+ if(!src||![78,69,83,26].every((v,i)=>src[i]===v))throw Error("Load a recognized NES source ROM in Extract original ROM sprites, or choose a local .nes file here.");
+ const meta=window.ForgeNative.loaded("src");
+ await openROM(src,meta?.game);
+});
 on("run","click",()=>{if(timer!==null){pause();return}if(!nes)return;$("run").textContent="Pause";timer=setInterval(()=>{try{advance()}catch(e){pause();say(e.message||String(e))}},1000/60)});
 on("step","click",()=>{pause();advance()});
 on("scan","click",scan);
