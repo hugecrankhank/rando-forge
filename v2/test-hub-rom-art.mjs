@@ -37,11 +37,13 @@ for (const filename of process.argv.slice(2)) {
     const bad=src.file.slice();bad[6]^=16;
     assert.equal(await ForgeHubROMArt.identify(bad),null);
   }
+  const progress=[];
   const assets=await ForgeHubROMArt.assets(src,{
     jsnes:require("./emu/jsnes/jsnes.min.js"),snes:require("./emu/core.js"),
-    wasm:read("emu/snes9x.wasm"),checkpoint:async()=>{}
+    wasm:read("emu/snes9x.wasm"),checkpoint:async()=>{},onProgress:({count})=>progress.push(count)
   });
   assert.equal(assets.length,counts[src.game]);
+  assert.deepEqual(progress,Array.from({length:assets.length},(_,i)=>i+1),"one monotonically increasing progress event per registered entry");
   assert.equal(new Set(assets.map(a=>a.id)).size,assets.length);
   for(const asset of assets){
     assert.ok(ForgeCross.validId(asset.id),asset.id);

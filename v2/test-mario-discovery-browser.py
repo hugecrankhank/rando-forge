@@ -74,17 +74,39 @@ try:
             page.locator('#nd-source').click()
             page.wait_for_function(f'!document.querySelector("#nd-mario-controls").hidden && document.querySelector("#nd-game").value==="smb{i}"')
             assert page.locator('#nd-mario-name option').count()>0
+            page.locator('#nd-port').select_option('2')
+            assert 'Controller 2 selected' in page.locator('#nd-status').inner_text()
+            page.locator('#nd-screen').focus()
+            page.keyboard.down('z')
+            page.locator('#nd-step').click()
+            page.keyboard.up('z')
+            assert page.locator('#nd-frames').inner_text()=='2'
+            page.locator('#nd-port').select_option('1')
             groups,frames=test_play(page)
             print(f'SMB{i}: native source handoff, {frames} actual emulated frames, {groups} candidate groups, stale capture refused',flush=True)
             page.locator('#mode-explorer').click()
             page.locator('#rx-file').set_input_files(str(args.roms[i-1]))
             discover=page.locator('#rx-native-discover')
             discover.wait_for(state='visible')
+            # Cancel a real local read and verify controls recover. Retry
+            # on the first profile to check the actual completed UI state.
+            page.locator('#rx-native-read').click()
+            cancel=page.locator('#rx-native-cancel')
+            cancel.wait_for(state='visible')
+            assert page.locator('#rx-native-progress-bar').is_visible()
+            cancel.click()
+            page.wait_for_function('document.querySelector("#rx-native-progress").textContent.includes("Read canceled")')
+            assert page.locator('#rx-native-results').is_hidden()
+            assert page.locator('#rx-native-read').is_enabled()
+            if i==1:
+                page.locator('#rx-native-read').click()
+                page.wait_for_function('document.querySelector("#rx-native-progress").textContent.includes("Read complete · 32 entries")',timeout=120000)
+                assert page.locator('#rx-native-results').is_visible()
             discover.click()
             page.wait_for_function(f'ForgeWorkspace.current==="extract" && document.querySelector("#nd-panel").open && document.querySelector("#nd-game").value==="smb{i}" && Number(document.querySelector("#nd-frames").textContent)===1')
             assert page.locator('#nd-mario-controls').is_visible()
             assert not errors,errors
-            print(f'SMB{i}: direct Explorer discovery handoff passed; no browser errors',flush=True)
+            print(f'SMB{i}: direct Explorer discovery handoff, read cancel, player-two input passed; no browser errors',flush=True)
             context.close()
         browser.close()
 finally:

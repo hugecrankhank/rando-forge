@@ -81,6 +81,10 @@ with a nearby, distinct color mapping, overscan adjustment, and bounded timing
 and position tolerance (±3 frames and ±6 pixels). It is **not** a claim that
 the two RGB palettes or all gameplay pixels are byte-identical. A solid
 background and incorrect or merged color classes fail the matcher fixtures.
+For explicitly background-keyed captures, the independent matcher also
+checks every transparent pixel and the exterior one-pixel border for the
+same distinct nearby background RGB class; occlusions and non-flat
+backgrounds fail this stricter gate.
 The original JSNES gate still requires exact rendered opaque RGB and two
 identical replay hashes. The individual Hankulator results were SMB1 85/85,
 SMB2 75/75, and SMB3 68/68 distinct frames; there is no cross-core save-state conversion or
@@ -106,11 +110,47 @@ mode. The report records the three verification runs; no cross-core emulator
 state was passed between them.
 No production ROMs, tracker assets, REA datasets, or live builds were changed.
 
+## Local extraction routing and responsiveness
+
+The Extract original ROM sprites source action recognizes the cartridge and
+opens ROM Explorer automatically. Named readers report actual registered
+entry counts (not an invented percent), a visible activity indicator, and
+completion. Cancel read invalidates the current job immediately; at the next
+cooperative checkpoint, the reader stops. Source changes, cancellation, and
+reader failures cannot expose partial results or overwrite a newer read.
+Read again works without reselecting the ROM. For readers without frequent
+yield checkpoints cancellation cannot interrupt a synchronous computation
+mid-step, but stale results are never committed.
+
+Synthetic UI fixtures verify progress, duplicate clicks, cancel/retry, error
+recovery and stale result rejection on source switch. The optional local
+routing tests check all three recognized cartridge revisions, unsupported
+revision fallback to manual mode, cancellation of an assembly-clearing ROM
+switch, and successful completion counts.
+
+The live NES panel accepts the same named-only iNES source from the
+extraction workspace, including unrecognized iNES revisions for manual
+inspection. Returned fallback bytes are isolated copies. Player 1/Player 2
+routing releases buttons on the old port before switching, and Step advances
+with the held input before clearing it. The draft recording metadata records
+the selected port. The synthetic NES program independently reads the two
+controller registers and verifies actual port isolation; local boot/input
+smoke tests exercise both the handoff and the player-two path for all three
+supported titles. This is **not** independent two-port Hankulator
+certification or verification of new named character poses.
+The optional Chromium test additionally exercises the actual page, game
+input loop, direct discovery handoff, visible read cancellation, a successful
+retry and stale capture rejection without writing commercial artwork files.
+
+
 ## Run
 
 ```sh
 node v2/test-mario-nes.mjs
 node v2/test-hub-rom-art.mjs /path/to/smb1.nes /path/to/smb2.nes /path/to/smb3.nes
+node v2/test-explorer-ui.mjs --mario-route-dir /path/to/roms --mario-rom-dir /path/to/roms
+node v2/test-nes-discovery-ui.mjs --mario-runtime-dir /path/to/roms
+python v2/test-mario-discovery-browser.py /path/to/smb1.nes /path/to/smb2.nes /path/to/smb3.nes
 node v2/test-mario-nes.mjs /path/to/smb1.nes /path/to/smb2.nes /path/to/smb3.nes --rea-core /path/to/REA/dev/app/core.mjs --hank-wasm /path/to/hankulator.wasm --report /tmp/mario-evidence.json
 ```
 

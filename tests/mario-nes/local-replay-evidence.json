@@ -782,7 +782,7 @@
       ],
       "hankulator": {
         "wasmSHA256": "1d84b67e93a63d6809d39f43c04ccd139a37bbb4dd1dcafa633d3961c9033686",
-        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",
+        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison with flat-background transparency gate for keyed crops",
         "tolerance": {
           "frameOffset": 3,
           "screenOffset": 6,
@@ -3153,7 +3153,7 @@
       ],
       "hankulator": {
         "wasmSHA256": "1d84b67e93a63d6809d39f43c04ccd139a37bbb4dd1dcafa633d3961c9033686",
-        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",
+        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison with flat-background transparency gate for keyed crops",
         "tolerance": {
           "frameOffset": 3,
           "screenOffset": 6,
@@ -5254,7 +5254,7 @@
       ],
       "hankulator": {
         "wasmSHA256": "1d84b67e93a63d6809d39f43c04ccd139a37bbb4dd1dcafa633d3961c9033686",
-        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",
+        "classification": "independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison with flat-background transparency gate for keyed crops",
         "tolerance": {
           "frameOffset": 3,
           "screenOffset": 6,
@@ -6412,21 +6412,21 @@
         "smb1"
       ],
       "reaMode": "learning",
-      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay."
+      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay; explicit flat-background transparency gate for keyed captures."
     },
     {
       "games": [
         "smb2"
       ],
       "reaMode": "learning",
-      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay."
+      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay; explicit flat-background transparency gate for keyed captures."
     },
     {
       "games": [
         "smb3"
       ],
       "reaMode": "learning",
-      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay."
+      "note": "Fresh input-only cartridge boot, two identical JSNES captures and independent Hankulator replay; explicit flat-background transparency gate for keyed captures."
     }
   ]
 }

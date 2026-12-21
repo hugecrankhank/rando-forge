@@ -12,19 +12,34 @@ const WIDTH=256,HEIGHT=224,OVERSCAN_TOP=8;
 const colorDist=(a,b)=>((a&255)-(b&255))**2+((a>>8&255)-(b>>8&255))**2+((a>>16&255)-(b>>16&255))**2;
 const rgb=(b,i)=>b[i]|b[i+1]<<8|b[i+2]<<16;
 function template(p){
- const colors=[],pixels=[],edges=[];
+ const colors=[],pixels=[],edges=[],transparent=[];
  for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){
   const k=(y*p.w+x)*4;
   if(p.rgba[k+3]){
    const c=rgb(p.rgba,k);let id=colors.indexOf(c);
    if(id<0){id=colors.length;colors.push(c);}
    pixels.push({x,y,id});
-  }else if([[x-1,y],[x+1,y],[x,y-1],[x,y+1]].some(([a,b])=>a>=0&&a<p.w&&b>=0&&b<p.h&&p.rgba[(b*p.w+a)*4+3]))edges.push({x,y});
+  }else {
+   transparent.push({x,y});
+   if([[x-1,y],[x+1,y],[x,y-1],[x,y+1]].some(([a,b])=>a>=0&&a<p.w&&b>=0&&b<p.h&&p.rgba[(b*p.w+a)*4+3]))edges.push({x,y});
+  }
  }
  // Test a pixel from every color class first, then the rest.
  const first=colors.map((_,i)=>pixels.find(p=>p.id===i));
  const rest=pixels.filter(p=>!first.includes(p));
- return {w:p.w,h:p.h,colors,pixels:[...first,...rest],edges};
+ // A color-keyed background crop has a stronger contract than an OAM
+ // foreground mask: all transparent holes and the surrounding one-pixel
+ // border must resolve to the same distinct background color in the
+ // independent renderer. Ordinary hardware sprites may cover varied
+ // scenery, so only the explicitly keyed mode gets this extra gate.
+ let background=null;
+ if(p.captureKind==="background-color-keyed"){
+  assert.ok(Array.isArray(p.backgroundRGB)&&p.backgroundRGB.length===3&&transparent.length);
+  for(let y=-1;y<=p.h;y++)for(let x=-1;x<=p.w;x++)
+   if(x===-1||y===-1||x===p.w||y===p.h)transparent.push({x,y});
+  background={color:p.backgroundRGB[0]|p.backgroundRGB[1]<<8|p.backgroundRGB[2]<<16,pixels:transparent};
+ }
+ return {w:p.w,h:p.h,colors,pixels:[...first,...rest],edges,background};
 }
 function check(t,frame,x,y){
  if(x<0||y<0||x+t.w>WIDTH||y+t.h>HEIGHT)return false;
@@ -37,6 +52,12 @@ function check(t,frame,x,y){
    if(mapped.includes(c)||colorDist(c,t.colors[p.id])>125**2)return false;
    mapped[p.id]=c;
   }else if(mapped[p.id]!==c)return false;
+ }
+ if(t.background){
+  if(x<1||y<1||x+t.w>=WIDTH||y+t.h>=HEIGHT)return false;
+  const key=rgb(frame,3*((y-1)*WIDTH+x-1));
+  if(mapped.includes(key)||colorDist(key,t.background.color)>125**2)return false;
+  if(t.background.pixels.some(p=>rgb(frame,3*((y+p.y)*WIDTH+x+p.x))!==key))return false;
  }
  // Reject a solid background masquerading as a sparse sprite.
  if(t.edges.length&&t.colors.length===1){
@@ -78,6 +99,18 @@ export function testHankulatorMatcher(){
  assert.ok(check(t,f,20,30));put(22,32,[190,35,20]);assert.ok(!check(t,f,20,30));
  const single=new Uint8ClampedArray(rgba);single.fill(0);single.set([80,80,80,255],(1*4+1)*4);
  assert.ok(!check(template({w:4,h:4,rgba:single}),Buffer.alloc(f.length,80),20,30));
+ // Synthetic background-keyed crop: independent palette normalization
+ // must preserve every transparent hole and the full exterior border.
+ const keyed=template({w:4,h:4,rgba,captureKind:"background-color-keyed",backgroundRGB:[25,50,180]});
+ const bg=Buffer.alloc(WIDTH*HEIGHT*3);
+ for(let i=0;i<bg.length;i+=3)bg.set([30,55,170],i);
+ for(const x of [21,22]){bg.set([190,35,20],(31*WIDTH+x)*3);bg.set([20,190,35],(32*WIDTH+x)*3);}
+ assert.ok(check(keyed,bg,20,30));
+ bg.set([70,70,70],(30*WIDTH+20)*3);assert.ok(!check(keyed,bg,20,30),"transparent hole must agree");
+ bg.set([30,55,170],(30*WIDTH+20)*3);
+ bg.set([70,70,70],(29*WIDTH+20)*3);assert.ok(!check(keyed,bg,20,30),"surrounding border must agree");
+ bg.set([30,55,170],(29*WIDTH+20)*3);
+ assert.ok(check(keyed,bg,20,30));assert.ok(!check(keyed,bg,0,0),"background border may not be clipped");
 }
 export function loadHankulator(path){
  testHankulatorMatcher();
@@ -129,5 +162,5 @@ export function verifyHankulator(hank,rom,cases){
   }
   for(const record of records)results.push({name:record.name,group:record.group,distinctFrames:record.variants.length,matchedFrames:record.variants.filter(v=>v.match).length,frames:record.variants.map(v=>({pixelSHA256:v.id.split(":")[1],...v.match?{match:v.match}:{status:"not-matched",sourceFrames:v.occurrences.map(p=>p.sourceFrame)}}))});
  }
- return {wasmSHA256:hank.wasmSHA256,classification:"independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison",tolerance:{frameOffset:3,screenOffset:6,paletteRGBDistance:125},routes:routes.length,entries:results};
+ return {wasmSHA256:hank.wasmSHA256,classification:"independent first-party Hankulator NES WASM core, input-only replay, palette-class foreground comparison with flat-background transparency gate for keyed crops",tolerance:{frameOffset:3,screenOffset:6,paletteRGBDistance:125},routes:routes.length,entries:results};
 }
