@@ -66,7 +66,7 @@ const Option=class extends El{constructor(text,value){super("option");this.textC
 let imported=null,downloaded,namedEditor=null;
 const window={document,confirm:()=>true,addEventListener(){},ForgeEditor:{importArtist:p=>imported=p},ForgeROMs:{list:async()=>[]},ForgeScaleEditor:{start:async(meta,base)=>{namedEditor={meta,base}}}};
 const fakeURL={createObjectURL:b=>{downloaded=b;return "blob:fixture"},revokeObjectURL(){}};
-new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","hub-rom-art.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,(fn,ms)=>{mockTimers.push(ms);capturePhaseFrame?.();queueMicrotask(fn)});
+new Function("document","window","Option","URL","setTimeout",["core.js","cross.js","artist-core.js","native.js","explorer-core.js","extraction-layouts.js","whole-rom-core.js","nes-boss-core.js","nes-discovery-core.js","smrpg-art.js","inventory-captures.js","nes-layouts.js","scene-captures.js","snes-art-layouts.js","snes-art-expansion.js","nes-art-layouts.js","nes-art-expansion.js","ff1-battle-art.js","dw1-art.js","dw2-layouts.js","dw2-art.js","dw3-monster-layouts.js","dw3-art.js","dw4-item-layouts.js","dw4-monster-layouts.js","dw4-art.js","dw-event-layouts.js","dw-combat-layouts.js","dw2-remaining-motion.js","dw3-remaining-motion.js","dw4-slime-motion.js","dw4-remaining-motion.js","dw4-necro-motion.js","dw-event-art.js","mario-nes-art.js","hub-rom-art.js","explorer.js"].map(read).join("\n"))(document,window,Option,fakeURL,(fn,ms)=>{mockTimers.push(ms);capturePhaseFrame?.();queueMicrotask(fn)});
 const fileBytes=new Uint8Array(16+16384+8192);fileBytes.set([78,69,83,26,1,1]);fileBytes[16400]=128;fileBytes[16416+7]=128;fileBytes.set([0,24,60,126,126,60,24,0],16464);
 const original=fileBytes.slice();
 await window.ForgeExplorer.load({name:"synthetic.nes",size:fileBytes.length,arrayBuffer:async()=>fileBytes.buffer});
@@ -305,4 +305,49 @@ if(romDir!==-1){
     console.log(game,checked,"animation ranges; all",required.length,"requested clips exported exactly once");
   }
 
+}
+
+// Local, authorized Mario cartridge tests. No commercial imagery in fixtures.
+const marioDir=process.argv.indexOf("--mario-rom-dir");
+if(marioDir!==-1){
+ const require=createRequire(import.meta.url);
+ window.jsnes=require("./emu/jsnes/jsnes.min.js");
+ const evidence=JSON.parse(read("../tests/mario-nes/local-replay-evidence.json"));
+ const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
+ for(const {game,entries} of evidence.games){
+  const file=game+".nes",bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioDir+1],file))),before=digest(bytes);
+  await window.ForgeExplorer.load({name:file,size:bytes.length,arrayBuffer:async()=>bytes.buffer});
+  assert.equal(rx("native-art").hidden,false,game);
+  await rx("native-read").fire("click");
+  assert.equal(rx("native-results").hidden,false,rx("native-message").textContent);
+  for(const category of [...new Set(entries.map(e=>e.category))]){
+   rx("native-group").value=category;await rx("native-group").fire("change");
+   const selected=entries.filter(e=>e.category===category);
+   assert.equal(rx("native-asset").children.length,selected.length);
+   for(const e of selected){
+    rx("native-asset").value=rx("native-asset").children.find(o=>o.textContent===e.name).value;
+    await rx("native-asset").fire("change");
+    assert.equal(digest(rx("native-preview").data),e.pixelSHA256,e.name);
+    assert.equal(rx("native-play").hidden,!e.distinctFrames);
+    if(e.distinctFrames){
+     await rx("native-play").fire("click");
+     assert.ok(rx("native-message").textContent.includes("effect complete"));
+     await rx("native-sheet").fire("click");
+    }
+    await rx("native-png").fire("click");assert.equal(digest(encoded.rgba),e.pixelSHA256);
+    await rx("native-png8").fire("click");assert.equal(encoded.width,e.width*8);assert.equal(encoded.height,e.height*8);
+    const sampled=new Uint8ClampedArray(e.width*e.height*4);
+    for(let y=0;y<e.height;y++)for(let x=0;x<e.width;x++)sampled.set(encoded.rgba.subarray((y*8*encoded.width+x*8)*4,(y*8*encoded.width+x*8)*4+4),(y*e.width+x)*4);
+    assert.equal(digest(sampled),e.pixelSHA256);
+    await rx("native-edit").fire("click");assert.equal(namedEditor.meta.sourceGame,game);assert.equal(digest(namedEditor.base.rgba),e.pixelSHA256);
+   }
+   await rx("native-zip").fire("click");
+   assert.equal(downloaded.type,"application/zip");
+   const zip=await downloaded.arrayBuffer(),dv=new DataView(zip);
+   const expected=selected.reduce((n,e)=>n+2+(e.distinctFrames?2*e.distinctFrames+1:0),0);
+   assert.equal(dv.getUint16(zip.byteLength-14,true),expected);
+  }
+  assert.equal(digest(bytes),before);
+  console.log(game,entries.length,"Mario named-art mock UI, preview, animation, PNG scales, category ZIP, editor handoff passed");
+ }
 }

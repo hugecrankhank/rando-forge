@@ -10,7 +10,7 @@ In ROM Explorer, load your local ROM and choose **Read named artwork**. Pick an 
 
 Mega Man X (USA Rev 1.1), X2, X3, Mega Man 7, Chrono Trigger and Super Mario World have expanded, read-only native extraction profiles that check the exact supported cartridge revision before extracting. These entries do not execute the emulator. Boss portraits and body components are labeled separately from battle sprites. No ROM or extracted game artwork is provided by these profiles; use local files and export only artwork you have rights to distribute.
 
-Use the game filter in Artist tools to work on that game's sheet. Under Game preview, you can save a local screenshot for any of the 40 titles. Auto preview uses the target game's screenshot. The Rando Cross batch command still produces the five crossover destinations.
+Use the game filter in Artist tools to work on that game's sheet. Under Game preview, you can save a local screenshot for any of the 43 titles. Auto preview uses the target game's screenshot. The Rando Cross batch command still produces the five crossover destinations.
 
 ## Import and preserve masters
 
@@ -55,3 +55,9 @@ Both editors support Rotate −45° (counterclockwise) and Rotate +45° (clockwi
 ## Game-scene preview
 
 Pickup-scale preview can follow the destination game automatically, use one of the bundled original gameplay captures, or display a plain background. Eight pixel-resolution gameplay references cover the five games; screenshots retain their original HUD/actors. See preview-scenes/README.md for attribution. Item magnification 1× compares the native footprint. Click the scene or use position sliders and arrow keys to move the item; Hide item compares with the unmodified scene. Import one local screenshot per game to preview other rooms or your own seed; these are kept in a separate browser database. Higher-resolution screenshot inputs are scaled to a 256-pixel-wide viewport, so use a native-size emulator capture for the most faithful scale. Multi-resolution projects have a collapsible preview using the same scene controls and native-equivalent footprint. Only the preview canvases receive background pixels: artwork exports, library entries, tiles and ROM patches remain unchanged.
+
+### NES Mario development profiles
+
+1. Load a matching local NES Mario cartridge in ROM Explorer and choose **Read named artwork** for observed, repeatable poses and animations.
+2. For additional items, use **Extraction / import → NES runtime discovery**, run your ROM until the actor or pickup is visible, pause, and scan. Choose its item name (or a custom character/action name), frame count and held input. Click **Capture named draft** on the correct card. A ZIP stores transparent native and 8× frames, timing and provenance.
+3. Inspect the draft before approving it. Slot changes, clipping, or a pixel disagreement stop capture. Background-layer items require the existing raw tile / screenshot workflow. The presets do not imply automatic extraction or verified semantic labels.

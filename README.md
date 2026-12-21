@@ -10,13 +10,13 @@ A browser tool for moving item sprites between NES and SNES games, part of [Rand
 - **Zelda enemy extraction** supports The Legend of Zelda (USA Rev 1) and Zelda II (USA). Load the ROM in ROM Explorer or NES runtime discovery and choose **Extract Zelda I enemies** or **Extract Zelda II enemies**. The game draws each pose with its room or area palette. Export an individual transparent PNG or download the 1× and 8× gallery ZIP with its NES palette values.
 - **NES boss art:** select and crop authorized local captures, remove a background color, trim transparency, and export or send artwork to the Bigger art editor. This is a manual capture workflow, not automatic boss discovery.
 - **Characters** (Super Metroid's Samus): every pose and frame (252 poses, about 1,050 frames), drawn the way the game draws her from your own Super Metroid ROM. Show the game's own Samus, a sprite file (`.rdc` as SMZ3 and Rando Hub take them, or a VARIA / Map Rando `.ips`), a ROM with a sprite already in it, or one of the 172 sprites in the Samus sprite library (fetched from each one's own GitHub when picked). Play any pose at the game's speed in Power, Varia or Gravity colours, and save a sprite sheet with a JSON layout, a pose strip, or an Aseprite file with a tag for each pose and the game's own frame timings. No ROM is changed. An `.rdc`'s frames are laid out for SpriteSomething's Samus engine; its code and tables come from tewtal's MIT-licensed combo ROM patch (`v2/sm-samus-engine.json`, `v2/LICENSE-sm-samus-engine.txt`), the same runs Rando Hub uses.
-- **Sprite editor**: pixel and palette editing, in-game preview, 1×–20× artwork, game-specific screenshot previews and drafts for 40 SNES and NES games
+- **Sprite editor**: pixel and palette editing, in-game preview, 1×–20× artwork, game-specific screenshot previews and drafts for 43 SNES and NES games
 
 ## SNES and NES game support
 
-Forge includes 20 SNES and 20 NES games from Rando Hub. Open **ROM Explorer**, choose your local cartridge, then choose **Read named artwork**. Select a category and an asset to preview its native pixels, edit it in **Bigger art**, or download a 1× PNG, 8× PNG or category ZIP. Large categories offer a range selector. The five original Rando Cross games retain their existing extraction controls.
+Forge includes 20 SNES and 23 NES games from Rando Hub and the NES Mario development profiles. Open **ROM Explorer**, choose your local cartridge, then choose **Read named artwork**. Select a category and an asset to preview its native pixels, edit it in **Bigger art**, or download a 1× PNG, 8× PNG or category ZIP. Large categories offer a range selector. The five original Rando Cross games retain their existing extraction controls.
 
-Named artwork depends on the cartridge revision. Patched ROMs and other revisions can use manual tile browsing or saved layouts. Editor projects and artwork folders work across all 40 games. The 35 additions use your own screenshots for gameplay backgrounds. Their extraction profiles read artwork and export images. ROM replacement and the five-destination Rando Cross pack continue to use the original profiles.
+Named artwork depends on the cartridge revision. Patched ROMs and other revisions can use manual tile browsing or saved layouts. Editor projects and artwork folders work across all 43 games. The 38 additions use your own screenshots for gameplay backgrounds. Their extraction profiles read artwork and export images. ROM replacement and the five-destination Rando Cross pack continue to use the original profiles.
 
 | New SNES game | Named artwork available |
 |---|---|
@@ -41,6 +41,9 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 
 | New NES game | Named artwork available |
 |---|---|
+| Super Mario Bros. | Development: 1 standing pose, 4 input-driven movement clips, 2 observed pickups (coin, Super Mushroom) |
+| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, Mario opening stance, 3 input-driven movement clips |
+| Super Mario Bros. 3 | Development: 2 title-demo poses and 2 title-demo animation clips; level extraction not verified |
 | Final Fantasy | 12 character classes and 5 world-map objects |
 | The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
 | Blaster Master | SOPHIA III and the power gauge |
@@ -65,3 +68,7 @@ Editing and ROM extraction run locally. In **Artist tools → Upload pickup art 
 
 **Use it:** https://rando-forge.pages.dev/
 
+
+### NES Mario development profiles
+
+The Mario branch is an unreleased candidate. **ROM Explorer → Read named artwork** reads the exact local cartridge revisions. The NES runtime discovery panel also provides each game's item-name list and a **Capture named draft** action for user-selected sprite groups, with transparent 1×/8× frames and measured timings. A draft label does not establish that the selected sprite is the named item. See [Mario validation](tests/mario-nes/README.md) for verified entries, item coverage still pending, and REA evidence limitations. No ROMs or decoded assets are bundled.

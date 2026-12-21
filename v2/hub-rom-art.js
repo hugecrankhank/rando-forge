@@ -290,6 +290,10 @@ const ForgeHubROMArt = (() => {
     }
   };
   async function identify(bytes) {
+    if(typeof ForgeMarioNESArt!=="undefined"){
+      const mario=await ForgeMarioNESArt.identify(bytes);
+      if(mario)return mario;
+    }
     const nes=bytes[0]===78&&bytes[1]===69&&bytes[2]===83&&bytes[3]===26;
     const start=nes?16+((bytes[6]&4)?512:0):bytes.length%1024===512?512:0;
     const r=bytes.subarray(start);
@@ -324,6 +328,10 @@ const ForgeHubROMArt = (() => {
     function add(group,label,render,number,details={}) {
       const slug=label.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
       list.push({group,label,id:(group.toLowerCase().replaceAll(" ","-")+"-"+slug+(number===undefined?"":"-"+number)),render,...details});
+    }
+    if(typeof ForgeMarioNESArt!=="undefined"&&ForgeMarioNESArt.supports(source.game)){
+      await ForgeMarioNESArt.add(source.game,source.r,add,{...options,source});
+      return list;
     }
     await extractors[source.game](source.r,add,{...options,source});
     if (ForgeNESArtExpansion.supports(source.game)) ForgeNESArtExpansion.add(source.game,source.r,add);

@@ -3,6 +3,7 @@
 const $=id=>document.getElementById("nd-"+id), C=ForgeNESDiscovery;
 if(!$("panel"))return;
 let nes=null,last=null,baseline=null,groups=[],timer=null,serial=0,epoch=0,pressed=new Set();
+let marioSource=null, rawLast=null;
 let metroidSource=null, zeldaSource=null, zeldaGame=null, bossJob=0, extracting=false;
 const say=s=>$("status").textContent=s;
 const guard=fn=>async(...a)=>{try{await fn(...a)}catch(e){pause();say(e.message||String(e))}};
@@ -29,17 +30,64 @@ function gallery(){
    const row=document.createElement("div");row.className="row";
    for(const z of [1,8]){const b=document.createElement("button");b.type="button";b.textContent=z+"× PNG";b.onclick=guard(async()=>download(label(i,p)+(z===8?"-8x":"")+".png",await png(p,z)));row.append(b)}
    const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.onclick=guard(async()=>{if(!window.ForgeScaleEditor)throw Error("Bigger art editor unavailable.");const game=p.name?(p.game||"m1"):$("game").value;await window.ForgeScaleEditor.start({sourceGame:game,targetGame:game,item:p.name?category(p)+"-"+slug(p.name):slug($("prefix").value)+"-"+String(i+1).padStart(2,"0"),display:"tracker"},{w:p.w,h:p.h,rgba:p.rgba.slice()},[],1)});row.append(edit);
+   if(marioSource&&p.slots&&p.kind==="sprite"){
+     const capture=document.createElement("button");capture.type="button";capture.textContent="Capture named draft";capture.onclick=guard(()=>captureMario(p));row.append(capture);
+   }
    card.append(name,cv,detail,row);grid.append(card);
  });controls();
 }
 async function load(bytes){
- bossJob++;extracting=false;metroidSource=null;zeldaSource=null;zeldaGame=null;pause();nes=null;last=baseline=null;groups=[];serial=0;gallery();controls();
+ bossJob++;extracting=false;marioSource=null;rawLast=null;$("mario-controls").hidden=true;metroidSource=null;zeldaSource=null;zeldaGame=null;pause();nes=null;last=baseline=null;groups=[];serial=0;gallery();controls();
  if(!(bytes instanceof Uint8Array)||bytes.length<16||bytes.length>16*1024*1024||![78,69,83,26].every((v,i)=>bytes[i]===v))throw Error("Choose an iNES-format .nes file, up to 16 MiB.");
  if(!window.jsnes?.NES)throw Error("NES runtime could not initialize.");
  let data="";for(let i=0;i<bytes.length;i+=16384)data+=String.fromCharCode(...bytes.subarray(i,i+16384));
- const instance=new window.jsnes.NES({emulateSound:false,onFrame:buf=>{last=C.frame(buf);paint($("screen"),last);serial++;$("frames").textContent=String(serial)}});
- instance.loadROM(data);nes=instance;try{advance()}catch(e){nes=null;controls();throw e}metroidSource=typeof ForgeMetroidBosses !== "undefined" && ForgeMetroidBosses.supports(bytes)?bytes:null;zeldaGame=typeof ForgeZeldaEnemies!=="undefined" && ForgeZeldaEnemies.identify(bytes);zeldaSource=zeldaGame?bytes:null;controls();say("NES ROM loaded locally. Run or step, then scan the current scene.");
+ const instance=new window.jsnes.NES({emulateSound:false,onFrame:buf=>{rawLast=Uint32Array.from(buf);last=C.frame(buf);paint($("screen"),last);serial++;$("frames").textContent=String(serial)}});
+ instance.loadROM(data);nes=instance;try{advance()}catch(e){nes=null;controls();throw e}metroidSource=typeof ForgeMetroidBosses !== "undefined" && ForgeMetroidBosses.supports(bytes)?bytes:null;zeldaGame=typeof ForgeZeldaEnemies!=="undefined" && ForgeZeldaEnemies.identify(bytes);zeldaSource=zeldaGame?bytes:null;
+ if(typeof ForgeMarioNESArt!=="undefined"){
+   const job=bossJob, candidate=await ForgeMarioNESArt.identify(bytes);
+   if(job!==bossJob)return;
+   if(candidate){marioSource=candidate;$("game").value=candidate.game;
+     $("mario-name").replaceChildren(...ForgeMarioNESArt.profiles[candidate.game].items.map(name=>{const o=document.createElement("option");o.value=name;o.textContent=name;return o;}));
+     $("mario-controls").hidden=false;
+   }
+ }
+ controls();say("NES ROM loaded locally. Run or step, then scan the current scene.");
 }
+// A manually selected item/actor is a draft, not a verified semantic ID.
+async function captureMario(candidate){
+  if(!marioSource||!nes||extracting)throw Error("Load a recognized Mario cartridge first.");
+  const token=bossJob, source=marioSource, count=Number($("mario-count").value);
+  if(!Number.isInteger(count)||count<1||count>60)throw Error("Choose 1–60 frames.");
+  const name=($("mario-custom").value.trim()||$("mario-name").value).slice(0,60);
+  if(!name)throw Error("Choose an item or name an animation.");
+  const keys=$("mario-input").value?$("mario-input").value.split(",").map(Number):[];
+  if(keys.some(k=>![0,1,5,6,7].includes(k)))throw Error("Unknown capture input.");
+  pause();extracting=true;controls();
+  const samples=[],evidence=[];
+  try{
+    for(let i=0;i<count;i++){
+      if(token!==bossJob)throw Error("Cartridge changed.");
+      if(i){
+        for(const k of keys)nes.buttonDown(1,k);
+        try{advance();}finally{for(const k of keys)nes.buttonUp(1,k);}
+      }
+      const pose=ForgeMarioNESArt.capture(nes.ppu,candidate.slots,{maxSize:32});
+      const m=ForgeMarioNESArt.match(pose,rawLast);
+      if(!m.opaque||m.matched!==m.opaque)throw Error("Opaque pixels do not match the current rendered scene; rescan a clear actor.");
+      samples.push(pose);evidence.push({frame:serial,...m,palette:pose.paletteIndices});
+    }
+    const {image,animation}=ForgeMarioNESArt.sheet(samples),files=[],base=source.game+"-"+slug(name);
+    for(const f of animation.frames){
+      const rgba=new Uint8ClampedArray(f.w*f.h*4);
+      for(let y=0;y<f.h;y++)rgba.set(image.rgba.subarray(((f.y+y)*image.w+f.x)*4,((f.y+y)*image.w+f.x+f.w)*4),y*f.w*4);
+      for(const z of [1,8]){const b=await png({w:f.w,h:f.h,rgba},z);if(token!==bossJob)return;files.push({path:z+"x/"+base+"-"+f.key+".png",bytes:new Uint8Array(await b.arrayBuffer())});}
+    }
+    files.push({path:"animation.json",bytes:new TextEncoder().encode(JSON.stringify({...animation,game:source.game,romPayloadSHA256:source.hash,label:name,status:"user-labeled draft; pixel comparison only",slots:candidate.slots,evidence},null,2))});
+    download(base+"-draft.zip",new Blob([ForgeArtistCore.zipWrite(files)],{type:"application/zip"}));
+    say("Exported "+name+" draft: "+animation.frames.length+" distinct frame(s), "+count+" observed frame(s).");
+  }finally{if(token===bossJob){extracting=false;controls();}}
+}
+
 async function extractNamed(bytes,enemies){
  const job=++bossJob;
  pause();extracting=true;groups=[];gallery();
