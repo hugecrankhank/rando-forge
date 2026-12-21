@@ -313,7 +313,9 @@ const marioRouteDir=process.argv.indexOf("--mario-route-dir");
 if(marioRouteDir!==-1){
  const require=createRequire(import.meta.url);
  window.jsnes=require("./emu/jsnes/jsnes.min.js");
- window.ForgeWorkspace={current:"extract",show(mode){this.current=mode;return true;}};
+ window.ForgeWorkspace={current:"extract",show(mode){this.current=mode;return true;},open(section,mode){assert.equal(section,"nd-panel");this.current=mode;return true;}};
+ let runtimeBytes,runtimeGame;
+ window.ForgeNESRuntime={openROM:async (bytes,game)=>{runtimeBytes=bytes.slice();runtimeGame=game;return true;}};
  const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
  for(const game of ["smb1","smb2","smb3"]){
    const filename=game+".nes",bytes=new Uint8Array(fs.readFileSync(join(process.argv[marioRouteDir+1],filename))),before=digest(bytes);
@@ -321,6 +323,9 @@ if(marioRouteDir!==-1){
    window.ForgeWorkspace.current="extract";
    $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
    assert.equal(window.ForgeNative.loaded("src")?.game,game,$("native-src-info").textContent);
+   const runtimeSource=window.ForgeNative.romBytes("src");
+   assert.ok(runtimeSource instanceof Uint8Array);
+   assert.equal(digest(runtimeSource),before);
    assert.equal($("native-open").disabled,false);
    assert.match($("native-open").textContent,/Extract ROM sprites/);
    assert.equal($("native-png").disabled,true);
@@ -334,6 +339,11 @@ if(marioRouteDir!==-1){
    assert.ok(count>0);
    assert.ok(rx("native-asset").children.length>0);
    assert.match($("native-open-status").textContent,/Extracted \d+ named artwork entries/);
+   assert.equal(rx("native-discover").hidden,false);
+   await rx("native-discover").fire("click");
+   assert.equal(window.ForgeWorkspace.current,"extract");
+   assert.equal(digest(runtimeBytes),before);
+   assert.equal(runtimeGame,game);
    assert.equal(digest(bytes),before);
    console.log(game,count,"named entries reachable from Extract original ROM sprites");
  }
