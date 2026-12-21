@@ -41,9 +41,9 @@ Named artwork depends on the cartridge revision. Patched ROMs and other revision
 
 | New NES game | Named artwork available |
 |---|---|
-| Super Mario Bros. | Development: 3 character poses, 11 character clips, Fire Flower palette animation, 5 observed items (coin, Super Mushroom, 1-up, Fire Flower, Fireball) |
-| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, 4 in-level stances, 16 movement clips across all four playable characters, carrying animation, 2 distinct vegetable pickups |
-| Super Mario Bros. 3 | Development: 2 title-demo poses, 2 title-demo clips, 2 World 1-1 stances, 9 in-level movement clips, coin-spin animation, 2 observed pickups (coin, Super Mushroom) |
+| Super Mario Bros. | Development: 3 character poses, 18 animation clips (including Fire Mario, mushroom movement and Fire Flower palette cycling), 5 observed items (coin, Super Mushroom, 1-up, Fire Flower, Fireball) |
+| Super Mario Bros. 2 (USA cartridge) | Development: 4 selection poses, 4 in-level stances, 20 movement clips across all four playable characters (including charged jumps), 3 carrying/throwing clips, 2 distinct vegetable pickups |
+| Super Mario Bros. 3 | Development: 2 title-demo poses, 2 World 1-1 stances, 15 animation clips (including running, skid turn, moving mushroom and spinning coin), 2 observed pickups (coin, Super Mushroom) |
 | Final Fantasy | 12 character classes and 5 world-map objects |
 | The Guardian Legend | 12 weapons, 7 keys and 2 upgrades |
 | Blaster Master | SOPHIA III and the power gauge |

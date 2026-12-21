@@ -59,6 +59,7 @@ async function verify(){
         if(name.endsWith("walking right"))assert.ok(b.endX>b.startX,name+" actual rightward movement");
         if(name.endsWith("jumping"))assert.ok(b.minY<b.startY-10,name+" actual upward movement");
         if(name.endsWith("crouching"))assert.equal(b.minHeight,16,name+" actual crouch bounds");
+        if(name.endsWith("charged jump"))assert.ok(b.minY<b.startY-50,name+" actual charged takeoff height");
       }
     }
     entries.push({category,name,width:a.w,height:a.h,pixelSHA256:hash(a.rgba),...evidence,
@@ -67,7 +68,7 @@ async function verify(){
    runs.push(entries);
   }
   assert.deepEqual(runs[0],runs[1]);assert.equal(hash(rom),before);assert.equal(hash(src.r),src.hash);
-  const expected={smb1:20,smb2:27,smb3:18}[src.game];assert.equal(runs[0].length,expected);
+  const expected={smb1:26,smb2:33,smb3:21}[src.game];assert.equal(runs[0].length,expected);
   const independent=hank?verifyHankulator(hank,src.file,cases):undefined;
   if(independent){
    assert.equal(independent.entries.length,runs[0].length,"Hankulator entry coverage");

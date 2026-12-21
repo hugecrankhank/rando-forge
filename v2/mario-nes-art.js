@@ -145,6 +145,10 @@ const ForgeMarioNESArt = (() => {
       await advance(140,[7]);await advance(50,[7,0]);await advance(40,[7]);await advance(60);
       await advance(22,[6]);await advance(10);await advance(80,[0]);await advance(5);await advance(80,[0]);
       still("Items","Super mushroom",[10,11,12,13],p=>p.w===16&&p.h===16);
+      const rotatingItem=f=>[[10,11,12,13],[28,29,30,31],[42,43,44,45]][f%3];
+      const mushroomState=structuredClone(core.toJSON()),mushroomFrame=frameNo;
+      await motion("Super mushroom moving",rotatingItem,12,[],p=>p.w===16&&p.h===16);
+      core.fromJSON(structuredClone(mushroomState));frameNo=mushroomFrame;
       // Follow the moving mushroom and wait for the growth animation to end.
       await advance(90,[7]);await advance(60);
       const bigSlots=[1,2,3,4,5,6,7,8],big=p=>p.w===16&&p.h===32;
@@ -163,6 +167,9 @@ const ForgeMarioNESArt = (() => {
       for(let i=0;i<5;i++){await advance(40,[7,0]);await advance(50,[7]);}
       await advance(10,[7]);await advance(20);await advance(40,[0]);await advance(45);
       still("Items","1-up mushroom from hidden block",[28,29,30,31],p=>p.w===16&&p.h===16&&p.y===113);
+      const oneUpState=structuredClone(core.toJSON()),oneUpFrame=frameNo;
+      await motion("1-up mushroom moving",rotatingItem,12,[],p=>p.w===16&&p.h===16);
+      core.fromJSON(structuredClone(oneUpState));frameNo=oneUpFrame;
       // After crossing the pit, strike the lower question block while big.
       await advance(30);await advance(29,[7]);await advance(60,[7,0]);await advance(20,[7]);await advance(20);
       await advance(27,[7]);await advance(30);await advance(30,[0]);await advance(80);
@@ -176,10 +183,20 @@ const ForgeMarioNESArt = (() => {
       await advance(30,[7]);await motion("Fire Mario firing right",bigSlots,20,[1],big);
       still("Characters","Fire Mario stance",bigSlots,big);
       still("Items","Fireball in flight",[32],p=>p.w===8&&p.h===8&&p.x>130);
+      const fireState=structuredClone(core.toJSON()),fireFrame=frameNo;
+      await advance(35);
+      await motion("Fire Mario crouching",bigSlots,20,[5],p=>p.w===16&&[16,24,32].includes(p.h),false);
+      core.fromJSON(structuredClone(fireState));frameNo=fireFrame;
       await advance(35);
       await motion("Fire Mario walking left",bigSlots,30,[6],big);
       await advance(25);
+      const leftFireState=structuredClone(core.toJSON()),leftFireFrame=frameNo;
       await motion("Fire Mario jumping left",bigSlots,24,[6,0],big);
+      core.fromJSON(structuredClone(leftFireState));frameNo=leftFireFrame;
+      await motion("Fire Mario firing left",bigSlots,20,[1],big);
+      core.fromJSON(structuredClone(leftFireState));frameNo=leftFireFrame;
+      await motion("Fire Mario walking right",bigSlots,20,[7],big);
+      await motion("Fire Mario jumping right",bigSlots,18,[7,0],big);
     }else if(game==="smb2"){
       await advance(120);await advance(8,[3]);await advance(180);
       for(const [name,slots,x] of [["Mario",[4,5,6,7],72],["Luigi",[8,9,10,11],104],["Toad",[12,13,14,15],136],["Princess",[16,17,18,19],168]])still("Characters",name+" selection pose",slots,p=>p.x===x&&p.w===16&&p.h===32);
@@ -218,10 +235,17 @@ const ForgeMarioNESArt = (() => {
         await motion(character+" jumping",actor,24,[0],tall);
         restore();
         await motion(character+" crouching",actor,16,[5],p=>p.w===16&&[16,32].includes(p.h),false);
+        restore();
+        await advance(45,[5]);
+        await motion(character+" charged jump",actor,24,[0],p=>p.w===16&&[16,32].includes(p.h),false);
       }
       core.reloadROM();frameNo=0;
       await advance(120);await advance(8,[3]);await advance(180);await advance(8,[0]);await advance(600);
+      const marioStart=structuredClone(core.toJSON()),marioFrame=frameNo;
       await motion("Mario walking left",actor,18,[6],tall);
+      core.fromJSON(structuredClone(marioStart));frameNo=marioFrame;
+      await advance(45,[5]);
+      await motion("Mario charged jump",actor,24,[0],p=>p.w===16&&[16,32].includes(p.h),false);
       // Traverse the opening descent and enter the first exterior door.
       // Pull the first grass sprout, then wait until the vegetable is held
       // above the player's head (complete and unobscured).
@@ -236,6 +260,14 @@ const ForgeMarioNESArt = (() => {
       core.fromJSON(structuredClone(heldState));frameNo=heldFrame;
       await motion("Mario carrying vegetable walking right",[4,5,8,9,10,11],24,[7],p=>p.w===16&&p.h===38,true,48);
       // Throw at the approaching enemy, then pluck the next grass sprout.
+      const carriedState=structuredClone(core.toJSON()),carriedFrame=frameNo;
+      await advance(1,[1]); // The first release frame overlaps the player's head.
+      await motion("Mario vegetable throw follow-through",actor,14,[],tall);
+      core.fromJSON(structuredClone(carriedState));frameNo=carriedFrame;
+      await advance(1,[1]);await advance(4);
+      const thrownSlots=[40,20,32,28,48,36,24,44,16,40,20].map(i=>[i,i+1]);
+      await motion("Vegetable thrown in flight",f=>thrownSlots[f-1606],11,[],p=>p.w===16&&p.h===16&&p.x>=120&&p.y>=168&&p.y<=174);
+      core.fromJSON(structuredClone(carriedState));frameNo=carriedFrame;
       await advance(1,[1]);await advance(24);await advance(10,[7]);await advance(14);await advance(32,[1]);await advance(4);
       still("Items","Small vegetable from second grass sprout",[4,5],p=>p.w===16&&p.h===16&&p.y===170);
     }else{
@@ -251,7 +283,8 @@ const ForgeMarioNESArt = (() => {
       await advance(10,[7]);await advance(50);await advance(10,[4]);await advance(50);await advance(10,[0]);await advance(149);
       const actor=[10,11],small=p=>p.w===16&&p.h===16;
       const bigActor=[10,11,13,14];
-      watchRaster([actor,bigActor,[28],[28,29],[22],[16],[58],[52],[40],[34]]);
+      const rotatingPairs=[28,52,22,58,16,40,34,46].map(i=>[i,i+1]);
+      watchRaster([actor,bigActor,[28],[22],[16],[58],[52],[40],[34],...rotatingPairs]);
       await advance(1);
       still("Characters","Small Mario World 1-1 stance",actor,small);
       await motion("Small Mario World 1-1 walking right",actor,50,[7],small);
@@ -263,11 +296,19 @@ const ForgeMarioNESArt = (() => {
       await advance(14);await motion("Small Mario World 1-1 walking left",actor,10,[6],small);await advance(8);await motion("Small Mario World 1-1 jump facing left",actor,20,[0],small);await advance(20);
       await advance(15,[6]);await advance(10);await advance(20,[0]);
       still("Items","Super mushroom from World 1-1",[28,29],small);
+      await motion("World 1-1 super mushroom moving",f=>rotatingPairs[(f-1101)%8],12,[],p=>small(p)&&p.y===50);
       // The same moving item is collected in the level, rather than
       // substituting the red title-sequence pose for Super Mario.
-      await advance(20);await advance(60,[6]);await advance(70);
+      await advance(8);await advance(60,[6]);await advance(70);
       const big=p=>p.w===16&&p.h===32;
       still("Characters","Super Mario World 1-1 stance",bigActor,big);
+      // Test the running acceleration and opposite input from the same
+      // genuinely grown character. Restore the raster observer after state load.
+      const superState=structuredClone(core.toJSON()),superFrame=frameNo;
+      await motion("Super Mario World 1-1 running right",bigActor,30,[7,1],big);
+      await motion("Super Mario World 1-1 skid turning left",bigActor,12,[6,1],big);
+      core.fromJSON(structuredClone(superState));frameNo=superFrame;
+      watchRaster([actor,bigActor,[28],[22],[16],[58],[52],[40],[34],...rotatingPairs]);
       await motion("Super Mario World 1-1 walking right",bigActor,30,[7],big);
       await motion("Super Mario World 1-1 jumping right",bigActor,30,[7,0],big);
       await advance(60);
