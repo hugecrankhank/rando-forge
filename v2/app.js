@@ -296,9 +296,10 @@ function revealEditor(message){
 // Named extraction uses variable-size sprite frames; the console pixel editor
 // supports 8-pixel tile-aligned frames up to 32x32. Preserve the source image
 // unchanged and center it without scaling. Larger sheets belong in Bigger art.
-function importNativeArtwork(game,id,image,revision,{named=false}={}){
+function importNativeArtwork(game,id,image,revision,{named=false,indexed=null}={}){
  const {w,h,rgba}=image||{};
  if(!Object.hasOwn(games,game)||!X.validId(id)||![w,h].every(v=>Number.isInteger(v)&&v>=1&&v<=32)||!rgba||rgba.length!==w*h*4)throw Error("Choose a sprite or frame up to 32 × 32 pixels; larger sheets open in Bigger art.");
+ if(indexed&&(!C.check(indexed)||indexed.nes||indexed.w!==w||indexed.h!==h||games[game][1]))throw Error("Invalid native indexed artwork");
  if(!Array.from(rgba).some((v,i)=>i%4===3&&v>=128))throw Error("The selected native graphics are transparent; choose another item.");
  const c=document.createElement("canvas");c.width=w;c.height=h;const g=ctx(c),im=g.createImageData(w,h);im.data.set(rgba);g.putImageData(im,0,0);
  setSource(c,w,h,revision+" / "+id+" · native ROM extraction");
@@ -308,15 +309,20 @@ function importNativeArtwork(game,id,image,revision,{named=false}={}){
  $("source-game").value=game;$("target").value=game;$("item").value=id;$("frame").value=fw+"x"+fh;$("display").value="pickup";
  $("fit").value="native";$("alpha").value=128;$("multi").checked=named&&games[game][1];
  selection=null;gesture=null;drag=false;last=-1;setTool("pencil");
- syncCatalog();convert();renderCross();
+ syncCatalog();
+ if(indexed){
+  endEdit();timeline?.reset();s=clone(indexed);selection=null;outputCapture=null;rotationRun=null;
+  bank=0;ink=s.pixels.find(v=>v!==0)||1;$("confirm").checked=false;refresh();
+ }else convert();
+ renderCross();
  undo=[];redo=[];$("undo").disabled=true;$("redo").disabled=true;
- const message=id.replace(/-/g," ")+" · "+games[game][0]+" · "+fw+" × "+fh+". Ready to edit."+((w!==fw||h!==fh)?" Original "+w+" × "+h+" centered without resizing.":"")+" Choose a different destination game to convert it.";
+ const message=id.replace(/-/g," ")+" · "+games[game][0]+" · "+fw+" × "+fh+". Ready to edit."+(indexed?" Native palette slots preserved.":"")+((w!==fw||h!==fh)?" Original "+w+" × "+h+" centered without resizing.":"")+" Choose a different destination game to convert it.";
  revealEditor(message);
  return {item:id,sourceGame:game,targetGame:game,w:fw,h:fh};
 }
-function importNative(game,id,rgba,revision){
+function importNative(game,id,rgba,revision,indexed=null){
  if(!rgba||rgba.length!==1024)throw Error("Invalid extracted native sprite");
- return importNativeArtwork(game,id,{w:16,h:16,rgba},revision);
+ return importNativeArtwork(game,id,{w:16,h:16,rgba},revision,{indexed});
 }
 window.ForgeEditor=Object.freeze({
  sprite(){return s?clone(s):null},

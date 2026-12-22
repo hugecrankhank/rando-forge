@@ -14,6 +14,33 @@ const fixtures=[];
 for(const jp of [false,true]){const r=new Uint8Array(1048576),d=jp?0x40:0,t=jp?0x483fe:0x48404,o=0x5469+d;r.set([6,24,24,24,45,32,46,9],t);w16(r,o,0x09c0);for(let g=1;g<=0x38;g++)w16(r,o+g*2,0x30);for(const i of Object.values(N.ids.alttp)){if(i>=8)r[t+i]=8;r[t+76+i]=2;r[t+152+i]=1}for(let j=0;j<7;j++)w16(r,0xdd218+16+j*2,0x1234+j*3);for(let p=0x5a;p<=0x5d;p++){const at=0xa0000+(p-0x5a)*0x1000;r[0x4ff3+d+p]=0x80|(at>>15);r[0x50d2+d+p]=0x80|(at>>8&127);r[0x51b1+d+p]=at&255;let data=Uint8Array.from({length:1536},(_,j)=>(j*19+j%7)&255);r.set([0xe3,255],at);r.set(data.subarray(0,1024),at+2);r.set([0xe1,255],at+1026);r.set(data.subarray(1024),at+1028);r[at+1540]=255}fixtures.push(["alttp","ALttP "+(jp?"Japan":"USA"),r,"hookshot",65])}
 {const r=new Uint8Array(3145728);w16(r,lo(0x8fe7a7),0x9000);r.set([0,0x90,0x8d],lo(0x8f9000)+6);const pal=new Uint8Array(256);for(let j=0;j<128;j++)w16(pal,j*2,0x1234+j*3);r.set(N.compress(pal),lo(0x8d9000));r.set(N.compress(pat("Snes4")),lo(0xb98000));const ctt=new Uint8Array(0x51*8);for(let i=0;i<4;i++)for(let q=0;q<4;q++)w16(ctt,(0x4a+i*2)*8+q*2,0x280);r.set(N.compress(ctt),lo(0xb9a09d));for(let i=4;i<21;i++){const o=0x9000+i*16,g=0x8000+(i-4)*256;w16(r,lo(0x84eed7+i*4)+2,o);r.set([0x64,0x87,g&255,g>>8,0,0,0,0,0,0,0,0],lo(0x840000|o));for(let k=0;k<8;k++)r.set(pat("Snes4",k),lo(0x890000|g)+k*32)}fixtures.push(["sm","Super Metroid Japan/USA",r,"morph-ball",21])}
 for(const [game,rev,r,id,total] of fixtures){const orig=r.slice(),ctx=N.build(game,r,rev),rec=ctx.named.find(x=>x.id===id);ok(ctx.named.length===total,rev+" item count");ok(N.render(ctx,rec).some((v,i)=>i%4===3&&v),rev+" extract");if(N.aliases(ctx,rec).length)reject(()=>N.replace(ctx,id,rgba,16,16),rev+" shared rejection");const p=N.replace(ctx,id,rgba,16,16,{allowShared:true});ok(same(r,orig),rev+" original untouched");ok(!same(p.bytes,r),rev+" patch changed");ok(p.bytes.length===r.length,rev+" size");const after=N.build(game,p.bytes,rev);ok(same(N.render(after,after.named.find(x=>x.id===id)),p.preview),rev+" exact decode");if(game==="z2"){const a=rec.copies;ok(a.every(q=>same(p.bytes.slice(q,q+32),p.bytes.slice(a[0],a[0]+32))),"all CHR copies")}if(game==="sm"){ok(p.frames===2,"both frames");reject(()=>N.replace(ctx,"missile",rgba,16,16),"read-only CRE")}const hash=N.revisions.find(x=>x[1]===rev)[3],input=game==="alttp"?Uint8Array.from([...new Uint8Array(512),...[]]):r;let actual=r;if(game==="alttp"){actual=new Uint8Array(r.length+512);actual.fill(0xab,0,512);actual.set(r,512)}const identified=await N.identify(actual,async()=>hash);ok(identified.game===game,rev+" ID routing");const bytes=N.output(identified,p);ok(bytes.length===actual.length,rev+" output length");if(game==="alttp")ok(bytes.slice(0,512).every(v=>v===0xab),"copier header preserved");let bad=false;try{await N.identify(actual,async()=>"bad")}catch{bad=true}ok(bad,"reject unknown hash")}
+// A synthetic cartridge contains different sentinel palette words in each
+// shield row. Verify the palette is selected by item level, not by the
+// shared pickup palette attribute. No commercial pixels are in fixtures.
+for(const [,rev,base] of fixtures.filter(x=>x[0]==="alttp")){
+ const r=base.slice(),jp=rev.includes("Japan"),table=jp?0x483fe:0x48404;
+ const sword=[0x0001,0x03e0,0x7c00],shieldWords=[[0x7fff,0x0421,0x001f,0x000f],[0x03ff,0x0842,0x7c1f,0x7c00],[0x4210,0x0c63,0x7fe0,0x3def]];
+ sword.forEach((w,i)=>w16(r,0xdd630+i*2,w));
+ shieldWords.flat().forEach((w,i)=>w16(r,0xdd648+i*2,w));
+ for(let i=4;i<=6;i++)r[table+152+i]=5;
+ const before=r.slice(),ctx=N.build("alttp",r,rev);
+ for(const [i,id] of ["fighter-shield","fire-shield","mirror-shield"].entries()){
+  const rec=ctx.named.find(x=>x.id===id),expected=[0,...sword,...shieldWords[i]].map(C.fromWord);
+  ok(rec.frames.flat().every(t=>same(t.pal,expected)),rev+" "+id+" dynamic equipment palette");
+  ok(!rec.writable,rev+" "+id+" stays extraction-only");
+  const rgba=N.render(ctx,rec);
+  const colors=Array.from({length:256},(_,j)=>rgba[j*4+3]?rgba[j*4]<<16|rgba[j*4+1]<<8|rgba[j*4+2]:null);
+  const editor=N.indexedShield(ctx,rec);
+  ok(C.check(editor),rev+" "+id+" valid indexed editor sprite");
+  ok(same(editor.palettes[0].slice(9),expected.slice(1)),rev+" "+id+" preserved native slots 9–15");
+  ok(editor.pixels.every((v,j)=>v?editor.palettes[0][v]===colors[j]&&v>=9:colors[j]===null),rev+" "+id+" exact indexed editor round trip");
+  for(const t of rec.frames[0]){
+   const indices=N.decode(ctx.stores[t.store],t.at,t.format);
+   ok(indices.every((v,j)=>editor.pixels[(t.y+(j>>3))*16+t.x+(j%8)]===(v?v+8:0)),rev+" "+id+" original tile indices retained");
+  }
+ }
+ ok(same(r,before),rev+" shield palette read leaves ROM unchanged");
+}
 // Use two asymmetric tiles and different palette rows to catch layout and color regressions.
 const enemyRom=fixtures[0][2].slice(),enemyChr=16+53595,enemyPal=16+0x19300+19;
 enemyRom[0x6e14+8]=0x1b;enemyRom[0x6e14+10]=0x21;
