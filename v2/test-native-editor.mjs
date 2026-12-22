@@ -51,8 +51,8 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const event=class{constructor(type){this.type=type}};
   let render;
   const rgba=new Uint8ClampedArray(1024);for(let y=1;y<15;y++)for(let x=3;x<13;x++)rgba.set([x%2?248:0,y%2?248:0,248,255],(y*16+x)*4);
-  const records=["bombs-3","speed-booster","missile","super-missile"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
-  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3":x.id==="bombs-3")}),render:()=>rgba,aliases:()=>[]};
+  const records=["bombs-3","speed-booster","missile","super-missile","mirror-shield"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
+  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&x.id!=="mirror-shield":x.id==="bombs-3"||x.id==="mirror-shield")}),render:()=>rgba,aliases:()=>[]};
   // Image files use the browser decoder in production. Exercise its exact
   // import callback using a synthetic RGBA raster with transparent margins.
   const big=new Uint8ClampedArray(1254*1254*4);
@@ -76,8 +76,8 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const file={name:"fixture.sfc",size:1,arrayBuffer:async()=>new ArrayBuffer(1)};
   $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
   ok(!$("native-open").disabled,"source ROM opens");
-  for(const id of ["speed-booster","missile","super-missile","bombs-3"]){
-    if(id==="bombs-3"){game="alttp";await $("native-src-rom").fire("change")}
+  for(const id of ["speed-booster","missile","super-missile","mirror-shield","bombs-3"]){
+    if(id==="mirror-shield"){game="alttp";await $("native-src-rom").fire("change")}
     $("native-src-item").value=id;await $("native-src-item").fire("change");
     $("target").value="z1";$("frame").value="8x8";$("fit").value="fit";$("alpha").value=0;$("multi").checked=true;
     await $("mode-extract").fire("click");scroll=null;active=null;await $("native-open").fire("click");
