@@ -61,7 +61,7 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const records=["bombs-3","speed-booster","missile","super-missile","mirror-shield","tempered-sword","golden-sword","hookshot","master-sword"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
   const indexedIds=new Set(["mirror-shield","tempered-sword","golden-sword","hookshot","master-sword"]);
   Object.assign(records.find(r=>r.id==="master-sword"),{paletteVariants:true,poses:["native","flash-row-1","flash-row-4"]});
-  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&!indexedIds.has(x.id):x.id==="bombs-3"||indexedIds.has(x.id))}),render:(_c,r)=>indexedIds.has(r?.id)?shieldRgba:rgba,indexedAlttp:(_c,r)=>indexedIds.has(r?.id)?indexed:null,aliases:()=>[]};
+  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&!indexedIds.has(x.id):x.id==="bombs-3"||indexedIds.has(x.id))}),render:(_c,r)=>indexedIds.has(r?.id)?shieldRgba:rgba,indexedNative:(_c,r)=>indexedIds.has(r?.id)?indexed:(()=>{const p=game==="z2"?[0,0x001fb2,0xffffff,0x000000]:[0,...Array.from({length:15},(_,i)=>i===0?0xffffff:0x0000ff)];const pixels=Array.from({length:256},(_,i)=>rgba[i*4+3]?1:0);return {w:16,h:16,nes:game==="z2",palettes:[p],banks:[0,0,0,0],pixels}})(),aliases:()=>[]};
   // Image files use the browser decoder in production. Exercise its exact
   // import callback using a synthetic RGBA raster with transparent margins.
   const big=new Uint8ClampedArray(1254*1254*4);
@@ -205,6 +205,13 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const nativeArt=E.artwork();
   let visible=0;for(let i=3;i<nativeArt.rgba.length;i+=4)if(nativeArt.rgba[i])visible++;
   ok(visible===12*20&&nativeArt.rgba[(2*16+2)*4+3]===255&&nativeArt.rgba[3]===0,"original dimensions centered with transparent padding");
+  const nativeNES={w:16,h:16,nes:true,palettes:[[0,0xffffff,0xffffff,0],[0,0x001fb2,0xff7757,0]],paletteCodes:[[15,0x30,0x20,15],[15,1,0x26,15]],banks:[0,1,0,1],pixels:Array.from({length:256},(_,i)=>i%5?i%3+1:0)};
+  const nativeNESRgba=Uint8ClampedArray.from(nativeNES.pixels.flatMap((v,i)=>{const c=nativeNES.palettes[nativeNES.banks[(i>>7)*2+((i%16)>>3)]][v];return v?[c>>16&255,c>>8&255,c&255,255]:[0,0,0,0]}));
+  E.importNative("m1","fixture-native",nativeNESRgba,"test",nativeNES);
+  ok(JSON.stringify(E.sprite())===JSON.stringify(nativeNES),"NES native indices, banks and codes preserved");
+  ok(E.artwork().rgba.every((v,i)=>v===nativeNESRgba[i]),"NES native pixels including opaque black preserved");
+  await $("png").fire("click");
+  ok(encoded.rgba.every((v,i)=>v===nativeNESRgba[i]),"NES editor PNG matches extraction");
   const beforeOversize=JSON.stringify(E.sprite());
   let large=false;try{E.importNativeArtwork("smb1","fixture-sheet",{w:33,h:16,rgba:new Uint8ClampedArray(33*16*4)},"fixture")}catch{large=true}
   ok(large&&JSON.stringify(E.sprite())===beforeOversize,"oversize sheet rejected without changing editor");
