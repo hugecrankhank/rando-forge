@@ -299,7 +299,7 @@ function revealEditor(message){
 function importNativeArtwork(game,id,image,revision,{named=false,indexed=null}={}){
  const {w,h,rgba}=image||{};
  if(!Object.hasOwn(games,game)||!X.validId(id)||![w,h].every(v=>Number.isInteger(v)&&v>=1&&v<=32)||!rgba||rgba.length!==w*h*4)throw Error("Choose a sprite or frame up to 32 × 32 pixels; larger sheets open in Bigger art.");
- if(indexed&&(!C.check(indexed)||indexed.nes||indexed.w!==w||indexed.h!==h||games[game][1]))throw Error("Invalid native indexed artwork");
+ if(indexed&&(!C.check(indexed)||indexed.nes!==games[game][1]||indexed.w!==w||indexed.h!==h))throw Error("Invalid native indexed artwork");
  if(!Array.from(rgba).some((v,i)=>i%4===3&&v>=128))throw Error("The selected native graphics are transparent; choose another item.");
  const c=document.createElement("canvas");c.width=w;c.height=h;const g=ctx(c),im=g.createImageData(w,h);im.data.set(rgba);g.putImageData(im,0,0);
  setSource(c,w,h,revision+" / "+id+" · native ROM extraction");
@@ -316,7 +316,7 @@ function importNativeArtwork(game,id,image,revision,{named=false,indexed=null}={
  }else convert();
  renderCross();
  undo=[];redo=[];$("undo").disabled=true;$("redo").disabled=true;
- const message=id.replace(/-/g," ")+" · "+games[game][0]+" · "+fw+" × "+fh+". Ready to edit."+(indexed?" Native palette slots preserved.":"")+((w!==fw||h!==fh)?" Original "+w+" × "+h+" centered without resizing.":"")+" Choose a different destination game to convert it.";
+ const message=id.replace(/-/g," ")+" · "+games[game][0]+" · "+fw+" × "+fh+". Ready to edit."+(indexed?(indexed.nativeLayout==="combined"?" Native colors preserved; mixed hardware banks combined in one editable palette.":" Native palette slots preserved."):"")+((w!==fw||h!==fh)?" Original "+w+" × "+h+" centered without resizing.":"")+" Choose a different destination game to convert it.";
  revealEditor(message);
  return {item:id,sourceGame:game,targetGame:game,w:fw,h:fh};
 }
