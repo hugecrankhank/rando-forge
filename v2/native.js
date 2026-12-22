@@ -30,7 +30,48 @@ function build(game,r,revision){const entries=new Map(),enemies=[],stores={rom:r
 const palNES=a=>Object.defineProperty([0,...Array.from(a.slice(1,4),v=>nesRGB[v&63])],"codes",{value:[15,...Array.from(a.slice(1,4),v=>v&63)]});
 if(game==="z1"){
  const slots=range(r,0x6b24,36),po=range(r,0x6b6c,36),desc=range(r,0x6b48,36),fo=range(r,0x7137,37),ft=range(r,0x715c,48),pals=range(r,16+0x19300+19,16);if(slots[0]!==1||slots[4]!==6||ft[0]!==0x20)throw Error("Zelda I item table mismatch");
- for(let t=0;t<36;t++){let s=slots[t];if(s>=po.length)continue;let v=po[s];if([0,2,4,7,11].includes(s))v=(v+(desc[t]&15))&255;if([0x19,0x1a,0x1b].includes(s))v=1;if(s===0x16)v=2;/* red phase of the flashing rupee */if(s===0&&v===2)s=0x20;const tl=ft[fo[s]];if(tl===undefined||tl&1)continue;const p=palNES(pals.subarray((v&3)*4,(v&3)*4+4)),parts=[];const pair=(tile,x,flip)=>{if(tile>254)throw Error("Bad Zelda I tile pair");for(let k=0;k<2;k++){const i=tile+k,at=i<0x70?16+32895+i*16:16+19892+(i-0x70)*16;range(r,at,16);parts.push(part(at,x,k*8,p,"Nes2",flip))}};if(tl>=0x20&&tl<0x62)pair(tl,4,false);else if(tl<0x7c){pair(tl,0,false);pair(tl,tl<0x6c?7:8,true)}else{pair(tl,0,false);pair(tl+2,8,false)}add(t,item(t,[parts],"Common/title graphics; shared graphics may appear elsewhere."))}
+ // The gameplay renderer uses 8x16 OAM sprites. An odd tile selects
+ // pattern table 1; the heart uses a shared HUD tile pair in that table.
+ const z1Pal=row=>palNES(pals.subarray((row&3)*4,(row&3)*4+4));
+ const z1Parts=(tl,p)=>{
+  if(tl===undefined||(tl&1&&tl!==0xf3))return null;
+  const parts=[],pair=(tile,x,flip)=>{
+   if(tile>254)throw Error("Bad Zelda I tile pair");
+   for(let k=0;k<2;k++){
+    const i=tile+k,at=tile===0xf3?0x8e8f+k*16:i<0x70?16+32895+i*16:16+19892+(i-0x70)*16;
+    range(r,at,16);parts.push(part(at,x,k*8,p,"Nes2",flip));
+   }
+  };
+  if(tl===0xf3||tl>=0x20&&tl<0x62)pair(tl,4,false);
+  else if(tl<0x7c){pair(tl,0,false);pair(tl,tl<0x6c?7:8,true);}
+  else{pair(tl,0,false);pair(tl+2,8,false);}
+  return parts;
+ };
+ for(let t=0;t<36;t++){
+  let s=slots[t];if(s>=po.length)continue;
+  let v=po[s];
+  if([0,2,4,7,11].includes(s))v=(v+(desc[t]===0x30?255:desc[t]&15))&255;
+  const flashing=[0x16,0x19,0x1a,0x1b].includes(s);
+  // Default to the familiar red phase for rupees and hearts; retain
+  // the existing blue default for the Triforce fragment.
+  if(flashing)v=s===0x16||s===0x19?2:1;
+  if(s===0&&v===2)s=0x20;
+  const tl=ft[fo[s]],parts=z1Parts(tl,z1Pal(v));
+  if(!parts)continue;
+  let note="Common gameplay graphics; shared graphics may appear elsewhere.";
+  const frames=[parts],poses=[];
+  if(flashing){
+   frames.push(z1Parts(tl,z1Pal(v===1?2:1)));
+   poses.push("palette-row-"+v,"palette-row-"+(v===1?2:1));
+   note+=" Both native flashing palette phases.";
+  }else if(t===0x23&&s===0x14){
+   const wing=z1Parts(ft[fo[s]+1],z1Pal(v));
+   if(wing){frames.push(wing);poses.push("frame-1","frame-2");note+=" Both native fairy wing frames.";}
+  }
+  if(tl===0xf3)note+=" Shared HUD graphics; ROM replacement disabled.";
+  if(t===0x23&&poses.length)note+=" Shared animation graphics; ROM replacement disabled.";
+  add(t,{...item(t,frames,note,tl!==0xf3&&!(t===0x23&&poses.length)),...(poses.length?{poses,paletteVariants:true}:{})});
+ }
  // Rev 1 object animation tables and the overworld CHR bank loaded at PPU $08E0.
  for(const [id,type] of [["red-octorok",7],["blue-octorok",9]]){
   const start=r[0x6e14+type+1],frames=[],poses=[];
@@ -127,14 +168,15 @@ else if(game==="sm"){
  // The synthetic harness has no real rooms; unknown contexts are clearly
  // marked as previews and never misrepresented as verified room palettes.
  const addSM=(i,templates,note,writable)=>{
-  const sets=[...roomSets[i]].sort((a,b)=>a-b),frames=[],poses=[],seen=new Set();
+  const sets=[...roomSets[i]].sort((a,b)=>a-b),frames=[],poses=[],seen=new Map(),roomPaletteFrames={};
   for(const set of sets.length?sets:[0]){
    const pair=templates.map(f=>f.map(({row,...t})=>({...t,pal:pal(set,row),paletteRow:row})));
    const key=JSON.stringify(pair.map(parts=>parts.map(t=>t.pal)));
-   if(seen.has(key))continue;seen.add(key);
+   if(seen.has(key)){roomPaletteFrames[set]=seen.get(key);continue;}
+   const indexes=[frames.length,frames.length+1];seen.set(key,indexes);roomPaletteFrames[set]=indexes;
    for(const [f,parts] of pair.entries()){frames.push(parts);poses.push("tileset-"+set+"-frame-"+(f+1));}
   }
-  add(i,{...item(i,frames,note+(sets.length?" Room-specific native palettes; default tileset "+sets[0]+". Other native item-room palettes are selectable.":" Tileset 0 preview; no item room identified."),writable),poses,paletteVariants:true,roomTilesets:sets});
+  add(i,{...item(i,frames,note+(sets.length?" Room-specific native palettes; default tileset "+sets[0]+". Other native item-room palettes are selectable.":" Tileset 0 preview; no item room identified."),writable),poses,paletteVariants:true,roomTilesets:sets,roomPaletteFrames});
  };
  stores.cre=decompress(r,lo(0xb98000),true).data;const ctt=decompress(r,lo(0xb9a09d),true).data;
  for(let i=0;i<4;i++){const frames=[0,1].map(f=>Array.from({length:4},(_,q)=>{

@@ -87,6 +87,23 @@ for(const [game,rev,r] of fixtures.filter(f=>f[0]!=="alttp")){
  if(game==="sm")ok(ctx.named.every(r=>r.frames.length===2&&r.poses.length===2),"all common and major SM animation frames exposed");
  if(game==="m1")ok(ctx.named.every(r=>r.frames.length===4),"all Metroid palette phases exposed");
 }
+// Synthetic NES palette phases and odd sprite pattern-table selection.
+{
+ const r=fixtures[0][2].slice(),slots=0x6b24,fo=0x7137,ft=0x715c,pals=16+0x19300+19;
+ r[slots+0x22]=0x19;r[fo+0x19]=1;r[ft+1]=0xf3;
+ r[slots+0x18]=0x16;r[fo+0x16]=2;r[ft+2]=0x30;
+ r[slots+0x23]=0x14;r[fo+0x14]=3;r[ft+3]=0x40;r[ft+4]=0x42;
+ r[0x6b6c+0x14]=2;r.set([0,1,2,3,0,4,5,6],pals+4);
+ r.set(pat("Nes2"),0x8e8f);r.set(pat("Nes2",2),0x8e9f);
+ const ctx=N.build("z1",r,"Zelda I USA Rev 1"),heart=ctx.named.find(x=>x.id==="heart"),rupee=ctx.named.find(x=>x.id==="rupee-1"),fairy=ctx.named.find(x=>x.id==="fairy");
+ ok(heart.frames.length===2&&heart.frames[0][0].at===0x8e8f,"odd pattern-table heart recovered");
+ ok(!heart.writable&&!fairy.writable,"shared heart and fairy graphics stay extraction-only");
+ ok(same(heart.frames[0][0].pal.codes,[15,4,5,6])&&same(heart.frames[1][0].pal.codes,[15,1,2,3]),"distinct original heart flashing palette codes");
+ ok(rupee.frames.length===2&&same(rupee.frames[0][0].pal.codes,heart.frames[0][0].pal.codes),"rupee flash palette phases");
+ ok(fairy.frames.length===2&&fairy.frames[1][0].at-fairy.frames[0][0].at===32,"fairy alternate frame uses native tile pair");
+ reject(()=>N.replace(ctx,"heart",rgba,16,16,{allowShared:true}),"odd heart tile write safety");
+ for(let f=0;f<2;f++)ok(C.check(N.indexedNative(ctx,heart,f)),"heart indexed editor phase");
+}
 // Synthetic room metadata proves a major item takes its room's tileset
 // rather than always inheriting the first tileset. No commercial data.
 {
@@ -94,10 +111,12 @@ for(const [game,rev,r] of fixtures.filter(f=>f[0]!=="alttp")){
  w16(r,room,0xe5e6);r.set([0,0x80,0xc2,6],a);w16(r,a+8,0x8000);w16(r,a+10,0x8000);w16(r,a+20,0xb000);
  w16(r,lo(0x8fb000),0xeed7+19*4);w16(r,lo(0x8fb000)+6,0);
  w16(r,lo(0x8fe7a7)+12,0x9100);r.set([0,0xa0,0x8d],lo(0x8f9100)+6);
+ const room2=lo(0x8fa040),a2=room2+2; r.set(r.subarray(a,a+26),a2);w16(r,room2,0xe5e6);r[a2+3]=7;w16(r,lo(0x8fe7a7)+14,0x9100);
  const p=new Uint8Array(256);for(let i=0;i<128;i++)w16(p,i*2,0x4567+i);r.set(N.compress(p),lo(0x8da000));
  const ctx=N.build("sm",r,"Super Metroid Japan/USA"),rec=ctx.named.find(v=>v.id==="morph-ball");
- ok(same(rec.roomTilesets,[6])&&rec.poses[0]==="tileset-6-frame-1","SM selects actual pickup room tileset");
+ ok(same(rec.roomTilesets,[6,7])&&rec.poses[0]==="tileset-6-frame-1","SM selects actual pickup room tileset");
  ok(rec.frames[0][0].pal[1]===C.fromWord(0x4568),"SM uses actual room palette word");
+ ok(rec.frames.length===2&&same(rec.roomPaletteFrames[6],rec.roomPaletteFrames[7]),"deduplicated palette retains all verified room context mappings");
 }
 // Same visible RGB may have two different legal NES hardware codes.
 // Retain original codes until a swatch is actually edited.
