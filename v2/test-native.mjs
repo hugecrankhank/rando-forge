@@ -30,8 +30,14 @@ for(const [,rev,base] of fixtures.filter(x=>x[0]==="alttp")){
   ok(!rec.writable,rev+" "+id+" stays extraction-only");
   const rgba=N.render(ctx,rec);
   const colors=Array.from({length:256},(_,j)=>rgba[j*4+3]?rgba[j*4]<<16|rgba[j*4+1]<<8|rgba[j*4+2]:null);
-  const editor=C.convert(colors,16,16,false);
-  ok(editor.pixels.every((v,j)=>v?editor.palettes[0][v]===colors[j]:colors[j]===null),rev+" "+id+" exact editor round trip");
+  const editor=N.indexedShield(ctx,rec);
+  ok(C.check(editor),rev+" "+id+" valid indexed editor sprite");
+  ok(same(editor.palettes[0].slice(9),expected.slice(1)),rev+" "+id+" preserved native slots 9–15");
+  ok(editor.pixels.every((v,j)=>v?editor.palettes[0][v]===colors[j]&&v>=9:colors[j]===null),rev+" "+id+" exact indexed editor round trip");
+  for(const t of rec.frames[0]){
+   const indices=N.decode(ctx.stores[t.store],t.at,t.format);
+   ok(indices.every((v,j)=>editor.pixels[(t.y+(j>>3))*16+t.x+(j%8)]===(v?v+8:0)),rev+" "+id+" original tile indices retained");
+  }
  }
  ok(same(r,before),rev+" shield palette read leaves ROM unchanged");
 }

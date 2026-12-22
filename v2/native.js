@@ -94,6 +94,23 @@ else if(game==="alttp"){
 }
 else throw Error("Unsupported game");
 const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);return {game,revision,stores,packs,entries,named,enemies}}
+// For native shield editing, retain the decoded hardware color indices.
+// The ROM stores 3bpp graphics, expanded in-game to the high 4bpp half.
+// Unused editor swatches remain zero; index 0 is always transparent.
+function indexedShield(ctx,rec,frame=0){
+ if(ctx.game!=="alttp"||!["fighter-shield","fire-shield","mirror-shield"].includes(rec.id))return null;
+ const parts=rec.frames[frame],pal=parts[0].pal,pixels=Array(256).fill(0),palette=Array(16).fill(0);
+ for(let i=1;i<=7;i++)palette[i+8]=pal[i];
+ for(const t of parts){
+  if(t.format!=="Snes3"||!equal(t.pal,pal))throw Error("Unexpected native shield palette layout");
+  const ix=decode(ctx.stores[t.store],t.at,t.format);
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+   const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;
+   if(v&&xx>=0&&xx<16&&yy>=0&&yy<16)pixels[yy*16+xx]=v+8;
+  }
+ }
+ return {w:16,h:16,nes:false,palettes:[palette],banks:[0,0,0,0],pixels};
+}
 function render(ctx,rec,frame=0){const rgba=new Uint8ClampedArray(1024);for(const t of rec.frames[frame]){const ix=decode(ctx.stores[t.store],t.at,t.format);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;if(v&&xx>=0&&xx<16&&yy>=0&&yy<16)rgba.set([...C.rgb(t.pal[v]),255],(yy*16+xx)*4)}}return rgba}
 function aliases(ctx,rec){const keys=new Set(rec.frames.flat().map(t=>t.store+":"+t.at));return [...ctx.entries].filter(([n,x])=>n!==rec.number&&x.frames.flat().some(t=>keys.has(t.store+":"+t.at))).map(([n])=>Object.keys(ids[ctx.game]).find(k=>ids[ctx.game][k]===n)||"native #"+n.toString(16))}
 function fit(rgba,w,h,parts){if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>64||h>64||rgba.length!==w*h*4)throw Error("Invalid replacement artwork");let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>=128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}if(r<l)throw Error("Replacement is transparent");const minX=Math.max(0,Math.min(...parts.map(p=>p.x))),maxX=Math.min(16,Math.max(...parts.map(p=>p.x+8))),minY=Math.max(0,Math.min(...parts.map(p=>p.y))),maxY=Math.min(16,Math.max(...parts.map(p=>p.y+8)));const sw=r-l+1,sh=b-t+1,z=Math.min(1,(maxX-minX)/sw,(maxY-minY)/sh),dw=Math.max(1,Math.floor(sw*z)),dh=Math.max(1,Math.floor(sh*z)),ox=minX+Math.floor((maxX-minX-dw)/2),oy=minY+Math.floor((maxY-minY-dh)/2),out=new Uint8ClampedArray(1024);for(let y=0;y<dh;y++)for(let x=0;x<dw;x++){const a=((t+Math.min(sh-1,Math.floor(y*sh/dh)))*w+l+Math.min(sw-1,Math.floor(x*sw/dw)))*4;out.set(rgba.subarray(a,a+4),((oy+y)*16+ox+x)*4)}return out}
@@ -107,4 +124,4 @@ function replace(ctx,id,rgba,w,h,{allowShared=false}={}){const rec=ctx.named.fin
  const preview=render({...ctx,stores},rec);if(!preview.some((v,i)=>i%4===3&&v))throw Error("Native result is transparent");return {bytes:dst,preview,shared,changes,frames:rec.frames.length,note:rec.note}}
 async function identify(input,digest){if(!(input instanceof Uint8Array))throw Error("Choose a ROM file");const nes=input.length>=16&&equal(input.subarray(0,4),Uint8Array.of(78,69,83,26)),header=nes?0:input.length%1024===512?512:0,r=input.subarray(header),possible=revisions.filter(p=>p[2]===r.length&&(nes===X.profiles[p[0]].nes));if(!possible.length)throw Error("Unsupported ROM size or format");const hash=await digest(r),rev=possible.find(p=>p[3]===hash);if(!rev)throw Error("Unknown or patched ROM. Native tools accept only the pinned clean revisions.");const ctx=build(rev[0],r.slice(),rev[1]);return {...ctx,hash,header,original:input.slice()}}
 function output(ctx,result){const b=ctx.original.slice();b.set(result.bytes,ctx.header);return b}
-return {revisions,ids,decode,encode,decompress,compress,build,render,aliases,replace,identify,output}})(ForgeCore,ForgeCross);
+return {revisions,ids,decode,encode,decompress,compress,build,render,indexedShield,aliases,replace,identify,output}})(ForgeCore,ForgeCross);

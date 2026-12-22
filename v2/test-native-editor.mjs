@@ -51,8 +51,15 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const event=class{constructor(type){this.type=type}};
   let render;
   const rgba=new Uint8ClampedArray(1024);for(let y=1;y<15;y++)for(let x=3;x<13;x++)rgba.set([x%2?248:0,y%2?248:0,248,255],(y*16+x)*4);
+  // Synthetic hardware-indexed shield: unused and duplicate palette entries
+  // must not be reordered by opening it as ordinary RGB artwork.
+  const indexed={w:16,h:16,nes:false,palettes:[[0,0,0,0,0,0,0,0,0,0x000000,0x0000ff,0xffffff,0x10ef31,0x10ef31,0x8439ff,0xc6ff00]],banks:[0,0,0,0],pixels:Array(256).fill(0)};
+  const words=[0,0,0,0,0,0,0,0,0,0x0000,0x7c00,0x7fff,0x1722,0x1722,0x59f0,0x03f8];
+  indexed.palettes[0]=words.map(w=>[w&31,w>>5&31,w>>10&31].reduce((a,v)=>(a<<8)|Math.round(v*255/31),0));
+  const shieldRgba=new Uint8ClampedArray(1024);
+  for(let y=1;y<15;y++)for(let x=3;x<13;x++){const j=y*16+x,v=12+(x+y)%4,c=indexed.palettes[0][v];indexed.pixels[j]=v;shieldRgba.set([c>>16&255,c>>8&255,c&255,255],j*4);}
   const records=["bombs-3","speed-booster","missile","super-missile","mirror-shield"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
-  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&x.id!=="mirror-shield":x.id==="bombs-3"||x.id==="mirror-shield")}),render:()=>rgba,aliases:()=>[]};
+  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&x.id!=="mirror-shield":x.id==="bombs-3"||x.id==="mirror-shield")}),render:(_c,r)=>r?.id==="mirror-shield"?shieldRgba:rgba,indexedShield:(_c,r)=>r?.id==="mirror-shield"?indexed:null,aliases:()=>[]};
   // Image files use the browser decoder in production. Exercise its exact
   // import callback using a synthetic RGBA raster with transparent margins.
   const big=new Uint8ClampedArray(1254*1254*4);
@@ -88,11 +95,18 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
     ok(scroll===$("sprite-editor")&&active===$("editor"),id+" jumps and focuses");
     ok($("target-info").textContent.startsWith("SNES 4bpp")&&E.artwork().rgba.some((v,i)=>i%4===3&&v),id+" actual painted output");
     ok($("editor-context").textContent.includes(id.replace(/-/g," ")),id+" visible context");
+    const expectedRgba=id==="mirror-shield"?shieldRgba:rgba;
+    if(id==="mirror-shield"){
+      ok(JSON.stringify(E.sprite().palettes)===JSON.stringify(indexed.palettes),"native hardware swatches retained in editor");
+      ok(JSON.stringify(E.sprite().pixels)===JSON.stringify(indexed.pixels),"duplicate-color native indices retained in editor");
+      ok(E.artwork().rgba.every((v,i)=>v===shieldRgba[i]),"native editor canvas matches exact pixels");
+      ok($("editor-context").textContent.includes("Native palette slots preserved"),"indexed import status");
+    }
     await $("native-png").fire("click");
-    ok(exported.at(-1)===game+"-"+id+"-1x.png"&&encoded.width===16&&encoded.height===16&&encoded.rgba.every((v,i)=>v===rgba[i]),id+" original PNG");
+    ok(exported.at(-1)===game+"-"+id+"-1x.png"&&encoded.width===16&&encoded.height===16&&encoded.rgba.every((v,i)=>v===expectedRgba[i]),id+" original PNG");
     await $("native-png8").fire("click");
     ok(exported.at(-1)===game+"-"+id+"-8x.png"&&encoded.width===128&&encoded.height===128,id+" scaled PNG");
-    ok(encoded.rgba.every((v,i)=>v===rgba[(Math.floor(Math.floor(i/4)/128/8)*16+Math.floor((Math.floor(i/4)%128)/8))*4+i%4]),id+" exact nearest neighbor");
+    ok(encoded.rgba.every((v,i)=>v===expectedRgba[(Math.floor(Math.floor(i/4)/128/8)*16+Math.floor((Math.floor(i/4)%128)/8))*4+i%4]),id+" exact nearest neighbor");
   }
   const edited=Array.from(E.artwork().rgba);
   $("artist-search").value="hookshot";$("artist-pending").hidden=false;
