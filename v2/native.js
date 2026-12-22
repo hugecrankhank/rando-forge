@@ -80,29 +80,49 @@ else if(game==="alttp"){
  const jp=revision.includes("Japan"),delta=jp?0x40:0,table=jp?0x483fe:0x48404,ofs=0x5469+delta;const pointers=[0x4ff3+delta,0x50d2+delta,0x51b1+delta];
  if(!equal(range(r,table,8),Uint8Array.of(6,24,24,24,45,32,46,9))||u16(r,ofs)!==0x09c0)throw Error("ALttP native item table mismatch");
  for(let p=0x5a;p<=0x5d;p++){const [b,h,l]=pointers.map(a=>r[a+p]),at=lo(b<<16|h<<8|l),d=decompress(r,at,false,1536),key="sheet"+p;if(d.data.length!==1536)throw Error("ALttP graphics sheet size mismatch");stores[key]=d.data;packs[key]={at,length:d.length}}
- for(let i=0;i<76;i++){const g=r[table+i],wide=r[table+76+i],prop=r[table+152+i];if(g>0x38||![0,2].includes(wide)||prop!==255&&(prop>7||prop<1))continue;const row=prop===255?5:prop,shield=i>=0x04&&i<=0x06;const ptr=u16(r,ofs+g*2),high=g===0x23||g>=0x37?0x5d:g===0x0c||g>=0x24?0x5c:0x5b,parts=[];
- // Shield pickups use the equipment palette loaded into OAM row 5,
- // not a static main-sprite palette (which made all shields look alike).
- // The high 3bpp expansion maps indices 1–3 to sword colors and 4–7
- // to the selected shield's four colors. Use the ROM's actual shield
- // row; the clean USA and Japan shield pickups use only indices 4–7.
- // Expand SNES words the same way as the sprite editor, so PNG and
- // editor export agree even at full intensity.
- const p=shield?[0,...Array.from({length:3},(_,j)=>C.fromWord(u16(r,0xdd630+j*2))),...Array.from({length:4},(_,j)=>C.fromWord(u16(r,0xdd648+(i-0x04)*8+j*2)))]:[0,...Array.from({length:7},(_,j)=>rgb15(u16(r,0xdd218+(row-1)*30+16+j*2)))];
- for(let y=0;y<2;y++)for(let x=0;x<(wide===2?2:1);x++){const a=ptr+y*0x180+x*24,k="sheet"+(a<1536?0x5a:high),at=a%1536;if(a>=3072||at+24>1536)throw Error("ALttP pickup tile outside sheet");parts.push(part(at,wide===2?x*8:4,y*8,p,"Snes3",false,false,k))}
- add(i,item(i,[parts],shield?"Native shield equipment palette from this ROM. Extraction only.":[1,2,4].includes(prop)?"Native pickup graphics, 3bpp high palette. Shared sheets must recompress within their original span.":"Representative palette; animated/equipment palette not fully mapped. Extraction only.",!shield&&[1,2,4].includes(prop)))}
+ // The receipt renderer draws the high half (indices 9–15) of its OAM
+ // palette row. Rows 1–4 come from the main sprite palette, row 5 is
+ // equipment-dependent, and the crystal award loads environment row 4.
+ const readColors=(at,n)=>Array.from({length:n},(_,j)=>C.fromWord(u16(r,at+j*2)));
+ const mainPalette=row=>[0,...readColors(0xdd218+(row-1)*30+16,7)];
+ const gearPalette=(sword,shield)=>[0,...readColors(0xdd630+sword*6,3),...readColors(0xdd648+shield*8,4)];
+ const crystalPalette=()=>[0,...readColors(0xdd446+4*14,7)];
+ for(let i=0;i<76;i++){
+  const g=r[table+i],wide=r[table+76+i],prop=r[table+152+i];
+  if(g>0x38||![0,2].includes(wide)||prop!==255&&(prop>7||prop<1))continue;
+  const sword=i<=3||i===0x49,shield=i>=4&&i<=6,crystal=i===0x20;
+  // In clean ROMs sword pixels use indices 1–3 plus the outline at 5,
+  // which is identical for all three shield levels. Shield pickups use
+  // 4–7 only. The first unrelated gear row fills unused swatches.
+  let palette,kind,note,writable=false;
+  if(sword){palette=gearPalette(i===0x49?0:i,0);kind="sword";note="Native sword equipment palette from this ROM. Extraction only.";}
+  else if(shield){palette=gearPalette(0,i-4);kind="shield";note="Native shield equipment palette from this ROM. Extraction only.";}
+  else if(crystal){palette=crystalPalette();kind="crystal";note="Native crystal award palette (dungeon sprite environment row 4). Extraction only.";}
+  else if(prop>=1&&prop<=4){palette=mainPalette(prop);kind="static";writable=[1,2,4].includes(prop);note="Native pickup palette, high 3bpp graphics. Shared sheets must recompress within their original span.";}
+  else continue; // Never present an unmapped state-dependent row as native.
+  const ptr=u16(r,ofs+g*2),high=g===0x23||g>=0x37?0x5d:g===0x0c||g>=0x24?0x5c:0x5b,parts=[];
+  for(let y=0;y<2;y++)for(let x=0;x<(wide===2?2:1);x++){const a=ptr+y*0x180+x*24,k="sheet"+(a<1536?0x5a:high),at=a%1536;if(a>=3072||at+24>1536)throw Error("ALttP pickup tile outside sheet");parts.push(part(at,wide===2?x*8:4,y*8,palette,"Snes3",false,false,k))}
+  const frames=[parts];
+  // The Master Sword's receive animation flashes through rows 5, 1, 4.
+  // Default to the native equipped palette; expose the two flash choices
+  // without treating their colors as separate inventory items.
+  if(i===1&&prop===255){
+   for(const row of [1,4])frames.push(parts.map(t=>({...t,pal:mainPalette(row)})));
+   add(i,{...item(i,frames,note+" Pickup flash palettes are optional.",false),paletteKind:kind,poses:["native","flash-row-1","flash-row-4"],paletteVariants:true});
+  }else add(i,{...item(i,frames,note,writable),paletteKind:kind});
+ }
 }
 else throw Error("Unsupported game");
 const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);return {game,revision,stores,packs,entries,named,enemies}}
-// For native shield editing, retain the decoded hardware color indices.
+// For native ALttP item editing, retain the decoded hardware color indices.
 // The ROM stores 3bpp graphics, expanded in-game to the high 4bpp half.
 // Unused editor swatches remain zero; index 0 is always transparent.
-function indexedShield(ctx,rec,frame=0){
- if(ctx.game!=="alttp"||!["fighter-shield","fire-shield","mirror-shield"].includes(rec.id))return null;
+function indexedAlttp(ctx,rec,frame=0){
+ if(ctx.game!=="alttp"||!rec.paletteKind)return null;
  const parts=rec.frames[frame],pal=parts[0].pal,pixels=Array(256).fill(0),palette=Array(16).fill(0);
  for(let i=1;i<=7;i++)palette[i+8]=pal[i];
  for(const t of parts){
-  if(t.format!=="Snes3"||!equal(t.pal,pal))throw Error("Unexpected native shield palette layout");
+  if(t.format!=="Snes3"||!equal(t.pal,pal))throw Error("Unexpected native ALttP item palette layout");
   const ix=decode(ctx.stores[t.store],t.at,t.format);
   for(let y=0;y<8;y++)for(let x=0;x<8;x++){
    const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;
@@ -111,6 +131,7 @@ function indexedShield(ctx,rec,frame=0){
  }
  return {w:16,h:16,nes:false,palettes:[palette],banks:[0,0,0,0],pixels};
 }
+const indexedShield=(ctx,rec,frame=0)=>rec.paletteKind==="shield"?indexedAlttp(ctx,rec,frame):null;
 function render(ctx,rec,frame=0){const rgba=new Uint8ClampedArray(1024);for(const t of rec.frames[frame]){const ix=decode(ctx.stores[t.store],t.at,t.format);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;if(v&&xx>=0&&xx<16&&yy>=0&&yy<16)rgba.set([...C.rgb(t.pal[v]),255],(yy*16+xx)*4)}}return rgba}
 function aliases(ctx,rec){const keys=new Set(rec.frames.flat().map(t=>t.store+":"+t.at));return [...ctx.entries].filter(([n,x])=>n!==rec.number&&x.frames.flat().some(t=>keys.has(t.store+":"+t.at))).map(([n])=>Object.keys(ids[ctx.game]).find(k=>ids[ctx.game][k]===n)||"native #"+n.toString(16))}
 function fit(rgba,w,h,parts){if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>64||h>64||rgba.length!==w*h*4)throw Error("Invalid replacement artwork");let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>=128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}if(r<l)throw Error("Replacement is transparent");const minX=Math.max(0,Math.min(...parts.map(p=>p.x))),maxX=Math.min(16,Math.max(...parts.map(p=>p.x+8))),minY=Math.max(0,Math.min(...parts.map(p=>p.y))),maxY=Math.min(16,Math.max(...parts.map(p=>p.y+8)));const sw=r-l+1,sh=b-t+1,z=Math.min(1,(maxX-minX)/sw,(maxY-minY)/sh),dw=Math.max(1,Math.floor(sw*z)),dh=Math.max(1,Math.floor(sh*z)),ox=minX+Math.floor((maxX-minX-dw)/2),oy=minY+Math.floor((maxY-minY-dh)/2),out=new Uint8ClampedArray(1024);for(let y=0;y<dh;y++)for(let x=0;x<dw;x++){const a=((t+Math.min(sh-1,Math.floor(y*sh/dh)))*w+l+Math.min(sw-1,Math.floor(x*sw/dw)))*4;out.set(rgba.subarray(a,a+4),((oy+y)*16+ox+x)*4)}return out}
@@ -124,4 +145,4 @@ function replace(ctx,id,rgba,w,h,{allowShared=false}={}){const rec=ctx.named.fin
  const preview=render({...ctx,stores},rec);if(!preview.some((v,i)=>i%4===3&&v))throw Error("Native result is transparent");return {bytes:dst,preview,shared,changes,frames:rec.frames.length,note:rec.note}}
 async function identify(input,digest){if(!(input instanceof Uint8Array))throw Error("Choose a ROM file");const nes=input.length>=16&&equal(input.subarray(0,4),Uint8Array.of(78,69,83,26)),header=nes?0:input.length%1024===512?512:0,r=input.subarray(header),possible=revisions.filter(p=>p[2]===r.length&&(nes===X.profiles[p[0]].nes));if(!possible.length)throw Error("Unsupported ROM size or format");const hash=await digest(r),rev=possible.find(p=>p[3]===hash);if(!rev)throw Error("Unknown or patched ROM. Native tools accept only the pinned clean revisions.");const ctx=build(rev[0],r.slice(),rev[1]);return {...ctx,hash,header,original:input.slice()}}
 function output(ctx,result){const b=ctx.original.slice();b.set(result.bytes,ctx.header);return b}
-return {revisions,ids,decode,encode,decompress,compress,build,render,indexedShield,aliases,replace,identify,output}})(ForgeCore,ForgeCross);
+return {revisions,ids,decode,encode,decompress,compress,build,render,indexedShield,indexedAlttp,aliases,replace,identify,output}})(ForgeCore,ForgeCross);

@@ -58,8 +58,10 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   indexed.palettes[0]=words.map(w=>[w&31,w>>5&31,w>>10&31].reduce((a,v)=>(a<<8)|Math.round(v*255/31),0));
   const shieldRgba=new Uint8ClampedArray(1024);
   for(let y=1;y<15;y++)for(let x=3;x<13;x++){const j=y*16+x,v=12+(x+y)%4,c=indexed.palettes[0][v];indexed.pixels[j]=v;shieldRgba.set([c>>16&255,c>>8&255,c&255,255],j*4);}
-  const records=["bombs-3","speed-booster","missile","super-missile","mirror-shield"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
-  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&x.id!=="mirror-shield":x.id==="bombs-3"||x.id==="mirror-shield")}),render:(_c,r)=>r?.id==="mirror-shield"?shieldRgba:rgba,indexedShield:(_c,r)=>r?.id==="mirror-shield"?indexed:null,aliases:()=>[]};
+  const records=["bombs-3","speed-booster","missile","super-missile","mirror-shield","tempered-sword","golden-sword","hookshot","master-sword"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
+  const indexedIds=new Set(["mirror-shield","tempered-sword","golden-sword","hookshot","master-sword"]);
+  Object.assign(records.find(r=>r.id==="master-sword"),{paletteVariants:true,poses:["native","flash-row-1","flash-row-4"]});
+  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&!indexedIds.has(x.id):x.id==="bombs-3"||indexedIds.has(x.id))}),render:(_c,r)=>indexedIds.has(r?.id)?shieldRgba:rgba,indexedAlttp:(_c,r)=>indexedIds.has(r?.id)?indexed:null,aliases:()=>[]};
   // Image files use the browser decoder in production. Exercise its exact
   // import callback using a synthetic RGBA raster with transparent margins.
   const big=new Uint8ClampedArray(1254*1254*4);
@@ -83,7 +85,7 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const file={name:"fixture.sfc",size:1,arrayBuffer:async()=>new ArrayBuffer(1)};
   $("native-src-rom").files=[file];await $("native-src-rom").fire("change");
   ok(!$("native-open").disabled,"source ROM opens");
-  for(const id of ["speed-booster","missile","super-missile","mirror-shield","bombs-3"]){
+  for(const id of ["speed-booster","missile","super-missile","mirror-shield","tempered-sword","golden-sword","hookshot","master-sword","bombs-3"]){
     if(id==="mirror-shield"){game="alttp";await $("native-src-rom").fire("change")}
     $("native-src-item").value=id;await $("native-src-item").fire("change");
     $("target").value="z1";$("frame").value="8x8";$("fit").value="fit";$("alpha").value=0;$("multi").checked=true;
@@ -95,8 +97,8 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
     ok(scroll===$("sprite-editor")&&active===$("editor"),id+" jumps and focuses");
     ok($("target-info").textContent.startsWith("SNES 4bpp")&&E.artwork().rgba.some((v,i)=>i%4===3&&v),id+" actual painted output");
     ok($("editor-context").textContent.includes(id.replace(/-/g," ")),id+" visible context");
-    const expectedRgba=id==="mirror-shield"?shieldRgba:rgba;
-    if(id==="mirror-shield"){
+    const expectedRgba=indexedIds.has(id)?shieldRgba:rgba;
+    if(indexedIds.has(id)){
       ok(JSON.stringify(E.sprite().palettes)===JSON.stringify(indexed.palettes),"native hardware swatches retained in editor");
       ok(JSON.stringify(E.sprite().pixels)===JSON.stringify(indexed.pixels),"duplicate-color native indices retained in editor");
       ok(E.artwork().rgba.every((v,i)=>v===shieldRgba[i]),"native editor canvas matches exact pixels");
@@ -107,6 +109,11 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
     await $("native-png8").fire("click");
     ok(exported.at(-1)===game+"-"+id+"-8x.png"&&encoded.width===128&&encoded.height===128,id+" scaled PNG");
     ok(encoded.rgba.every((v,i)=>v===expectedRgba[(Math.floor(Math.floor(i/4)/128/8)*16+Math.floor((Math.floor(i/4)%128)/8))*4+i%4]),id+" exact nearest neighbor");
+    if(id==="master-sword"){
+      ok(!$("native-pose-label").hidden&&$("native-pose").children.length===3&&$("native-pose").value==="0","native sword palette is default");
+      $("native-pose").value="2";await $("native-pose").fire("change");await $("native-png").fire("click");
+      ok(exported.at(-1)==="alttp-master-sword-flash-row-4-1x.png","alternate sword flash gets distinct PNG name");
+    }
   }
   const edited=Array.from(E.artwork().rgba);
   $("artist-search").value="hookshot";$("artist-pending").hidden=false;

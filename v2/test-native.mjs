@@ -41,6 +41,40 @@ for(const [,rev,base] of fixtures.filter(x=>x[0]==="alttp")){
  }
  ok(same(r,before),rev+" shield palette read leaves ROM unchanged");
 }
+// The whole ALTTP item catalog must retain native palette indices,
+// including identical tile graphics that select different equipment rows.
+for(const [,rev,base] of fixtures.filter(x=>x[0]==="alttp")){
+ const r=base.slice(),table=rev.includes("Japan")?0x483fe:0x48404;
+ const bytes=(at,words)=>words.forEach((w,j)=>w16(r,at+j*2,w));
+ const main=Array.from({length:4},(_,i)=>Array.from({length:7},(_,j)=>(i+1)*0x421+j*0x81));
+ main.forEach((p,i)=>bytes(0xdd218+i*30+16,p));
+ const swords=[[0x0001,0x001f,0x000f],[0x03e0,0x0200,0x0210],[0x7c00,0x4000,0x7c1f],[0x7fff,0x03ff,0x7fe0]];
+ const shields=[[0x001f,0x0421,0x03e0,0x1111],[0x2222,0x0421,0x3333,0x4444],[0x5555,0x0421,0x6666,0x7777]];
+ const crystal=[0x1020,0x1021,0x1022,0x1023,0x1024,0x1025,0x1026];
+ bytes(0xdd630,swords.flat());bytes(0xdd648,shields.flat());bytes(0xdd446+4*14,crystal);
+ r[table+152]=5;r[table+153]=255;
+ for(const n of [2,3,4,5,6,0x49])r[table+152+n]=5;
+ r[table+152+0x20]=6;
+ for(const [i,prop] of [[7,1],[8,2],[0x1d,4]])r[table+152+i]=prop;
+ const before=r.slice(),ctx=N.build("alttp",r,rev);
+ ok(ctx.named.length===65,rev+" all items retain native catalog coverage");
+ for(const rec of ctx.named){
+  const n=rec.number,row=r[table+152+n];
+  let words=rec.paletteKind==="sword"?[...swords[n===0x49?0:n],...shields[0]]:rec.paletteKind==="shield"?[...swords[0],...shields[n-4]]:rec.paletteKind==="crystal"?crystal:main[row-1];
+  ok(!!words,rev+" "+rec.id+" has mapped native palette source");
+  const paletteFrames=n===1?[words,main[0],main[3]]:[words];
+  ok(rec.frames.length===paletteFrames.length,rev+" "+rec.id+" correct palette frame count");
+  for(const [f,expected] of paletteFrames.entries()){
+   const sprite=N.indexedAlttp(ctx,rec,f),rgba=N.render(ctx,rec,f);
+   ok(C.check(sprite),rev+" "+rec.id+" editable hardware-indexed frame");
+   ok(same(sprite.palettes[0].slice(9).map(C.word),expected),rev+" "+rec.id+" exact palette words");
+   ok(sprite.pixels.every((v,j)=>{const a=rgba.slice(j*4,j*4+4);return v?same(a,[...C.rgb(sprite.palettes[0][v]),255]):same(a,[0,0,0,0])}),rev+" "+rec.id+" editor and PNG pixel equality");
+  }
+ }
+ const tempered=ctx.named.find(r=>r.id==="tempered-sword"),golden=ctx.named.find(r=>r.id==="golden-sword");
+ ok(!same(tempered.frames[0][0].pal,golden.frames[0][0].pal),rev+" distinct tempered/golden palette");
+ ok(same(r,before),rev+" all native palette reads leave ROM unchanged");
+}
 // Use two asymmetric tiles and different palette rows to catch layout and color regressions.
 const enemyRom=fixtures[0][2].slice(),enemyChr=16+53595,enemyPal=16+0x19300+19;
 enemyRom[0x6e14+8]=0x1b;enemyRom[0x6e14+10]=0x21;
