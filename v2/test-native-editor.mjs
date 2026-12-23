@@ -61,7 +61,7 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
   const records=["bombs-3","speed-booster","missile","super-missile","mirror-shield","tempered-sword","golden-sword","hookshot","master-sword"].map(id=>({id,writable:false,note:"fixture"}));let game="sm";
   const indexedIds=new Set(["mirror-shield","tempered-sword","golden-sword","hookshot","master-sword"]);
   Object.assign(records.find(r=>r.id==="master-sword"),{paletteVariants:true,poses:["native","flash-row-1","flash-row-4"]});
-  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&!indexedIds.has(x.id):x.id==="bombs-3"||indexedIds.has(x.id))}),render:(_c,r)=>indexedIds.has(r?.id)?shieldRgba:rgba,indexedNative:(_c,r)=>indexedIds.has(r?.id)?indexed:(()=>{const p=game==="z2"?[0,0x001fb2,0xffffff,0x000000]:[0,...Array.from({length:15},(_,i)=>i===0?0xffffff:0x0000ff)];const pixels=Array.from({length:256},(_,i)=>rgba[i*4+3]?1:0);return {w:16,h:16,nes:game==="z2",palettes:[p],banks:[0,0,0,0],pixels}})(),aliases:()=>[]};
+  const N={identify:async()=>({game,revision:game==="sm"?"Super Metroid Japan/USA":game==="z2"?"Zelda II USA":"ALttP Japan",hash:"a".repeat(64),inventory:game==="alttp"?[{id:"hookshot",display:"inventory",writable:false,note:"Native inventory",poses:undefined}]:[],named:game==="z2"?Array.from({length:18},(_,i)=>({id:"fixture-"+i,writable:false,note:"fixture"})):records.filter(x=>game==="sm"?x.id!=="bombs-3"&&!indexedIds.has(x.id):x.id==="bombs-3"||indexedIds.has(x.id))}),render:(_c,r)=>indexedIds.has(r?.id)?shieldRgba:rgba,indexedNative:(_c,r)=>indexedIds.has(r?.id)?indexed:(()=>{const p=game==="z2"?[0,0x001fb2,0xffffff,0x000000]:[0,...Array.from({length:15},(_,i)=>i===0?0xffffff:0x0000ff)];const pixels=Array.from({length:256},(_,i)=>rgba[i*4+3]?1:0);return {w:16,h:16,nes:game==="z2",palettes:[p],banks:[0,0,0,0],pixels}})(),aliases:()=>[]};
   // Image files use the browser decoder in production. Exercise its exact
   // import callback using a synthetic RGBA raster with transparent margins.
   const big=new Uint8ClampedArray(1254*1254*4);
@@ -115,6 +115,18 @@ async function regression(core,cross,selection,app,native,html,workspace,frames)
       ok(exported.at(-1)==="alttp-master-sword-flash-row-4-1x.png","alternate sword flash gets distinct PNG name");
     }
   }
+  await $("mode-extract").fire("click");
+  $("native-src-item").value="hookshot";await $("native-src-item").fire("change");
+  ok(!$("native-source-view-label").hidden,"ALTTP offers distinct artwork views");
+  $("native-source-view").value="inventory";await $("native-source-view").fire("change");
+  ok($("native-src-item").value==="hookshot"&&$("native-src-item").children.length===1,"inventory view preserves matching item");
+  ok($("native-extract-all").textContent.includes("inventory"),"separate inventory bulk export");
+  await $("native-open").fire("click");ok($("display").value==="inventory"&&$("item").value==="hookshot","inventory opens with matching display and item ID");
+  await $("native-png").fire("click");ok(exported.at(-1)==="alttp-hookshot-inventory-1x.png","inventory PNG distinct filename");
+  await $("mode-extract").fire("click");$("native-source-view").value="pickup";await $("native-source-view").fire("change");
+  ok($("native-src-item").value==="hookshot","return to native pickup with selection");
+  await $("native-open").fire("click");ok($("display").value==="pickup","pickup view remains unchanged");
+  $("native-src-item").value="bombs-3";await $("native-src-item").fire("change");await $("native-open").fire("click");
   const edited=Array.from(E.artwork().rgba);
   $("artist-search").value="hookshot";$("artist-pending").hidden=false;
   await $("editor-back-artist").fire("click");

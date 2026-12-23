@@ -19,9 +19,9 @@ sm:Object.fromEntries(["energy-tank","missile","super-missile","power-bomb","bom
 // Both preview and indexed editor use one NES display palette. The cartridge supplies hardware color codes.
 const nesRGB=C.NES;
 // Game addresses follow the Rando Hub ROM sprite readers and ALttP native pickup tables.
-const stride=f=>f==="Nes2"?16:f==="Snes3"?24:32,lo=a=>{if((a&65535)<32768)throw Error("Invalid LoROM address");return ((a>>16&127)<<15)+(a&32767)},range=(b,a,n)=>{if(!Number.isInteger(a)||a<0||a+n>b.length)throw Error("ROM graphics range out of bounds");return b.subarray(a,a+n)},u16=(b,a)=>{range(b,a,2);return b[a]|b[a+1]<<8},equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
-function decode(b,at,format){const n=format==="Nes2"?2:format==="Snes3"?3:4;range(b,at,stride(format));return Array.from({length:64},(_,i)=>{const x=i%8,y=i>>3;let v=0;for(let p=0;p<n;p++){const pos=format==="Nes2"?p*8+y:format==="Snes3"&&p===2?16+y:(p>>1)*16+y*2+(p&1);v|=((b[at+pos]>>(7-x))&1)<<p}return v})}
-function encode(ix,f){const n=f==="Nes2"?2:f==="Snes3"?3:4,b=new Uint8Array(stride(f));if(ix.length!==64||ix.some(v=>!Number.isInteger(v)||v<0||v>=1<<n))throw Error("Invalid tile indices");for(let i=0;i<64;i++)for(let p=0;p<n;p++)if(ix[i]>>p&1){const y=i>>3,pos=f==="Nes2"?p*8+y:f==="Snes3"&&p===2?16+y:(p>>1)*16+y*2+(p&1);b[pos]|=128>>(i%8)}return b}
+const stride=f=>f==="Nes2"||f==="Snes2"?16:f==="Snes3"?24:32,lo=a=>{if((a&65535)<32768)throw Error("Invalid LoROM address");return ((a>>16&127)<<15)+(a&32767)},range=(b,a,n)=>{if(!Number.isInteger(a)||a<0||a+n>b.length)throw Error("ROM graphics range out of bounds");return b.subarray(a,a+n)},u16=(b,a)=>{range(b,a,2);return b[a]|b[a+1]<<8},equal=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+function decode(b,at,format){const n=format==="Nes2"||format==="Snes2"?2:format==="Snes3"?3:4;range(b,at,stride(format));return Array.from({length:64},(_,i)=>{const x=i%8,y=i>>3;let v=0;for(let p=0;p<n;p++){const pos=format==="Nes2"?p*8+y:format==="Snes3"&&p===2?16+y:(p>>1)*16+y*2+(p&1);v|=((b[at+pos]>>(7-x))&1)<<p}return v})}
+function encode(ix,f){const n=f==="Nes2"||f==="Snes2"?2:f==="Snes3"?3:4,b=new Uint8Array(stride(f));if(ix.length!==64||ix.some(v=>!Number.isInteger(v)||v<0||v>=1<<n))throw Error("Invalid tile indices");for(let i=0;i<64;i++)for(let p=0;p<n;p++)if(ix[i]>>p&1){const y=i>>3,pos=f==="Nes2"?p*8+y:f==="Snes3"&&p===2?16+y:(p>>1)*16+y*2+(p&1);b[pos]|=128>>(i%8)}return b}
 function decompress(b,start,sm=false,limit=65536){let p=start,out=[];const read=()=>{if(p>=b.length)throw Error("Truncated compressed graphics");return b[p++]};for(let guard=0;guard<65536;guard++){const c=read();if(c===255)return {data:Uint8Array.from(out),length:p-start};let op=c>>5,n=(c&31)+1;if(op===7){op=(c>>2)&7;n=(((c&3)<<8)|read())+1}if(out.length+n>limit)throw Error("Graphics decompression limit exceeded");if(op===0){for(let i=0;i<n;i++)out.push(read())}else if(op===1){const v=read();for(let i=0;i<n;i++)out.push(v)}else if(op===2){const v=read(),w=read();for(let i=0;i<n;i++)out.push(i&1?w:v)}else if(op===3){const v=read();for(let i=0;i<n;i++)out.push(v+i&255)}else if(op===4||sm&&op>=5){const a=op>=6?out.length-read():read()|read()<<8;if(a<0||a>=out.length)throw Error("Invalid compressed graphics backreference");const invert=sm&&(op&1)?255:0;for(let i=0;i<n;i++){if(a+i>=out.length)throw Error("Invalid backreference");out.push(out[a+i]^invert)}}else throw Error("Unknown compression command")}throw Error("No graphics stream terminator")}
 function compress(data){const n=data.length,best=new Int32Array(n+1),choices=Array(n);for(let i=n-1;i>=0;i--){let cost=Infinity,chosen;const max=Math.min(1024,n-i),test=(op,len,arg,extra)=>{for(let k=1;k<=len;k++){const v=(k<=32?1:2)+(op===0?k:extra)+best[i+k];if(v<cost){cost=v;chosen={op,k,arg}}}};test(0,max,0,0);let run=1;while(run<max&&data[i+run]===data[i])run++;test(1,run,data[i],1);if(max>=2){let k=2;while(k<max&&data[i+k]===data[i+(k&1)])k++;test(2,k,data[i]|data[i+1]<<8,2)}run=1;while(run<max&&data[i+run]===((data[i]+run)&255))run++;test(3,run,data[i],1);let len=0,at=0;for(let a=0;a<i;a++){if(data[a]!==data[i])continue;let k=1;while(k<max&&data[a+k]===data[i+k])k++;if(k>len){len=k;at=a;if(k===max)break}}if(len)test(4,len,at,2);best[i]=cost;choices[i]=chosen}const out=[];for(let i=0;i<n;){const {op,k,arg}=choices[i],len=k-1;if(k<=32)out.push(op<<5|len);else out.push(0xe0|op<<2|len>>8,len&255);if(op===0)for(let j=0;j<k;j++)out.push(data[i+j]);else{out.push(arg&255);if(op===2||op===4)out.push(arg>>8)}i+=k}out.push(255);return Uint8Array.from(out)}
 const part=(at,x,y,pal,format="Nes2",fx=false,fy=false,store="rom")=>({at,x,y,pal,format,fx,fy,store});
@@ -229,7 +229,66 @@ else if(game==="alttp"){
  }
 }
 else throw Error("Unsupported game");
-const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);return {game,revision,stores,packs,entries,named,enemies}}
+const named=Object.entries(ids[game]).flatMap(([id,n])=>entries.has(n)?[{id,...entries.get(n)}]:[]);
+ const ctx={game,revision,stores,packs,entries,named,enemies};
+ if(game==="alttp"){try{ctx.inventory=buildAlttpInventory(ctx);}catch(e){ctx.inventory=[];ctx.inventoryError=e.message;}}
+ return ctx;
+}
+// ALTTP BG3 pause-menu tile descriptors (4 native words per icon). Offsets
+// are the Japanese table addresses; the USA revision is 0x20 bytes earlier.
+// The menu is not the OBJ receipt renderer. These are independent graphics.
+const menuIconOffsets={
+ bow:[0x6f659,0x6f651,0x6f669],"blue-boomerang":0x6f679,"red-boomerang":0x6f681,
+ hookshot:0x6f691,"bombs-3":0x6f6a1,mushroom:0x6f6b1,"magic-powder":0x6f6b9,
+ "fire-rod":0x6f6c9,"ice-rod":0x6f6d9,bombos:0x6f6e9,ether:0x6f6f9,quake:0x6f709,
+ lamp:0x6f719,hammer:0x6f729,shovel:0x6f739,flute:0x6f741,"bug-net":0x6f759,book:0x6f769,
+ bottle:0x6f781,"red-potion":0x6f789,"green-potion":0x6f791,"blue-potion":0x6f799,
+ fairy:0x6f7a1,bee:0x6f7a9,"good-bee":0x6f7b1,"cane-of-somaria":0x6f7c1,
+ "cane-of-byrna":0x6f7d1,"magic-cape":0x6f7e1,mirror:0x6f7f9,
+ "power-glove":0x6f811,"titans-mitt":0x6f819,boots:0x6f829,flippers:0x6f839,"moon-pearl":0x6f849,
+ "fighter-sword":0x6f861,"master-sword":0x6f869,"tempered-sword":0x6f871,"golden-sword":0x6f879,
+ "fighter-shield":0x6f889,"fire-shield":0x6f891,"mirror-shield":0x6f899,
+ "green-mail":0x6f8a1,"blue-mail":0x6f8a9,"red-mail":0x6f8b1,map:0x6f8d1,compass:0x6f8d9
+};
+function buildAlttpInventory(ctx){
+ const r=ctx.stores.rom,jp=ctx.revision.includes("Japan"),delta=jp?0x40:0,pointers=[0x4ff3+delta,0x50d2+delta,0x51b1+delta];
+ const shift=jp?0:0x20,base=0x6f649-shift;
+ if(!equal(range(r,base,8),Uint8Array.of(0xf5,0x20,0xf5,0x20,0xf5,0x20,0xf5,0x20)))throw Error("Native ALTTP inventory tile table mismatch");
+ // BG3 menu sheets are loaded as 2bpp sets: $000–07f, $080–0ff,
+ // and $100–17f. The 4-color rows are the ROM's HUD palette table.
+ const menuStores={};
+ for(const [page,sheet] of [0x6a,0x6b,0x69].entries()){
+  const [b,h,l]=pointers.map(a=>r[a+sheet]),at=lo(b<<16|h<<8|l),d=decompress(r,at,false,2048);
+  if(d.data.length!==2048)throw Error("Native ALTTP inventory graphics sheet size mismatch");
+  menuStores["menu"+page]=d.data;
+ }
+ const pals=Array.from({length:8},(_,row)=>Array.from({length:4},(_,i)=>C.fromWord(u16(r,0xdd660+row*8+i*2))));
+ const records=Object.entries(menuIconOffsets).map(([id,offset])=>{
+  const offsets=Array.isArray(offset)?offset:[offset],frames=offsets.map(a=>Array.from({length:4},(_,i)=>{
+   const word=u16(r,a-shift+i*2),tile=word&1023,row=word>>10&7,page=tile>>7;
+   if(page>2)throw Error("Native ALTTP menu tile outside graphics sheets");
+   return {...part((tile&127)*16,(i&1)*8,(i>>1)*8,pals[row],"Snes2",!!(word&0x4000),!!(word&0x8000),"menu"+page),word,row};
+  }));
+  return {id,number:ids.alttp[id],frames,display:"inventory",writable:false,
+   note:"Native pause-menu BG3 graphics and HUD palette; backdrop index 3 removed. Extraction and editor only.",menuOffsets:offsets.map(a=>a-shift),
+   ...(id==="bow"?{poses:["with-arrows","without-arrows","silver-arrows"],paletteVariants:true}:{})};
+ });
+ Object.assign(ctx.stores,menuStores);return records;
+}
+// BG3 index zero is hardware-transparent, index three is the menu's
+// black backing tile, not part of the item. Keep indices 1/2 in their
+// original slots for a single row; remap mixed rows losslessly.
+function indexedInventory(ctx,rec,frame=0){
+ const parts=rec.frames[frame],rows=[...new Set(parts.map(t=>t.row))],palette=Array(16).fill(0),pixels=Array(256).fill(0),mixed=rows.length>1;
+ for(const [j,row] of rows.entries()){
+  const t=parts.find(p=>p.row===row);
+  palette[j*2+1]=t.pal[1];palette[j*2+2]=t.pal[2];
+ }
+ for(const t of parts){const ix=decode(ctx.stores[t.store],t.at,"Snes2"),j=rows.indexOf(t.row);
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)];if(v===1||v===2)pixels[(t.y+y)*16+t.x+x]=j*2+v;}
+ }
+ return {w:16,h:16,nes:false,palettes:[palette],banks:[0,0,0,0],pixels,nativeLayout:mixed?"combined":"slots"};
+}
 // For native ALttP item editing, retain the decoded hardware color indices.
 // The ROM stores 3bpp graphics, expanded in-game to the high 4bpp half.
 // Unused editor swatches remain zero; index 0 is always transparent.
@@ -252,7 +311,7 @@ function indexedAlttp(ctx,rec,frame=0){
 // combined losslessly if at most 15 opaque colors occur. NES allows four
 // 3-color tile banks; mixed palettes within a tile must also fit exactly.
 function indexedNative(ctx,rec,frame=0){
- if(ctx.game==="alttp")return indexedAlttp(ctx,rec,frame);
+ if(ctx.game==="alttp")return rec.display==="inventory"?indexedInventory(ctx,rec,frame):indexedAlttp(ctx,rec,frame);
  const parts=rec.frames[frame],nes=ctx.game!=="sm",limit=nes?4:16,format=nes?"Nes2":"Snes4";
  if(!parts?.length||parts.some(t=>t.format!==format||t.pal.length!==limit))return null;
  const cells=Array(256).fill(null);
@@ -288,7 +347,7 @@ function indexedNative(ctx,rec,frame=0){
  return C.check(out)?out:null;
 }
 const indexedShield=(ctx,rec,frame=0)=>rec.paletteKind==="shield"?indexedAlttp(ctx,rec,frame):null;
-function render(ctx,rec,frame=0){const rgba=new Uint8ClampedArray(1024);for(const t of rec.frames[frame]){const ix=decode(ctx.stores[t.store],t.at,t.format);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;if(v&&xx>=0&&xx<16&&yy>=0&&yy<16)rgba.set([...C.rgb(t.pal[v]),255],(yy*16+xx)*4)}}return rgba}
+function render(ctx,rec,frame=0){const rgba=new Uint8ClampedArray(1024);if(rec.display==="inventory"){const s=indexedInventory(ctx,rec,frame);for(let i=0;i<256;i++)if(s.pixels[i])rgba.set([...C.rgb(s.palettes[0][s.pixels[i]]),255],i*4);return rgba;}for(const t of rec.frames[frame]){const ix=decode(ctx.stores[t.store],t.at,t.format);for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=ix[(t.fy?7-y:y)*8+(t.fx?7-x:x)],xx=t.x+x,yy=t.y+y;if(v&&xx>=0&&xx<16&&yy>=0&&yy<16)rgba.set([...C.rgb(t.pal[v]),255],(yy*16+xx)*4)}}return rgba}
 function aliases(ctx,rec){const keys=new Set(rec.frames.flat().map(t=>t.store+":"+t.at));return [...ctx.entries].filter(([n,x])=>n!==rec.number&&x.frames.flat().some(t=>keys.has(t.store+":"+t.at))).map(([n])=>Object.keys(ids[ctx.game]).find(k=>ids[ctx.game][k]===n)||"native #"+n.toString(16))}
 function fit(rgba,w,h,parts){if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>64||h>64||rgba.length!==w*h*4)throw Error("Invalid replacement artwork");let l=w,r=-1,t=h,b=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(rgba[(y*w+x)*4+3]>=128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}if(r<l)throw Error("Replacement is transparent");const minX=Math.max(0,Math.min(...parts.map(p=>p.x))),maxX=Math.min(16,Math.max(...parts.map(p=>p.x+8))),minY=Math.max(0,Math.min(...parts.map(p=>p.y))),maxY=Math.min(16,Math.max(...parts.map(p=>p.y+8)));const sw=r-l+1,sh=b-t+1,z=Math.min(1,(maxX-minX)/sw,(maxY-minY)/sh),dw=Math.max(1,Math.floor(sw*z)),dh=Math.max(1,Math.floor(sh*z)),ox=minX+Math.floor((maxX-minX-dw)/2),oy=minY+Math.floor((maxY-minY-dh)/2),out=new Uint8ClampedArray(1024);for(let y=0;y<dh;y++)for(let x=0;x<dw;x++){const a=((t+Math.min(sh-1,Math.floor(y*sh/dh)))*w+l+Math.min(sw-1,Math.floor(x*sw/dw)))*4;out.set(rgba.subarray(a,a+4),((oy+y)*16+ox+x)*4)}return out}
 function checksum(rom){const at=0x7fdc;rom.set([255,255,0,0],at);let sum=0,split=rom.length===0x300000?0x200000:rom.length;for(let i=0;i<rom.length;i++)sum=(sum+rom[i]*(i>=split?2:1))&65535;rom.set([(sum^65535)&255,(sum^65535)>>8,sum&255,sum>>8],at)}
@@ -301,4 +360,5 @@ function replace(ctx,id,rgba,w,h,{allowShared=false}={}){const rec=ctx.named.fin
  const preview=render({...ctx,stores},rec);if(!preview.some((v,i)=>i%4===3&&v))throw Error("Native result is transparent");return {bytes:dst,preview,shared,changes,frames:new Set(rec.frames.map(parts=>parts.map(t=>t.store+":"+t.at+":"+t.x+":"+t.y+":"+t.fx+":"+t.fy).join("|"))).size,note:rec.note}}
 async function identify(input,digest){if(!(input instanceof Uint8Array))throw Error("Choose a ROM file");const nes=input.length>=16&&equal(input.subarray(0,4),Uint8Array.of(78,69,83,26)),header=nes?0:input.length%1024===512?512:0,r=input.subarray(header),possible=revisions.filter(p=>p[2]===r.length&&(nes===X.profiles[p[0]].nes));if(!possible.length)throw Error("Unsupported ROM size or format");const hash=await digest(r),rev=possible.find(p=>p[3]===hash);if(!rev)throw Error("Unknown or patched ROM. Native tools accept only the pinned clean revisions.");const ctx=build(rev[0],r.slice(),rev[1]);return {...ctx,hash,header,original:input.slice()}}
 function output(ctx,result){const b=ctx.original.slice();b.set(result.bytes,ctx.header);return b}
-return {revisions,ids,decode,encode,decompress,compress,build,render,indexedShield,indexedAlttp,indexedNative,aliases,replace,identify,output}})(ForgeCore,ForgeCross);
+return {revisions,ids,decode,encode,decompress,compress,build,render,buildAlttpInventory,indexedShield,indexedAlttp,indexedNative,aliases,replace,identify,output}})(ForgeCore,ForgeCross);
+
