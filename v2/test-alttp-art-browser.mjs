@@ -20,8 +20,8 @@ try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:["--no-sandbox"]});const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("http://127.0.0.1:"+server.address().port);
  await page.locator("#aa-panel summary").click();await page.locator("#aa-file").setInputFiles({name:"local.sfc",mimeType:"application/octet-stream",buffer:rom});
- await page.locator("#aa-live").waitFor({state:"visible",timeout:30000});assert.equal(await page.locator("#aa-sheet option").count(),108);
- await page.locator("#aa-run").click();await page.waitForTimeout(500);await page.locator("#aa-capture").click();
+ await page.locator("#aa-live").waitFor({state:"visible",timeout:30000});assert.equal(await page.locator("#aa-sheet option").count(),221);
+ await page.locator("#aa-run").click();await page.waitForTimeout(4500);await page.locator("#aa-capture").click();
  await page.locator("#aa-capture-controls").waitFor({state:"visible"});assert.equal(await page.locator("#aa-view").inputValue(),"screen");
  await page.locator("#aa-view").selectOption("bg0");assert((await page.locator("#aa-view-note").innerText()).includes("raw")|| (await page.locator("#aa-view-note").innerText()).includes("Raw"));
  await page.locator("#aa-x").fill("0");await page.locator("#aa-y").fill("0");await page.locator("#aa-w").fill("16");await page.locator("#aa-h").fill("16");await page.locator("#aa-h").press("Tab");
@@ -33,7 +33,7 @@ try{
  assert.equal(await page.locator("#aa-bps").isDisabled(),true);
  await page.locator("#aa-view").selectOption("objects");
  assert.equal(await page.locator("#aa-oam-chooser").isVisible(),true);await page.locator("#aa-oam-none").click();assert.equal(await page.locator("#aa-oam input:checked").count(),0);
- await page.locator("#aa-view").selectOption("screen");await page.locator("#aa-name").fill("test-scene");await page.locator("#aa-add-frame").click();await page.waitForFunction(()=>document.querySelector("#aa-frame-note").textContent.includes("1 named frame"));
+ await page.locator("#aa-view").selectOption("screen");await page.locator("#aa-name").fill("test-scene");await page.locator("#aa-add-frame").click();await page.waitForFunction(()=>document.querySelector("#aa-frame-note").textContent.includes("1 frame(s)"));
  assert.equal(await page.locator("#aa-export-frames").isDisabled(),false);
- assert.deepEqual(errors,[]);console.log("PASS: live browser capture on mobile viewport; 108 sheet entries, BG source lookup, editor handoff contract, OAM toggles, named frame collection, patch approval gate. No artwork downloaded.");
+ assert.deepEqual(errors,[]);console.log("PASS: live browser capture on mobile viewport; 221 distinct sheet entries, BG source lookup, editor handoff contract, OAM toggles, named frame collection, patch approval gate. No artwork downloaded.");
 }finally{await browser?.close();server.close();}

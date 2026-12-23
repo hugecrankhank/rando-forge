@@ -20,6 +20,17 @@ let o=A.objects(get());assert.equal(o.length,1);assert.equal(o[0].art.rgba[0],25
 assert.equal(A.objectLayer(o,[]).rgba.some(v=>v),false);
 ppu[580]=1;o=A.objects(get());assert.equal(o[0].art.rgba[7*4],255);assert.equal(o[0].art.rgba[0],0);
 ppu[580]=0;set(578,255);vram.set(N.encode(Array.from({length:64},(_,i)=>i===8?1:0),"Snes4"));o=A.objects(get());assert.equal(o[0].y,-1);assert.equal(A.objectLayer(o).rgba[3*4+3],255);
+// Visible sprite grouping, configurable palette separation, cautious tracking.
+const part=(slot,x,y,palette=0)=>({slot,x,y,w:8,h:8,palette,art:{w:8,h:8,rgba:new Uint8ClampedArray(8*8*4).fill(255)}});
+const groups=A.groupObjects([part(1,20,30),part(2,28,30,1),part(8,100,100)],1);
+assert.equal(groups.length,2);assert.deepEqual(groups[0].slots,[1,2]);assert.deepEqual(groups[0].bounds,{x:20,y:30,w:16,h:8});
+assert.equal(A.groupObjects([part(1,20,30),part(2,28,30,1)],1,true).length,2);
+assert.deepEqual(A.groupObjects([part(5,-3,0)],0)[0].bounds,{x:0,y:0,w:5,h:8});
+assert.equal(A.trackGroup(groups[0],A.groupObjects([part(1,21,31),part(2,29,31,1),part(8,100,100)],1)).slots.length,2);
+assert.equal(A.trackGroup(groups[0],A.groupObjects([part(9,21,31)],1)),null);
+assert.equal(A.trackGroup(groups[0],[{...groups[0]},{...groups[0],bounds:{...groups[0].bounds,x:21}}]),null);
+const sheets=A.animationSheets([{art:{w:8,h:8,rgba:part(1,0,0).art.rgba},meta:{frame:2,duration_frames:4}},{art:{w:4,h:4,rgba:new Uint8ClampedArray(64).fill(255)},meta:{frame:6,duration_frames:8}}],16);
+assert.equal(sheets.length,1);assert.equal(sheets[0].art.w,16);assert.deepEqual(sheets[0].entries[1],{index:1,x:10,y:4,w:4,h:4,cell:{x:8,y:0,w:8,h:8},frame:6,duration_frames:8});
 // Mode 1 map with distinct quadrant, 4bpp base, flips, native palette.
 vram.fill(0);regs[0x2105]=1;regs[0x2107]=0x05;regs[0x210b]=2;const bgBase=0x800,chr=0x4000;vram.set(tile,chr);
 vram[bgBase+1]=0x40;vram[bgBase+2048+1]=0;let bg=A.background(get(),0);
@@ -35,6 +46,15 @@ assert.equal(preview.w,128);assert.equal(preview.h,32);
 assert.deepEqual(preview.rgba.slice(0,4),new Uint8ClampedArray([255,0,0,255]));
 const indexed=A.tileLookup([s]);const matches=A.sourceMatches(get(),[s],bg,{x:0,y:0,w:8,h:8},[],indexed);
 assert(matches[0].matches.some(m=>m.sheet===12&&m.tile===0));
+// Direct scenery edit uses exact source tile, original palette and flips.
+const plan=A.backgroundRegionPlan(get(),[s],bg,{x:0,y:0,w:8,h:8},indexed);assert.equal(plan.matched,1);
+let edited={...plan.before,rgba:plan.before.rgba.slice()};edited.rgba.set([0,255,0,255],7*4);
+let regionChange=A.encodedRegionChanges(plan,edited,[s]);assert.deepEqual(regionChange.changes,[{sheet:12,tile:0}]);assert.equal(N.decode(regionChange.staged.get(12),0,"Snes3")[0],2);
+assert.deepEqual(s.data,native);assert.throws(()=>A.encodedRegionChanges(plan,edited,[s],new Map([[12,new Uint8Array(1536)]])),/already has a different staged edit/);
+const repeated=A.backgroundRegionPlan(get(),[s],bg,{x:0,y:0,w:16,h:8},indexed),conflict={...repeated.before,rgba:repeated.before.rgba.slice()};conflict.rgba.set([0,255,0,255],7*4);assert.throws(()=>A.encodedRegionChanges(repeated,conflict,[s]),/conflicting artwork/);
+const ambiguous=A.backgroundRegionPlan(get(),[s,{...s,id:13}],bg,{x:0,y:0,w:8,h:8});assert.equal(ambiguous.matched,0);assert.throws(()=>A.encodedRegionChanges(ambiguous,edited,[s]),/source matches/);
+assert.throws(()=>A.backgroundRegionPlan(get(),[s],bg,{x:1,y:0,w:8,h:8}),/aligned/);
+const bad={...edited,rgba:edited.rgba.slice()};bad.rgba.set([12,34,56,255],7*4);assert.throws(()=>A.encodedRegionChanges(plan,bad,[s]),/native palette index/);
 assert.deepEqual(A.replaceSheet(s,preview,pal),native);
 preview.rgba.set([0,255,0,255]);const changed=A.replaceSheet(s,preview,pal);assert.equal(N.decode(changed,0,"Snes3")[0],2);
 preview.rgba.set([1,2,3,255]);assert.throws(()=>A.replaceSheet(s,preview,pal),/native palette/);
@@ -46,16 +66,16 @@ const compressed=Uint8Array.from([0xe3,0xff,...native.slice(0,1024),0xe1,0xff,..
 const compResult=A.patch(ctx,[packed],new Map([[12,changed]]));assert.deepEqual(N.decompress(compResult.bytes,s.at,false,1536).data,changed);
 assert.throws(()=>A.patch(ctx,[{...packed,length:1}],new Map([[12,changed]])),/exceeds/);
 assert.equal(C.word(C.fromWord(0x7fff)),0x7fff);
-console.log("PASS: synthetic snapshot parsing, OAM isolation/flips/wrap, BG maps, crop, palette indices, live source lookup, ROM patch round-trip, size rejection.");
+console.log("PASS: synthetic snapshot parsing, OAM isolation/flips/wrap, BG maps, crop, palette indices, live source lookup, ROM patch round-trip, size rejection; sprite grouping, cautious tracking, animation sheets, direct region staging and repeated-tile conflict rejection.");
 if(process.env.ALTTP_ROM){
  const source=new Uint8Array(fs.readFileSync(process.env.ALTTP_ROM)),hash=b=>crypto.createHash("sha256").update(b).digest("hex");
- const recognized=await N.identify(source,hash),sheets=A.sheets(recognized);assert.equal(sheets.length,108);
- assert.equal(sheets.filter(x=>x.format).length,106);
+ const recognized=await N.identify(source,hash),sheets=A.sheets(recognized);assert.equal(sheets.length,221);
+ assert.equal(sheets.filter(x=>x.format).length,219);assert.deepEqual(sheets.filter(x=>x.aliases.length).map(x=>[x.nativeId,x.aliases[0].nativeId]),[[0x6a,0x71],[0x6b,0x72]]);
  const require=createRequire(import.meta.url),core=await require("./emu/core.js").create(fs.readFileSync(new URL("emu/snes9x.wasm",import.meta.url)));
  assert(core.load(source));for(let i=0;i<240;i++)core.runFrame(0,0);
  const snapshot=A.snapshot(core.saveState()),screen=A.frame(core.frame());assert.equal(screen.w,256);assert.equal(screen.h,224);
  const objs=A.objects(snapshot);assert(objs.length>0);const mode=snapshot.regs[0x2105]&7;assert.equal(mode,1);
  for(let i=0;i<3;i++){const layer=A.background(snapshot,i);assert(layer.layout.entries.length>=1024);}
  assert.equal(hash(source),hash(fs.readFileSync(process.env.ALTTP_ROM)));
- console.log("PASS: "+recognized.revision+" 108 sheet pointers; 106 supported encoding banks; bundled Snes9x boots and provides a valid Mode 1 graphics snapshot. No game artwork written.");
+ console.log("PASS: "+recognized.revision+" 223 logical pointers; 221 distinct banks; 219 supported encoding banks; bundled Snes9x boots and provides a valid Mode 1 graphics snapshot. No game artwork written.");
 }
