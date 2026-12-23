@@ -1,0 +1,24 @@
+name: ALTTP graphics smoke
+on:
+  pull_request:
+    paths:
+      - 'v2/alttp-art-*.js'
+      - 'v2/test-alttp-art*.mjs'
+      - 'v2/index.html'
+      - 'v2/native*.js'
+      - 'v2/core.js'
+      - 'v2/cross.js'
+      - '.github/workflows/alttp-art-smoke.yml'
+  workflow_dispatch:
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node v2/test-alttp-art.mjs
+      - run: node v2/test-alttp-art-ui.mjs
+      - run: node v2/test-native.mjs
+      - run: node v2/test-scene-preview.mjs

@@ -18,6 +18,8 @@ Forge includes 20 SNES and 23 NES games from Rando Hub and the NES Mario develop
 
 For the three supported clean NES Mario cartridges, **Extraction / Import** now reads named artwork directly when a source ROM is chosen (including from Your ROMs). Select a sprite or animation in Native source sprite, choose an animation frame or its full sheet, and download native or 8× PNGs, export the named-artwork JSON, or choose **Open in sprite editor** for normal pixel/palette editing. The separate **Open in Bigger art (HD)** button opens larger sheets or multi-resolution art. The console sprite editor accepts frames up to 32 × 32, centered without rescaling; choose an individual frame for larger sheets. Advanced ROM Explorer remains available. Recognition and extraction are local, read-only, and limited to the current revision-bound recipes.
 
+**ALTTP graphics workbench (candidate):** Extraction / Import → ALTTP enemies, bosses & scenery. Capture a local gameplay frame, isolate hardware sprite parts, export raw BG tilemaps and complete scene PNGs, browse the revision-pinned graphics banks, and prepare a guarded BPS for edited native sheets. See [ALTTP graphics workflow](v2/ALTTP-ART-WORKFLOW.md) for the tree-redraw workflow and current coverage / release limits.
+
 Named artwork depends on the cartridge revision. Patched ROMs and other revisions can use manual tile browsing or saved layouts. Editor projects and artwork folders work across all 43 games. The 38 additions use your own screenshots for gameplay backgrounds. Their extraction profiles read artwork and export images. ROM replacement and the five-destination Rando Cross pack continue to use the original profiles.
 
 | New SNES game | Named artwork available |
