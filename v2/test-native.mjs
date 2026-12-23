@@ -14,6 +14,37 @@ const fixtures=[];
 for(const jp of [false,true]){const r=new Uint8Array(1048576),d=jp?0x40:0,t=jp?0x483fe:0x48404,o=0x5469+d;r.set([6,24,24,24,45,32,46,9],t);w16(r,o,0x09c0);for(let g=1;g<=0x38;g++)w16(r,o+g*2,0x30);for(const i of Object.values(N.ids.alttp)){if(i>=8)r[t+i]=8;r[t+76+i]=2;r[t+152+i]=1}for(let j=0;j<7;j++)w16(r,0xdd218+16+j*2,0x1234+j*3);for(let p=0x5a;p<=0x5d;p++){const at=0xa0000+(p-0x5a)*0x1000;r[0x4ff3+d+p]=0x80|(at>>15);r[0x50d2+d+p]=0x80|(at>>8&127);r[0x51b1+d+p]=at&255;let data=Uint8Array.from({length:1536},(_,j)=>(j*19+j%7)&255);r.set([0xe3,255],at);r.set(data.subarray(0,1024),at+2);r.set([0xe1,255],at+1026);r.set(data.subarray(1024),at+1028);r[at+1540]=255}fixtures.push(["alttp","ALttP "+(jp?"Japan":"USA"),r,"hookshot",65])}
 {const r=new Uint8Array(3145728);w16(r,lo(0x8fe7a7),0x9000);r.set([0,0x90,0x8d],lo(0x8f9000)+6);const pal=new Uint8Array(256);for(let j=0;j<128;j++)w16(pal,j*2,0x1234+j*3);r.set(N.compress(pal),lo(0x8d9000));r.set(N.compress(pat("Snes4")),lo(0xb98000));const ctt=new Uint8Array(0x52*8);for(let i=0;i<8;i++)for(let q=0;q<4;q++)w16(ctt,(0x4a+i)*8+q*2,0x280);r.set(N.compress(ctt),lo(0xb9a09d));for(let i=4;i<21;i++){const o=0x9000+i*16,g=0x8000+(i-4)*256;w16(r,lo(0x84eed7+i*4)+2,o);r.set([0x64,0x87,g&255,g>>8,0,0,0,0,0,0,0,0],lo(0x840000|o));for(let k=0;k<8;k++)r.set(pat("Snes4",k),lo(0x890000|g)+k*32)}fixtures.push(["sm","Super Metroid Japan/USA",r,"morph-ball",21])}
 for(const [game,rev,r,id,total] of fixtures){const orig=r.slice(),ctx=N.build(game,r,rev),rec=ctx.named.find(x=>x.id===id);ok(ctx.named.length===total,rev+" item count");ok(N.render(ctx,rec).some((v,i)=>i%4===3&&v),rev+" extract");if(N.aliases(ctx,rec).length)reject(()=>N.replace(ctx,id,rgba,16,16),rev+" shared rejection");const p=N.replace(ctx,id,rgba,16,16,{allowShared:true});ok(same(r,orig),rev+" original untouched");ok(!same(p.bytes,r),rev+" patch changed");ok(p.bytes.length===r.length,rev+" size");const after=N.build(game,p.bytes,rev);ok(same(N.render(after,after.named.find(x=>x.id===id)),p.preview),rev+" exact decode");if(game==="z2"){const a=rec.copies;ok(a.every(q=>same(p.bytes.slice(q,q+32),p.bytes.slice(a[0],a[0]+32))),"all CHR copies")}if(game==="sm"){ok(p.frames===2,"both frames");reject(()=>N.replace(ctx,"missile",rgba,16,16),"read-only CRE")}const hash=N.revisions.find(x=>x[1]===rev)[3],input=game==="alttp"?Uint8Array.from([...new Uint8Array(512),...[]]):r;let actual=r;if(game==="alttp"){actual=new Uint8Array(r.length+512);actual.fill(0xab,0,512);actual.set(r,512)}const identified=await N.identify(actual,async()=>hash);ok(identified.game===game,rev+" ID routing");const bytes=N.output(identified,p);ok(bytes.length===actual.length,rev+" output length");if(game==="alttp")ok(bytes.slice(0,512).every(v=>v===0xab),"copier header preserved");let bad=false;try{await N.identify(actual,async()=>"bad")}catch{bad=true}ok(bad,"reject unknown hash")}
+// Synthetic pause-menu data: distinct SNES 2bpp plane order, tile flips,
+ // palette row preservation, backdrop removal and fail-closed table checks.
+for(const jp of [false,true]){
+ const r=new Uint8Array(1048576),delta=jp?0x40:0,shift=jp?0:0x20,base=0x6f649-shift;
+ r.set([0xf5,0x20,0xf5,0x20,0xf5,0x20,0xf5,0x20],base);
+ const menuTile=Array.from({length:64},(_,i)=>(i%8+Math.floor(i/8)*2)%4);
+ const tile=N.encode(menuTile,"Snes2");
+ ok(same(N.decode(tile,0,"Snes2"),menuTile),"SNES BG3 2bpp planar roundtrip");
+ for(const [j,p] of [0x6a,0x6b,0x69].entries()){
+  const at=0xa0000+j*0x1000,graphic=new Uint8Array(2048);
+  for(let i=0;i<128;i++)graphic.set(tile,i*16);
+  r[0x4ff3+delta+p]=0x80|(at>>15);r[0x50d2+delta+p]=0x80|(at>>8&127);r[0x51b1+delta+p]=at&255;
+  r.set(N.compress(graphic),at);
+ }
+ for(let row=0;row<8;row++)for(let j=0;j<4;j++)w16(r,0xdd660+row*8+j*2,j===1?row+1:j===2?0x400+row:0);
+ const a=0x6f6c9-shift;[0x2400,0x6401,0xac02,0xec03].forEach((v,i)=>w16(r,a+i*2,v));
+ const ctx={game:"alttp",revision:"ALttP "+(jp?"Japan":"USA"),stores:{rom:r}};
+ const inventory=N.buildAlttpInventory(ctx),rod=inventory.find(x=>x.id==="fire-rod"),editable=N.indexedNative(ctx,rod),rgba=N.render(ctx,rod);
+ ok(inventory.length===46,"inventory has separate named catalog");
+ ok(rod.display==="inventory"&&!rod.writable,"inventory protected from ROM patch targets");
+ ok(rod.frames[0].map(t=>t.word).join(",")===[0x2400,0x6401,0xac02,0xec03].join(","),"menu tile words read directly");
+ ok(C.check(editable)&&editable.nativeLayout==="combined","mixed native BG3 rows represented losslessly");
+ for(let q=0;q<4;q++)for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const i=((q>>1)*8+y)*16+(q&1)*8+x,v=menuTile[((q&2)?7-y:y)*8+((q&1)?7-x:x)];
+  const expected=v===1||v===2?v+(q>=2?2:0):0;
+  ok(editable.pixels[i]===expected,"menu backdrop and flip index");
+  ok(rgba[i*4+3]===(expected?255:0),"menu backing transparent");
+  if(expected)ok(C.word(editable.palettes[0][expected])===(v===1?(q>=2?4:2):(q>=2?0x403:0x401)),"native menu palette word");
+ }
+ r[base]=0;reject(()=>N.buildAlttpInventory(ctx),"unknown inventory layout rejected");
+}
 // A synthetic cartridge contains different sentinel palette words in each
 // shield row. Verify the palette is selected by item level, not by the
 // shared pickup palette attribute. No commercial pixels are in fixtures.
